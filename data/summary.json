@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-11-26",
-  "updated_at_iso": "2026-11-26 21:11 UTC",
+  "updated_at": "2026-11-29",
+  "updated_at_iso": "2026-11-29 11:14 UTC",
   "overture_release": "2026-11-18.0",
   "default_metric": "sqrt",
   "min_population": 10000,
   "min_streets": 20,
-  "total_countries": 43,
-  "total_cities": 9805,
+  "total_countries": 44,
+  "total_cities": 12863,
   "countries": [
     {
       "code": "IT",
@@ -3969,9 +3969,9 @@
           "weight_log": 0.155
         }
       ],
-      "founded_coverage_pct": 52.7,
+      "founded_coverage_pct": 53.1,
       "median_founded_year": 2013,
-      "spearman_founded_rarity": -0.066
+      "spearman_founded_rarity": -0.064
     },
     {
       "code": "NL",
@@ -9840,7 +9840,7 @@
       ],
       "founded_coverage_pct": 83.3,
       "median_founded_year": 1795,
-      "spearman_founded_rarity": -0.351
+      "spearman_founded_rarity": -0.35
     },
     {
       "code": "BY",
@@ -10583,6 +10583,258 @@
       "founded_coverage_pct": 88.0,
       "median_founded_year": 1781,
       "spearman_founded_rarity": -0.202
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "color": "#16a34a",
+      "center": [
+        -14.2,
+        -51.9
+      ],
+      "zoom": 4,
+      "bbox": [
+        -74.2,
+        -33.9,
+        -28.7,
+        5.4
+      ],
+      "languages": [
+        "pt",
+        "pt_br"
+      ],
+      "cities_count": 3058,
+      "total_city_streets": 1154168,
+      "unique_norm_streets": 647374,
+      "pure_exclusive_streets": 571598,
+      "searchable_shared_streets": 75776,
+      "raw_valid_rows": 1217469,
+      "mean_rarity_sqrt": 59.1,
+      "median_rarity_sqrt": 60.2,
+      "median_rarity_len_sqrt": 59.2,
+      "median_cliche_gap": 1.7,
+      "pct_longer_more_generic": 59.2,
+      "mean_rarity_idf": 74.5,
+      "median_rarity_idf": 75.8,
+      "mean_rarity_log": 59.6,
+      "median_rarity_log": 60.5,
+      "mean_exclusive_pct": 45.3,
+      "mean_numbered_pct": 2.32,
+      "median_built_area_km2": 7.6,
+      "median_muni_area_km2": 627.5,
+      "median_built_share_pct": 1.2,
+      "median_pop_density": 3273.9,
+      "median_street_km_per_km2": 14.35,
+      "median_pop_per_street": 153.0,
+      "median_pop_per_street_km": 225.3,
+      "median_street_m": 311.4,
+      "mean_street_m": 646.1,
+      "spearman_built_area_rarity": 0.09,
+      "spearman_muni_area_rarity": -0.226,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 0.982,
+          "r": 0.923
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.78,
+          "r": 0.829
+        },
+        "streets_vs_muni_area": {
+          "exponent": -0.078,
+          "r": -0.097
+        },
+        "streets_vs_pop": {
+          "exponent": 0.951,
+          "r": 0.842
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.999,
+          "r": 0.968
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 571598,
+          "median_m": 263.2,
+          "mean_m": 538.9
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 155615,
+          "median_m": 291.4,
+          "mean_m": 785.8
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 111897,
+          "median_m": 283.3,
+          "mean_m": 602.0
+        },
+        {
+          "tier": "Common (21-100)",
+          "count": 135566,
+          "median_m": 306.4,
+          "mean_m": 626.4
+        },
+        {
+          "tier": "Iconic (>100)",
+          "count": 179492,
+          "median_m": 384.2,
+          "mean_m": 727.8
+        }
+      ],
+      "most_unique_city": {
+        "name": "Brasília",
+        "score_sqrt": 97.1,
+        "streets": 9776
+      },
+      "most_generic_city": {
+        "name": "São Miguel do Tocantins",
+        "score_sqrt": 10.2,
+        "streets": 64
+      },
+      "top_shared": [
+        {
+          "key": "sao jose",
+          "name": "Rua São José",
+          "n_cities": 1292,
+          "pct_cities": 42.2,
+          "weight_sqrt": 0.028,
+          "weight_idf": 0.107,
+          "weight_log": 0.097
+        },
+        {
+          "key": "sao paulo",
+          "name": "Rua São Paulo",
+          "n_cities": 1229,
+          "pct_cities": 40.2,
+          "weight_sqrt": 0.029,
+          "weight_idf": 0.114,
+          "weight_log": 0.097
+        },
+        {
+          "key": "santo antonio",
+          "name": "Rua Santo Antônio",
+          "n_cities": 1223,
+          "pct_cities": 40.0,
+          "weight_sqrt": 0.029,
+          "weight_idf": 0.114,
+          "weight_log": 0.097
+        },
+        {
+          "key": "tiradentes",
+          "name": "Rua Tiradentes",
+          "n_cities": 1150,
+          "pct_cities": 37.6,
+          "weight_sqrt": 0.029,
+          "weight_idf": 0.122,
+          "weight_log": 0.098
+        },
+        {
+          "key": "getulio vargas",
+          "name": "Rua Getúlio Vargas",
+          "n_cities": 1141,
+          "pct_cities": 37.3,
+          "weight_sqrt": 0.03,
+          "weight_idf": 0.123,
+          "weight_log": 0.098
+        },
+        {
+          "key": "sete de setembro",
+          "name": "Rua Sete de Setembro",
+          "n_cities": 1070,
+          "pct_cities": 35.0,
+          "weight_sqrt": 0.031,
+          "weight_idf": 0.131,
+          "weight_log": 0.099
+        },
+        {
+          "key": "um",
+          "name": "Rua Um",
+          "n_cities": 1007,
+          "pct_cities": 32.9,
+          "weight_sqrt": 0.032,
+          "weight_idf": 0.138,
+          "weight_log": 0.1
+        },
+        {
+          "key": "duque de caxias",
+          "name": "Rua Duque de Caxias",
+          "n_cities": 989,
+          "pct_cities": 32.3,
+          "weight_sqrt": 0.032,
+          "weight_idf": 0.141,
+          "weight_log": 0.1
+        },
+        {
+          "key": "dois",
+          "name": "Rua Dois",
+          "n_cities": 980,
+          "pct_cities": 32.0,
+          "weight_sqrt": 0.032,
+          "weight_idf": 0.142,
+          "weight_log": 0.101
+        },
+        {
+          "key": "sao joao",
+          "name": "Rua São João",
+          "n_cities": 961,
+          "pct_cities": 31.4,
+          "weight_sqrt": 0.032,
+          "weight_idf": 0.144,
+          "weight_log": 0.101
+        },
+        {
+          "key": "tres",
+          "name": "Rua Três",
+          "n_cities": 955,
+          "pct_cities": 31.2,
+          "weight_sqrt": 0.032,
+          "weight_idf": 0.145,
+          "weight_log": 0.101
+        },
+        {
+          "key": "rui barbosa",
+          "name": "Rua Rui Barbosa",
+          "n_cities": 955,
+          "pct_cities": 31.2,
+          "weight_sqrt": 0.032,
+          "weight_idf": 0.145,
+          "weight_log": 0.101
+        },
+        {
+          "key": "sao francisco",
+          "name": "Rua São Francisco",
+          "n_cities": 926,
+          "pct_cities": 30.3,
+          "weight_sqrt": 0.033,
+          "weight_idf": 0.149,
+          "weight_log": 0.101
+        },
+        {
+          "key": "sao pedro",
+          "name": "Rua São Pedro",
+          "n_cities": 922,
+          "pct_cities": 30.2,
+          "weight_sqrt": 0.033,
+          "weight_idf": 0.149,
+          "weight_log": 0.102
+        },
+        {
+          "key": "brasil",
+          "name": "Avenida Brasil",
+          "n_cities": 886,
+          "pct_cities": 29.0,
+          "weight_sqrt": 0.034,
+          "weight_idf": 0.154,
+          "weight_log": 0.102
+        }
+      ],
+      "founded_coverage_pct": 30.3,
+      "median_founded_year": 1912,
+      "spearman_founded_rarity": -0.272
     }
   ],
   "cross_country_shared": [
@@ -11081,5 +11333,5 @@
       }
     }
   ],
-  "total_with_founded_year": 3360
+  "total_with_founded_year": 4287
 }
