@@ -32,6 +32,38 @@ _PURE_NUMERIC_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Brazilian federal & state highway codes (e.g. "BR-101", "MG-050", "SP-270", "DF-001", "Rodovia BR-116")
+_BR_HIGHWAY_RE = re.compile(
+    r"^(?:(?:rodovia|rod|estrada)\s+)?"
+    r"(?:br|df|ac|al|am|ap|ba|ce|es|go|ma|mg|ms|mt|pa|pb|pe|pi|pr|rj|rn|ro|rr|rs|sc|se|sp|to)"
+    r"\s*\d{2,3}[a-z]?(?:\s+(?:norte|sul|leste|oeste|km\s*\d+))?$",
+    re.IGNORECASE,
+)
+# Brazilian placeholder/unnamed streets (e.g. "Rua Sem Nome", "Rua Projetada 2", "Rua Projetada Seis", "S/N")
+_BR_NOISE_RE = re.compile(
+    r"^(?:sem nome|sem denominacao|s n|nao identificada|a denominar|"
+    r"projetada(?:\s+(?:[a-z]|\d+[a-z]?|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez))?)$",
+    re.IGNORECASE,
+)
+# Standalone numbered/ordinal Brazilian streets (e.g. "1ª Avenida", "Primeira Avenida", "Segunda Rua")
+_BR_ORDINAL_STREET_RE = re.compile(
+    r"^(?:\d+[ao]|primeir[ao]|segund[ao]|terceir[ao]|quart[ao]|quint[ao]|sext[ao]|setim[ao]|oitav[ao]|non[ao]|decim[ao])"
+    r"\s+(?:rua|avenida|travessa|alameda|via|viela|beco|passagem|quadra|linha)$",
+    re.IGNORECASE,
+)
+# Leading ordinal sub-alley prefix when followed by road type + street name (e.g. "1ª Travessa Vitória")
+_BR_ORDINAL_PREFIX_RE = re.compile(
+    r"^(?:\d+[ao]|primeir[ao]|segund[ao]|terceir[ao]|quart[ao]|quint[ao]|sext[ao]|setim[ao]|oitav[ao]|non[ao]|decim[ao])"
+    r"\s+(?=(?:rua|avenida|travessa|alameda|ladeira|viela|beco|passagem|praca|estrada|caminho|via|ruela)\s+\S)",
+    re.IGNORECASE,
+)
+# Brasília (DF) & planned-city alphanumeric sector/block grid codes (e.g. "SQSW 105", "SQSW 104/103", "SHIS QI 15", "QNM 18")
+_BR_GRID_CODE_RE = re.compile(
+    r"^(?:sq[ns]w?|cl[ns]w?|eq(?:n|s|sw|nw|rsw)|qrsw|ccsw|qmsw|q[nsr][a-z]?|c[ns][a-z]|sh[ic][ns]w?(?:\s+q[il])?|aos|sw)"
+    r"\s+\d+(?:\s+\d+)?(?:\s+[a-z])?$",
+    re.IGNORECASE,
+)
+
 # Special Latin & South Slavic Cyrillic transliterations before NFKD stripping
 _LATIN_TRANSLIT = str.maketrans({
     "ß": "ss",
@@ -592,11 +624,24 @@ def normalize_street(
     if _HIGHWAY_CODE_RE.match(key):
         return "", "", False
 
+    is_br = "pt_br" in languages
+    if is_br:
+        if _BR_HIGHWAY_RE.match(key) or _BR_NOISE_RE.match(key):
+            return "", "", False
+        if _BR_ORDINAL_STREET_RE.match(key) or _BR_GRID_CODE_RE.match(key):
+            return "", clean_display(chosen), True
+        key = _BR_ORDINAL_PREFIX_RE.sub("", key).strip()
+
     prefixes, connectors, suffixes, directionals, fused_suffixes, titles, titles_multi = (
         _prepare_lang_affixes(languages, rules)
     )
 
     key = _strip_affixes(key, prefixes, connectors, suffixes, directionals, fused_suffixes)
+
+    if is_br:
+        nxt = _strip_prefix_list(key, prefixes)
+        if nxt != key:
+            key = _strip_prefix_list(nxt, connectors) if connectors else nxt
 
     # Strip honorific/academic/military titles (must stay AFTER connectors so "de Gaulle" keeps "de")
     key = _strip_titles(key, titles, titles_multi)
@@ -609,6 +654,12 @@ def normalize_street(
     key = re.sub(r"\s+", " ", key).strip()
     if not key:
         return "", "", False
+
+    if is_br:
+        if _BR_HIGHWAY_RE.match(key) or _BR_NOISE_RE.match(key):
+            return "", "", False
+        if _BR_GRID_CODE_RE.match(key):
+            return "", clean_display(chosen), True
 
     # Check if purely numeric / ordinal street (e.g. "42", "1st", "10a")
     if _PURE_NUMERIC_RE.match(key):

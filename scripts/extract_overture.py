@@ -85,27 +85,20 @@ def _build_roads_cte(
     return "\n            UNION ALL\n".join(bands)
 
 
-def extract_country(
+def _build_cities_sql(
     country_cfg: dict[str, Any],
     release: str,
-    min_population: int = 10000,
-    force: bool = False,
-) -> tuple[Path, Path]:
-    """Extract city metadata (with muni_area_km2 & built_area_km2) and adjusted street lengths."""
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    min_population: int,
+) -> str:
+    """Build the SQL statement creating `cities_geom`, including optional `unify_regions`."""
     code = country_cfg["code"]
-    cities_pq = CACHE_DIR / f"{code}_{release}_cities_v3.parquet"
-    streets_pq = CACHE_DIR / f"{code}_{release}_streets_v3.parquet"
-
-    if not force and cities_pq.exists() and streets_pq.exists():
-        print(f"[{code}] Using cached v3 Overture Parquet files", flush=True)
-        return cities_pq, streets_pq
-
     xmin, ymin, xmax, ymax = country_cfg["bbox"]
+    px1, py1, px2, py2 = xmin - 1.0, ymin - 1.0, xmax + 1.0, ymax + 1.0
     area_mode = country_cfg.get("area_mode", "locality")
     overture_country = country_cfg.get("overture_country", code)
     overture_region = country_cfg.get("overture_region")
     exclude_names = country_cfg.get("exclude_names", [])
+    unify_regions = country_cfg.get("unify_regions", [])
 
     region_filter_d = f"AND d.region = '{overture_region}'" if overture_region else ""
     region_filter_a = f"AND a.region = '{overture_region}'" if overture_region else ""
@@ -114,13 +107,13 @@ def extract_country(
         quoted = ", ".join("'" + n.replace("'", "''") + "'" for n in exclude_names)
         exclude_filter_d = f"AND d.names.primary NOT IN ({quoted})"
 
+    unify_exclude_d = ""
+    if unify_regions:
+        rc_quoted = ", ".join("'" + u["overture_region"].replace("'", "''") + "'" for u in unify_regions)
+        unify_exclude_d = f"AND (d.region IS NULL OR d.region NOT IN ({rc_quoted}))"
+
     div_url = f"s3://overturemaps-us-west-2/release/{release}/theme=divisions/type=division/*"
     area_url = f"s3://overturemaps-us-west-2/release/{release}/theme=divisions/type=division_area/*"
-    seg_url = f"s3://overturemaps-us-west-2/release/{release}/theme=transportation/type=segment/*"
-
-    con = _connect()
-    t0 = time.time()
-    print(f"[{code}] Extracting divisions + municipal area (mode={area_mode}, pop>={min_population})...", flush=True)
 
     region_expr = (
         "COALESCE("
@@ -145,8 +138,7 @@ def extract_country(
 
     if area_mode in spatial_subtypes:
         area_subtype = spatial_subtypes[area_mode]
-        con.execute(
-            f"""
+        return f"""
             CREATE TEMP TABLE cities_geom AS
             WITH locs AS (
                 SELECT d.id, d.names.primary AS loc_name, d.names.common['en'] AS en_name,
@@ -186,10 +178,58 @@ def extract_country(
              AND ST_Within(l.geometry, a.geometry)
             GROUP BY a.division_id
             """
+
+    area_bbox_filter = (
+        f"AND a.bbox.xmin >= {px1} AND a.bbox.xmax <= {px2}\n"
+        f"             AND a.bbox.ymin >= {py1} AND a.bbox.ymax <= {py2}"
+    )
+
+    unify_parts: list[str] = []
+    for u in unify_regions:
+        rc = u["overture_region"].replace("'", "''")
+        uname = u.get("name")
+        ulocal = u.get("local_name")
+        name_expr = (
+            "'" + uname.replace("'", "''") + "'"
+            if uname
+            else "COALESCE(ANY_VALUE(d.names.common['en']), ANY_VALUE(d.names.primary))"
         )
-    else:
-        con.execute(
+        local_expr = (
+            "'" + ulocal.replace("'", "''") + "'"
+            if ulocal
+            else "ANY_VALUE(d.names.primary)"
+        )
+        unify_parts.append(
             f"""
+            UNION ALL
+            SELECT
+                d.id AS city_id,
+                {name_expr} AS name,
+                {local_expr} AS local_name,
+                ANY_VALUE(d.names.primary) AS region,
+                MAX(d.population) AS population,
+                ROUND(SUM(ST_Area_Spheroid(a.geometry)) / 1e6, 2) AS muni_area_km2,
+                ROUND(COALESCE(ANY_VALUE(ST_Y(ST_Centroid(d.geometry))), ST_Y(ST_Centroid(ANY_VALUE(a.geometry)))), 5) AS lat,
+                ROUND(COALESCE(ANY_VALUE(ST_X(ST_Centroid(d.geometry))), ST_X(ST_Centroid(ANY_VALUE(a.geometry)))), 5) AS lon,
+                ANY_VALUE(a.geometry) AS geom,
+                ANY_VALUE(a.bbox) AS bbox
+            FROM read_parquet('{div_url}') d
+            JOIN read_parquet('{area_url}') a
+              ON a.division_id = d.id
+             AND a.country = '{overture_country}'
+             AND a.region = '{rc}'
+             AND a.subtype = 'region'
+             AND a.is_land = true
+             {area_bbox_filter}
+            WHERE d.country = '{overture_country}'
+              AND d.region = '{rc}'
+              AND d.subtype = 'region'
+            GROUP BY d.id
+            """
+        )
+
+    unify_sql = "".join(unify_parts)
+    return f"""
             CREATE TEMP TABLE cities_geom AS
             WITH locs AS (
                 SELECT d.id,
@@ -203,6 +243,7 @@ def extract_country(
                 WHERE d.country = '{overture_country}'
                   {region_filter_d}
                   {exclude_filter_d}
+                  {unify_exclude_d}
                   AND d.subtype = 'locality'
                   AND d.population >= {min_population}
             )
@@ -224,9 +265,35 @@ def extract_country(
              {region_filter_a}
              AND a.subtype = 'locality'
              AND a.is_land = true
+             {area_bbox_filter}
             GROUP BY l.id
+            {unify_sql}
             """
-        )
+
+
+def extract_country(
+    country_cfg: dict[str, Any],
+    release: str,
+    min_population: int = 10000,
+    force: bool = False,
+) -> tuple[Path, Path]:
+    """Extract city metadata (with muni_area_km2 & built_area_km2) and adjusted street lengths."""
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    code = country_cfg["code"]
+    cities_pq = CACHE_DIR / f"{code}_{release}_cities_v3.parquet"
+    streets_pq = CACHE_DIR / f"{code}_{release}_streets_v3.parquet"
+
+    if not force and cities_pq.exists() and streets_pq.exists():
+        print(f"[{code}] Using cached v3 Overture Parquet files", flush=True)
+        return cities_pq, streets_pq
+
+    area_mode = country_cfg.get("area_mode", "locality")
+    seg_url = f"s3://overturemaps-us-west-2/release/{release}/theme=transportation/type=segment/*"
+
+    con = _connect()
+    t0 = time.time()
+    print(f"[{code}] Extracting divisions + municipal area (mode={area_mode}, pop>={min_population})...", flush=True)
+    con.execute(_build_cities_sql(country_cfg, release=release, min_population=min_population))
 
     n_cities = con.execute("SELECT COUNT(*) FROM cities_geom").fetchone()[0]
     print(f"[{code}] Found {n_cities} cities with polygons in {time.time() - t0:.1f}s", flush=True)

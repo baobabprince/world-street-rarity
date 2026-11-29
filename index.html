@@ -672,7 +672,7 @@ function initMap(){
   const el=document.getElementById('map');
   if(!el) return;
   MAP_RENDERER=L.canvas({padding:0.5});
-  MAP_OBJ=L.map(el,{center:[43.0,-18.0],zoom:3,minZoom:2,maxZoom:14,preferCanvas:true});
+  MAP_OBJ=L.map(el,{center:[22.0,-12.0],zoom:2,minZoom:2,maxZoom:14,preferCanvas:true});
   const esriDark=L.layerGroup([
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
       attribution:'Tiles &copy; Esri',
@@ -692,7 +692,7 @@ function initMap(){
 
 function fitMapToCountry(code){
   if(!MAP_OBJ) return;
-  if(code==='ALL') MAP_OBJ.setView([43.0,-18.0],3);
+  if(code==='ALL') MAP_OBJ.setView([22.0,-12.0],2);
   else { const c=COUNTRY_MAP[code]; if(c) MAP_OBJ.setView(c.center,c.zoom); }
 }
 

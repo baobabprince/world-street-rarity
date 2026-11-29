@@ -287,6 +287,40 @@
       "dom", "dona", "rei", "rainha", "infante"
     ]
   },
+  "pt_br": {
+    "prefixes": [
+      "estrada vicinal", "estrada municipal", "estrada estadual", "estrada parque",
+      "via local", "via expressa", "via marginal",
+      "passagem", "viela", "acesso", "viaduto", "ladeira",
+      "rodovia", "rod.", "estr.", "est.", "ruela", "tunel", "túnel",
+      "rotatoria", "rotatória", "boulevard", "ramal", "servidao", "servidão",
+      "contorno", "elevado", "marginal", "al.", "pç.", "pça.",
+      "quadra", "qd.", "conjunto", "conj.", "condominio", "condomínio",
+      "residencial", "trevo", "alça", "alca"
+    ],
+    "connectors": [],
+    "suffixes": [],
+    "fused_suffixes": [],
+    "titles": [
+      "doutora", "professora", "profa.", "profa", "engenheira",
+      "arquiteta", "arq.", "arq",
+      "desembargador", "desembargadora", "des.", "des",
+      "deputado", "deputada", "dep.", "dep",
+      "vereador", "vereadora", "ver.", "ver",
+      "prefeito", "prefeita", "pref.", "pref",
+      "governador", "governadora", "gov.", "gov",
+      "senador", "senadora", "sen.", "sen",
+      "comendador", "com.", "conselheiro", "cons.",
+      "jornalista", "escritor", "medico", "médico"
+    ],
+    "titles_multi": [
+      "gen.", "cel.", "cap.", "maj.", "ten.", "mal.", "alm.",
+      "brig.", "brigadeiro", "sgt.", "sargento", "sd.", "soldado", "cabo",
+      "frei", "monsenhor", "mons.", "pe.",
+      "irma", "irmã", "irmao", "irmão",
+      "ministro", "juiz", "embaixador"
+    ]
+  },
   "nl": {
     "prefixes": [
       "straat", "laan", "weg", "plein", "gracht", "kade", "dijk", "steeg", "hof", "singel", "dreef", "boulevard", "steenweg"

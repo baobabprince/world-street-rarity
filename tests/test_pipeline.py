@@ -335,6 +335,61 @@ def test_russian_normalization():
     assert normalize_street("улица 50 лет ВЛКСМ", ["ru"]) == ("50 let vlksm", "улица 50 лет ВЛКСМ", False)
 
 
+def test_brazilian_portuguese_normalization():
+    langs = ["pt", "pt_br"]
+
+    # Road prefixes & connectors
+    assert normalize_street("Rua das Flores", langs)[0] == "flores"
+    assert normalize_street("Passagem Santa Maria", langs)[0] == "santa maria"
+    assert normalize_street("Viela do Sol", langs)[0] == "sol"
+    assert normalize_street("Ladeira da Barra", langs)[0] == "barra"
+    assert normalize_street("Marginal Tietê", langs)[0] == "tiete"
+    assert normalize_street("Avenida Marginal", langs)[0] == "marginal"
+    assert normalize_street("Rua Vila Nova", langs)[0] == "vila nova"
+
+    # Titles & hereditary title guards
+    assert normalize_street("Rua Desembargador Westphalen", langs)[0] == "westphalen"
+    assert normalize_street("Rua Professora Maria José", langs)[0] == "maria jose"
+    assert normalize_street("Avenida Deputado José Lages", langs)[0] == "jose lages"
+    assert normalize_street("Rua Frei Luís de Sousa", langs)[0] == "luis de sousa"
+    assert normalize_street("Rua Frei Caneca", langs)[0] == "frei caneca"
+    assert normalize_street("Avenida Barão do Rio Branco", langs)[0] == "barao do rio branco"
+    assert normalize_street("Avenida Duque de Caxias", langs)[0] == "duque de caxias"
+
+    # Northeast Brazil ordinal alleys & nested prefixes
+    assert normalize_street("1ª Travessa Vitória", langs)[0] == "vitoria"
+    assert normalize_street("2ª Travessa Vitória", langs)[0] == "vitoria"
+    assert normalize_street("Primeira Travessa Carlos Gomes", langs)[0] == "carlos gomes"
+    assert normalize_street("Segunda Travessa da Rua João Paulo II", langs)[0] == "joao paulo ii"
+
+    # Numbered / ordinal streets & Brasília grid codes vs historical dates
+    assert normalize_street("1ª Avenida", langs) == ("", "1ª Avenida", True)
+    assert normalize_street("Primeira Avenida", langs) == ("", "Primeira Avenida", True)
+    assert normalize_street("Quadra 1505", langs) == ("", "Quadra 1505", True)
+    assert normalize_street("SQSW 105", langs) == ("", "SQSW 105", True)
+    assert normalize_street("SQSW 104/103", langs) == ("", "SQSW 104/103", True)
+    assert normalize_street("SHIS QI 15", langs) == ("", "SHIS QI 15", True)
+    assert normalize_street("QNM 18", langs) == ("", "QNM 18", True)
+    assert normalize_street("Acesso SQSW 504", langs) == ("", "Acesso SQSW 504", True)
+
+    assert normalize_street("Rua 15 de Novembro", langs) == ("15 de novembro", "Rua 15 de Novembro", False)
+    assert normalize_street("Avenida 7 de Setembro", langs) == ("7 de setembro", "Avenida 7 de Setembro", False)
+    assert normalize_street("Rua Primeiro de Maio", langs) == ("primeiro de maio", "Rua Primeiro de Maio", False)
+    assert normalize_street("Avenida das Jaqueiras", langs) == ("jaqueiras", "Avenida das Jaqueiras", False)
+
+    # Brazilian highway codes & placeholder noise dropped, named "Projetada ..." kept
+    for noise in (
+        "BR-101", "MG-050", "SP-270", "DF-001", "Rodovia BR-116",
+        "Rua Projetada", "Rua Projetada 2", "Rua Projetada Seis", "Rua Sem Nome", "S/N",
+    ):
+        assert normalize_street(noise, langs) == ("", "", False), noise
+    assert normalize_street("Rua Projetada Santo Antônio", langs) == (
+        "projetada santo antonio",
+        "Rua Projetada Santo Antônio",
+        False,
+    )
+
+
 def test_generated_outputs_integrity():
     summary_path = ROOT / "data" / "summary.json"
     if not summary_path.exists():
