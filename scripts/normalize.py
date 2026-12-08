@@ -2,9 +2,12 @@
 """Multilingual street-name normalization for World Street Rarity."""
 from __future__ import annotations
 
+import difflib
 import json
 import re
 import unicodedata
+from collections import Counter, defaultdict
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -171,6 +174,7 @@ _PREPARED_CACHE: dict[
 ] = {}
 _SLASH_SEP_RE = re.compile(r"\s+/\s+")
 _DASH_SEP_RE = re.compile(r"\s+[-–—]\s+")
+_BILINGUAL_SEP_RE = re.compile(r"\s+(?:/|[-–—])\s+")
 _CYRILLIC_LANG_ORDER = ("ru", "sr", "mk", "bg", "uk")
 
 
@@ -330,6 +334,8 @@ def _strip_fused_german_suffix(s: str, fused_suffixes: list[str]) -> str:
             if stem.endswith((
                 "hofs", "parks", "walds", "bergs", "dorfs", "markts", "turms", "bachs", "felds",
                 "dorps", "stations", "konings", "kerks", "slots", "stads", "kyrks", "skogs",
+                "nijverheids", "vrijheids", "verzets", "vredes", "weerstands", "bevrijdings",
+                "handels", "friedens", "freiheits",
             )):
                 stem = stem[:-1]
             if len(stem) >= 3:
@@ -670,3 +676,201 @@ def normalize_street(
         return "", "", False
 
     return key, clean_display(chosen), False
+
+
+def _top_two_counts(ctr: Counter[str]) -> tuple[str, int, int]:
+    top = ctr.most_common(2)
+    best_k, best_w = top[0]
+    second_w = top[1][1] if len(top) > 1 else 0
+    return best_k, best_w, second_w
+
+
+_ISO_LANG_TAG_RE = re.compile(r"^[a-z]{2,3}$")
+
+
+def resolve_country_lang_tags(country_cfg: dict[str, Any]) -> list[tuple[str, list[str]]]:
+    """Resolve ordered (overture_iso_tag, rule_languages) pairs for any country config."""
+    custom = country_cfg.get("lang_tags")
+    if isinstance(custom, dict):
+        pairs = [(tag, [rule_lang]) for tag, rule_lang in custom.items()]
+    else:
+        raw_langs = country_cfg.get("languages", [])
+        iso_tags = list(dict.fromkeys(lg for lg in raw_langs if "_" not in lg))
+        if len(iso_tags) == 1:
+            pairs = [(iso_tags[0], list(raw_langs))]
+        else:
+            pairs = [(lg, [lg]) for lg in iso_tags]
+    for tag, _ in pairs:
+        if not _ISO_LANG_TAG_RE.match(tag):
+            raise ValueError(f"Invalid Overture language tag {tag!r} in {country_cfg.get('code')}")
+    return pairs
+
+
+def _is_morph_variant(a: str, b: str) -> bool:
+    """Return True if two normalized keys appear to be spelling/inflectional variants."""
+    if a == b:
+        return True
+    if a.startswith(b) or b.startswith(a):
+        return min(len(a), len(b)) >= 3
+    return difflib.SequenceMatcher(None, a, b).ratio() >= 0.72
+
+
+def build_multilingual_equiv_map(
+    lang_tuples: Iterable[dict[str, str]],
+    languages: list[str],
+    rules: dict[str, dict[str, list[str]]] | None = None,
+    key_freq_hint: dict[str, int] | None = None,
+    tag_rule_langs: dict[str, list[str]] | None = None,
+) -> tuple[dict[str, str], dict[str, set[str]]]:
+    """Build precision-filtered cross-language street equivalence clusters from Overture tags.
+
+    Each language tag is normalized strictly under its own language's rules before
+    inferring cross-language equivalences via mutual-best and dominant-pair filtering.
+    """
+    if rules is None:
+        rules = load_lang_rules()
+    freq = key_freq_hint or {}
+    rule_map = tag_rule_langs or {lg: [lg] for lg in languages}
+
+    by_lp: dict[tuple[str, str], dict[str, Counter[str]]] = defaultdict(lambda: defaultdict(Counter))
+    for tup in lang_tuples:
+        vals: dict[str, str] = {}
+        for lang in languages:
+            raw_val = tup.get(lang)
+            if isinstance(raw_val, str) and raw_val.strip():
+                k, _, _ = normalize_street(raw_val, rule_map.get(lang, [lang]), rules)
+                if k:
+                    vals[lang] = k
+        present = sorted(vals.keys())
+        for i, l1 in enumerate(present):
+            k1 = vals[l1]
+            for l2 in present[i + 1 :]:
+                k2 = vals[l2]
+                # Record identity pairs (k1 == k2) too so homonyms/renames do not look like 100% translations
+                by_lp[(l1, l2)][k1][k2] += 1
+                by_lp[(l2, l1)][k2][k1] += 1
+
+    sorted_langs = sorted(set(languages))
+    edges: list[tuple[str, str]] = []
+    for i, l1 in enumerate(sorted_langs):
+        for l2 in sorted_langs[i + 1 :]:
+            fwd = by_lp.get((l1, l2))
+            rev = by_lp.get((l2, l1))
+            if not fwd or not rev:
+                continue
+            for k1, ctr1 in fwd.items():
+                tot1 = sum(ctr1.values())
+                best_k2, best_w1, second_w1 = _top_two_counts(ctr1)
+                for k2, w in ctr1.items():
+                    if k1 == k2:
+                        continue
+                    ctr2 = rev[k2]
+                    tot2 = sum(ctr2.values())
+                    best_k1, best_w2, second_w2 = _top_two_counts(ctr2)
+                    sb1 = k2 == best_k2 and best_w1 > second_w1
+                    sb2 = k1 == best_k1 and best_w2 > second_w2
+                    is_mutual = sb1 and sb2 and (w >= 2 or (tot1 == 1 and tot2 == 1))
+                    is_dominant = w >= 2 and (
+                        (sb1 and w / tot1 >= 0.6 and (best_k1 == k1 or _is_morph_variant(k1, best_k1)))
+                        or (sb2 and w / tot2 >= 0.6 and (best_k2 == k2 or _is_morph_variant(k2, best_k2)))
+                    )
+                    if is_mutual or is_dominant:
+                        edges.append((k1, k2))
+
+    parent: dict[str, str] = {}
+
+    def _find(x: str) -> str:
+        while parent.get(x, x) != x:
+            parent[x] = parent.get(parent[x], parent[x])
+            x = parent[x]
+        return x
+
+    for a, b in edges:
+        ra, rb = _find(a), _find(b)
+        if ra == rb:
+            continue
+        if (-freq.get(rb, 0), len(rb), rb) < (-freq.get(ra, 0), len(ra), ra):
+            ra, rb = rb, ra
+        parent[rb] = ra
+
+    groups_all: dict[str, set[str]] = defaultdict(set)
+    for k in list(parent.keys()):
+        root = _find(k)
+        groups_all[root].add(k)
+        groups_all[root].add(root)
+
+    groups = {root: members for root, members in groups_all.items() if len(members) >= 2}
+    canon_map = {k: root for root, members in groups.items() for k in members}
+    return canon_map, groups
+
+
+def normalize_street_with_tags(
+    raw_primary: Any,
+    lang_names: dict[str, Any] | None,
+    languages: list[str],
+    rules: dict[str, dict[str, list[str]]] | None = None,
+    equiv_map: dict[str, str] | None = None,
+    key_freq_hint: dict[str, int] | None = None,
+    tag_rule_langs: dict[str, list[str]] | None = None,
+) -> tuple[str, str, str, bool]:
+    """Normalize a street using per-language Overture name tags when available.
+
+    Returns:
+        (canon_key, orig_key, display_name, is_numbered)
+    """
+    if rules is None:
+        rules = load_lang_rules()
+
+    has_bi_sep = isinstance(raw_primary, str) and bool(_BILINGUAL_SEP_RE.search(raw_primary))
+    cands: list[tuple[str, str, str]] = []
+    numbered_disp = ""
+
+    prim_cand: tuple[str, str, str] | None = None
+    if not has_bi_sep:
+        kp, dp, is_num_p = normalize_street(raw_primary, languages, rules)
+        if kp:
+            ckp = equiv_map.get(kp, kp) if equiv_map else kp
+            prim_cand = (ckp, kp, dp)
+        elif is_num_p:
+            numbered_disp = dp
+
+    if lang_names:
+        tag_order = list(tag_rule_langs.keys()) if tag_rule_langs else languages
+        first_val = lang_names.get(tag_order[0]) if tag_order else None
+        first_tag_present = isinstance(first_val, str) and bool(first_val.strip())
+        if prim_cand is not None and not first_tag_present:
+            cands.append(prim_cand)
+        for lang in tag_order:
+            val = lang_names.get(lang)
+            if not (isinstance(val, str) and val.strip()):
+                continue
+            rule_langs = tag_rule_langs.get(lang, [lang]) if tag_rule_langs else [lang]
+            k, d, is_num = normalize_street(val, rule_langs, rules)
+            if k:
+                ck = equiv_map.get(k, k) if equiv_map else k
+                cands.append((ck, k, d))
+            elif is_num and not numbered_disp:
+                numbered_disp = d
+        if prim_cand is not None and first_tag_present:
+            cands.append(prim_cand)
+    elif prim_cand is not None:
+        cands.append(prim_cand)
+
+    if cands:
+        if key_freq_hint:
+            best = min(
+                enumerate(cands),
+                key=lambda ic: (-key_freq_hint.get(ic[1][0], 0), ic[0]),
+            )[1]
+        else:
+            best = cands[0]
+        return best[0], best[1], best[2], False
+    if numbered_disp:
+        return "", "", numbered_disp, True
+    if has_bi_sep:
+        k, d, is_num = normalize_street(raw_primary, languages, rules)
+        if not k:
+            return "", "", d, is_num
+        ck = equiv_map.get(k, k) if equiv_map else k
+        return ck, k, d, False
+    return "", "", "", False

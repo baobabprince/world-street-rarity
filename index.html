@@ -1082,9 +1082,11 @@ async function executeStreetSearch(){
     const entries=Object.entries(idx.streets);
     const exact=[], prefix=[], contains=[];
     for(const [k,val] of entries){
-      if(k===q) exact.push({key:k,name:val[0],n:val[1],cityIdxs:val[2]});
-      else if(k.startsWith(q)) prefix.push({key:k,name:val[0],n:val[1],cityIdxs:val[2]});
-      else if(k.includes(q)) contains.push({key:k,name:val[0],n:val[1],cityIdxs:val[2]});
+      const aliases=Array.isArray(val[3])?val[3]:[];
+      const dispFold=foldQuery(val[0]);
+      if(k===q||aliases.includes(q)) exact.push({key:k,name:val[0],n:val[1],cityIdxs:val[2]});
+      else if(k.startsWith(q)||aliases.some(a=>a.startsWith(q))) prefix.push({key:k,name:val[0],n:val[1],cityIdxs:val[2]});
+      else if(k.includes(q)||aliases.some(a=>a.includes(q))||dispFold.includes(q)) contains.push({key:k,name:val[0],n:val[1],cityIdxs:val[2]});
     }
     prefix.sort((a,b)=>b.n-a.n);
     contains.sort((a,b)=>b.n-a.n);

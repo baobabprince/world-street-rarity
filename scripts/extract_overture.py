@@ -3,14 +3,28 @@
 dual-carriageway-corrected street lengths from Overture Maps via DuckDB."""
 from __future__ import annotations
 
+import re
+import sys
 import time
 from pathlib import Path
 from typing import Any
 
 import duckdb
 
-ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from normalize import resolve_country_lang_tags  # noqa: E402
+
+ROOT = SCRIPT_DIR.parent
 CACHE_DIR = ROOT / ".cache"
+_LANG_TAG_RE = re.compile(r"^[a-z]{2,3}$")
+
+
+def lang_pairs_cache_path(code: str, release: str) -> Path:
+    """Return the Parquet cache path for per-language name pairs."""
+    return CACHE_DIR / f"{code}_{release}_lang_pairs_v4.parquet"
 
 # Real urban street classes only (exclude motorway, trunk, service, footway, cycleway, path, track, steps)
 URBAN_ROAD_CLASSES = (
@@ -44,16 +58,17 @@ def _road_band_select(
     by2: float,
     mid_lon_filter: str = "",
     pad: float = 0.0,
+    lang_tags: list[str] | None = None,
 ) -> str:
     px1, py1, px2, py2 = bx1 - pad, by1 - pad, bx2 + pad, by2 + pad
     extra = f"\n              AND {mid_lon_filter}" if mid_lon_filter else ""
-    return f"""            SELECT s.names.primary AS street_name,
-                   CASE
-                     WHEN s.class IN ('primary', 'secondary', 'tertiary')
-                      AND {ONEWAY_EXPR}
-                     THEN ST_Length_Spheroid(s.geometry) * 0.5
-                     ELSE ST_Length_Spheroid(s.geometry)
-                   END AS adj_len_m,
+    lang_cols = "".join(
+        f"\n                   s.names.common['{lg}'] AS name_{lg}," for lg in (lang_tags or [])
+    )
+    return f"""            SELECT s.names.primary AS street_name,{lang_cols}
+                   s.geometry,
+                   s.class AS road_class,
+                   COALESCE(({ONEWAY_EXPR}), false) AS is_oneway,
                    (s.bbox.xmin + s.bbox.xmax) / 2.0 AS mid_lon,
                    (s.bbox.ymin + s.bbox.ymax) / 2.0 AS mid_lat,
                    ST_Point((s.bbox.xmin + s.bbox.xmax) / 2.0, (s.bbox.ymin + s.bbox.ymax) / 2.0) AS pt,
@@ -70,19 +85,69 @@ def _build_roads_cte(
     seg_url: str,
     bbox: list[float],
     road_bboxes: list[list[float]] | None,
+    lang_tags: list[str] | None = None,
 ) -> str:
     """Build the Overture road-segment CTE, splitting wide countries into Parquet-friendly bands."""
     if not road_bboxes or len(road_bboxes) <= 1:
         bx1, by1, bx2, by2 = road_bboxes[0] if road_bboxes else bbox
-        return _road_band_select(seg_url, bx1, by1, bx2, by2)
+        return _road_band_select(seg_url, bx1, by1, bx2, by2, lang_tags=lang_tags)
 
     bands: list[str] = []
     last_idx = len(road_bboxes) - 1
     for i, (bx1, by1, bx2, by2) in enumerate(road_bboxes):
         op = "<=" if i == last_idx else "<"
         mid_filter = f"(s.bbox.xmin + s.bbox.xmax) / 2.0 >= {bx1} AND (s.bbox.xmin + s.bbox.xmax) / 2.0 {op} {bx2}"
-        bands.append(_road_band_select(seg_url, bx1, by1, bx2, by2, mid_lon_filter=mid_filter, pad=0.1))
+        bands.append(
+            _road_band_select(seg_url, bx1, by1, bx2, by2, mid_lon_filter=mid_filter, pad=0.1, lang_tags=lang_tags)
+        )
     return "\n            UNION ALL\n".join(bands)
+
+
+def _build_pairs_sql(
+    seg_url: str,
+    bbox: list[float],
+    road_bboxes: list[list[float]] | None,
+    lang_tags: list[str],
+    out_path: Path,
+) -> str:
+    """Build COPY SQL extracting lightweight distinct multilingual name tuples without geometry."""
+    lang_select = ", ".join(f"s.names.common['{lg}'] AS name_{lg}" for lg in lang_tags)
+    tag_count_expr = " + ".join(f"(CASE WHEN s.names.common['{lg}'] IS NOT NULL THEN 1 ELSE 0 END)" for lg in lang_tags)
+    group_cols = ", ".join(["street_name"] + [f"name_{lg}" for lg in lang_tags])
+
+    def _band(bx1: float, by1: float, bx2: float, by2: float, mid_filter: str = "", pad: float = 0.0) -> str:
+        px1, py1, px2, py2 = bx1 - pad, by1 - pad, bx2 + pad, by2 + pad
+        extra = f"\n              AND {mid_filter}" if mid_filter else ""
+        return f"""            SELECT s.names.primary AS street_name, {lang_select}
+            FROM read_parquet('{seg_url}') s
+            WHERE s.subtype = 'road'
+              AND s.names.primary IS NOT NULL
+              AND s.class IN ({URBAN_ROAD_CLASSES})
+              AND s.bbox.xmin >= {px1} AND s.bbox.xmax <= {px2}
+              AND s.bbox.ymin >= {py1} AND s.bbox.ymax <= {py2}
+              AND ({tag_count_expr}) >= 2{extra}"""
+
+    if not road_bboxes or len(road_bboxes) <= 1:
+        bx1, by1, bx2, by2 = road_bboxes[0] if road_bboxes else bbox
+        inner = _band(bx1, by1, bx2, by2)
+    else:
+        bands: list[str] = []
+        last_idx = len(road_bboxes) - 1
+        for i, (bx1, by1, bx2, by2) in enumerate(road_bboxes):
+            op = "<=" if i == last_idx else "<"
+            mid_filter = f"(s.bbox.xmin + s.bbox.xmax) / 2.0 >= {bx1} AND (s.bbox.xmin + s.bbox.xmax) / 2.0 {op} {bx2}"
+            bands.append(_band(bx1, by1, bx2, by2, mid_filter=mid_filter, pad=0.1))
+        inner = "\n            UNION ALL\n".join(bands)
+
+    return f"""
+        COPY (
+            SELECT {group_cols}
+            FROM (
+{inner}
+            ) p
+            GROUP BY {group_cols}
+        ) TO '{out_path.as_posix()}' (FORMAT PARQUET)
+        """
 
 
 def _build_cities_sql(
@@ -280,11 +345,16 @@ def extract_country(
     """Extract city metadata (with muni_area_km2 & built_area_km2) and adjusted street lengths."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     code = country_cfg["code"]
-    cities_pq = CACHE_DIR / f"{code}_{release}_cities_v3.parquet"
-    streets_pq = CACHE_DIR / f"{code}_{release}_streets_v3.parquet"
+    lang_tags = [tag for tag, _ in resolve_country_lang_tags(country_cfg)]
+    for lg in lang_tags:
+        if not _LANG_TAG_RE.match(lg):
+            raise ValueError(f"Invalid language tag {lg!r} for {code}")
 
-    if not force and cities_pq.exists() and streets_pq.exists():
-        print(f"[{code}] Using cached v3 Overture Parquet files", flush=True)
+    cities_pq = CACHE_DIR / f"{code}_{release}_cities_v3.parquet"
+    streets_pq = CACHE_DIR / f"{code}_{release}_streets_v4.parquet"
+    pairs_pq: Path | None = lang_pairs_cache_path(code, release) if len(lang_tags) >= 2 else None
+    if not force and cities_pq.exists() and streets_pq.exists() and (pairs_pq is None or pairs_pq.exists()):
+        print(f"[{code}] Using cached v4 Overture Parquet files", flush=True)
         return cities_pq, streets_pq
 
     area_mode = country_cfg.get("area_mode", "locality")
@@ -303,7 +373,13 @@ def extract_country(
 
     # Materialize joined road segments once in temp table so we compute BOTH
     # dual-carriageway-corrected street lengths AND 250m x 250m active built-up area!
-    roads_cte = _build_roads_cte(seg_url, country_cfg["bbox"], country_cfg.get("road_bboxes"))
+    roads_cte = _build_roads_cte(
+        seg_url,
+        country_cfg["bbox"],
+        country_cfg.get("road_bboxes"),
+        lang_tags=lang_tags or None,
+    )
+    joined_lang_cols = "".join(f"\n               r.name_{lg}," for lg in lang_tags)
     con.execute(
         f"""
         CREATE TEMP TABLE joined_roads AS
@@ -311,8 +387,13 @@ def extract_country(
 {roads_cte}
         )
         SELECT c.city_id,
-               r.street_name,
-               r.adj_len_m,
+               r.street_name,{joined_lang_cols}
+               CASE
+                 WHEN r.road_class IN ('primary', 'secondary', 'tertiary')
+                  AND r.is_oneway
+                 THEN ST_Length_Spheroid(r.geometry) * 0.5
+                 ELSE ST_Length_Spheroid(r.geometry)
+               END AS adj_len_m,
                CAST(FLOOR(r.mid_lon * 111320.0 * COS(RADIANS(c.lat)) / 250.0) AS BIGINT) AS gx,
                CAST(FLOOR(r.mid_lat * 111320.0 / 250.0) AS BIGINT) AS gy
         FROM cities_geom c
@@ -350,11 +431,15 @@ def extract_country(
         """
     )
 
-    # Save deduplicated (city_id, raw street_name, adj_len_m)
+    # Save deduplicated (city_id, raw street_name, [lang_names...,] adj_len_m)
+    agg_lang_cols = "".join(
+        f", ANY_VALUE(name_{lg}) FILTER (WHERE name_{lg} IS NOT NULL) AS name_{lg}"
+        for lg in lang_tags
+    )
     con.execute(
         f"""
         COPY (
-            SELECT city_id, street_name, ROUND(SUM(adj_len_m), 1) AS len_m
+            SELECT city_id, street_name{agg_lang_cols}, ROUND(SUM(adj_len_m), 1) AS len_m
             FROM joined_roads
             GROUP BY city_id, street_name
         ) TO '{streets_pq.as_posix()}' (FORMAT PARQUET)
@@ -363,5 +448,20 @@ def extract_country(
 
     n_pairs = con.execute(f"SELECT COUNT(*) FROM read_parquet('{streets_pq.as_posix()}')").fetchone()[0]
     print(f"[{code}] Extracted {n_pairs:,} adjusted (city, street, len_m) rows + built_area_km2 in {time.time() - t1:.1f}s", flush=True)
+
+    if pairs_pq is not None:
+        t2 = time.time()
+        con.execute(
+            _build_pairs_sql(
+                seg_url,
+                country_cfg["bbox"],
+                country_cfg.get("road_bboxes"),
+                lang_tags,
+                pairs_pq,
+            )
+        )
+        n_multi = con.execute(f"SELECT COUNT(*) FROM read_parquet('{pairs_pq.as_posix()}')").fetchone()[0]
+        print(f"[{code}] Extracted {n_multi:,} distinct multilingual tuples ({','.join(lang_tags)}) in {time.time() - t2:.1f}s", flush=True)
+
     con.close()
     return cities_pq, streets_pq

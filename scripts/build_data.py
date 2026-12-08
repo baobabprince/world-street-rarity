@@ -25,8 +25,13 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from extract_overture import extract_country  # noqa: E402
-from normalize import load_lang_rules, normalize_street  # noqa: E402
+from extract_overture import extract_country, lang_pairs_cache_path  # noqa: E402
+from normalize import (  # noqa: E402
+    build_multilingual_equiv_map,
+    load_lang_rules,
+    normalize_street_with_tags,
+    resolve_country_lang_tags,
+)
 
 ROOT = SCRIPT_DIR.parent
 CONFIG_PATH = ROOT / "config" / "countries.json"
@@ -112,6 +117,54 @@ def _drop_nested_overlapping_cities(
     return cities_df, dedup, dropped_names
 
 
+def _extract_lang_tag_dicts(df: pd.DataFrame, tag_cols: list[str]) -> list[dict[str, str]]:
+    """Extract per-row non-empty {lang: name} dicts from name_<lang> columns."""
+    if not tag_cols:
+        return [{} for _ in range(len(df))]
+    col_lists = {lg: df[f"name_{lg}"].tolist() for lg in tag_cols}
+    out: list[dict[str, str]] = []
+    for i in range(len(df)):
+        row_tags: dict[str, str] = {}
+        for lg in tag_cols:
+            val = col_lists[lg][i]
+            if isinstance(val, str) and val.strip():
+                row_tags[lg] = val
+        out.append(row_tags)
+    return out
+
+
+def _preserve_founded_metadata(
+    cities_out: list[dict[str, Any]],
+    cs: dict[str, Any],
+    old_cpath: Path,
+) -> int:
+    """Re-attach existing Wikidata founding metadata onto rebuilt cities; return delta in count."""
+    if not old_cpath.exists():
+        return 0
+    old_cities = json.loads(old_cpath.read_text(encoding="utf-8"))
+    if not any("founded_year" in c for c in old_cities):
+        return 0
+
+    old_count = sum(1 for c in old_cities if c.get("founded_year") is not None)
+    founded_map = {c["id"]: (c.get("founded_year"), c.get("founded_type")) for c in old_cities}
+    yrs: list[int] = []
+    xs: list[float] = []
+    ys: list[float] = []
+    for city in cities_out:
+        yr, ftype = founded_map.get(city["id"], (None, None))
+        city["founded_year"] = yr
+        city["founded_type"] = ftype
+        if yr is not None:
+            yrs.append(int(yr))
+            xs.append(float(yr))
+            ys.append(float(city["rarity_mean_sqrt"]))
+
+    cs["founded_coverage_pct"] = round(len(yrs) / max(1, len(cities_out)) * 100.0, 1)
+    cs["median_founded_year"] = int(round(float(pd.Series(yrs).median()))) if yrs else None
+    cs["spearman_founded_rarity"] = _spearman(pd.Series(xs), pd.Series(ys))
+    return len(yrs) - old_count
+
+
 def process_country(
     country_cfg: dict[str, Any],
     release: str,
@@ -135,17 +188,77 @@ def process_country(
     streets_df = pd.read_parquet(streets_pq)
     streets_df["len_m"] = pd.to_numeric(streets_df.get("len_m", 0.0), errors="coerce").fillna(0.0).clip(lower=0.0)
 
-    # Normalize every raw street name using the country's language profile
+    # Normalize every raw street name using per-language Overture tags when available
+    tag_rule_pairs = resolve_country_lang_tags(country_cfg)
+    lang_tags = [tag for tag, _ in tag_rule_pairs]
+    tag_rule_map = dict(tag_rule_pairs)
+    tag_cols = [lg for lg in lang_tags if f"name_{lg}" in streets_df.columns]
+    street_tag_dicts = _extract_lang_tag_dicts(streets_df, tag_cols)
+
+    equiv_map: dict[str, str] | None = None
+    cluster_freq_hint: dict[str, int] | None = None
+    equiv_groups: dict[str, set[str]] = {}
+
+    if len(lang_tags) >= 2:
+        pairs_pq = lang_pairs_cache_path(code, release)
+        if pairs_pq.exists():
+            pairs_df = pd.read_parquet(pairs_pq)
+            pair_tag_cols = [lg for lg in lang_tags if f"name_{lg}" in pairs_df.columns]
+            lang_tuples = [d for d in _extract_lang_tag_dicts(pairs_df, pair_tag_cols) if len(d) >= 2]
+        else:
+            lang_tuples = [d for d in street_tag_dicts if len(d) >= 2]
+
+        base_seen: dict[str, set[Any]] = defaultdict(set)
+        for cid, raw, ldict in zip(
+            streets_df["city_id"].tolist(),
+            streets_df["street_name"].tolist(),
+            street_tag_dicts,
+        ):
+            _, ok, _, _ = normalize_street_with_tags(
+                raw, ldict, langs, lang_rules, tag_rule_langs=tag_rule_map
+            )
+            if ok:
+                base_seen[ok].add(cid)
+        base_freq_hint = {k: len(cids) for k, cids in base_seen.items()}
+
+        equiv_map, equiv_groups = build_multilingual_equiv_map(
+            lang_tuples,
+            lang_tags,
+            lang_rules,
+            key_freq_hint=base_freq_hint,
+            tag_rule_langs=tag_rule_map,
+        )
+        cluster_freq_hint = defaultdict(int)
+        for k, cnt in base_freq_hint.items():
+            cluster_freq_hint[equiv_map.get(k, k)] += cnt
+
+        print(
+            f"[{code}] Multilingual tag unification: {len(equiv_map)} keys in "
+            f"{len(equiv_groups)} equivalence clusters (from {len(lang_tuples):,} multilingual tuples)",
+            flush=True,
+        )
+
     norm_keys: list[str] = []
+    orig_keys: list[str] = []
     disp_names: list[str] = []
     is_num_flags: list[bool] = []
-    for raw in streets_df["street_name"].tolist():
-        k, d, is_num = normalize_street(raw, langs, lang_rules)
-        norm_keys.append(k)
+    for raw, ldict in zip(streets_df["street_name"].tolist(), street_tag_dicts):
+        ck, ok, d, is_num = normalize_street_with_tags(
+            raw,
+            ldict,
+            langs,
+            lang_rules,
+            equiv_map=equiv_map,
+            key_freq_hint=cluster_freq_hint,
+            tag_rule_langs=tag_rule_map,
+        )
+        norm_keys.append(ck)
+        orig_keys.append(ok)
         disp_names.append(d)
         is_num_flags.append(is_num)
 
     streets_df["norm_key"] = norm_keys
+    streets_df["orig_key"] = orig_keys
     streets_df["display"] = disp_names
     streets_df["is_numbered"] = is_num_flags
 
@@ -156,7 +269,7 @@ def process_country(
     raw_valid_rows = len(valid)
     dedup = (
         valid.groupby(["city_id", "norm_key"], as_index=False)
-        .agg(len_m=("len_m", "sum"), display=("display", "first"))
+        .agg(len_m=("len_m", "sum"), display=("display", "first"), orig_key=("orig_key", "first"))
     )
 
     # Keep only cities with >= min_streets normalized streets
@@ -176,13 +289,31 @@ def process_country(
     if n_cities == 0:
         raise RuntimeError(f"No cities remained for {code} after filtering!")
 
-    display_votes: dict[str, Counter[str]] = defaultdict(Counter)
-    for k, d in zip(dedup["norm_key"].tolist(), dedup["display"].tolist()):
-        display_votes[k][d] += 1
-    canon_display: dict[str, str] = {
-        k: sorted(cnt.items(), key=lambda x: (-x[1], len(x[0]), x[0]))[0][0]
-        for k, cnt in display_votes.items()
-    }
+    by_ck_ok: dict[str, dict[str, Counter[str]]] = defaultdict(lambda: defaultdict(Counter))
+    for ck, ok, d in zip(
+        dedup["norm_key"].tolist(),
+        dedup["orig_key"].tolist(),
+        dedup["display"].tolist(),
+    ):
+        by_ck_ok[ck][ok][d] += 1
+
+    canon_display: dict[str, str] = {}
+    for ck, ok_map in by_ck_ok.items():
+        ranked: list[tuple[int, str, str]] = []
+        for ok, dctr in ok_map.items():
+            tot = sum(dctr.values())
+            best_d = sorted(dctr.items(), key=lambda x: (-x[1], len(x[0]), x[0]))[0][0]
+            ranked.append((tot, best_d, ok))
+        ranked.sort(key=lambda x: (-x[0], len(x[1]), x[1]))
+        cnt1, disp1, _ = ranked[0]
+        if (
+            len(ranked) >= 2
+            and ranked[1][0] >= max(3, int(cnt1 * 0.15))
+            and ranked[1][1].lower() != disp1.lower()
+        ):
+            canon_display[ck] = f"{disp1} / {ranked[1][1]}"
+        else:
+            canon_display[ck] = disp1
 
     # Nationwide prevalence n = number of cities in this country containing norm_key
     n_by_key = dedup.groupby("norm_key")["city_id"].nunique()
@@ -333,11 +464,22 @@ def process_country(
         if idx is not None:
             street_to_idxs[k].append(idx)
 
+    orig_keys_by_ck: dict[str, set[str]] = defaultdict(set)
+    for ck, ok in zip(dedup["norm_key"].tolist(), dedup["orig_key"].tolist()):
+        if ok and ok != ck:
+            orig_keys_by_ck[ck].add(ok)
+
     search_streets: dict[str, list[Any]] = {}
     for k, idxs in street_to_idxs.items():
         if len(idxs) >= 2:
             uniq_idxs = sorted(set(idxs))
-            search_streets[k] = [canon_display[k], len(uniq_idxs), uniq_idxs]
+            aliases = sorted(
+                a for a in (orig_keys_by_ck.get(k, set()) | equiv_groups.get(k, set())) if a != k
+            )
+            if aliases:
+                search_streets[k] = [canon_display[k], len(uniq_idxs), uniq_idxs, aliases]
+            else:
+                search_streets[k] = [canon_display[k], len(uniq_idxs), uniq_idxs]
 
     search_index = {
         "country": code,
@@ -449,14 +591,18 @@ def main() -> None:
     summary_path = DATA_DIR / "summary.json"
     existing_summaries: dict[str, dict[str, Any]] = {}
     existing_cross_shared: list[dict[str, Any]] = []
+    old_total_founded: int | None = None
     if selected_codes and summary_path.exists():
         old = json.loads(summary_path.read_text(encoding="utf-8"))
         for cs in old.get("countries", []):
             existing_summaries[cs["code"]] = cs
         existing_cross_shared = old.get("cross_country_shared", [])
+        if "total_with_founded_year" in old:
+            old_total_founded = int(old["total_with_founded_year"])
 
     # Pre-extract any uncached countries concurrently via ThreadPoolExecutor (each uses its own DuckDB connection)
-    if args.workers > 1 and len(country_cfgs) > 1:
+    use_pool_extract = args.workers > 1 and len(country_cfgs) > 1
+    if use_pool_extract:
         def _extract_one(c_cfg: dict[str, Any]) -> str:
             extract_country(c_cfg, release=release, min_population=min_pop, force=args.force_extract)
             return c_cfg["code"]
@@ -469,13 +615,22 @@ def main() -> None:
     all_prevalence: dict[str, dict[str, tuple[str, int]]] = {}
     for c_cfg in country_cfgs:
         cs, cities_out, search_idx, prev = process_country(
-            c_cfg, release, min_pop, min_streets, lang_rules, force_extract=False
+            c_cfg,
+            release,
+            min_pop,
+            min_streets,
+            lang_rules,
+            force_extract=args.force_extract and not use_pool_extract,
         )
         code = c_cfg["code"]
+        cpath = DATA_DIR / "countries" / f"{code}.json"
+        founded_delta = _preserve_founded_metadata(cities_out, cs, cpath)
+        if old_total_founded is not None:
+            old_total_founded += founded_delta
         existing_summaries[code] = cs
         all_prevalence[code] = prev
 
-        (DATA_DIR / "countries" / f"{code}.json").write_text(
+        cpath.write_text(
             json.dumps(cities_out, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8",
         )
@@ -522,6 +677,8 @@ def main() -> None:
         "countries": ordered_summaries,
         "cross_country_shared": existing_cross_shared if selected_codes and existing_cross_shared else cross_shared[:25],
     }
+    if old_total_founded is not None:
+        summary["total_with_founded_year"] = old_total_founded
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"\nWrote {summary_path} ({summary['total_countries']} countries, {summary['total_cities']:,} cities)")
 

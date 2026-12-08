@@ -38,7 +38,7 @@
       "cour", "esplanade", "faubourg", "galerie", "parvis", "promenade",
       "rampe", "rond-point", "rond point", "terrasse", "traverse", "villa",
       "voie", "ruelle", "venelle", "montee", "descente", "carrefour", "mail", "lotissement", "residence",
-      "chaussee", "dreve"
+      "chaussee", "dreve", "rangee"
     ],
     "connectors": [
       "de la", "de l'", "du", "des", "de", "d'", "au", "aux", "a la", "a l'"
@@ -58,17 +58,20 @@
     "prefixes": [
       "strasse", "straße", "weg", "platz", "allee",
       "am", "an der", "an dem", "an den", "auf der", "auf dem", "auf den",
-      "im", "in der", "in den", "zum", "zur", "bei der", "beim", "unter den", "unter der", "uber der"
+      "im", "in der", "in den", "zum", "zur", "bei der", "beim", "unter den", "unter der", "uber der",
+      "siedlung"
     ],
     "connectors": ["der", "des"],
     "suffixes": [
       "strasse", "straße", "str.", "str", "platz", "pl.", "weg", "allee",
       "gasse", "ring", "damm", "ufer", "chaussee", "stieg", "steige",
-      "pfad", "zeile", "promenade", "bogen", "kamp", "wall", "markt", "tor", "brucke", "brücke", "kreisel", "treppe"
+      "pfad", "zeile", "promenade", "bogen", "kamp", "wall", "markt", "tor", "brucke", "brücke", "kreisel", "treppe",
+      "avenue", "boulevard"
     ],
     "fused_suffixes": [
       "strasse", "straße", "platz", "allee", "gasse", "weg", "ring",
-      "damm", "ufer", "chaussee", "stieg", "pfad", "zeile", "promenade", "bogen"
+      "damm", "ufer", "chaussee", "stieg", "pfad", "zeile", "promenade", "bogen",
+      "avenue", "boulevard"
     ],
     "titles": [],
     "titles_multi": [
@@ -130,7 +133,8 @@
     ],
     "connectors": [],
     "suffixes": [
-      "kalea", "etorbidea", "plaza", "pasealekua", "bidea", "zumarkalea", "karrika", "hiribidea", "enparantza", "kale"
+      "kalea", "etorbidea", "plaza", "pasealekua", "bidea", "zumarkalea", "karrika", "hiribidea", "enparantza", "kale",
+      "zeharbidea", "ibilbidea", "auzoa"
     ],
     "fused_suffixes": []
   },
@@ -323,17 +327,21 @@
   },
   "nl": {
     "prefixes": [
-      "straat", "laan", "weg", "plein", "gracht", "kade", "dijk", "steeg", "hof", "singel", "dreef", "boulevard", "steenweg"
+      "straat", "laan", "weg", "plein", "gracht", "kade", "dijk", "steeg", "hof", "singel", "dreef", "boulevard", "steenweg",
+      "rondpunt", "plaats", "square", "esplanade", "kaai", "passage", "doorgang", "gang", "galerij", "erf"
     ],
     "connectors": ["van de", "van der", "van den", "van", "de", "het"],
     "suffixes": [
       "straat", "str.", "laan", "ln.", "weg", "plein", "gracht", "kade", "dijk",
       "steeg", "hof", "singel", "dreef", "plantsoen", "pad", "baan", "boulevard",
-      "avenue", "ring", "veld", "plaats", "passage", "brug", "poort", "wal", "markt", "steenweg"
+      "avenue", "ring", "veld", "plaats", "passage", "brug", "poort", "wal", "markt", "steenweg",
+      "gang", "erf", "gaarde", "kaai", "doorgang", "wegel", "kruispunt", "galerij", "rondpunt"
     ],
     "fused_suffixes": [
       "straat", "laan", "plein", "weg", "gracht", "kade", "dijk", "steeg",
-      "singel", "dreef", "plantsoen", "baan", "pad", "brug", "wal", "ring", "markt", "steenweg"
+      "singel", "dreef", "plantsoen", "baan", "pad", "brug", "wal", "ring", "markt", "steenweg",
+      "plaats", "gang", "erf", "gaarde", "square", "esplanade", "kaai", "rotonde",
+      "doorgang", "wegel", "kruispunt", "galerij", "boulevard", "avenue"
     ],
     "titles": [
       "professor", "prof.", "prof", "dr.", "dr"
@@ -341,7 +349,8 @@
     "titles_multi": [
       "doctor", "burgemeester", "koning", "koningin", "prins", "prinses",
       "generaal", "admiraal", "kapitein", "kolonel", "pastoor", "dominee",
-      "ds.", "ds", "meester", "mr.", "mr", "ir.", "ir", "ing.", "ing"
+      "ds.", "ds", "meester", "mr.", "mr", "ir.", "ir", "ing.", "ing",
+      "baron", "barones", "graaf", "gravin", "hertog", "kardinaal", "bisschop", "pater", "monseigneur", "president"
     ]
   },
   "sv": {
@@ -447,7 +456,7 @@
     "prefixes": [
       "strada", "str.", "str", "bulevardul", "bulevard", "bd.", "bd", "b-dul",
       "calea", "soseaua", "sos.", "aleea", "intrarea", "piata", "p-ta",
-      "splaiul", "drumul", "fundatura", "pasajul", "cartier", "varianta", "ulita"
+      "splaiul", "drumul", "fundatura", "pasajul", "cartier", "varianta", "ulita", "stradela"
     ],
     "connectors": [],
     "suffixes": [],
@@ -595,6 +604,15 @@
       "sraid", "bothar", "cearnog", "ascail", "lana"
     ],
     "connectors": ["na", "an"],
+    "suffixes": [],
+    "fused_suffixes": []
+  },
+  "cy": {
+    "prefixes": [
+      "heol", "ffordd", "stryd", "strŷd", "lon", "lôn", "rhes",
+      "sgwar", "sgwâr", "plas", "plâs", "clos", "maes", "parc"
+    ],
+    "connectors": ["y", "yr"],
     "suffixes": [],
     "fused_suffixes": []
   }

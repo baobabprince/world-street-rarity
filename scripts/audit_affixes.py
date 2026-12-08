@@ -27,7 +27,9 @@ def main() -> None:
         code = c["code"]
         if selected and code not in selected:
             continue
-        pq = CACHE_DIR / f"{code}_{release}_streets_v3.parquet"
+        pq = CACHE_DIR / f"{code}_{release}_streets_v4.parquet"
+        if not pq.exists():
+            pq = CACHE_DIR / f"{code}_{release}_streets_v3.parquet"
         if not pq.exists():
             continue
         df = pd.read_parquet(pq)

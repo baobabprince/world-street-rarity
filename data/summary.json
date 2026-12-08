@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29",
-  "updated_at_iso": "2026-11-29 11:14 UTC",
+  "updated_at": "2026-12-08",
+  "updated_at_iso": "2026-12-08 10:34 UTC",
   "overture_release": "2026-11-18.0",
   "default_metric": "sqrt",
   "min_population": 10000,
@@ -28,17 +28,17 @@
         "de"
       ],
       "cities_count": 1211,
-      "total_city_streets": 395584,
-      "unique_norm_streets": 148926,
-      "pure_exclusive_streets": 119008,
-      "searchable_shared_streets": 29918,
-      "raw_valid_rows": 405298,
+      "total_city_streets": 395524,
+      "unique_norm_streets": 148860,
+      "pure_exclusive_streets": 118958,
+      "searchable_shared_streets": 29902,
+      "raw_valid_rows": 405295,
       "mean_rarity_sqrt": 42.9,
       "median_rarity_sqrt": 42.5,
       "median_rarity_len_sqrt": 50.0,
-      "median_cliche_gap": -5.4,
+      "median_cliche_gap": -5.5,
       "pct_longer_more_generic": 19.0,
-      "mean_rarity_idf": 59.5,
+      "mean_rarity_idf": 59.4,
       "median_rarity_idf": 59.5,
       "mean_rarity_log": 44.2,
       "median_rarity_log": 43.7,
@@ -80,39 +80,39 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 119008,
+          "count": 118958,
           "median_m": 228.2,
           "mean_m": 575.3
         },
         {
           "tier": "Rare (2-5)",
-          "count": 60984,
+          "count": 60956,
           "median_m": 236.9,
-          "mean_m": 635.5
+          "mean_m": 635.8
         },
         {
           "tier": "Medium (6-20)",
-          "count": 47684,
+          "count": 47642,
           "median_m": 210.4,
-          "mean_m": 488.9
+          "mean_m": 488.5
         },
         {
           "tier": "Common (21-100)",
-          "count": 66113,
-          "median_m": 203.8,
-          "mean_m": 396.9
+          "count": 65922,
+          "median_m": 203.6,
+          "mean_m": 396.7
         },
         {
           "tier": "Iconic (>100)",
-          "count": 101795,
-          "median_m": 219.2,
-          "mean_m": 380.9
+          "count": 102046,
+          "median_m": 219.3,
+          "mean_m": 381.5
         }
       ],
       "most_unique_city": {
         "name": "Aosta",
-        "score_sqrt": 81.3,
-        "streets": 157
+        "score_sqrt": 81.9,
+        "streets": 174
       },
       "most_generic_city": {
         "name": "Muggiò",
@@ -123,8 +123,8 @@
         {
           "key": "roma",
           "name": "Via Roma",
-          "n_cities": 1014,
-          "pct_cities": 83.7,
+          "n_cities": 1015,
+          "pct_cities": 83.8,
           "weight_sqrt": 0.031,
           "weight_idf": 0.025,
           "weight_log": 0.1
@@ -195,8 +195,8 @@
         {
           "key": "piave",
           "name": "Via Piave",
-          "n_cities": 773,
-          "pct_cities": 63.8,
+          "n_cities": 774,
+          "pct_cities": 63.9,
           "weight_sqrt": 0.036,
           "weight_idf": 0.063,
           "weight_log": 0.104
@@ -220,17 +220,17 @@
           "weight_log": 0.105
         },
         {
-          "key": "alcide de gasperi",
-          "name": "Via Alcide De Gasperi",
-          "n_cities": 699,
-          "pct_cities": 57.7,
+          "key": "giosue carducci",
+          "name": "Via Giosuè Carducci",
+          "n_cities": 700,
+          "pct_cities": 57.8,
           "weight_sqrt": 0.038,
           "weight_idf": 0.077,
           "weight_log": 0.106
         },
         {
-          "key": "giosue carducci",
-          "name": "Via Giosuè Carducci",
+          "key": "alcide de gasperi",
+          "name": "Via Alcide De Gasperi",
           "n_cities": 699,
           "pct_cities": 57.7,
           "weight_sqrt": 0.038,
@@ -258,7 +258,7 @@
       ],
       "founded_coverage_pct": 5.2,
       "median_founded_year": 1522,
-      "spearman_founded_rarity": -0.48
+      "spearman_founded_rarity": -0.282
     },
     {
       "code": "FR",
@@ -784,49 +784,49 @@
         "gl"
       ],
       "cities_count": 657,
-      "total_city_streets": 301058,
-      "unique_norm_streets": 132513,
-      "pure_exclusive_streets": 105603,
-      "searchable_shared_streets": 26910,
-      "raw_valid_rows": 361407,
-      "mean_rarity_sqrt": 52.5,
-      "median_rarity_sqrt": 49.3,
-      "median_rarity_len_sqrt": 53.9,
-      "median_cliche_gap": -3.1,
-      "pct_longer_more_generic": 28.0,
-      "mean_rarity_idf": 69.2,
-      "median_rarity_idf": 67.3,
-      "mean_rarity_log": 52.3,
-      "median_rarity_log": 49.2,
-      "mean_exclusive_pct": 33.3,
+      "total_city_streets": 300119,
+      "unique_norm_streets": 128950,
+      "pure_exclusive_streets": 103347,
+      "searchable_shared_streets": 25603,
+      "raw_valid_rows": 361410,
+      "mean_rarity_sqrt": 50.9,
+      "median_rarity_sqrt": 48.2,
+      "median_rarity_len_sqrt": 52.8,
+      "median_cliche_gap": -3.0,
+      "pct_longer_more_generic": 27.4,
+      "mean_rarity_idf": 66.9,
+      "median_rarity_idf": 65.0,
+      "mean_rarity_log": 51.0,
+      "median_rarity_log": 48.4,
+      "mean_exclusive_pct": 32.4,
       "mean_numbered_pct": 0.35,
       "median_built_area_km2": 6.9,
       "median_muni_area_km2": 64.3,
       "median_built_share_pct": 13.3,
       "median_pop_density": 3578.4,
       "median_street_km_per_km2": 15.23,
-      "median_pop_per_street": 83.4,
+      "median_pop_per_street": 83.7,
       "median_pop_per_street_km": 220.7,
-      "median_street_m": 200.1,
-      "mean_street_m": 377.6,
-      "spearman_built_area_rarity": 0.242,
-      "spearman_muni_area_rarity": 0.174,
+      "median_street_m": 200.4,
+      "mean_street_m": 379.0,
+      "spearman_built_area_rarity": 0.249,
+      "spearman_muni_area_rarity": 0.205,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 0.823,
-          "r": 0.877
+          "exponent": 0.825,
+          "r": 0.875
         },
         "pop_vs_built_area": {
           "exponent": 0.815,
           "r": 0.771
         },
         "streets_vs_muni_area": {
-          "exponent": 0.288,
-          "r": 0.51
+          "exponent": 0.29,
+          "r": 0.512
         },
         "streets_vs_pop": {
           "exponent": 0.697,
-          "r": 0.785
+          "r": 0.782
         },
         "street_km_vs_built_area": {
           "exponent": 0.949,
@@ -836,51 +836,78 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 105603,
-          "median_m": 201.3,
-          "mean_m": 451.9
+          "count": 103347,
+          "median_m": 200.9,
+          "mean_m": 453.5
         },
         {
           "tier": "Rare (2-5)",
-          "count": 53671,
-          "median_m": 198.4,
-          "mean_m": 444.9
+          "count": 51235,
+          "median_m": 199.2,
+          "mean_m": 448.4
         },
         {
           "tier": "Medium (6-20)",
-          "count": 52199,
-          "median_m": 195.9,
-          "mean_m": 364.7
+          "count": 47722,
+          "median_m": 193.4,
+          "mean_m": 367.5
         },
         {
           "tier": "Common (21-100)",
-          "count": 64451,
-          "median_m": 197.6,
-          "mean_m": 371.9
+          "count": 61422,
+          "median_m": 197.8,
+          "mean_m": 362.3
         },
         {
           "tier": "Iconic (>100)",
-          "count": 25134,
-          "median_m": 210.5,
-          "mean_m": 395.0
+          "count": 36393,
+          "median_m": 212.2,
+          "mean_m": 409.4
         }
       ],
       "most_unique_city": {
         "name": "Bermeo",
-        "score_sqrt": 93.0,
-        "streets": 91
+        "score_sqrt": 91.0,
+        "streets": 88
       },
       "most_generic_city": {
         "name": "Arroyomolinos",
-        "score_sqrt": 24.8,
+        "score_sqrt": 23.9,
         "streets": 245
       },
       "top_shared": [
         {
+          "key": "ramon y cajal",
+          "name": "Calle Ramón y Cajal",
+          "n_cities": 371,
+          "pct_cities": 56.5,
+          "weight_sqrt": 0.052,
+          "weight_idf": 0.088,
+          "weight_log": 0.117
+        },
+        {
+          "key": "constitucion",
+          "name": "Plaza de la Constitución / Plaça de la Constitució",
+          "n_cities": 353,
+          "pct_cities": 53.7,
+          "weight_sqrt": 0.053,
+          "weight_idf": 0.096,
+          "weight_log": 0.118
+        },
+        {
+          "key": "san jose",
+          "name": "Calle San José / Carrer de Sant Josep",
+          "n_cities": 351,
+          "pct_cities": 53.4,
+          "weight_sqrt": 0.053,
+          "weight_idf": 0.097,
+          "weight_log": 0.118
+        },
+        {
           "key": "cervantes",
           "name": "Calle Cervantes",
-          "n_cities": 350,
-          "pct_cities": 53.3,
+          "n_cities": 351,
+          "pct_cities": 53.4,
           "weight_sqrt": 0.053,
           "weight_idf": 0.097,
           "weight_log": 0.118
@@ -888,24 +915,60 @@
         {
           "key": "fleming",
           "name": "Calle Doctor Fleming",
-          "n_cities": 348,
-          "pct_cities": 53.0,
-          "weight_sqrt": 0.054,
-          "weight_idf": 0.098,
+          "n_cities": 351,
+          "pct_cities": 53.4,
+          "weight_sqrt": 0.053,
+          "weight_idf": 0.097,
           "weight_log": 0.118
         },
         {
-          "key": "ramon y cajal",
-          "name": "Calle Ramón y Cajal",
-          "n_cities": 345,
-          "pct_cities": 52.5,
-          "weight_sqrt": 0.054,
-          "weight_idf": 0.099,
+          "key": "san antonio",
+          "name": "Calle San Antonio / Carrer de Sant Antoni",
+          "n_cities": 332,
+          "pct_cities": 50.5,
+          "weight_sqrt": 0.055,
+          "weight_idf": 0.105,
           "weight_log": 0.119
+        },
+        {
+          "key": "iglesia",
+          "name": "Calle de la Iglesia / Carrer de l'Església",
+          "n_cities": 315,
+          "pct_cities": 47.9,
+          "weight_sqrt": 0.056,
+          "weight_idf": 0.113,
+          "weight_log": 0.12
+        },
+        {
+          "key": "mayor",
+          "name": "Calle Mayor / Carrer Major",
+          "n_cities": 312,
+          "pct_cities": 47.5,
+          "weight_sqrt": 0.057,
+          "weight_idf": 0.115,
+          "weight_log": 0.121
+        },
+        {
+          "key": "san juan",
+          "name": "Calle San Juan / Carrer de Sant Joan",
+          "n_cities": 311,
+          "pct_cities": 47.3,
+          "weight_sqrt": 0.057,
+          "weight_idf": 0.115,
+          "weight_log": 0.121
         },
         {
           "key": "velazquez",
           "name": "Calle Velázquez",
+          "n_cities": 301,
+          "pct_cities": 45.8,
+          "weight_sqrt": 0.058,
+          "weight_idf": 0.12,
+          "weight_log": 0.121
+        },
+        {
+          "key": "san pedro",
+          "name": "Calle San Pedro / Carrer de Sant Pere",
           "n_cities": 300,
           "pct_cities": 45.7,
           "weight_sqrt": 0.058,
@@ -915,15 +978,24 @@
         {
           "key": "goya",
           "name": "Calle Goya",
-          "n_cities": 282,
-          "pct_cities": 42.9,
-          "weight_sqrt": 0.06,
+          "n_cities": 283,
+          "pct_cities": 43.1,
+          "weight_sqrt": 0.059,
           "weight_idf": 0.13,
           "weight_log": 0.123
         },
         {
           "key": "sol",
           "name": "Calle Sol",
+          "n_cities": 281,
+          "pct_cities": 42.8,
+          "weight_sqrt": 0.06,
+          "weight_idf": 0.131,
+          "weight_log": 0.123
+        },
+        {
+          "key": "san francisco",
+          "name": "Calle San Francisco / Carrer de Sant Francesc",
           "n_cities": 281,
           "pct_cities": 42.8,
           "weight_sqrt": 0.06,
@@ -938,83 +1010,11 @@
           "weight_sqrt": 0.06,
           "weight_idf": 0.133,
           "weight_log": 0.123
-        },
-        {
-          "key": "valencia",
-          "name": "Calle Valencia",
-          "n_cities": 269,
-          "pct_cities": 40.9,
-          "weight_sqrt": 0.061,
-          "weight_idf": 0.138,
-          "weight_log": 0.124
-        },
-        {
-          "key": "madrid",
-          "name": "Calle Madrid",
-          "n_cities": 265,
-          "pct_cities": 40.3,
-          "weight_sqrt": 0.061,
-          "weight_idf": 0.14,
-          "weight_log": 0.124
-        },
-        {
-          "key": "murillo",
-          "name": "Calle Murillo",
-          "n_cities": 263,
-          "pct_cities": 40.0,
-          "weight_sqrt": 0.062,
-          "weight_idf": 0.141,
-          "weight_log": 0.124
-        },
-        {
-          "key": "miguel hernandez",
-          "name": "Calle Miguel Hernández",
-          "n_cities": 262,
-          "pct_cities": 39.9,
-          "weight_sqrt": 0.062,
-          "weight_idf": 0.142,
-          "weight_log": 0.124
-        },
-        {
-          "key": "juan ramon jimenez",
-          "name": "Calle Juan Ramón Jiménez",
-          "n_cities": 258,
-          "pct_cities": 39.3,
-          "weight_sqrt": 0.062,
-          "weight_idf": 0.144,
-          "weight_log": 0.125
-        },
-        {
-          "key": "lope de vega",
-          "name": "Calle Lope de Vega",
-          "n_cities": 253,
-          "pct_cities": 38.5,
-          "weight_sqrt": 0.063,
-          "weight_idf": 0.147,
-          "weight_log": 0.125
-        },
-        {
-          "key": "sevilla",
-          "name": "Calle Sevilla",
-          "n_cities": 249,
-          "pct_cities": 37.9,
-          "weight_sqrt": 0.063,
-          "weight_idf": 0.15,
-          "weight_log": 0.126
-        },
-        {
-          "key": "federico garcia lorca",
-          "name": "Calle Federico García Lorca",
-          "n_cities": 247,
-          "pct_cities": 37.6,
-          "weight_sqrt": 0.064,
-          "weight_idf": 0.151,
-          "weight_log": 0.126
         }
       ],
       "founded_coverage_pct": 12.9,
       "median_founded_year": 1268,
-      "spearman_founded_rarity": 0.191
+      "spearman_founded_rarity": 0.165
     },
     {
       "code": "CH",
@@ -1037,21 +1037,21 @@
         "it"
       ],
       "cities_count": 146,
-      "total_city_streets": 28141,
-      "unique_norm_streets": 16458,
-      "pure_exclusive_streets": 13284,
-      "searchable_shared_streets": 3174,
+      "total_city_streets": 28119,
+      "unique_norm_streets": 16312,
+      "pure_exclusive_streets": 13194,
+      "searchable_shared_streets": 3118,
       "raw_valid_rows": 29439,
-      "mean_rarity_sqrt": 66.5,
-      "median_rarity_sqrt": 64.0,
-      "median_rarity_len_sqrt": 66.0,
-      "median_cliche_gap": -0.8,
-      "pct_longer_more_generic": 40.4,
-      "mean_rarity_idf": 76.3,
-      "median_rarity_idf": 73.8,
-      "mean_rarity_log": 64.6,
-      "median_rarity_log": 62.3,
-      "mean_exclusive_pct": 43.8,
+      "mean_rarity_sqrt": 65.9,
+      "median_rarity_sqrt": 63.8,
+      "median_rarity_len_sqrt": 65.3,
+      "median_cliche_gap": -0.9,
+      "pct_longer_more_generic": 39.7,
+      "mean_rarity_idf": 75.5,
+      "median_rarity_idf": 73.5,
+      "mean_rarity_log": 64.2,
+      "median_rarity_log": 62.1,
+      "mean_exclusive_pct": 43.6,
       "mean_numbered_pct": 0.01,
       "median_built_area_km2": 5.6,
       "median_muni_area_km2": 15.3,
@@ -1062,8 +1062,8 @@
       "median_pop_per_street_km": 260.9,
       "median_street_m": 271.8,
       "mean_street_m": 438.1,
-      "spearman_built_area_rarity": 0.326,
-      "spearman_muni_area_rarity": 0.339,
+      "spearman_built_area_rarity": 0.331,
+      "spearman_muni_area_rarity": 0.348,
       "scaling": {
         "streets_vs_built_area": {
           "exponent": 0.902,
@@ -1074,8 +1074,8 @@
           "r": 0.77
         },
         "streets_vs_muni_area": {
-          "exponent": 0.409,
-          "r": 0.636
+          "exponent": 0.41,
+          "r": 0.637
         },
         "streets_vs_pop": {
           "exponent": 0.719,
@@ -1089,57 +1089,72 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 13284,
-          "median_m": 268.4,
-          "mean_m": 458.2
+          "count": 13194,
+          "median_m": 268.6,
+          "mean_m": 458.7
         },
         {
           "tier": "Rare (2-5)",
-          "count": 6819,
-          "median_m": 269.1,
-          "mean_m": 467.9
+          "count": 6703,
+          "median_m": 268.0,
+          "mean_m": 464.4
         },
         {
           "tier": "Medium (6-20)",
-          "count": 4719,
-          "median_m": 251.2,
-          "mean_m": 442.5
+          "count": 4520,
+          "median_m": 251.5,
+          "mean_m": 444.8
         },
         {
           "tier": "Common (21-100)",
-          "count": 3319,
-          "median_m": 247.0,
-          "mean_m": 405.1
+          "count": 3586,
+          "median_m": 243.6,
+          "mean_m": 404.2
+        },
+        {
+          "tier": "Iconic (>100)",
+          "count": 116,
+          "median_m": 577.9,
+          "mean_m": 730.1
         }
       ],
       "most_unique_city": {
-        "name": "Bellinzona",
-        "score_sqrt": 94.5,
-        "streets": 530
+        "name": "Lugano",
+        "score_sqrt": 93.8,
+        "streets": 637
       },
       "most_generic_city": {
         "name": "Birsfelden",
-        "score_sqrt": 44.1,
+        "score_sqrt": 43.8,
         "streets": 67
       },
       "top_shared": [
         {
           "key": "bahnhof",
-          "name": "Bahnhofstrasse",
-          "n_cities": 92,
-          "pct_cities": 63.0,
-          "weight_sqrt": 0.104,
-          "weight_idf": 0.093,
-          "weight_log": 0.153
+          "name": "Bahnhofstrasse / Avenue de la Gare",
+          "n_cities": 116,
+          "pct_cities": 79.5,
+          "weight_sqrt": 0.093,
+          "weight_idf": 0.046,
+          "weight_log": 0.146
         },
         {
           "key": "garten",
           "name": "Gartenstrasse",
-          "n_cities": 83,
-          "pct_cities": 56.8,
-          "weight_sqrt": 0.11,
-          "weight_idf": 0.113,
-          "weight_log": 0.156
+          "n_cities": 91,
+          "pct_cities": 62.3,
+          "weight_sqrt": 0.105,
+          "weight_idf": 0.095,
+          "weight_log": 0.153
+        },
+        {
+          "key": "birken",
+          "name": "Birkenweg",
+          "n_cities": 77,
+          "pct_cities": 52.7,
+          "weight_sqrt": 0.114,
+          "weight_idf": 0.128,
+          "weight_log": 0.159
         },
         {
           "key": "industrie",
@@ -1151,44 +1166,62 @@
           "weight_log": 0.16
         },
         {
-          "key": "birken",
-          "name": "Birkenweg",
-          "n_cities": 71,
-          "pct_cities": 48.6,
-          "weight_sqrt": 0.119,
-          "weight_idf": 0.145,
-          "weight_log": 0.162
-        },
-        {
           "key": "kirch",
           "name": "Kirchgasse",
-          "n_cities": 67,
-          "pct_cities": 45.9,
-          "weight_sqrt": 0.122,
-          "weight_idf": 0.156,
-          "weight_log": 0.164
-        },
-        {
-          "key": "linden",
-          "name": "Lindenstrasse",
-          "n_cities": 64,
-          "pct_cities": 43.8,
-          "weight_sqrt": 0.125,
-          "weight_idf": 0.165,
-          "weight_log": 0.166
-        },
-        {
-          "key": "halden",
-          "name": "Haldenstrasse",
-          "n_cities": 60,
-          "pct_cities": 41.1,
-          "weight_sqrt": 0.129,
-          "weight_idf": 0.178,
-          "weight_log": 0.169
+          "n_cities": 70,
+          "pct_cities": 47.9,
+          "weight_sqrt": 0.12,
+          "weight_idf": 0.148,
+          "weight_log": 0.163
         },
         {
           "key": "rosen",
           "name": "Rosenweg",
+          "n_cities": 66,
+          "pct_cities": 45.2,
+          "weight_sqrt": 0.123,
+          "weight_idf": 0.159,
+          "weight_log": 0.165
+        },
+        {
+          "key": "halden",
+          "name": "Haldenstrasse",
+          "n_cities": 66,
+          "pct_cities": 45.2,
+          "weight_sqrt": 0.123,
+          "weight_idf": 0.159,
+          "weight_log": 0.165
+        },
+        {
+          "key": "linden",
+          "name": "Lindenstrasse",
+          "n_cities": 65,
+          "pct_cities": 44.5,
+          "weight_sqrt": 0.124,
+          "weight_idf": 0.162,
+          "weight_log": 0.165
+        },
+        {
+          "key": "schutzen",
+          "name": "Schützenstrasse / Rue du Stand",
+          "n_cities": 62,
+          "pct_cities": 42.5,
+          "weight_sqrt": 0.127,
+          "weight_idf": 0.172,
+          "weight_log": 0.167
+        },
+        {
+          "key": "post",
+          "name": "Poststrasse",
+          "n_cities": 62,
+          "pct_cities": 42.5,
+          "weight_sqrt": 0.127,
+          "weight_idf": 0.172,
+          "weight_log": 0.167
+        },
+        {
+          "key": "wiesen",
+          "name": "Wiesenstrasse",
           "n_cities": 60,
           "pct_cities": 41.1,
           "weight_sqrt": 0.129,
@@ -1196,13 +1229,13 @@
           "weight_log": 0.169
         },
         {
-          "key": "wiesen",
-          "name": "Wiesenstrasse",
-          "n_cities": 59,
-          "pct_cities": 40.4,
-          "weight_sqrt": 0.13,
-          "weight_idf": 0.182,
-          "weight_log": 0.169
+          "key": "dorf",
+          "name": "Dorfstrasse",
+          "n_cities": 58,
+          "pct_cities": 39.7,
+          "weight_sqrt": 0.131,
+          "weight_idf": 0.185,
+          "weight_log": 0.17
         },
         {
           "key": "schul",
@@ -1212,24 +1245,6 @@
           "weight_sqrt": 0.131,
           "weight_idf": 0.185,
           "weight_log": 0.17
-        },
-        {
-          "key": "post",
-          "name": "Poststrasse",
-          "n_cities": 56,
-          "pct_cities": 38.4,
-          "weight_sqrt": 0.134,
-          "weight_idf": 0.192,
-          "weight_log": 0.171
-        },
-        {
-          "key": "dorf",
-          "name": "Dorfstrasse",
-          "n_cities": 55,
-          "pct_cities": 37.7,
-          "weight_sqrt": 0.135,
-          "weight_idf": 0.196,
-          "weight_log": 0.172
         },
         {
           "key": "blumen",
@@ -1248,20 +1263,11 @@
           "weight_sqrt": 0.136,
           "weight_idf": 0.2,
           "weight_log": 0.173
-        },
-        {
-          "key": "berg",
-          "name": "Bergstrasse",
-          "n_cities": 50,
-          "pct_cities": 34.2,
-          "weight_sqrt": 0.141,
-          "weight_idf": 0.215,
-          "weight_log": 0.176
         }
       ],
       "founded_coverage_pct": 13.0,
       "median_founded_year": 1080,
-      "spearman_founded_rarity": -0.235
+      "spearman_founded_rarity": -0.325
     },
     {
       "code": "PL",
@@ -1534,37 +1540,37 @@
         "ar"
       ],
       "cities_count": 66,
-      "total_city_streets": 21224,
-      "unique_norm_streets": 9498,
-      "pure_exclusive_streets": 6683,
-      "searchable_shared_streets": 2815,
+      "total_city_streets": 21124,
+      "unique_norm_streets": 9360,
+      "pure_exclusive_streets": 6557,
+      "searchable_shared_streets": 2803,
       "raw_valid_rows": 22701,
-      "mean_rarity_sqrt": 57.4,
-      "median_rarity_sqrt": 52.9,
-      "median_rarity_len_sqrt": 51.4,
-      "median_cliche_gap": 3.0,
-      "pct_longer_more_generic": 80.3,
-      "mean_rarity_idf": 65.6,
-      "median_rarity_idf": 62.3,
-      "mean_rarity_log": 55.0,
+      "mean_rarity_sqrt": 57.0,
+      "median_rarity_sqrt": 52.8,
+      "median_rarity_len_sqrt": 51.2,
+      "median_cliche_gap": 2.8,
+      "pct_longer_more_generic": 78.8,
+      "mean_rarity_idf": 65.2,
+      "median_rarity_idf": 62.2,
+      "mean_rarity_log": 54.6,
       "median_rarity_log": 50.5,
-      "mean_exclusive_pct": 30.0,
-      "mean_numbered_pct": 1.79,
+      "mean_exclusive_pct": 29.7,
+      "mean_numbered_pct": 1.8,
       "median_built_area_km2": 7.4,
       "median_muni_area_km2": 16.2,
       "median_built_share_pct": 53.5,
       "median_pop_density": 7038.1,
       "median_street_km_per_km2": 11.95,
-      "median_pop_per_street": 220.4,
+      "median_pop_per_street": 223.1,
       "median_pop_per_street_km": 602.7,
-      "median_street_m": 241.0,
-      "mean_street_m": 372.4,
-      "spearman_built_area_rarity": 0.188,
-      "spearman_muni_area_rarity": 0.337,
+      "median_street_m": 243.9,
+      "mean_street_m": 373.5,
+      "spearman_built_area_rarity": 0.193,
+      "spearman_muni_area_rarity": 0.335,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 1.064,
-          "r": 0.93
+          "exponent": 1.063,
+          "r": 0.929
         },
         "pop_vs_built_area": {
           "exponent": 0.844,
@@ -1575,8 +1581,8 @@
           "r": 0.467
         },
         "streets_vs_pop": {
-          "exponent": 0.728,
-          "r": 0.703
+          "exponent": 0.727,
+          "r": 0.702
         },
         "street_km_vs_built_area": {
           "exponent": 1.043,
@@ -1586,37 +1592,37 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 6683,
-          "median_m": 205.1,
-          "mean_m": 324.3
+          "count": 6557,
+          "median_m": 206.7,
+          "mean_m": 326.4
         },
         {
           "tier": "Rare (2-5)",
-          "count": 5751,
-          "median_m": 226.4,
-          "mean_m": 347.1
+          "count": 5727,
+          "median_m": 227.4,
+          "mean_m": 346.5
         },
         {
           "tier": "Medium (6-20)",
-          "count": 6962,
+          "count": 6953,
           "median_m": 248.6,
-          "mean_m": 385.5
+          "mean_m": 387.1
         },
         {
           "tier": "Common (21-100)",
-          "count": 1828,
-          "median_m": 354.1,
-          "mean_m": 547.9
+          "count": 1887,
+          "median_m": 353.4,
+          "mean_m": 547.4
         }
       ],
       "most_unique_city": {
-        "name": "Daliyat al-Karmel",
-        "score_sqrt": 96.9,
-        "streets": 93
+        "name": "Sakhnin",
+        "score_sqrt": 93.4,
+        "streets": 70
       },
       "most_generic_city": {
         "name": "Kiryat Bialik",
-        "score_sqrt": 38.0,
+        "score_sqrt": 38.1,
         "streets": 86
       },
       "top_shared": [
@@ -1639,15 +1645,6 @@
           "weight_log": 0.184
         },
         {
-          "key": "ירושלים",
-          "name": "ירושלים",
-          "n_cities": 38,
-          "pct_cities": 57.6,
-          "weight_sqrt": 0.162,
-          "weight_idf": 0.132,
-          "weight_log": 0.189
-        },
-        {
           "key": "ההגנה",
           "name": "ההגנה",
           "n_cities": 38,
@@ -1657,8 +1654,26 @@
           "weight_log": 0.189
         },
         {
+          "key": "ירושלים",
+          "name": "ירושלים",
+          "n_cities": 38,
+          "pct_cities": 57.6,
+          "weight_sqrt": 0.162,
+          "weight_idf": 0.132,
+          "weight_log": 0.189
+        },
+        {
           "key": "ז'בוטינסקי",
           "name": "ז'בוטינסקי",
+          "n_cities": 37,
+          "pct_cities": 56.1,
+          "weight_sqrt": 0.164,
+          "weight_idf": 0.138,
+          "weight_log": 0.191
+        },
+        {
+          "key": "רמב\"ם",
+          "name": "רמב\"ם / رمبام",
           "n_cities": 37,
           "pct_cities": 56.1,
           "weight_sqrt": 0.164,
@@ -1711,6 +1726,15 @@
           "weight_log": 0.197
         },
         {
+          "key": "חנה סנש",
+          "name": "חנה סנש",
+          "n_cities": 33,
+          "pct_cities": 50.0,
+          "weight_sqrt": 0.174,
+          "weight_idf": 0.165,
+          "weight_log": 0.197
+        },
+        {
           "key": "הרימון",
           "name": "הרימון",
           "n_cities": 32,
@@ -1720,22 +1744,13 @@
           "weight_log": 0.198
         },
         {
-          "key": "חנה סנש",
-          "name": "חנה סנש",
+          "key": "העצמאות",
+          "name": "העצמאות",
           "n_cities": 32,
           "pct_cities": 48.5,
           "weight_sqrt": 0.177,
           "weight_idf": 0.173,
           "weight_log": 0.198
-        },
-        {
-          "key": "העצמאות",
-          "name": "העצמאות",
-          "n_cities": 31,
-          "pct_cities": 47.0,
-          "weight_sqrt": 0.18,
-          "weight_idf": 0.18,
-          "weight_log": 0.2
         },
         {
           "key": "יצחק שדה",
@@ -1745,20 +1760,11 @@
           "weight_sqrt": 0.18,
           "weight_idf": 0.18,
           "weight_log": 0.2
-        },
-        {
-          "key": "הפלמ\"ח",
-          "name": "הפלמ\"ח",
-          "n_cities": 30,
-          "pct_cities": 45.5,
-          "weight_sqrt": 0.183,
-          "weight_idf": 0.188,
-          "weight_log": 0.202
         }
       ],
       "founded_coverage_pct": 89.4,
       "median_founded_year": 1934,
-      "spearman_founded_rarity": -0.118
+      "spearman_founded_rarity": -0.113
     },
     {
       "code": "RS",
@@ -2275,36 +2281,36 @@
         "sr"
       ],
       "cities_count": 30,
-      "total_city_streets": 5776,
-      "unique_norm_streets": 4468,
-      "pure_exclusive_streets": 3856,
-      "searchable_shared_streets": 612,
+      "total_city_streets": 5773,
+      "unique_norm_streets": 4462,
+      "pure_exclusive_streets": 3851,
+      "searchable_shared_streets": 611,
       "raw_valid_rows": 5946,
-      "mean_rarity_sqrt": 82.4,
+      "mean_rarity_sqrt": 82.3,
       "median_rarity_sqrt": 83.3,
-      "median_rarity_len_sqrt": 87.0,
+      "median_rarity_len_sqrt": 86.9,
       "median_cliche_gap": -2.5,
-      "pct_longer_more_generic": 26.7,
-      "mean_rarity_idf": 85.0,
+      "pct_longer_more_generic": 30.0,
+      "mean_rarity_idf": 84.9,
       "median_rarity_idf": 85.8,
-      "mean_rarity_log": 80.1,
+      "mean_rarity_log": 80.0,
       "median_rarity_log": 81.4,
-      "mean_exclusive_pct": 63.4,
+      "mean_exclusive_pct": 63.3,
       "mean_numbered_pct": 1.6,
       "median_built_area_km2": 5.6,
       "median_muni_area_km2": 381.9,
       "median_built_share_pct": 1.7,
       "median_pop_density": 4511.9,
       "median_street_km_per_km2": 11.59,
-      "median_pop_per_street": 312.5,
+      "median_pop_per_street": 311.6,
       "median_pop_per_street_km": 411.5,
-      "median_street_m": 484.5,
-      "mean_street_m": 854.0,
-      "spearman_built_area_rarity": 0.311,
-      "spearman_muni_area_rarity": -0.016,
+      "median_street_m": 489.2,
+      "mean_street_m": 865.4,
+      "spearman_built_area_rarity": 0.334,
+      "spearman_muni_area_rarity": 0.002,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 0.918,
+          "exponent": 0.92,
           "r": 0.951
         },
         "pop_vs_built_area": {
@@ -2313,10 +2319,10 @@
         },
         "streets_vs_muni_area": {
           "exponent": 0.663,
-          "r": 0.423
+          "r": 0.422
         },
         "streets_vs_pop": {
-          "exponent": 1.009,
+          "exponent": 1.01,
           "r": 0.705
         },
         "street_km_vs_built_area": {
@@ -2327,15 +2333,15 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 3856,
-          "median_m": 428.5,
-          "mean_m": 949.2
+          "count": 3851,
+          "median_m": 428.3,
+          "mean_m": 949.4
         },
         {
           "tier": "Rare (2-5)",
-          "count": 1501,
+          "count": 1503,
           "median_m": 407.8,
-          "mean_m": 865.3
+          "mean_m": 866.6
         },
         {
           "tier": "Medium (6-20)",
@@ -2365,8 +2371,8 @@
           "weight_log": 0.256
         },
         {
-          "key": "mese selimovica",
-          "name": "Meše Selimovića",
+          "key": "omladinska",
+          "name": "Omladinska",
           "n_cities": 13,
           "pct_cities": 43.3,
           "weight_sqrt": 0.277,
@@ -2374,8 +2380,8 @@
           "weight_log": 0.263
         },
         {
-          "key": "omladinska",
-          "name": "Omladinska",
+          "key": "mese selimovica",
+          "name": "Meše Selimovića",
           "n_cities": 13,
           "pct_cities": 43.3,
           "weight_sqrt": 0.277,
@@ -2419,15 +2425,6 @@
           "weight_log": 0.279
         },
         {
-          "key": "alekse santica",
-          "name": "Alekse Šantića",
-          "n_cities": 10,
-          "pct_cities": 33.3,
-          "weight_sqrt": 0.316,
-          "weight_idf": 0.323,
-          "weight_log": 0.289
-        },
-        {
           "key": "zlatnih ljiljana",
           "name": "Zlatnih ljiljana",
           "n_cities": 10,
@@ -2446,6 +2443,15 @@
           "weight_log": 0.289
         },
         {
+          "key": "alekse santica",
+          "name": "Alekse Šantića",
+          "n_cities": 10,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.323,
+          "weight_log": 0.289
+        },
+        {
           "key": "kulina bana",
           "name": "Kulina bana",
           "n_cities": 10,
@@ -2455,8 +2461,8 @@
           "weight_log": 0.289
         },
         {
-          "key": "zeljeznicka",
-          "name": "Željeznička",
+          "key": "vukovarska",
+          "name": "Vukovarska",
           "n_cities": 9,
           "pct_cities": 30.0,
           "weight_sqrt": 0.333,
@@ -2473,8 +2479,8 @@
           "weight_log": 0.301
         },
         {
-          "key": "vukovarska",
-          "name": "Vukovarska",
+          "key": "radnicka",
+          "name": "Radnička",
           "n_cities": 9,
           "pct_cities": 30.0,
           "weight_sqrt": 0.333,
@@ -2482,8 +2488,8 @@
           "weight_log": 0.301
         },
         {
-          "key": "radnicka",
-          "name": "Radnička",
+          "key": "zeljeznicka",
+          "name": "Željeznička",
           "n_cities": 9,
           "pct_cities": 30.0,
           "weight_sqrt": 0.333,
@@ -2493,7 +2499,7 @@
       ],
       "founded_coverage_pct": 56.7,
       "median_founded_year": 1991,
-      "spearman_founded_rarity": 0.014
+      "spearman_founded_rarity": -0.015
     },
     {
       "code": "ME",
@@ -2754,22 +2760,22 @@
         "sr"
       ],
       "cities_count": 21,
-      "total_city_streets": 3358,
-      "unique_norm_streets": 2452,
-      "pure_exclusive_streets": 2103,
-      "searchable_shared_streets": 349,
+      "total_city_streets": 3355,
+      "unique_norm_streets": 2446,
+      "pure_exclusive_streets": 2098,
+      "searchable_shared_streets": 348,
       "raw_valid_rows": 3439,
-      "mean_rarity_sqrt": 73.7,
+      "mean_rarity_sqrt": 73.5,
       "median_rarity_sqrt": 73.7,
-      "median_rarity_len_sqrt": 70.7,
-      "median_cliche_gap": 2.5,
+      "median_rarity_len_sqrt": 70.0,
+      "median_cliche_gap": 2.7,
       "pct_longer_more_generic": 85.7,
-      "mean_rarity_idf": 73.3,
-      "median_rarity_idf": 72.3,
-      "mean_rarity_log": 71.2,
+      "mean_rarity_idf": 73.0,
+      "median_rarity_idf": 72.4,
+      "mean_rarity_log": 71.0,
       "median_rarity_log": 71.6,
-      "mean_exclusive_pct": 50.9,
-      "mean_numbered_pct": 4.47,
+      "mean_exclusive_pct": 50.6,
+      "mean_numbered_pct": 4.48,
       "median_built_area_km2": 3.8,
       "median_muni_area_km2": 28.3,
       "median_built_share_pct": 17.9,
@@ -2777,13 +2783,13 @@
       "median_street_km_per_km2": 12.22,
       "median_pop_per_street": 314.8,
       "median_pop_per_street_km": 579.7,
-      "median_street_m": 355.0,
-      "mean_street_m": 546.4,
+      "median_street_m": 354.8,
+      "mean_street_m": 559.9,
       "spearman_built_area_rarity": 0.752,
-      "spearman_muni_area_rarity": 0.437,
+      "spearman_muni_area_rarity": 0.449,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 0.966,
+          "exponent": 0.969,
           "r": 0.952
         },
         "pop_vs_built_area": {
@@ -2791,12 +2797,12 @@
           "r": 0.942
         },
         "streets_vs_muni_area": {
-          "exponent": 0.767,
-          "r": 0.675
+          "exponent": 0.776,
+          "r": 0.681
         },
         "streets_vs_pop": {
-          "exponent": 0.881,
-          "r": 0.913
+          "exponent": 0.885,
+          "r": 0.914
         },
         "street_km_vs_built_area": {
           "exponent": 0.987,
@@ -2806,26 +2812,26 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 2103,
+          "count": 2098,
           "median_m": 324.8,
-          "mean_m": 511.0
+          "mean_m": 511.6
         },
         {
           "tier": "Rare (2-5)",
           "count": 762,
           "median_m": 368.9,
-          "mean_m": 617.4
+          "mean_m": 618.6
         },
         {
           "tier": "Medium (6-20)",
-          "count": 493,
-          "median_m": 460.9,
-          "mean_m": 696.8
+          "count": 495,
+          "median_m": 450.9,
+          "mean_m": 694.7
         }
       ],
       "most_unique_city": {
         "name": "Skopje",
-        "score_sqrt": 91.6,
+        "score_sqrt": 91.5,
         "streets": 1085
       },
       "most_generic_city": {
@@ -2862,8 +2868,8 @@
           "weight_log": 0.245
         },
         {
-          "key": "dimitar vlahov",
-          "name": "Димитар Влахов",
+          "key": "ilindenska",
+          "name": "Илинденска",
           "n_cities": 14,
           "pct_cities": 66.7,
           "weight_sqrt": 0.267,
@@ -2871,8 +2877,8 @@
           "weight_log": 0.256
         },
         {
-          "key": "mirce acev",
-          "name": "Мирче Ацев",
+          "key": "dimitar vlahov",
+          "name": "Димитар Влахов",
           "n_cities": 14,
           "pct_cities": 66.7,
           "weight_sqrt": 0.267,
@@ -2889,8 +2895,8 @@
           "weight_log": 0.256
         },
         {
-          "key": "ilindenska",
-          "name": "Илинденска",
+          "key": "mirce acev",
+          "name": "Мирче Ацев",
           "n_cities": 14,
           "pct_cities": 66.7,
           "weight_sqrt": 0.267,
@@ -2907,8 +2913,8 @@
           "weight_log": 0.263
         },
         {
-          "key": "skopska",
-          "name": "Скопска",
+          "key": "kiril i metodij",
+          "name": "Кирил и Методиј",
           "n_cities": 12,
           "pct_cities": 57.1,
           "weight_sqrt": 0.289,
@@ -2916,8 +2922,8 @@
           "weight_log": 0.27
         },
         {
-          "key": "kiril i metodij",
-          "name": "Кирил и Методиј",
+          "key": "skopska",
+          "name": "Скопска",
           "n_cities": 12,
           "pct_cities": 57.1,
           "weight_sqrt": 0.289,
@@ -2934,6 +2940,15 @@
           "weight_log": 0.279
         },
         {
+          "key": "gorce petrov",
+          "name": "Ѓорче Петров",
+          "n_cities": 11,
+          "pct_cities": 52.4,
+          "weight_sqrt": 0.302,
+          "weight_idf": 0.212,
+          "weight_log": 0.279
+        },
+        {
           "key": "koco racin",
           "name": "Кочо Рацин",
           "n_cities": 11,
@@ -2943,8 +2958,8 @@
           "weight_log": 0.279
         },
         {
-          "key": "boris kidric",
-          "name": "Борис Кидрич",
+          "key": "marsal tito",
+          "name": "Маршал Тито",
           "n_cities": 11,
           "pct_cities": 52.4,
           "weight_sqrt": 0.302,
@@ -2954,15 +2969,6 @@
         {
           "key": "krste misirkov",
           "name": "Крсте Мисирков",
-          "n_cities": 11,
-          "pct_cities": 52.4,
-          "weight_sqrt": 0.302,
-          "weight_idf": 0.212,
-          "weight_log": 0.279
-        },
-        {
-          "key": "leninova",
-          "name": "Ленинова",
           "n_cities": 11,
           "pct_cities": 52.4,
           "weight_sqrt": 0.302,
@@ -3241,24 +3247,25 @@
         60.9
       ],
       "languages": [
-        "en"
+        "en",
+        "cy"
       ],
       "cities_count": 191,
-      "total_city_streets": 588510,
-      "unique_norm_streets": 234093,
-      "pure_exclusive_streets": 173310,
-      "searchable_shared_streets": 60783,
+      "total_city_streets": 586303,
+      "unique_norm_streets": 231117,
+      "pure_exclusive_streets": 170514,
+      "searchable_shared_streets": 60603,
       "raw_valid_rows": 702082,
-      "mean_rarity_sqrt": 51.4,
-      "median_rarity_sqrt": 50.4,
-      "median_rarity_len_sqrt": 44.8,
-      "median_cliche_gap": 4.4,
-      "pct_longer_more_generic": 93.2,
-      "mean_rarity_idf": 63.2,
-      "median_rarity_idf": 62.9,
-      "mean_rarity_log": 50.6,
-      "median_rarity_log": 49.5,
-      "mean_exclusive_pct": 28.9,
+      "mean_rarity_sqrt": 50.9,
+      "median_rarity_sqrt": 50.0,
+      "median_rarity_len_sqrt": 44.6,
+      "median_cliche_gap": 4.7,
+      "pct_longer_more_generic": 93.7,
+      "mean_rarity_idf": 62.7,
+      "median_rarity_idf": 62.6,
+      "mean_rarity_log": 50.0,
+      "median_rarity_log": 49.0,
+      "mean_exclusive_pct": 28.2,
       "mean_numbered_pct": 0.01,
       "median_built_area_km2": 69.4,
       "median_muni_area_km2": 296.8,
@@ -3267,26 +3274,26 @@
       "median_street_km_per_km2": 12.99,
       "median_pop_per_street": 31.6,
       "median_pop_per_street_km": 71.6,
-      "median_street_m": 195.0,
-      "mean_street_m": 412.1,
-      "spearman_built_area_rarity": 0.44,
-      "spearman_muni_area_rarity": 0.705,
+      "median_street_m": 196.9,
+      "mean_street_m": 421.9,
+      "spearman_built_area_rarity": 0.475,
+      "spearman_muni_area_rarity": 0.718,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 0.722,
-          "r": 0.913
+          "exponent": 0.726,
+          "r": 0.911
         },
         "pop_vs_built_area": {
           "exponent": 0.221,
           "r": 0.182
         },
         "streets_vs_muni_area": {
-          "exponent": 0.201,
-          "r": 0.479
+          "exponent": 0.199,
+          "r": 0.47
         },
         "streets_vs_pop": {
-          "exponent": 0.267,
-          "r": 0.412
+          "exponent": 0.274,
+          "r": 0.419
         },
         "street_km_vs_built_area": {
           "exponent": 0.996,
@@ -3296,39 +3303,39 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 173310,
-          "median_m": 176.9,
-          "mean_m": 462.4
+          "count": 170514,
+          "median_m": 177.1,
+          "mean_m": 464.3
         },
         {
           "tier": "Rare (2-5)",
-          "count": 122047,
-          "median_m": 170.7,
-          "mean_m": 442.1
+          "count": 121473,
+          "median_m": 170.8,
+          "mean_m": 442.4
         },
         {
           "tier": "Medium (6-20)",
-          "count": 122058,
-          "median_m": 174.8,
-          "mean_m": 416.2
+          "count": 122615,
+          "median_m": 175.0,
+          "mean_m": 418.3
         },
         {
           "tier": "Common (21-100)",
-          "count": 143854,
-          "median_m": 231.0,
-          "mean_m": 515.6
+          "count": 144364,
+          "median_m": 231.2,
+          "mean_m": 516.1
         },
         {
           "tier": "Iconic (>100)",
-          "count": 27241,
-          "median_m": 536.8,
-          "mean_m": 1563.8
+          "count": 27337,
+          "median_m": 540.7,
+          "mean_m": 1571.3
         }
       ],
       "most_unique_city": {
-        "name": "Gwynedd",
-        "score_sqrt": 82.9,
-        "streets": 1622
+        "name": "Fermanagh and Omagh",
+        "score_sqrt": 78.5,
+        "streets": 1458
       },
       "most_generic_city": {
         "name": "Blackpool",
@@ -3391,15 +3398,6 @@
           "weight_log": 0.133
         },
         {
-          "key": "mill",
-          "name": "Mill Lane",
-          "n_cities": 174,
-          "pct_cities": 91.1,
-          "weight_sqrt": 0.076,
-          "weight_idf": 0.018,
-          "weight_log": 0.134
-        },
-        {
           "key": "bridge",
           "name": "Bridge Street",
           "n_cities": 174,
@@ -3418,12 +3416,39 @@
           "weight_log": 0.134
         },
         {
+          "key": "mill",
+          "name": "Mill Lane",
+          "n_cities": 174,
+          "pct_cities": 91.1,
+          "weight_sqrt": 0.076,
+          "weight_idf": 0.018,
+          "weight_log": 0.134
+        },
+        {
           "key": "south",
           "name": "South Street",
           "n_cities": 171,
           "pct_cities": 89.5,
           "weight_sqrt": 0.076,
           "weight_idf": 0.021,
+          "weight_log": 0.135
+        },
+        {
+          "key": "orchard",
+          "name": "Orchard Road",
+          "n_cities": 170,
+          "pct_cities": 89.0,
+          "weight_sqrt": 0.077,
+          "weight_idf": 0.022,
+          "weight_log": 0.135
+        },
+        {
+          "key": "new",
+          "name": "New Road",
+          "n_cities": 169,
+          "pct_cities": 88.5,
+          "weight_sqrt": 0.077,
+          "weight_idf": 0.023,
           "weight_log": 0.135
         },
         {
@@ -3436,17 +3461,8 @@
           "weight_log": 0.135
         },
         {
-          "key": "new",
-          "name": "New Road",
-          "n_cities": 168,
-          "pct_cities": 88.0,
-          "weight_sqrt": 0.077,
-          "weight_idf": 0.024,
-          "weight_log": 0.135
-        },
-        {
-          "key": "orchard",
-          "name": "Orchard Road",
+          "key": "school",
+          "name": "School Lane",
           "n_cities": 168,
           "pct_cities": 88.0,
           "weight_sqrt": 0.077,
@@ -3460,15 +3476,6 @@
           "pct_cities": 88.0,
           "weight_sqrt": 0.077,
           "weight_idf": 0.024,
-          "weight_log": 0.135
-        },
-        {
-          "key": "castle",
-          "name": "Castle Street",
-          "n_cities": 166,
-          "pct_cities": 86.9,
-          "weight_sqrt": 0.078,
-          "weight_idf": 0.027,
           "weight_log": 0.135
         }
       ],
@@ -3496,21 +3503,21 @@
         "ga"
       ],
       "cities_count": 44,
-      "total_city_streets": 13278,
-      "unique_norm_streets": 10033,
-      "pure_exclusive_streets": 8699,
-      "searchable_shared_streets": 1334,
-      "raw_valid_rows": 15920,
-      "mean_rarity_sqrt": 80.0,
-      "median_rarity_sqrt": 78.8,
-      "median_rarity_len_sqrt": 79.1,
-      "median_cliche_gap": 0.8,
-      "pct_longer_more_generic": 56.8,
-      "mean_rarity_idf": 83.6,
-      "median_rarity_idf": 83.0,
-      "mean_rarity_log": 77.9,
-      "median_rarity_log": 76.7,
-      "mean_exclusive_pct": 61.1,
+      "total_city_streets": 13247,
+      "unique_norm_streets": 9978,
+      "pure_exclusive_streets": 8641,
+      "searchable_shared_streets": 1337,
+      "raw_valid_rows": 15921,
+      "mean_rarity_sqrt": 79.7,
+      "median_rarity_sqrt": 78.7,
+      "median_rarity_len_sqrt": 78.8,
+      "median_cliche_gap": 1.0,
+      "pct_longer_more_generic": 61.4,
+      "mean_rarity_idf": 83.4,
+      "median_rarity_idf": 82.9,
+      "mean_rarity_log": 77.7,
+      "median_rarity_log": 76.3,
+      "mean_exclusive_pct": 60.7,
       "mean_numbered_pct": 0.1,
       "median_built_area_km2": 5.5,
       "median_muni_area_km2": 8.6,
@@ -3519,13 +3526,13 @@
       "median_street_km_per_km2": 11.68,
       "median_pop_per_street": 121.5,
       "median_pop_per_street_km": 287.6,
-      "median_street_m": 250.1,
-      "mean_street_m": 411.6,
-      "spearman_built_area_rarity": 0.119,
-      "spearman_muni_area_rarity": 0.028,
+      "median_street_m": 251.1,
+      "mean_street_m": 413.1,
+      "spearman_built_area_rarity": 0.118,
+      "spearman_muni_area_rarity": 0.027,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 1.012,
+          "exponent": 1.011,
           "r": 0.975
         },
         "pop_vs_built_area": {
@@ -3537,7 +3544,7 @@
           "r": 0.863
         },
         "streets_vs_pop": {
-          "exponent": 0.844,
+          "exponent": 0.843,
           "r": 0.879
         },
         "street_km_vs_built_area": {
@@ -3548,43 +3555,43 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 8699,
-          "median_m": 227.3,
-          "mean_m": 403.9
+          "count": 8641,
+          "median_m": 227.1,
+          "mean_m": 403.5
         },
         {
           "tier": "Rare (2-5)",
-          "count": 3020,
-          "median_m": 270.5,
-          "mean_m": 468.7
+          "count": 3043,
+          "median_m": 272.0,
+          "mean_m": 472.5
         },
         {
           "tier": "Medium (6-20)",
-          "count": 1407,
-          "median_m": 259.5,
-          "mean_m": 432.0
+          "count": 1390,
+          "median_m": 263.9,
+          "mean_m": 436.8
         },
         {
           "tier": "Common (21-100)",
-          "count": 152,
-          "median_m": 494.6,
-          "mean_m": 871.5
+          "count": 173,
+          "median_m": 419.4,
+          "mean_m": 797.0
         }
       ],
       "most_unique_city": {
-        "name": "Dublin",
+        "name": "Kildare",
         "score_sqrt": 90.1,
-        "streets": 2868
+        "streets": 55
       },
       "most_generic_city": {
         "name": "Mallow",
-        "score_sqrt": 68.7,
+        "score_sqrt": 68.6,
         "streets": 95
       },
       "top_shared": [
         {
           "key": "the",
-          "name": "The Drive",
+          "name": "The Avenue",
           "n_cities": 29,
           "pct_cities": 65.9,
           "weight_sqrt": 0.186,
@@ -3593,7 +3600,7 @@
         },
         {
           "key": "church",
-          "name": "Church Street",
+          "name": "Church Road",
           "n_cities": 29,
           "pct_cities": 65.9,
           "weight_sqrt": 0.186,
@@ -3619,6 +3626,15 @@
           "weight_log": 0.213
         },
         {
+          "key": "bridge",
+          "name": "Bridge Street",
+          "n_cities": 21,
+          "pct_cities": 47.7,
+          "weight_sqrt": 0.218,
+          "weight_idf": 0.195,
+          "weight_log": 0.224
+        },
+        {
           "key": "mill",
           "name": "Mill Road",
           "n_cities": 21,
@@ -3637,15 +3653,6 @@
           "weight_log": 0.224
         },
         {
-          "key": "park",
-          "name": "Park Avenue",
-          "n_cities": 20,
-          "pct_cities": 45.5,
-          "weight_sqrt": 0.224,
-          "weight_idf": 0.208,
-          "weight_log": 0.228
-        },
-        {
           "key": "the green",
           "name": "The Green",
           "n_cities": 20,
@@ -3655,8 +3662,8 @@
           "weight_log": 0.228
         },
         {
-          "key": "bridge",
-          "name": "Bridge Street",
+          "key": "park",
+          "name": "Park Avenue",
           "n_cities": 20,
           "pct_cities": 45.5,
           "weight_sqrt": 0.224,
@@ -3664,8 +3671,8 @@
           "weight_log": 0.228
         },
         {
-          "key": "the grove",
-          "name": "The Grove",
+          "key": "abbey",
+          "name": "Abbey Street",
           "n_cities": 18,
           "pct_cities": 40.9,
           "weight_sqrt": 0.236,
@@ -3673,8 +3680,8 @@
           "weight_log": 0.235
         },
         {
-          "key": "abbey",
-          "name": "Abbey Road",
+          "key": "the grove",
+          "name": "The Grove",
           "n_cities": 18,
           "pct_cities": 40.9,
           "weight_sqrt": 0.236,
@@ -3700,13 +3707,13 @@
           "weight_log": 0.245
         },
         {
-          "key": "the elms",
-          "name": "The Elms",
-          "n_cities": 15,
-          "pct_cities": 34.1,
-          "weight_sqrt": 0.258,
-          "weight_idf": 0.284,
-          "weight_log": 0.25
+          "key": "market",
+          "name": "Market Street",
+          "n_cities": 16,
+          "pct_cities": 36.4,
+          "weight_sqrt": 0.25,
+          "weight_idf": 0.267,
+          "weight_log": 0.245
         },
         {
           "key": "the willows",
@@ -3720,7 +3727,7 @@
       ],
       "founded_coverage_pct": 11.4,
       "median_founded_year": 812,
-      "spearman_founded_rarity": 0.1
+      "spearman_founded_rarity": null
     },
     {
       "code": "PT",
@@ -4245,36 +4252,36 @@
         "de"
       ],
       "cities_count": 203,
-      "total_city_streets": 72547,
-      "unique_norm_streets": 42627,
-      "pure_exclusive_streets": 34963,
-      "searchable_shared_streets": 7664,
+      "total_city_streets": 72269,
+      "unique_norm_streets": 41391,
+      "pure_exclusive_streets": 34016,
+      "searchable_shared_streets": 7375,
       "raw_valid_rows": 77712,
-      "mean_rarity_sqrt": 66.8,
-      "median_rarity_sqrt": 66.8,
-      "median_rarity_len_sqrt": 67.2,
+      "mean_rarity_sqrt": 65.2,
+      "median_rarity_sqrt": 65.1,
+      "median_rarity_len_sqrt": 65.6,
       "median_cliche_gap": -0.2,
-      "pct_longer_more_generic": 47.3,
-      "mean_rarity_idf": 77.6,
-      "median_rarity_idf": 77.5,
-      "mean_rarity_log": 65.2,
-      "median_rarity_log": 65.1,
-      "mean_exclusive_pct": 45.7,
+      "pct_longer_more_generic": 46.8,
+      "mean_rarity_idf": 75.4,
+      "median_rarity_idf": 75.7,
+      "mean_rarity_log": 63.9,
+      "median_rarity_log": 63.7,
+      "mean_exclusive_pct": 44.7,
       "mean_numbered_pct": 0.03,
       "median_built_area_km2": 15.8,
       "median_muni_area_km2": 45.3,
       "median_built_share_pct": 35.1,
       "median_pop_density": 1326.2,
       "median_street_km_per_km2": 10.96,
-      "median_pop_per_street": 75.5,
+      "median_pop_per_street": 75.6,
       "median_pop_per_street_km": 121.9,
-      "median_street_m": 367.8,
+      "median_street_m": 367.6,
       "mean_street_m": 607.2,
-      "spearman_built_area_rarity": 0.409,
-      "spearman_muni_area_rarity": 0.512,
+      "spearman_built_area_rarity": 0.434,
+      "spearman_muni_area_rarity": 0.554,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 0.905,
+          "exponent": 0.904,
           "r": 0.867
         },
         "pop_vs_built_area": {
@@ -4286,8 +4293,8 @@
           "r": 0.601
         },
         "streets_vs_pop": {
-          "exponent": 0.781,
-          "r": 0.9
+          "exponent": 0.78,
+          "r": 0.899
         },
         "street_km_vs_built_area": {
           "exponent": 1.018,
@@ -4297,49 +4304,76 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 34963,
-          "median_m": 329.3,
-          "mean_m": 575.3
+          "count": 34016,
+          "median_m": 333.4,
+          "mean_m": 580.9
         },
         {
           "tier": "Rare (2-5)",
-          "count": 16229,
+          "count": 15551,
           "median_m": 328.2,
-          "mean_m": 618.1
+          "mean_m": 621.0
         },
         {
           "tier": "Medium (6-20)",
-          "count": 12267,
-          "median_m": 311.4,
-          "mean_m": 571.9
+          "count": 11538,
+          "median_m": 307.1,
+          "mean_m": 565.3
         },
         {
           "tier": "Common (21-100)",
-          "count": 8948,
-          "median_m": 353.9,
-          "mean_m": 597.0
+          "count": 9839,
+          "median_m": 333.7,
+          "mean_m": 569.8
         },
         {
           "tier": "Iconic (>100)",
-          "count": 140,
-          "median_m": 587.3,
-          "mean_m": 779.5
+          "count": 1325,
+          "median_m": 539.9,
+          "mean_m": 803.0
         }
       ],
       "most_unique_city": {
-        "name": "Eupen",
-        "score_sqrt": 90.6,
-        "streets": 202
+        "name": "Raeren",
+        "score_sqrt": 84.6,
+        "streets": 134
       },
       "most_generic_city": {
-        "name": "Zandhoven",
-        "score_sqrt": 50.2,
-        "streets": 186
+        "name": "Chapelle-lez-Herlaimont",
+        "score_sqrt": 49.5,
+        "streets": 169
       },
       "top_shared": [
         {
+          "key": "kerk",
+          "name": "Kerkstraat / Rue de l'Église",
+          "n_cities": 164,
+          "pct_cities": 80.8,
+          "weight_sqrt": 0.078,
+          "weight_idf": 0.04,
+          "weight_log": 0.136
+        },
+        {
+          "key": "molen",
+          "name": "Molenstraat / Rue du Moulin",
+          "n_cities": 163,
+          "pct_cities": 80.3,
+          "weight_sqrt": 0.078,
+          "weight_idf": 0.041,
+          "weight_log": 0.136
+        },
+        {
           "key": "station",
-          "name": "Stationsstraat",
+          "name": "Stationsstraat / Rue de la Gare",
+          "n_cities": 161,
+          "pct_cities": 79.3,
+          "weight_sqrt": 0.079,
+          "weight_idf": 0.044,
+          "weight_log": 0.136
+        },
+        {
+          "key": "kapel",
+          "name": "Kapelstraat / Rue de la Chapelle",
           "n_cities": 140,
           "pct_cities": 69.0,
           "weight_sqrt": 0.085,
@@ -4347,8 +4381,71 @@
           "weight_log": 0.14
         },
         {
-          "key": "molen",
-          "name": "Molenstraat",
+          "key": "kasteel",
+          "name": "Kasteelstraat / Rue du Château",
+          "n_cities": 127,
+          "pct_cities": 62.6,
+          "weight_sqrt": 0.089,
+          "weight_idf": 0.088,
+          "weight_log": 0.143
+        },
+        {
+          "key": "nieuw",
+          "name": "Nieuwstraat / Rue Neuve",
+          "n_cities": 122,
+          "pct_cities": 60.1,
+          "weight_sqrt": 0.091,
+          "weight_idf": 0.096,
+          "weight_log": 0.144
+        },
+        {
+          "key": "bos",
+          "name": "Bosstraat / Rue du Bois",
+          "n_cities": 120,
+          "pct_cities": 59.1,
+          "weight_sqrt": 0.091,
+          "weight_idf": 0.099,
+          "weight_log": 0.145
+        },
+        {
+          "key": "veld",
+          "name": "Veldstraat / Rue des Champs",
+          "n_cities": 113,
+          "pct_cities": 55.7,
+          "weight_sqrt": 0.094,
+          "weight_idf": 0.11,
+          "weight_log": 0.146
+        },
+        {
+          "key": "groen",
+          "name": "Groenstraat / Rue Verte",
+          "n_cities": 111,
+          "pct_cities": 54.7,
+          "weight_sqrt": 0.095,
+          "weight_idf": 0.114,
+          "weight_log": 0.147
+        },
+        {
+          "key": "industrie",
+          "name": "Rue de l'Industrie / Nijverheidsstraat",
+          "n_cities": 104,
+          "pct_cities": 51.2,
+          "weight_sqrt": 0.098,
+          "weight_idf": 0.126,
+          "weight_log": 0.149
+        },
+        {
+          "key": "park",
+          "name": "Parklaan / Rue du Parc",
+          "n_cities": 99,
+          "pct_cities": 48.8,
+          "weight_sqrt": 0.101,
+          "weight_idf": 0.135,
+          "weight_log": 0.151
+        },
+        {
+          "key": "berken",
+          "name": "Berkenlaan / Rue des Bouleaux",
           "n_cities": 98,
           "pct_cities": 48.3,
           "weight_sqrt": 0.101,
@@ -4356,126 +4453,36 @@
           "weight_log": 0.151
         },
         {
-          "key": "kerk",
-          "name": "Kerkstraat",
-          "n_cities": 94,
-          "pct_cities": 46.3,
-          "weight_sqrt": 0.103,
-          "weight_idf": 0.145,
+          "key": "rozen",
+          "name": "Rozenlaan / Rue des Roses",
+          "n_cities": 96,
+          "pct_cities": 47.3,
+          "weight_sqrt": 0.102,
+          "weight_idf": 0.141,
           "weight_log": 0.152
         },
         {
-          "key": "school",
-          "name": "Schoolstraat",
-          "n_cities": 80,
-          "pct_cities": 39.4,
-          "weight_sqrt": 0.112,
-          "weight_idf": 0.175,
-          "weight_log": 0.158
+          "key": "dorp",
+          "name": "Dorpsstraat / Rue du Village",
+          "n_cities": 95,
+          "pct_cities": 46.8,
+          "weight_sqrt": 0.103,
+          "weight_idf": 0.143,
+          "weight_log": 0.152
         },
         {
-          "key": "nieuw",
-          "name": "Nieuwstraat",
-          "n_cities": 79,
-          "pct_cities": 38.9,
-          "weight_sqrt": 0.113,
-          "weight_idf": 0.178,
-          "weight_log": 0.158
-        },
-        {
-          "key": "bos",
-          "name": "Bosstraat",
-          "n_cities": 77,
-          "pct_cities": 37.9,
-          "weight_sqrt": 0.114,
-          "weight_idf": 0.182,
-          "weight_log": 0.159
-        },
-        {
-          "key": "groen",
-          "name": "Groenstraat",
-          "n_cities": 75,
-          "pct_cities": 36.9,
-          "weight_sqrt": 0.115,
-          "weight_idf": 0.187,
-          "weight_log": 0.16
-        },
-        {
-          "key": "rozen",
-          "name": "Rozenlaan",
-          "n_cities": 74,
-          "pct_cities": 36.5,
-          "weight_sqrt": 0.116,
-          "weight_idf": 0.19,
-          "weight_log": 0.161
-        },
-        {
-          "key": "veld",
-          "name": "Veldstraat",
-          "n_cities": 73,
-          "pct_cities": 36.0,
-          "weight_sqrt": 0.117,
-          "weight_idf": 0.192,
-          "weight_log": 0.161
-        },
-        {
-          "key": "kasteel",
-          "name": "Kasteelstraat",
-          "n_cities": 73,
-          "pct_cities": 36.0,
-          "weight_sqrt": 0.117,
-          "weight_idf": 0.192,
-          "weight_log": 0.161
-        },
-        {
-          "key": "industrie",
-          "name": "Rue de l'Industrie",
-          "n_cities": 68,
-          "pct_cities": 33.5,
-          "weight_sqrt": 0.121,
-          "weight_idf": 0.206,
-          "weight_log": 0.164
-        },
-        {
-          "key": "eglise",
-          "name": "Rue de l'Église",
-          "n_cities": 66,
-          "pct_cities": 32.5,
-          "weight_sqrt": 0.123,
-          "weight_idf": 0.211,
-          "weight_log": 0.165
-        },
-        {
-          "key": "beuken",
-          "name": "Beukenlaan",
-          "n_cities": 66,
-          "pct_cities": 32.5,
-          "weight_sqrt": 0.123,
-          "weight_idf": 0.211,
-          "weight_log": 0.165
-        },
-        {
-          "key": "klooster",
-          "name": "Kloosterstraat",
-          "n_cities": 66,
-          "pct_cities": 32.5,
-          "weight_sqrt": 0.123,
-          "weight_idf": 0.211,
-          "weight_log": 0.165
-        },
-        {
-          "key": "heide",
-          "name": "Heidestraat",
-          "n_cities": 65,
-          "pct_cities": 32.0,
-          "weight_sqrt": 0.124,
-          "weight_idf": 0.214,
-          "weight_log": 0.165
+          "key": "vrede",
+          "name": "Vredestraat / Rue de la Paix",
+          "n_cities": 91,
+          "pct_cities": 44.8,
+          "weight_sqrt": 0.105,
+          "weight_idf": 0.151,
+          "weight_log": 0.153
         }
       ],
       "founded_coverage_pct": 13.8,
       "median_founded_year": 1310,
-      "spearman_founded_rarity": -0.311
+      "spearman_founded_rarity": -0.309
     },
     {
       "code": "LU",
@@ -4497,9 +4504,9 @@
         "de"
       ],
       "cities_count": 5,
-      "total_city_streets": 1503,
-      "unique_norm_streets": 1251,
-      "pure_exclusive_streets": 1092,
+      "total_city_streets": 1502,
+      "unique_norm_streets": 1250,
+      "pure_exclusive_streets": 1091,
       "searchable_shared_streets": 159,
       "raw_valid_rows": 1536,
       "mean_rarity_sqrt": 84.8,
@@ -4509,7 +4516,7 @@
       "pct_longer_more_generic": 60.0,
       "mean_rarity_idf": 75.3,
       "median_rarity_idf": 76.8,
-      "mean_rarity_log": 82.0,
+      "mean_rarity_log": 81.9,
       "median_rarity_log": 82.7,
       "mean_exclusive_pct": 61.6,
       "mean_numbered_pct": 0.0,
@@ -4526,7 +4533,7 @@
       "spearman_muni_area_rarity": 0.9,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 0.932,
+          "exponent": 0.931,
           "r": 0.985
         },
         "pop_vs_built_area": {
@@ -4549,21 +4556,21 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 1092,
-          "median_m": 250.8,
-          "mean_m": 389.0
+          "count": 1091,
+          "median_m": 250.7,
+          "mean_m": 388.3
         },
         {
           "tier": "Rare (2-5)",
           "count": 411,
           "median_m": 285.4,
-          "mean_m": 447.3
+          "mean_m": 450.2
         }
       ],
       "most_unique_city": {
         "name": "Luxembourg",
         "score_sqrt": 94.6,
-        "streets": 769
+        "streets": 768
       },
       "most_generic_city": {
         "name": "Schifflange",
@@ -4572,44 +4579,17 @@
       },
       "top_shared": [
         {
-          "key": "aloyse kayser",
-          "name": "Rue Aloyse Kayser",
-          "n_cities": 5,
-          "pct_cities": 100.0,
-          "weight_sqrt": 0.447,
-          "weight_idf": 0.0,
-          "weight_log": 0.387
-        },
-        {
-          "key": "eglise",
-          "name": "Rue de l'Église",
-          "n_cities": 5,
-          "pct_cities": 100.0,
-          "weight_sqrt": 0.447,
-          "weight_idf": 0.0,
-          "weight_log": 0.387
-        },
-        {
-          "key": "pierre krier",
-          "name": "Rue Pierre Krier",
-          "n_cities": 5,
-          "pct_cities": 100.0,
-          "weight_sqrt": 0.447,
-          "weight_idf": 0.0,
-          "weight_log": 0.387
-        },
-        {
-          "key": "pierre dupong",
-          "name": "Rue Pierre Dupong",
-          "n_cities": 5,
-          "pct_cities": 100.0,
-          "weight_sqrt": 0.447,
-          "weight_idf": 0.0,
-          "weight_log": 0.387
-        },
-        {
           "key": "michel welter",
           "name": "Rue Docteur Michel Welter",
+          "n_cities": 5,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.0,
+          "weight_log": 0.387
+        },
+        {
+          "key": "aloyse kayser",
+          "name": "Rue Aloyse Kayser",
           "n_cities": 5,
           "pct_cities": 100.0,
           "weight_sqrt": 0.447,
@@ -4626,53 +4606,35 @@
           "weight_log": 0.387
         },
         {
-          "key": "grande duchesse charlotte",
-          "name": "Boulevard Grande-Duchesse Charlotte",
-          "n_cities": 4,
-          "pct_cities": 80.0,
-          "weight_sqrt": 0.5,
-          "weight_idf": 0.139,
-          "weight_log": 0.431
+          "key": "pierre dupong",
+          "name": "Rue Pierre Dupong",
+          "n_cities": 5,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.0,
+          "weight_log": 0.387
         },
         {
-          "key": "commerce",
-          "name": "Rue du Commerce",
-          "n_cities": 4,
-          "pct_cities": 80.0,
-          "weight_sqrt": 0.5,
-          "weight_idf": 0.139,
-          "weight_log": 0.431
+          "key": "pierre krier",
+          "name": "Rue Pierre Krier",
+          "n_cities": 5,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.0,
+          "weight_log": 0.387
         },
         {
-          "key": "eau",
-          "name": "Rue de l'Eau",
-          "n_cities": 4,
-          "pct_cities": 80.0,
-          "weight_sqrt": 0.5,
-          "weight_idf": 0.139,
-          "weight_log": 0.431
+          "key": "eglise",
+          "name": "Rue de l'Église",
+          "n_cities": 5,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.0,
+          "weight_log": 0.387
         },
         {
-          "key": "henri dunant",
-          "name": "Rue Henri Dunant",
-          "n_cities": 4,
-          "pct_cities": 80.0,
-          "weight_sqrt": 0.5,
-          "weight_idf": 0.139,
-          "weight_log": 0.431
-        },
-        {
-          "key": "montagne",
-          "name": "Rue de la Montagne",
-          "n_cities": 4,
-          "pct_cities": 80.0,
-          "weight_sqrt": 0.5,
-          "weight_idf": 0.139,
-          "weight_log": 0.431
-        },
-        {
-          "key": "romains",
-          "name": "Rue des Romains",
+          "key": "paix",
+          "name": "Rue de la Paix",
           "n_cities": 4,
           "pct_cities": 80.0,
           "weight_sqrt": 0.5,
@@ -4689,8 +4651,8 @@
           "weight_log": 0.431
         },
         {
-          "key": "emile mayrisch",
-          "name": "Rue Émile Mayrisch",
+          "key": "grande duchesse charlotte",
+          "name": "Boulevard Grande-Duchesse Charlotte",
           "n_cities": 4,
           "pct_cities": 80.0,
           "weight_sqrt": 0.5,
@@ -4698,8 +4660,53 @@
           "weight_log": 0.431
         },
         {
-          "key": "champs",
-          "name": "Rue des Champs",
+          "key": "artisans",
+          "name": "Rue des Artisans",
+          "n_cities": 4,
+          "pct_cities": 80.0,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.139,
+          "weight_log": 0.431
+        },
+        {
+          "key": "commerce",
+          "name": "Rue du Commerce",
+          "n_cities": 4,
+          "pct_cities": 80.0,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.139,
+          "weight_log": 0.431
+        },
+        {
+          "key": "michel rasquin",
+          "name": "Rue Michel Rasquin",
+          "n_cities": 4,
+          "pct_cities": 80.0,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.139,
+          "weight_log": 0.431
+        },
+        {
+          "key": "industrie",
+          "name": "Rue de l'Industrie",
+          "n_cities": 4,
+          "pct_cities": 80.0,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.139,
+          "weight_log": 0.431
+        },
+        {
+          "key": "caspar mathias spoo",
+          "name": "Rue Caspar Mathias Spoo",
+          "n_cities": 4,
+          "pct_cities": 80.0,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.139,
+          "weight_log": 0.431
+        },
+        {
+          "key": "romains",
+          "name": "Rue des Romains",
           "n_cities": 4,
           "pct_cities": 80.0,
           "weight_sqrt": 0.5,
@@ -5719,24 +5726,25 @@
         46.9
       ],
       "languages": [
-        "sl"
+        "sl",
+        "it"
       ],
       "cities_count": 16,
-      "total_city_streets": 4742,
-      "unique_norm_streets": 3633,
-      "pure_exclusive_streets": 3101,
-      "searchable_shared_streets": 532,
-      "raw_valid_rows": 4848,
-      "mean_rarity_sqrt": 81.4,
-      "median_rarity_sqrt": 81.8,
-      "median_rarity_len_sqrt": 88.4,
+      "total_city_streets": 4736,
+      "unique_norm_streets": 3614,
+      "pure_exclusive_streets": 3076,
+      "searchable_shared_streets": 538,
+      "raw_valid_rows": 4849,
+      "mean_rarity_sqrt": 81.2,
+      "median_rarity_sqrt": 81.6,
+      "median_rarity_len_sqrt": 87.9,
       "median_cliche_gap": -6.1,
-      "pct_longer_more_generic": 0.0,
-      "mean_rarity_idf": 80.7,
-      "median_rarity_idf": 80.9,
-      "mean_rarity_log": 79.0,
-      "median_rarity_log": 79.6,
-      "mean_exclusive_pct": 60.6,
+      "pct_longer_more_generic": 6.2,
+      "mean_rarity_idf": 80.4,
+      "median_rarity_idf": 80.7,
+      "mean_rarity_log": 78.7,
+      "median_rarity_log": 79.2,
+      "mean_exclusive_pct": 60.2,
       "mean_numbered_pct": 0.05,
       "median_built_area_km2": 15.8,
       "median_muni_area_km2": 120.5,
@@ -5745,26 +5753,26 @@
       "median_street_km_per_km2": 12.11,
       "median_pop_per_street": 105.8,
       "median_pop_per_street_km": 124.2,
-      "median_street_m": 444.1,
+      "median_street_m": 434.7,
       "mean_street_m": 993.0,
-      "spearman_built_area_rarity": 0.416,
-      "spearman_muni_area_rarity": 0.484,
+      "spearman_built_area_rarity": 0.437,
+      "spearman_muni_area_rarity": 0.535,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 1.049,
-          "r": 0.89
+          "exponent": 1.054,
+          "r": 0.893
         },
         "pop_vs_built_area": {
           "exponent": 0.97,
           "r": 0.784
         },
         "streets_vs_muni_area": {
-          "exponent": 0.571,
-          "r": 0.481
+          "exponent": 0.579,
+          "r": 0.487
         },
         "streets_vs_pop": {
-          "exponent": 0.82,
-          "r": 0.861
+          "exponent": 0.821,
+          "r": 0.86
         },
         "street_km_vs_built_area": {
           "exponent": 1.011,
@@ -5774,32 +5782,32 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 3101,
-          "median_m": 371.9,
-          "mean_m": 985.1
+          "count": 3076,
+          "median_m": 368.6,
+          "mean_m": 981.7
         },
         {
           "tier": "Rare (2-5)",
-          "count": 1240,
-          "median_m": 309.6,
-          "mean_m": 639.0
+          "count": 1251,
+          "median_m": 315.4,
+          "mean_m": 653.6
         },
         {
           "tier": "Medium (6-20)",
-          "count": 401,
+          "count": 409,
           "median_m": 380.2,
-          "mean_m": 661.2
+          "mean_m": 672.3
         }
       ],
       "most_unique_city": {
         "name": "Ljubljana",
-        "score_sqrt": 89.9,
-        "streets": 1473
+        "score_sqrt": 89.7,
+        "streets": 1469
       },
       "most_generic_city": {
         "name": "Velenje",
-        "score_sqrt": 74.0,
-        "streets": 125
+        "score_sqrt": 73.0,
+        "streets": 124
       },
       "top_shared": [
         {
@@ -5814,6 +5822,15 @@
         {
           "key": "cankarjeva",
           "name": "Cankarjeva ulica",
+          "n_cities": 13,
+          "pct_cities": 81.2,
+          "weight_sqrt": 0.277,
+          "weight_idf": 0.075,
+          "weight_log": 0.263
+        },
+        {
+          "key": "presernova",
+          "name": "Prešernova ulica",
           "n_cities": 12,
           "pct_cities": 75.0,
           "weight_sqrt": 0.289,
@@ -5830,17 +5847,8 @@
           "weight_log": 0.279
         },
         {
-          "key": "presernova",
-          "name": "Prešernova ulica",
-          "n_cities": 11,
-          "pct_cities": 68.8,
-          "weight_sqrt": 0.302,
-          "weight_idf": 0.135,
-          "weight_log": 0.279
-        },
-        {
-          "key": "jurciceva",
-          "name": "Jurčičeva ulica",
+          "key": "levstikova",
+          "name": "Levstikova ulica",
           "n_cities": 10,
           "pct_cities": 62.5,
           "weight_sqrt": 0.316,
@@ -5848,8 +5856,8 @@
           "weight_log": 0.289
         },
         {
-          "key": "levstikova",
-          "name": "Levstikova ulica",
+          "key": "stritarjeva",
+          "name": "Stritarjeva ulica",
           "n_cities": 10,
           "pct_cities": 62.5,
           "weight_sqrt": 0.316,
@@ -5875,8 +5883,8 @@
           "weight_log": 0.289
         },
         {
-          "key": "stritarjeva",
-          "name": "Stritarjeva ulica",
+          "key": "jurciceva",
+          "name": "Jurčičeva ulica",
           "n_cities": 10,
           "pct_cities": 62.5,
           "weight_sqrt": 0.316,
@@ -5884,8 +5892,8 @@
           "weight_log": 0.289
         },
         {
-          "key": "askerceva",
-          "name": "Aškerčeva ulica",
+          "key": "talcev",
+          "name": "Cesta talcev",
           "n_cities": 9,
           "pct_cities": 56.2,
           "weight_sqrt": 0.333,
@@ -5902,26 +5910,8 @@
           "weight_log": 0.301
         },
         {
-          "key": "talcev",
-          "name": "Cesta talcev",
-          "n_cities": 9,
-          "pct_cities": 56.2,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.208,
-          "weight_log": 0.301
-        },
-        {
-          "key": "solska",
-          "name": "Šolska ulica",
-          "n_cities": 9,
-          "pct_cities": 56.2,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.208,
-          "weight_log": 0.301
-        },
-        {
-          "key": "zupanciceva",
-          "name": "Župančičeva ulica",
+          "key": "askerceva",
+          "name": "Aškerčeva ulica",
           "n_cities": 9,
           "pct_cities": 56.2,
           "weight_sqrt": 0.333,
@@ -5931,6 +5921,24 @@
         {
           "key": "copova",
           "name": "Čopova ulica",
+          "n_cities": 9,
+          "pct_cities": 56.2,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.208,
+          "weight_log": 0.301
+        },
+        {
+          "key": "jenkova",
+          "name": "Jenkova ulica",
+          "n_cities": 9,
+          "pct_cities": 56.2,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.208,
+          "weight_log": 0.301
+        },
+        {
+          "key": "zupanciceva",
+          "name": "Župančičeva ulica",
           "n_cities": 9,
           "pct_cities": 56.2,
           "weight_sqrt": 0.333,
@@ -6554,7 +6562,7 @@
         },
         {
           "key": "skole",
-          "name": "Skoleveien",
+          "name": "Skolegata",
           "n_cities": 51,
           "pct_cities": 78.5,
           "weight_sqrt": 0.14,
@@ -6644,7 +6652,7 @@
         },
         {
           "key": "berg",
-          "name": "Bergstien",
+          "name": "Bergveien",
           "n_cities": 40,
           "pct_cities": 61.5,
           "weight_sqrt": 0.158,
@@ -6703,36 +6711,36 @@
         "sv"
       ],
       "cities_count": 84,
-      "total_city_streets": 87693,
-      "unique_norm_streets": 43973,
-      "pure_exclusive_streets": 33642,
-      "searchable_shared_streets": 10331,
-      "raw_valid_rows": 98813,
-      "mean_rarity_sqrt": 60.6,
-      "median_rarity_sqrt": 59.2,
-      "median_rarity_len_sqrt": 67.2,
-      "median_cliche_gap": -7.2,
+      "total_city_streets": 87242,
+      "unique_norm_streets": 42241,
+      "pure_exclusive_streets": 32103,
+      "searchable_shared_streets": 10138,
+      "raw_valid_rows": 98820,
+      "mean_rarity_sqrt": 59.0,
+      "median_rarity_sqrt": 58.8,
+      "median_rarity_len_sqrt": 66.5,
+      "median_cliche_gap": -7.5,
       "pct_longer_more_generic": 4.8,
-      "mean_rarity_idf": 68.5,
-      "median_rarity_idf": 67.2,
-      "mean_rarity_log": 58.8,
-      "median_rarity_log": 57.2,
-      "mean_exclusive_pct": 36.3,
-      "mean_numbered_pct": 0.01,
+      "mean_rarity_idf": 66.7,
+      "median_rarity_idf": 66.5,
+      "mean_rarity_log": 57.2,
+      "median_rarity_log": 56.8,
+      "mean_exclusive_pct": 34.7,
+      "mean_numbered_pct": 0.0,
       "median_built_area_km2": 58.8,
       "median_muni_area_km2": 838.5,
       "median_built_share_pct": 7.1,
       "median_pop_density": 426.5,
       "median_street_km_per_km2": 13.84,
-      "median_pop_per_street": 27.5,
+      "median_pop_per_street": 27.6,
       "median_pop_per_street_km": 30.6,
-      "median_street_m": 395.6,
-      "mean_street_m": 996.8,
-      "spearman_built_area_rarity": 0.647,
-      "spearman_muni_area_rarity": 0.587,
+      "median_street_m": 396.4,
+      "mean_street_m": 999.1,
+      "spearman_built_area_rarity": 0.696,
+      "spearman_muni_area_rarity": 0.626,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 0.808,
+          "exponent": 0.806,
           "r": 0.896
         },
         "pop_vs_built_area": {
@@ -6740,11 +6748,11 @@
           "r": 0.562
         },
         "streets_vs_muni_area": {
-          "exponent": 0.199,
+          "exponent": 0.198,
           "r": 0.41
         },
         "streets_vs_pop": {
-          "exponent": 0.511,
+          "exponent": 0.509,
           "r": 0.818
         },
         "street_km_vs_built_area": {
@@ -6755,52 +6763,79 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 33642,
-          "median_m": 493.4,
-          "mean_m": 1233.3
+          "count": 32103,
+          "median_m": 504.9,
+          "mean_m": 1256.8
         },
         {
           "tier": "Rare (2-5)",
-          "count": 21712,
-          "median_m": 389.6,
-          "mean_m": 1098.5
+          "count": 21205,
+          "median_m": 396.9,
+          "mean_m": 1117.1
         },
         {
           "tier": "Medium (6-20)",
-          "count": 19308,
-          "median_m": 284.5,
-          "mean_m": 730.5
+          "count": 19114,
+          "median_m": 289.5,
+          "mean_m": 747.9
         },
         {
           "tier": "Common (21-100)",
-          "count": 13031,
-          "median_m": 316.6,
-          "mean_m": 651.0
+          "count": 14820,
+          "median_m": 311.1,
+          "mean_m": 647.8
         }
       ],
       "most_unique_city": {
-        "name": "Raseborg",
-        "score_sqrt": 94.1,
-        "streets": 1422
+        "name": "Pargas",
+        "score_sqrt": 79.4,
+        "streets": 1145
       },
       "most_generic_city": {
         "name": "Kerava",
-        "score_sqrt": 42.7,
-        "streets": 465
+        "score_sqrt": 41.9,
+        "streets": 464
       },
       "top_shared": [
         {
           "key": "koivu",
           "name": "Koivukuja",
-          "n_cities": 77,
-          "pct_cities": 91.7,
-          "weight_sqrt": 0.114,
-          "weight_idf": 0.02,
-          "weight_log": 0.159
+          "n_cities": 80,
+          "pct_cities": 95.2,
+          "weight_sqrt": 0.112,
+          "weight_idf": 0.011,
+          "weight_log": 0.158
         },
         {
           "key": "manty",
           "name": "Mäntytie",
+          "n_cities": 75,
+          "pct_cities": 89.3,
+          "weight_sqrt": 0.115,
+          "weight_idf": 0.026,
+          "weight_log": 0.16
+        },
+        {
+          "key": "ranta",
+          "name": "Rantatie",
+          "n_cities": 74,
+          "pct_cities": 88.1,
+          "weight_sqrt": 0.116,
+          "weight_idf": 0.029,
+          "weight_log": 0.161
+        },
+        {
+          "key": "maki",
+          "name": "Mäkitie",
+          "n_cities": 74,
+          "pct_cities": 88.1,
+          "weight_sqrt": 0.116,
+          "weight_idf": 0.029,
+          "weight_log": 0.161
+        },
+        {
+          "key": "kuusi",
+          "name": "Kuusitie",
           "n_cities": 72,
           "pct_cities": 85.7,
           "weight_sqrt": 0.118,
@@ -6808,8 +6843,17 @@
           "weight_log": 0.162
         },
         {
-          "key": "maki",
-          "name": "Mäkitie",
+          "key": "koulu",
+          "name": "Koulutie",
+          "n_cities": 72,
+          "pct_cities": 85.7,
+          "weight_sqrt": 0.118,
+          "weight_idf": 0.035,
+          "weight_log": 0.162
+        },
+        {
+          "key": "kirkko",
+          "name": "Kirkkotie",
           "n_cities": 71,
           "pct_cities": 84.5,
           "weight_sqrt": 0.119,
@@ -6817,8 +6861,17 @@
           "weight_log": 0.162
         },
         {
-          "key": "ranta",
-          "name": "Rantatie",
+          "key": "rinne",
+          "name": "Rinnetie",
+          "n_cities": 71,
+          "pct_cities": 84.5,
+          "weight_sqrt": 0.119,
+          "weight_idf": 0.038,
+          "weight_log": 0.162
+        },
+        {
+          "key": "pelto",
+          "name": "Peltotie",
           "n_cities": 70,
           "pct_cities": 83.3,
           "weight_sqrt": 0.12,
@@ -6826,108 +6879,63 @@
           "weight_log": 0.163
         },
         {
-          "key": "kuusi",
-          "name": "Kuusitie",
-          "n_cities": 69,
-          "pct_cities": 82.1,
-          "weight_sqrt": 0.12,
-          "weight_idf": 0.044,
-          "weight_log": 0.163
-        },
-        {
-          "key": "rinne",
-          "name": "Rinnetie",
-          "n_cities": 69,
-          "pct_cities": 82.1,
-          "weight_sqrt": 0.12,
-          "weight_idf": 0.044,
-          "weight_log": 0.163
-        },
-        {
           "key": "riihi",
           "name": "Riihitie",
-          "n_cities": 67,
-          "pct_cities": 79.8,
-          "weight_sqrt": 0.122,
-          "weight_idf": 0.051,
-          "weight_log": 0.164
-        },
-        {
-          "key": "koulu",
-          "name": "Koulutie",
-          "n_cities": 67,
-          "pct_cities": 79.8,
-          "weight_sqrt": 0.122,
-          "weight_idf": 0.051,
-          "weight_log": 0.164
-        },
-        {
-          "key": "kirkko",
-          "name": "Kirkkotie",
-          "n_cities": 67,
-          "pct_cities": 79.8,
-          "weight_sqrt": 0.122,
-          "weight_idf": 0.051,
-          "weight_log": 0.164
-        },
-        {
-          "key": "kallio",
-          "name": "Kalliotie",
-          "n_cities": 66,
-          "pct_cities": 78.6,
-          "weight_sqrt": 0.123,
-          "weight_idf": 0.054,
-          "weight_log": 0.165
-        },
-        {
-          "key": "pelto",
-          "name": "Peltotie",
-          "n_cities": 65,
-          "pct_cities": 77.4,
-          "weight_sqrt": 0.124,
-          "weight_idf": 0.058,
-          "weight_log": 0.165
-        },
-        {
-          "key": "vali",
-          "name": "Välitie",
-          "n_cities": 65,
-          "pct_cities": 77.4,
-          "weight_sqrt": 0.124,
-          "weight_idf": 0.058,
-          "weight_log": 0.165
+          "n_cities": 70,
+          "pct_cities": 83.3,
+          "weight_sqrt": 0.12,
+          "weight_idf": 0.041,
+          "weight_log": 0.163
         },
         {
           "key": "paja",
           "name": "Pajatie",
-          "n_cities": 65,
-          "pct_cities": 77.4,
-          "weight_sqrt": 0.124,
-          "weight_idf": 0.058,
-          "weight_log": 0.165
+          "n_cities": 69,
+          "pct_cities": 82.1,
+          "weight_sqrt": 0.12,
+          "weight_idf": 0.044,
+          "weight_log": 0.163
+        },
+        {
+          "key": "kallio",
+          "name": "Kalliotie",
+          "n_cities": 69,
+          "pct_cities": 82.1,
+          "weight_sqrt": 0.12,
+          "weight_idf": 0.044,
+          "weight_log": 0.163
+        },
+        {
+          "key": "haka",
+          "name": "Hakatie",
+          "n_cities": 68,
+          "pct_cities": 81.0,
+          "weight_sqrt": 0.121,
+          "weight_idf": 0.048,
+          "weight_log": 0.164
+        },
+        {
+          "key": "vali",
+          "name": "Välitie",
+          "n_cities": 68,
+          "pct_cities": 81.0,
+          "weight_sqrt": 0.121,
+          "weight_idf": 0.048,
+          "weight_log": 0.164
         },
         {
           "key": "pihlaja",
           "name": "Pihlajatie",
-          "n_cities": 64,
-          "pct_cities": 76.2,
-          "weight_sqrt": 0.125,
-          "weight_idf": 0.061,
-          "weight_log": 0.166
-        },
-        {
-          "key": "sepan",
-          "name": "Sepäntie",
-          "n_cities": 64,
-          "pct_cities": 76.2,
-          "weight_sqrt": 0.125,
-          "weight_idf": 0.061,
-          "weight_log": 0.166
+          "n_cities": 67,
+          "pct_cities": 79.8,
+          "weight_sqrt": 0.122,
+          "weight_idf": 0.051,
+          "weight_log": 0.164
         }
       ],
       "founded_coverage_pct": 78.6,
       "median_founded_year": 1865,
-      "spearman_founded_rarity": -0.384
+      "spearman_founded_rarity": -0.395
     },
     {
       "code": "IS",
@@ -7075,7 +7083,7 @@
         },
         {
           "key": "sudur",
-          "name": "Suðurgata",
+          "name": "Suðurbraut",
           "n_cities": 5,
           "pct_cities": 62.5,
           "weight_sqrt": 0.447,
@@ -8652,49 +8660,49 @@
         "en"
       ],
       "cities_count": 12,
-      "total_city_streets": 8545,
-      "unique_norm_streets": 5784,
-      "pure_exclusive_streets": 4481,
-      "searchable_shared_streets": 1303,
+      "total_city_streets": 8493,
+      "unique_norm_streets": 5561,
+      "pure_exclusive_streets": 4278,
+      "searchable_shared_streets": 1283,
       "raw_valid_rows": 8598,
-      "mean_rarity_sqrt": 77.1,
-      "median_rarity_sqrt": 75.0,
-      "median_rarity_len_sqrt": 72.9,
-      "median_cliche_gap": 1.2,
-      "pct_longer_more_generic": 66.7,
-      "mean_rarity_idf": 74.2,
-      "median_rarity_idf": 71.5,
-      "mean_rarity_log": 73.9,
-      "median_rarity_log": 71.6,
-      "mean_exclusive_pct": 50.4,
+      "mean_rarity_sqrt": 75.9,
+      "median_rarity_sqrt": 74.1,
+      "median_rarity_len_sqrt": 70.9,
+      "median_cliche_gap": 1.7,
+      "pct_longer_more_generic": 83.3,
+      "mean_rarity_idf": 72.4,
+      "median_rarity_idf": 70.2,
+      "mean_rarity_log": 72.6,
+      "median_rarity_log": 70.7,
+      "mean_exclusive_pct": 49.3,
       "mean_numbered_pct": 0.0,
       "median_built_area_km2": 11.3,
       "median_muni_area_km2": 29.2,
       "median_built_share_pct": 44.1,
       "median_pop_density": 1855.0,
       "median_street_km_per_km2": 13.22,
-      "median_pop_per_street": 46.0,
+      "median_pop_per_street": 46.5,
       "median_pop_per_street_km": 149.7,
-      "median_street_m": 178.8,
-      "mean_street_m": 267.4,
+      "median_street_m": 178.9,
+      "mean_street_m": 269.7,
       "spearman_built_area_rarity": 0.042,
       "spearman_muni_area_rarity": -0.21,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 1.19,
-          "r": 0.93
+          "exponent": 1.183,
+          "r": 0.928
         },
         "pop_vs_built_area": {
           "exponent": 1.094,
           "r": 0.747
         },
         "streets_vs_muni_area": {
-          "exponent": 0.423,
-          "r": 0.275
+          "exponent": 0.417,
+          "r": 0.271
         },
         "streets_vs_pop": {
-          "exponent": 0.696,
-          "r": 0.798
+          "exponent": 0.693,
+          "r": 0.797
         },
         "street_km_vs_built_area": {
           "exponent": 1.124,
@@ -8704,34 +8712,43 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 4481,
-          "median_m": 171.4,
-          "mean_m": 252.2
+          "count": 4278,
+          "median_m": 170.8,
+          "mean_m": 247.7
         },
         {
           "tier": "Rare (2-5)",
-          "count": 3195,
-          "median_m": 181.3,
-          "mean_m": 280.6
+          "count": 3101,
+          "median_m": 180.8,
+          "mean_m": 278.6
         },
         {
           "tier": "Medium (6-20)",
-          "count": 869,
-          "median_m": 188.4,
-          "mean_m": 289.9
+          "count": 1114,
+          "median_m": 200.3,
+          "mean_m": 318.7
         }
       ],
       "most_unique_city": {
         "name": "Gönyeli",
-        "score_sqrt": 94.9,
+        "score_sqrt": 96.2,
         "streets": 449
       },
       "most_generic_city": {
         "name": "Ypsonas Municipality",
-        "score_sqrt": 60.9,
+        "score_sqrt": 59.4,
         "streets": 416
       },
       "top_shared": [
+        {
+          "key": "apollonos",
+          "name": "Apollonos",
+          "n_cities": 10,
+          "pct_cities": 83.3,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.073,
+          "weight_log": 0.289
+        },
         {
           "key": "spetson",
           "name": "Spetson",
@@ -8742,71 +8759,8 @@
           "weight_log": 0.289
         },
         {
-          "key": "gravias",
-          "name": "Gravias",
-          "n_cities": 9,
-          "pct_cities": 75.0,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.116,
-          "weight_log": 0.301
-        },
-        {
-          "key": "karpasias",
-          "name": "Karpasias",
-          "n_cities": 9,
-          "pct_cities": 75.0,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.116,
-          "weight_log": 0.301
-        },
-        {
-          "key": "ithakis",
-          "name": "Ithakis",
-          "n_cities": 9,
-          "pct_cities": 75.0,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.116,
-          "weight_log": 0.301
-        },
-        {
-          "key": "alamanas",
-          "name": "Alamanas",
-          "n_cities": 9,
-          "pct_cities": 75.0,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.116,
-          "weight_log": 0.301
-        },
-        {
-          "key": "apollonos",
-          "name": "Apollonos",
-          "n_cities": 9,
-          "pct_cities": 75.0,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.116,
-          "weight_log": 0.301
-        },
-        {
-          "key": "akropoleos",
-          "name": "Akropoleos",
-          "n_cities": 9,
-          "pct_cities": 75.0,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.116,
-          "weight_log": 0.301
-        },
-        {
-          "key": "ektoros",
-          "name": "Ektoros",
-          "n_cities": 9,
-          "pct_cities": 75.0,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.116,
-          "weight_log": 0.301
-        },
-        {
-          "key": "parthenonos",
-          "name": "Parthenonos",
+          "key": "delfon",
+          "name": "Delfon",
           "n_cities": 9,
           "pct_cities": 75.0,
           "weight_sqrt": 0.333,
@@ -8823,49 +8777,103 @@
           "weight_log": 0.301
         },
         {
-          "key": "dramas",
-          "name": "Dramas",
-          "n_cities": 8,
-          "pct_cities": 66.7,
-          "weight_sqrt": 0.354,
-          "weight_idf": 0.163,
-          "weight_log": 0.315
+          "key": "pavlou mela",
+          "name": "Pavlou Mela / Παύλου Μελά",
+          "n_cities": 9,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.116,
+          "weight_log": 0.301
         },
         {
-          "key": "pandoras",
-          "name": "Pandoras",
-          "n_cities": 8,
-          "pct_cities": 66.7,
-          "weight_sqrt": 0.354,
-          "weight_idf": 0.163,
-          "weight_log": 0.315
+          "key": "karpasias",
+          "name": "Karpasias",
+          "n_cities": 9,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.116,
+          "weight_log": 0.301
         },
         {
-          "key": "ippokratous",
-          "name": "Ippokratous",
-          "n_cities": 8,
-          "pct_cities": 66.7,
-          "weight_sqrt": 0.354,
-          "weight_idf": 0.163,
-          "weight_log": 0.315
+          "key": "gravias",
+          "name": "Gravias",
+          "n_cities": 9,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.116,
+          "weight_log": 0.301
         },
         {
-          "key": "tinou",
-          "name": "Tinou",
-          "n_cities": 8,
-          "pct_cities": 66.7,
-          "weight_sqrt": 0.354,
-          "weight_idf": 0.163,
-          "weight_log": 0.315
+          "key": "parthenonos",
+          "name": "Parthenonos",
+          "n_cities": 9,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.116,
+          "weight_log": 0.301
         },
         {
           "key": "makedonias",
           "name": "Makedonias",
-          "n_cities": 8,
-          "pct_cities": 66.7,
-          "weight_sqrt": 0.354,
-          "weight_idf": 0.163,
-          "weight_log": 0.315
+          "n_cities": 9,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.116,
+          "weight_log": 0.301
+        },
+        {
+          "key": "kythiron",
+          "name": "Kythiron",
+          "n_cities": 9,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.116,
+          "weight_log": 0.301
+        },
+        {
+          "key": "ithakis",
+          "name": "Ithakis",
+          "n_cities": 9,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.116,
+          "weight_log": 0.301
+        },
+        {
+          "key": "dramas",
+          "name": "Dramas",
+          "n_cities": 9,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.116,
+          "weight_log": 0.301
+        },
+        {
+          "key": "alamanas",
+          "name": "Alamanas",
+          "n_cities": 9,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.116,
+          "weight_log": 0.301
+        },
+        {
+          "key": "zakynthou",
+          "name": "Zakynthou / Ζακύνθου",
+          "n_cities": 9,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.116,
+          "weight_log": 0.301
+        },
+        {
+          "key": "akropoleos",
+          "name": "Akropoleos",
+          "n_cities": 9,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.116,
+          "weight_log": 0.301
         }
       ],
       "founded_coverage_pct": 16.7,
@@ -8892,21 +8900,21 @@
         "en"
       ],
       "cities_count": 17,
-      "total_city_streets": 3370,
-      "unique_norm_streets": 2677,
-      "pure_exclusive_streets": 2268,
-      "searchable_shared_streets": 409,
+      "total_city_streets": 3364,
+      "unique_norm_streets": 2669,
+      "pure_exclusive_streets": 2263,
+      "searchable_shared_streets": 406,
       "raw_valid_rows": 3426,
-      "mean_rarity_sqrt": 86.4,
+      "mean_rarity_sqrt": 86.3,
       "median_rarity_sqrt": 86.2,
       "median_rarity_len_sqrt": 83.3,
-      "median_cliche_gap": 3.3,
+      "median_cliche_gap": 3.4,
       "pct_longer_more_generic": 94.1,
-      "mean_rarity_idf": 86.9,
-      "median_rarity_idf": 86.8,
-      "mean_rarity_log": 84.1,
+      "mean_rarity_idf": 86.7,
+      "median_rarity_idf": 86.9,
+      "mean_rarity_log": 84.0,
       "median_rarity_log": 83.8,
-      "mean_exclusive_pct": 66.5,
+      "mean_exclusive_pct": 66.4,
       "mean_numbered_pct": 0.0,
       "median_built_area_km2": 3.6,
       "median_muni_area_km2": 5.4,
@@ -8915,26 +8923,26 @@
       "median_street_km_per_km2": 14.01,
       "median_pop_per_street": 74.4,
       "median_pop_per_street_km": 298.3,
-      "median_street_m": 155.9,
+      "median_street_m": 156.2,
       "mean_street_m": 254.5,
-      "spearman_built_area_rarity": 0.445,
-      "spearman_muni_area_rarity": 0.325,
+      "spearman_built_area_rarity": 0.453,
+      "spearman_muni_area_rarity": 0.336,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 0.478,
-          "r": 0.813
+          "exponent": 0.482,
+          "r": 0.814
         },
         "pop_vs_built_area": {
           "exponent": 0.027,
           "r": 0.057
         },
         "streets_vs_muni_area": {
-          "exponent": 0.241,
-          "r": 0.693
+          "exponent": 0.243,
+          "r": 0.694
         },
         "streets_vs_pop": {
-          "exponent": 0.42,
-          "r": 0.337
+          "exponent": 0.421,
+          "r": 0.336
         },
         "street_km_vs_built_area": {
           "exponent": 0.737,
@@ -8944,43 +8952,34 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 2268,
-          "median_m": 147.7,
-          "mean_m": 241.1
+          "count": 2263,
+          "median_m": 147.8,
+          "mean_m": 241.4
         },
         {
           "tier": "Rare (2-5)",
-          "count": 941,
-          "median_m": 170.6,
-          "mean_m": 305.9
+          "count": 930,
+          "median_m": 170.5,
+          "mean_m": 306.5
         },
         {
           "tier": "Medium (6-20)",
-          "count": 161,
-          "median_m": 250.9,
-          "mean_m": 371.1
+          "count": 171,
+          "median_m": 255.5,
+          "mean_m": 368.1
         }
       ],
       "most_unique_city": {
         "name": "Naxxar",
         "score_sqrt": 89.7,
-        "streets": 259
+        "streets": 258
       },
       "most_generic_city": {
         "name": "Sliema",
-        "score_sqrt": 80.8,
-        "streets": 100
+        "score_sqrt": 80.5,
+        "streets": 99
       },
       "top_shared": [
-        {
-          "key": "santa marija",
-          "name": "Triq Santa Marija",
-          "n_cities": 13,
-          "pct_cities": 76.5,
-          "weight_sqrt": 0.277,
-          "weight_idf": 0.095,
-          "weight_log": 0.263
-        },
         {
           "key": "kbira",
           "name": "Triq il-Kbira",
@@ -8991,13 +8990,22 @@
           "weight_log": 0.263
         },
         {
+          "key": "santa marija",
+          "name": "Triq Santa Marija",
+          "n_cities": 13,
+          "pct_cities": 76.5,
+          "weight_sqrt": 0.277,
+          "weight_idf": 0.095,
+          "weight_log": 0.263
+        },
+        {
           "key": "sant' antnin",
           "name": "Triq Sant' Antnin",
-          "n_cities": 12,
-          "pct_cities": 70.6,
-          "weight_sqrt": 0.289,
-          "weight_idf": 0.123,
-          "weight_log": 0.27
+          "n_cities": 13,
+          "pct_cities": 76.5,
+          "weight_sqrt": 0.277,
+          "weight_idf": 0.095,
+          "weight_log": 0.263
         },
         {
           "key": "san pawl",
@@ -9027,13 +9035,13 @@
           "weight_log": 0.301
         },
         {
-          "key": "san gorg",
-          "name": "Triq San Ġorġ",
-          "n_cities": 8,
-          "pct_cities": 47.1,
-          "weight_sqrt": 0.354,
-          "weight_idf": 0.266,
-          "weight_log": 0.315
+          "key": "zebbug",
+          "name": "Triq iż-Żebbuġ",
+          "n_cities": 9,
+          "pct_cities": 52.9,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.224,
+          "weight_log": 0.301
         },
         {
           "key": "l iskola",
@@ -9045,8 +9053,8 @@
           "weight_log": 0.315
         },
         {
-          "key": "torri",
-          "name": "Triq it-Torri",
+          "key": "san gorg",
+          "name": "Triq San Ġorġ",
           "n_cities": 8,
           "pct_cities": 47.1,
           "weight_sqrt": 0.354,
@@ -9072,13 +9080,13 @@
           "weight_log": 0.315
         },
         {
-          "key": "san mikiel",
-          "name": "Triq San Mikiel",
-          "n_cities": 7,
-          "pct_cities": 41.2,
-          "weight_sqrt": 0.378,
-          "weight_idf": 0.313,
-          "weight_log": 0.333
+          "key": "torri",
+          "name": "Triq it-Torri",
+          "n_cities": 8,
+          "pct_cities": 47.1,
+          "weight_sqrt": 0.354,
+          "weight_idf": 0.266,
+          "weight_log": 0.315
         },
         {
           "key": "karmnu",
@@ -9090,8 +9098,8 @@
           "weight_log": 0.333
         },
         {
-          "key": "kuncizzjoni",
-          "name": "Triq il-Kunċizzjoni",
+          "key": "wied",
+          "name": "Triq il-Wied",
           "n_cities": 7,
           "pct_cities": 41.2,
           "weight_sqrt": 0.378,
@@ -9099,8 +9107,8 @@
           "weight_log": 0.333
         },
         {
-          "key": "wied",
-          "name": "Triq il-Wied",
+          "key": "kuncizzjoni",
+          "name": "Triq il-Kunċizzjoni",
           "n_cities": 7,
           "pct_cities": 41.2,
           "weight_sqrt": 0.378,
@@ -9371,9 +9379,9 @@
         "sr"
       ],
       "cities_count": 8,
-      "total_city_streets": 3081,
-      "unique_norm_streets": 2455,
-      "pure_exclusive_streets": 2054,
+      "total_city_streets": 3079,
+      "unique_norm_streets": 2453,
+      "pure_exclusive_streets": 2052,
       "searchable_shared_streets": 401,
       "raw_valid_rows": 3095,
       "mean_rarity_sqrt": 86.8,
@@ -9385,14 +9393,14 @@
       "median_rarity_idf": 82.7,
       "mean_rarity_log": 84.3,
       "median_rarity_log": 83.7,
-      "mean_exclusive_pct": 66.6,
+      "mean_exclusive_pct": 66.5,
       "mean_numbered_pct": 0.17,
       "median_built_area_km2": 7.0,
       "median_muni_area_km2": 15.1,
       "median_built_share_pct": 73.3,
       "median_pop_density": 4230.4,
       "median_street_km_per_km2": 13.55,
-      "median_pop_per_street": 112.0,
+      "median_pop_per_street": 112.2,
       "median_pop_per_street_km": 285.7,
       "median_street_m": 225.9,
       "mean_street_m": 330.8,
@@ -9400,7 +9408,7 @@
       "spearman_muni_area_rarity": 0.238,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 1.123,
+          "exponent": 1.122,
           "r": 0.968
         },
         "pop_vs_built_area": {
@@ -9423,15 +9431,15 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 2054,
-          "median_m": 216.7,
-          "mean_m": 323.6
+          "count": 2052,
+          "median_m": 216.6,
+          "mean_m": 323.3
         },
         {
           "tier": "Rare (2-5)",
           "count": 996,
           "median_m": 254.8,
-          "mean_m": 381.8
+          "mean_m": 383.0
         },
         {
           "tier": "Medium (6-20)",
@@ -9497,26 +9505,17 @@
           "weight_log": 0.356
         },
         {
-          "key": "hasan prishtina",
-          "name": "Hasan Prishtina",
-          "n_cities": 5,
-          "pct_cities": 62.5,
-          "weight_sqrt": 0.447,
-          "weight_idf": 0.226,
-          "weight_log": 0.387
-        },
-        {
-          "key": "kongresi i manastirit",
-          "name": "Kongresi i Manastirit",
-          "n_cities": 5,
-          "pct_cities": 62.5,
-          "weight_sqrt": 0.447,
-          "weight_idf": 0.226,
-          "weight_log": 0.387
-        },
-        {
           "key": "7 shtatori",
           "name": "7 Shtatori",
+          "n_cities": 5,
+          "pct_cities": 62.5,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.226,
+          "weight_log": 0.387
+        },
+        {
+          "key": "deshmoret e kombit",
+          "name": "Dëshmorët e Kombit",
           "n_cities": 5,
           "pct_cities": 62.5,
           "weight_sqrt": 0.447,
@@ -9533,8 +9532,35 @@
           "weight_log": 0.387
         },
         {
-          "key": "haxhi zeka",
-          "name": "Haxhi Zeka",
+          "key": "anton cetta",
+          "name": "Anton Çetta",
+          "n_cities": 5,
+          "pct_cities": 62.5,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.226,
+          "weight_log": 0.387
+        },
+        {
+          "key": "trepca",
+          "name": "Trepça",
+          "n_cities": 5,
+          "pct_cities": 62.5,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.226,
+          "weight_log": 0.387
+        },
+        {
+          "key": "luan haradinaj",
+          "name": "Luan Haradinaj",
+          "n_cities": 5,
+          "pct_cities": 62.5,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.226,
+          "weight_log": 0.387
+        },
+        {
+          "key": "mbreteresha teute",
+          "name": "Mbretëresha Teutë",
           "n_cities": 5,
           "pct_cities": 62.5,
           "weight_sqrt": 0.447,
@@ -9551,17 +9577,8 @@
           "weight_log": 0.387
         },
         {
-          "key": "anton cetta",
-          "name": "Anton Çetta",
-          "n_cities": 5,
-          "pct_cities": 62.5,
-          "weight_sqrt": 0.447,
-          "weight_idf": 0.226,
-          "weight_log": 0.387
-        },
-        {
-          "key": "ali pashe tepelena",
-          "name": "Ali Pashë Tepelena",
+          "key": "haxhi zeka",
+          "name": "Haxhi Zeka",
           "n_cities": 5,
           "pct_cities": 62.5,
           "weight_sqrt": 0.447,
@@ -9571,15 +9588,6 @@
         {
           "key": "ali hadri",
           "name": "Ali Hadri",
-          "n_cities": 5,
-          "pct_cities": 62.5,
-          "weight_sqrt": 0.447,
-          "weight_idf": 0.226,
-          "weight_log": 0.387
-        },
-        {
-          "key": "bajram curri",
-          "name": "Bajram Curri",
           "n_cities": 5,
           "pct_cities": 62.5,
           "weight_sqrt": 0.447,
@@ -9861,22 +9869,22 @@
         "uk"
       ],
       "cities_count": 83,
-      "total_city_streets": 12248,
-      "unique_norm_streets": 4715,
-      "pure_exclusive_streets": 3510,
-      "searchable_shared_streets": 1205,
-      "raw_valid_rows": 12892,
-      "mean_rarity_sqrt": 47.4,
+      "total_city_streets": 12196,
+      "unique_norm_streets": 4633,
+      "pure_exclusive_streets": 3435,
+      "searchable_shared_streets": 1198,
+      "raw_valid_rows": 12882,
+      "mean_rarity_sqrt": 47.0,
       "median_rarity_sqrt": 43.1,
-      "median_rarity_len_sqrt": 42.4,
-      "median_cliche_gap": 2.9,
+      "median_rarity_len_sqrt": 41.4,
+      "median_cliche_gap": 3.2,
       "pct_longer_more_generic": 84.3,
-      "mean_rarity_idf": 53.4,
-      "median_rarity_idf": 49.3,
-      "mean_rarity_log": 46.7,
-      "median_rarity_log": 42.8,
-      "mean_exclusive_pct": 24.8,
-      "mean_numbered_pct": 0.0,
+      "mean_rarity_idf": 53.1,
+      "median_rarity_idf": 49.2,
+      "mean_rarity_log": 46.3,
+      "median_rarity_log": 42.7,
+      "mean_exclusive_pct": 24.4,
+      "mean_numbered_pct": 0.09,
       "median_built_area_km2": 8.0,
       "median_muni_area_km2": 17.8,
       "median_built_share_pct": 49.3,
@@ -9886,54 +9894,54 @@
       "median_pop_per_street_km": 248.1,
       "median_street_m": 481.4,
       "mean_street_m": 685.7,
-      "spearman_built_area_rarity": 0.692,
-      "spearman_muni_area_rarity": 0.69,
+      "spearman_built_area_rarity": 0.695,
+      "spearman_muni_area_rarity": 0.684,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 0.89,
-          "r": 0.924
+          "exponent": 0.885,
+          "r": 0.922
         },
         "pop_vs_built_area": {
           "exponent": 1.324,
           "r": 0.722
         },
         "streets_vs_muni_area": {
-          "exponent": 0.629,
-          "r": 0.73
+          "exponent": 0.622,
+          "r": 0.724
         },
         "streets_vs_pop": {
-          "exponent": 0.278,
-          "r": 0.53
+          "exponent": 0.275,
+          "r": 0.525
         },
         "street_km_vs_built_area": {
-          "exponent": 1.008,
+          "exponent": 1.007,
           "r": 0.992
         }
       },
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 3510,
-          "median_m": 412.4,
-          "mean_m": 621.8
+          "count": 3435,
+          "median_m": 415.1,
+          "mean_m": 624.3
         },
         {
           "tier": "Rare (2-5)",
-          "count": 2300,
-          "median_m": 451.4,
-          "mean_m": 666.9
+          "count": 2286,
+          "median_m": 454.2,
+          "mean_m": 669.1
         },
         {
           "tier": "Medium (6-20)",
-          "count": 2616,
-          "median_m": 460.2,
-          "mean_m": 650.2
+          "count": 2604,
+          "median_m": 459.2,
+          "mean_m": 651.4
         },
         {
           "tier": "Common (21-100)",
-          "count": 3822,
-          "median_m": 572.2,
-          "mean_m": 809.5
+          "count": 3871,
+          "median_m": 573.1,
+          "mean_m": 810.0
         }
       ],
       "most_unique_city": {
@@ -9957,8 +9965,8 @@
           "weight_log": 0.163
         },
         {
-          "key": "sadovaja",
-          "name": "Садовая вуліца",
+          "key": "maladzeznaja",
+          "name": "Маладзёжная вуліца",
           "n_cities": 67,
           "pct_cities": 80.7,
           "weight_sqrt": 0.122,
@@ -9966,8 +9974,8 @@
           "weight_log": 0.164
         },
         {
-          "key": "maladzeznaja",
-          "name": "Маладзёжная вуліца",
+          "key": "sadovaja",
+          "name": "Садовая вуліца",
           "n_cities": 67,
           "pct_cities": 80.7,
           "weight_sqrt": 0.122,
@@ -9993,8 +10001,8 @@
           "weight_log": 0.168
         },
         {
-          "key": "janki kupaly",
-          "name": "вуліца Янкі Купалы",
+          "key": "jakuba kolasa",
+          "name": "вуліца Якуба Коласа",
           "n_cities": 61,
           "pct_cities": 73.5,
           "weight_sqrt": 0.128,
@@ -10002,8 +10010,8 @@
           "weight_log": 0.168
         },
         {
-          "key": "jakuba kolasa",
-          "name": "вуліца Якуба Коласа",
+          "key": "janki kupaly",
+          "name": "вуліца Янкі Купалы",
           "n_cities": 61,
           "pct_cities": 73.5,
           "weight_sqrt": 0.128,
@@ -10065,8 +10073,8 @@
           "weight_log": 0.172
         },
         {
-          "key": "jubilejnaja",
-          "name": "Юбілейная вуліца",
+          "key": "zavodskaja",
+          "name": "Заводская вуліца",
           "n_cities": 54,
           "pct_cities": 65.1,
           "weight_sqrt": 0.136,
@@ -10074,8 +10082,8 @@
           "weight_log": 0.173
         },
         {
-          "key": "internacyjanalnaja",
-          "name": "Інтэрнацыянальная вуліца",
+          "key": "kirava",
+          "name": "вуліца Кірава",
           "n_cities": 54,
           "pct_cities": 65.1,
           "weight_sqrt": 0.136,
@@ -10085,7 +10093,7 @@
       ],
       "founded_coverage_pct": 77.1,
       "median_founded_year": 1482,
-      "spearman_founded_rarity": -0.036
+      "spearman_founded_rarity": -0.048
     },
     {
       "code": "MD",
@@ -10104,52 +10112,53 @@
       ],
       "languages": [
         "ro",
+        "ru",
         "uk"
       ],
       "cities_count": 42,
-      "total_city_streets": 6474,
-      "unique_norm_streets": 3365,
-      "pure_exclusive_streets": 2512,
-      "searchable_shared_streets": 853,
+      "total_city_streets": 5870,
+      "unique_norm_streets": 2730,
+      "pure_exclusive_streets": 2013,
+      "searchable_shared_streets": 717,
       "raw_valid_rows": 6591,
-      "mean_rarity_sqrt": 61.9,
-      "median_rarity_sqrt": 60.4,
-      "median_rarity_len_sqrt": 58.7,
-      "median_cliche_gap": 2.4,
-      "pct_longer_more_generic": 83.3,
-      "mean_rarity_idf": 66.1,
-      "median_rarity_idf": 65.0,
-      "mean_rarity_log": 59.3,
-      "median_rarity_log": 57.0,
-      "mean_exclusive_pct": 34.5,
+      "mean_rarity_sqrt": 56.3,
+      "median_rarity_sqrt": 53.0,
+      "median_rarity_len_sqrt": 54.8,
+      "median_cliche_gap": 1.6,
+      "pct_longer_more_generic": 69.0,
+      "mean_rarity_idf": 59.8,
+      "median_rarity_idf": 57.6,
+      "mean_rarity_log": 54.1,
+      "median_rarity_log": 50.5,
+      "mean_exclusive_pct": 29.7,
       "mean_numbered_pct": 0.0,
       "median_built_area_km2": 7.9,
       "median_muni_area_km2": 47.9,
       "median_built_share_pct": 15.8,
       "median_pop_density": 2491.2,
       "median_street_km_per_km2": 12.72,
-      "median_pop_per_street": 145.2,
+      "median_pop_per_street": 160.2,
       "median_pop_per_street_km": 189.9,
-      "median_street_m": 459.0,
-      "mean_street_m": 754.1,
-      "spearman_built_area_rarity": 0.326,
-      "spearman_muni_area_rarity": 0.18,
+      "median_street_m": 527.8,
+      "mean_street_m": 799.2,
+      "spearman_built_area_rarity": 0.411,
+      "spearman_muni_area_rarity": 0.041,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 0.932,
-          "r": 0.856
+          "exponent": 0.903,
+          "r": 0.86
         },
         "pop_vs_built_area": {
           "exponent": 1.565,
           "r": 0.854
         },
         "streets_vs_muni_area": {
-          "exponent": 0.035,
-          "r": 0.053
+          "exponent": 0.022,
+          "r": 0.035
         },
         "streets_vs_pop": {
-          "exponent": 0.453,
-          "r": 0.762
+          "exponent": 0.448,
+          "r": 0.781
         },
         "street_km_vs_built_area": {
           "exponent": 0.921,
@@ -10159,43 +10168,79 @@
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 2512,
-          "median_m": 376.4,
-          "mean_m": 660.6
+          "count": 2013,
+          "median_m": 425.2,
+          "mean_m": 736.1
         },
         {
           "tier": "Rare (2-5)",
-          "count": 1844,
-          "median_m": 432.7,
-          "mean_m": 702.7
+          "count": 1407,
+          "median_m": 481.2,
+          "mean_m": 752.0
         },
         {
           "tier": "Medium (6-20)",
-          "count": 1406,
-          "median_m": 572.0,
-          "mean_m": 887.3
+          "count": 1557,
+          "median_m": 584.5,
+          "mean_m": 896.9
         },
         {
           "tier": "Common (21-100)",
-          "count": 712,
-          "median_m": 670.0,
-          "mean_m": 928.0
+          "count": 893,
+          "median_m": 716.0,
+          "mean_m": 1038.2
         }
       ],
       "most_unique_city": {
         "name": "Codru",
-        "score_sqrt": 85.3,
-        "streets": 124
+        "score_sqrt": 84.9,
+        "streets": 119
       },
       "most_generic_city": {
         "name": "Florești",
-        "score_sqrt": 42.9,
-        "streets": 98
+        "score_sqrt": 40.1,
+        "streets": 94
       },
       "top_shared": [
         {
+          "key": "pacii",
+          "name": "Strada Păcii",
+          "n_cities": 36,
+          "pct_cities": 85.7,
+          "weight_sqrt": 0.167,
+          "weight_idf": 0.041,
+          "weight_log": 0.192
+        },
+        {
+          "key": "serghei lazo",
+          "name": "Strada Serghei Lazo",
+          "n_cities": 32,
+          "pct_cities": 76.2,
+          "weight_sqrt": 0.177,
+          "weight_idf": 0.073,
+          "weight_log": 0.198
+        },
+        {
           "key": "ion creanga",
           "name": "Strada Ion Creangă",
+          "n_cities": 31,
+          "pct_cities": 73.8,
+          "weight_sqrt": 0.18,
+          "weight_idf": 0.081,
+          "weight_log": 0.2
+        },
+        {
+          "key": "tineretului",
+          "name": "Strada Tineretului",
+          "n_cities": 31,
+          "pct_cities": 73.8,
+          "weight_sqrt": 0.18,
+          "weight_idf": 0.081,
+          "weight_log": 0.2
+        },
+        {
+          "key": "dimitrie cantemir",
+          "name": "Strada Dimitrie Cantemir",
           "n_cities": 29,
           "pct_cities": 69.0,
           "weight_sqrt": 0.186,
@@ -10212,15 +10257,6 @@
           "weight_log": 0.206
         },
         {
-          "key": "pacii",
-          "name": "Strada Păcii",
-          "n_cities": 28,
-          "pct_cities": 66.7,
-          "weight_sqrt": 0.189,
-          "weight_idf": 0.108,
-          "weight_log": 0.206
-        },
-        {
           "key": "mihai eminescu",
           "name": "Strada Mihai Eminescu",
           "n_cities": 27,
@@ -10230,13 +10266,40 @@
           "weight_log": 0.208
         },
         {
-          "key": "dimitrie cantemir",
-          "name": "Strada Dimitrie Cantemir",
+          "key": "livezilor",
+          "name": "Strada Livezilor",
           "n_cities": 27,
           "pct_cities": 64.3,
           "weight_sqrt": 0.192,
           "weight_idf": 0.118,
           "weight_log": 0.208
+        },
+        {
+          "key": "boris glavan",
+          "name": "Strada Boris Glavan",
+          "n_cities": 26,
+          "pct_cities": 61.9,
+          "weight_sqrt": 0.196,
+          "weight_idf": 0.128,
+          "weight_log": 0.21
+        },
+        {
+          "key": "1 mai",
+          "name": "Strada 1 Mai",
+          "n_cities": 26,
+          "pct_cities": 61.9,
+          "weight_sqrt": 0.196,
+          "weight_idf": 0.128,
+          "weight_log": 0.21
+        },
+        {
+          "key": "ion soltis",
+          "name": "Strada Ion Soltîs",
+          "n_cities": 26,
+          "pct_cities": 61.9,
+          "weight_sqrt": 0.196,
+          "weight_idf": 0.128,
+          "weight_log": 0.21
         },
         {
           "key": "bogdan petriceicu hasdeu",
@@ -10248,15 +10311,6 @@
           "weight_log": 0.21
         },
         {
-          "key": "vasile lupu",
-          "name": "Strada Vasile Lupu",
-          "n_cities": 25,
-          "pct_cities": 59.5,
-          "weight_sqrt": 0.2,
-          "weight_idf": 0.139,
-          "weight_log": 0.213
-        },
-        {
           "key": "mihail frunze",
           "name": "Strada Mihail Frunze",
           "n_cities": 25,
@@ -10266,26 +10320,8 @@
           "weight_log": 0.213
         },
         {
-          "key": "alexei mateevici",
-          "name": "Strada Alexei Mateevici",
-          "n_cities": 25,
-          "pct_cities": 59.5,
-          "weight_sqrt": 0.2,
-          "weight_idf": 0.139,
-          "weight_log": 0.213
-        },
-        {
-          "key": "florilor",
-          "name": "Strada Florilor",
-          "n_cities": 25,
-          "pct_cities": 59.5,
-          "weight_sqrt": 0.2,
-          "weight_idf": 0.139,
-          "weight_log": 0.213
-        },
-        {
-          "key": "serghei lazo",
-          "name": "Strada Serghei Lazo",
+          "key": "stefan cel mare si sfant",
+          "name": "улица Штефан чел Маре ши Сфынт / Strada Ștefan cel Mare și Sfânt",
           "n_cities": 25,
           "pct_cities": 59.5,
           "weight_sqrt": 0.2,
@@ -10300,38 +10336,11 @@
           "weight_sqrt": 0.2,
           "weight_idf": 0.139,
           "weight_log": 0.213
-        },
-        {
-          "key": "tineretului",
-          "name": "Strada Tineretului",
-          "n_cities": 25,
-          "pct_cities": 59.5,
-          "weight_sqrt": 0.2,
-          "weight_idf": 0.139,
-          "weight_log": 0.213
-        },
-        {
-          "key": "mihail sadoveanu",
-          "name": "Strada Mihail Sadoveanu",
-          "n_cities": 24,
-          "pct_cities": 57.1,
-          "weight_sqrt": 0.204,
-          "weight_idf": 0.15,
-          "weight_log": 0.215
-        },
-        {
-          "key": "mihai viteazul",
-          "name": "Strada Mihai Viteazul",
-          "n_cities": 23,
-          "pct_cities": 54.8,
-          "weight_sqrt": 0.209,
-          "weight_idf": 0.161,
-          "weight_log": 0.218
         }
       ],
       "founded_coverage_pct": 97.6,
       "median_founded_year": 1603,
-      "spearman_founded_rarity": 0.173
+      "spearman_founded_rarity": 0.006
     },
     {
       "code": "RU",

@@ -8,7 +8,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from normalize import normalize_street  # noqa: E402
+from normalize import (  # noqa: E402
+    build_multilingual_equiv_map,
+    normalize_street,
+    normalize_street_with_tags,
+    resolve_country_lang_tags,
+)
 
 
 def test_italian_normalization():
@@ -390,6 +395,187 @@ def test_brazilian_portuguese_normalization():
     )
 
 
+def test_belgium_affixes_and_guards():
+    langs = ["nl", "fr", "de"]
+    # Dutch new fused suffixes & linking-s
+    assert normalize_street("Strijderssquare", langs)[0] == "strijders"
+    assert normalize_street("Strijdersgang", langs)[0] == "strijders"
+    assert normalize_street("Berkenerf", langs)[0] == "berken"
+    assert normalize_street("Mezengaarde", langs)[0] == "mezen"
+    assert normalize_street("Abdijkaai", langs)[0] == "abdij"
+    assert normalize_street("Vrijheidsrotonde", langs)[0] == "vrijheid"
+    assert normalize_street("Vrijheidslaan", langs)[0] == "vrijheid"
+    assert normalize_street("Nijverheidsstraat", langs)[0] == "nijverheid"
+    assert normalize_street("Postkantoordoorgang", langs)[0] == "postkantoor"
+    assert normalize_street("Boswegel", langs)[0] == "bos"
+    assert normalize_street("Koningsgalerij", langs)[0] == "koning"
+    assert normalize_street("Baron Albert d'Huartlaan", langs)[0] == "albert d'huart"
+
+    # French / German additions
+    assert normalize_street("Rangée Pollet", langs)[0] == "pollet"
+    assert normalize_street("Siedlung Europa", langs)[0] == "europa"
+    assert normalize_street("Freiheitsavenue", langs)[0] == "freiheit"
+
+    # Over-stripping guards
+    assert normalize_street("Bakboord", langs)[0] == "bakboord"
+    assert normalize_street("Boomgaardstraat", langs)[0] == "boomgaard"
+    assert normalize_street("Begijnhof", langs)[0] == "begijnhof"
+    assert normalize_street("Kerkhofstraat", langs)[0] == "kerkhof"
+    assert normalize_street("Rue de la Rotonde", langs)[0] == "rotonde"
+    assert normalize_street("Rue Monpassage", langs)[0] == "monpassage"
+
+
+def test_multilingual_tag_unification():
+    langs = ["nl", "fr", "de"]
+    tuples = [
+        {"nl": "Kerkstraat", "fr": "Rue de l'Église", "de": "Kirchstraße"},
+        {"nl": "Kerkplein", "fr": "Place de l'Église", "de": "Kirchplatz"},
+        {"nl": "Spoorwegstraat", "fr": "Rue du Chemin de Fer"},
+        {"nl": "Kapelstraat", "fr": "Rue de la Chapelle"},
+        {"nl": "Kapelweg", "fr": "Rue de la Chapelle"},
+        {"nl": "Kapellestraat", "fr": "Rue de la Chapelle"},
+        {"nl": "Kapelleplein", "fr": "Rue de la Chapelle"},
+        {"nl": "Kapelleweg", "fr": "Rue de la Chapelle"},
+        {"nl": "Kapellelaan", "fr": "Rue de la Chapelle"},
+        {"nl": "Vossenstraat", "fr": "Rue des Renards"},
+        {"nl": "Vossenlaan", "fr": "Rue des Renards"},
+        {"nl": "Vossenweg", "fr": "Rue des Renards"},
+        {"nl": "Vossenplein", "fr": "Place du Jeu de Balle"},
+        {"nl": "Nieuwstraat", "fr": "Rue Neuve"},
+        {"nl": "Nieuwplein", "fr": "Place Neuve"},
+        {"nl": "Nieuwlaan", "fr": "Avenue Neuve"},
+        {"nl": "Nieuwbrug", "fr": "Rue du Pont Neuf"},
+    ]
+    freq_hint = {
+        "kerk": 90, "eglise": 60, "kirch": 3,
+        "kapel": 55, "chapelle": 45, "kapelle": 35,
+        "nieuw": 75, "neuve": 40,
+        "vossen": 10, "renards": 5,
+    }
+    equiv_map, groups = build_multilingual_equiv_map(tuples, langs, key_freq_hint=freq_hint)
+
+    # 3-way unification & 1-to-1 unique pair
+    assert equiv_map["kerk"] == equiv_map["eglise"] == equiv_map["kirch"] == "kerk"
+    assert equiv_map["spoorweg"] == equiv_map["chemin de fer"]
+    # One-sided strong synonym
+    assert equiv_map["kapel"] == equiv_map["kapelle"] == equiv_map["chapelle"] == "kapel"
+    assert "chapelle" in groups["kapel"]
+    # Noise rejection
+    assert equiv_map["vossen"] == equiv_map["renards"]
+    assert "jeu de balle" not in equiv_map
+    assert equiv_map["nieuw"] == equiv_map["neuve"]
+    assert "pont neuf" not in equiv_map
+
+    # Per-language tag resolution handles strings regex splitter missed
+    assert normalize_street_with_tags(
+        "Rue du Dam - Dam",
+        {"nl": "Dam", "fr": "Rue du Dam"},
+        langs,
+        equiv_map=equiv_map,
+    )[0] == "dam"
+
+    # Monolingual + bilingual streets resolve to same unified canonical key
+    for raw, tags in (
+        ("Kerkstraat", None),
+        ("Rue de l'Église", None),
+        ("Kirchstraße", None),
+        ("Rue de l'Église - Kerkstraat", {"nl": "Kerkstraat", "fr": "Rue de l'Église"}),
+    ):
+        assert normalize_street_with_tags(raw, tags, langs, equiv_map=equiv_map)[0] == "kerk"
+
+    # Unmerged multi-tag disagreement resolves to higher-prevalence canonical key
+    assert normalize_street_with_tags(
+        "Rue de l'Église - Kerkstroot",
+        {"nl": "Kerkstroot", "fr": "Rue de l'Église"},
+        langs,
+        equiv_map=equiv_map,
+        key_freq_hint={"kerk": 150, "kerkstroot": 1},
+    )[0] == "kerk"
+
+
+def test_resolve_country_lang_tags_and_universal_rules():
+    assert resolve_country_lang_tags({"code": "BE", "languages": ["nl", "fr", "de"]}) == [
+        ("nl", ["nl"]),
+        ("fr", ["fr"]),
+        ("de", ["de"]),
+    ]
+    assert resolve_country_lang_tags({"code": "BR", "languages": ["pt", "pt_br"]}) == [
+        ("pt", ["pt", "pt_br"]),
+    ]
+    assert resolve_country_lang_tags({"code": "HR", "languages": ["sr"], "lang_tags": {"hr": "sr"}}) == [
+        ("hr", ["sr"]),
+    ]
+    assert resolve_country_lang_tags({"code": "GB", "languages": ["en", "cy"]}) == [
+        ("en", ["en"]),
+        ("cy", ["cy"]),
+    ]
+
+    # Welsh & English guard
+    assert normalize_street("Heol y Môr", ["cy"])[0] == "mor"
+    assert normalize_street("Ffordd Dewi Sant", ["cy"])[0] == "dewi sant"
+    assert normalize_street("Stryd Fawr", ["cy"])[0] == "fawr"
+    assert normalize_street("Park Road", ["en", "cy"])[0] == "park"
+
+    # Basque & Romanian additions
+    assert normalize_street("Cervantes ibilbidea", ["eu"])[0] == "cervantes"
+    assert normalize_street("Stradela Mihail Frunze", ["ro"])[0] == "mihail frunze"
+
+    # Explicit tag_rule_langs mapping (e.g. Luxembourgish lb -> German compound rules)
+    tag_map = {"lb": ["de"], "fr": ["fr"]}
+    lu_tuples_de = [
+        {"lb": "Bahnhofstraße", "fr": "Rue de la Gare"},
+        {"lb": "Bahnhofplatz", "fr": "Place de la Gare"},
+    ]
+    equiv_map, _ = build_multilingual_equiv_map(
+        lu_tuples_de,
+        ["fr", "lb"],
+        key_freq_hint={"gare": 5, "bahnhof": 2},
+        tag_rule_langs=tag_map,
+    )
+    assert equiv_map["bahnhof"] == "gare"
+    assert normalize_street_with_tags(
+        "Rue de la Gare - Bahnhofstraße",
+        {"lb": "Bahnhofstraße", "fr": "Rue de la Gare"},
+        ["fr", "de"],
+        equiv_map=equiv_map,
+        tag_rule_langs=tag_map,
+    )[0] == "gare"
+
+    # Identity pairs prevent same-language renames from false-merging (e.g. BA Vidovdanska / Meše Selimovića)
+    ba_tuples = [
+        {"hr": "Vidovdanska", "sr": "Видовданска"},
+        {"hr": "Vidovdanska", "sr": "Видовданска"},
+        {"hr": "Meše Selimovića", "sr": "Меше Селимовића"},
+        {"hr": "Meše Selimovića", "sr": "Меше Селимовића"},
+        {"hr": "Vidovdanska", "sr": "Меше Селимовића"},
+    ]
+    ba_eq, _ = build_multilingual_equiv_map(
+        ba_tuples,
+        ["hr", "sr"],
+        tag_rule_langs={"hr": ["sr"], "sr": ["sr"]},
+    )
+    assert "vidovdanska" not in ba_eq and "mese selimovica" not in ba_eq
+
+    # Homonym polysemy guard prevents chaining unrelated words through folded homonym (FI back/bäck)
+    fi_tuples = [
+        {"fi": "Mäkitie", "sv": "Backvägen"},
+        {"fi": "Mäkikatu", "sv": "Backgatan"},
+        {"fi": "Mäkipolku", "sv": "Backstigen"},
+        {"fi": "Purotie", "sv": "Bäckvägen"},
+        {"fi": "Purokatu", "sv": "Bäckgatan"},
+    ]
+    fi_eq, _ = build_multilingual_equiv_map(fi_tuples, ["fi", "sv"])
+    assert fi_eq.get("maki") == fi_eq.get("back")
+    assert fi_eq.get("puro") != fi_eq.get("maki")
+
+    # Non-bilingual raw_primary stays intact when primary language tag is omitted in names.common
+    assert normalize_street_with_tags(
+        "Greenfield Drive",
+        {"ga": "Céide an Ghoirt Ghlais"},
+        ["en", "ga"],
+    )[0] == "greenfield"
+
+
 def test_generated_outputs_integrity():
     summary_path = ROOT / "data" / "summary.json"
     if not summary_path.exists():
@@ -422,3 +608,34 @@ def test_generated_outputs_integrity():
             assert city["muni_area_km2"] is not None and city["built_area_km2"] <= city["muni_area_km2"] + 0.05, city["name"]
             assert city["total_street_km"] > 0 and city["median_street_m"] > 0, city["name"]
             assert city["lat"] is not None and city["lon"] is not None, city["name"]
+
+    be_search_path = ROOT / "data" / "search" / "BE.json"
+    be_cities_path = ROOT / "data" / "countries" / "BE.json"
+    if be_search_path.exists() and be_cities_path.exists():
+        be_search = json.loads(be_search_path.read_text(encoding="utf-8"))
+        kerk_entry = be_search["streets"].get("kerk")
+        molen_entry = be_search["streets"].get("molen")
+        assert kerk_entry is not None and kerk_entry[1] >= 140
+        assert len(kerk_entry) >= 4 and "eglise" in kerk_entry[3]
+        assert molen_entry is not None and molen_entry[1] >= 140
+        assert len(molen_entry) >= 4 and "moulin" in molen_entry[3]
+        be_cities = json.loads(be_cities_path.read_text(encoding="utf-8"))
+        bxl = next((c for c in be_cities if c["name"] == "Brussels"), None)
+        assert bxl is not None and bxl["rarity_mean_sqrt"] < 74.0
+
+    fi_search_path = ROOT / "data" / "search" / "FI.json"
+    if fi_search_path.exists():
+        fi_search = json.loads(fi_search_path.read_text(encoding="utf-8"))
+        koivu_entry = fi_search["streets"].get("koivu")
+        assert koivu_entry is not None and len(koivu_entry) >= 4 and "bjork" in koivu_entry[3]
+
+    ch_search_path = ROOT / "data" / "search" / "CH.json"
+    if ch_search_path.exists():
+        ch_search = json.loads(ch_search_path.read_text(encoding="utf-8"))
+        bahnhof_entry = ch_search["streets"].get("bahnhof")
+        assert (
+            bahnhof_entry is not None
+            and len(bahnhof_entry) >= 4
+            and "gare" in bahnhof_entry[3]
+            and "stazione" in bahnhof_entry[3]
+        )

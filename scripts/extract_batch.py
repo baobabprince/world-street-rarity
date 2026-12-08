@@ -17,6 +17,11 @@ from typing import Any
 import duckdb
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from normalize import resolve_country_lang_tags  # noqa: E402
+
 ROOT = SCRIPT_DIR.parent
 CACHE_DIR = ROOT / ".cache"
 CONFIG_PATH = ROOT / "config" / "countries.json"
@@ -75,8 +80,11 @@ def main() -> None:
                 continue
             if code not in cfg_by_code:
                 continue
+            if cfg_by_code[code].get("unify_lang_tags") or len(resolve_country_lang_tags(cfg_by_code[code])) >= 2:
+                print(f"[{code}] Multi-tag country; deferring to extract_overture.py", flush=True)
+                continue
             cpq = CACHE_DIR / f"{code}_{release}_cities_v3.parquet"
-            spq = CACHE_DIR / f"{code}_{release}_streets_v3.parquet"
+            spq = CACHE_DIR / f"{code}_{release}_streets_v4.parquet"
             if cpq.exists() and spq.exists():
                 print(f"[{code}] Already cached, skipping", flush=True)
                 continue
@@ -250,12 +258,10 @@ def main() -> None:
             ),
             roads AS (
                 SELECT s.names.primary AS street_name,
-                       CASE
-                         WHEN s.class IN ('primary', 'secondary', 'tertiary')
-                          AND {ONEWAY_EXPR}
-                         THEN ST_Length_Spheroid(s.geometry) * 0.5
-                         ELSE ST_Length_Spheroid(s.geometry)
-                       END AS adj_len_m,
+                       s.names.common AS common_names,
+                       s.geometry,
+                       s.class AS road_class,
+                       COALESCE(({ONEWAY_EXPR}), false) AS is_oneway,
                        (s.bbox.xmin + s.bbox.xmax) / 2.0 AS mid_lon,
                        (s.bbox.ymin + s.bbox.ymax) / 2.0 AS mid_lat,
                        ST_Point((s.bbox.xmin + s.bbox.xmax) / 2.0, (s.bbox.ymin + s.bbox.ymax) / 2.0) AS pt,
@@ -270,7 +276,13 @@ def main() -> None:
             SELECT c.country,
                    c.city_id,
                    r.street_name,
-                   r.adj_len_m,
+                   r.common_names,
+                   CASE
+                     WHEN r.road_class IN ('primary', 'secondary', 'tertiary')
+                      AND r.is_oneway
+                     THEN ST_Length_Spheroid(r.geometry) * 0.5
+                     ELSE ST_Length_Spheroid(r.geometry)
+                   END AS adj_len_m,
                    CAST(FLOOR(r.mid_lon * 111320.0 * COS(RADIANS(c.lat)) / 250.0) AS BIGINT) AS gx,
                    CAST(FLOOR(r.mid_lat * 111320.0 / 250.0) AS BIGINT) AS gy
             FROM tile_cities c
@@ -284,7 +296,12 @@ def main() -> None:
 
         for code in codes:
             cities_pq = CACHE_DIR / f"{code}_{release}_cities_v3.parquet"
-            streets_pq = CACHE_DIR / f"{code}_{release}_streets_v3.parquet"
+            streets_pq = CACHE_DIR / f"{code}_{release}_streets_v4.parquet"
+            lang_tags = [tag for tag, _ in resolve_country_lang_tags(cfg_by_code[code])]
+            agg_lang_cols = "".join(
+                f", ANY_VALUE(common_names['{lg}']) FILTER (WHERE common_names['{lg}'] IS NOT NULL) AS name_{lg}"
+                for lg in lang_tags
+            )
             con.execute(
                 f"""
                 COPY (
@@ -315,7 +332,7 @@ def main() -> None:
             con.execute(
                 f"""
                 COPY (
-                    SELECT city_id, street_name, ROUND(SUM(adj_len_m), 1) AS len_m
+                    SELECT city_id, street_name{agg_lang_cols}, ROUND(SUM(adj_len_m), 1) AS len_m
                     FROM tile_joined
                     WHERE country = '{code}'
                     GROUP BY city_id, street_name
