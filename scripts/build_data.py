@@ -25,6 +25,11 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from enrich_road_width import (  # noqa: E402
+    MS_ROAD_DETECTIONS_DROP,
+    WIDTH_FIELDS,
+    compute_country_width_summary,
+)
 from extract_overture import extract_country, lang_pairs_cache_path  # noqa: E402
 from normalize import (  # noqa: E402
     build_multilingual_equiv_map,
@@ -163,6 +168,32 @@ def _preserve_founded_metadata(
     cs["median_founded_year"] = int(round(float(pd.Series(yrs).median()))) if yrs else None
     cs["spearman_founded_rarity"] = _spearman(pd.Series(xs), pd.Series(ys))
     return len(yrs) - old_count
+
+
+def _preserve_width_metadata(
+    cities_out: list[dict[str, Any]],
+    cs: dict[str, Any],
+    old_cpath: Path,
+) -> int:
+    """Re-attach existing Microsoft ML road width metadata onto rebuilt cities; return delta in count."""
+    if not old_cpath.exists():
+        return 0
+    old_cities = json.loads(old_cpath.read_text(encoding="utf-8"))
+    if not any("mean_width_m" in c for c in old_cities):
+        return 0
+
+    old_count = sum(1 for c in old_cities if c.get("mean_width_m") is not None)
+    width_map = {
+        c["id"]: {f: c.get(f) for f in WIDTH_FIELDS}
+        for c in old_cities
+    }
+    for city in cities_out:
+        w = width_map.get(city["id"])
+        for f in WIDTH_FIELDS:
+            city[f] = w.get(f) if w else None
+
+    new_count = compute_country_width_summary(cities_out, cs)
+    return new_count - old_count
 
 
 def process_country(
@@ -592,13 +623,20 @@ def main() -> None:
     existing_summaries: dict[str, dict[str, Any]] = {}
     existing_cross_shared: list[dict[str, Any]] = []
     old_total_founded: int | None = None
-    if selected_codes and summary_path.exists():
+    old_total_width: int | None = None
+    old_ms_drop: str | None = None
+    if summary_path.exists():
         old = json.loads(summary_path.read_text(encoding="utf-8"))
-        for cs in old.get("countries", []):
-            existing_summaries[cs["code"]] = cs
-        existing_cross_shared = old.get("cross_country_shared", [])
-        if "total_with_founded_year" in old:
-            old_total_founded = int(old["total_with_founded_year"])
+        if selected_codes:
+            for cs in old.get("countries", []):
+                existing_summaries[cs["code"]] = cs
+            existing_cross_shared = old.get("cross_country_shared", [])
+            if "total_with_founded_year" in old:
+                old_total_founded = int(old["total_with_founded_year"])
+            if "total_with_road_width" in old:
+                old_total_width = int(old["total_with_road_width"])
+        if "ms_road_detections_drop" in old:
+            old_ms_drop = str(old["ms_road_detections_drop"])
 
     # Pre-extract any uncached countries concurrently via ThreadPoolExecutor (each uses its own DuckDB connection)
     use_pool_extract = args.workers > 1 and len(country_cfgs) > 1
@@ -613,6 +651,7 @@ def main() -> None:
                 fut.result()
 
     all_prevalence: dict[str, dict[str, tuple[str, int]]] = {}
+    rebuilt_with_width = 0
     for c_cfg in country_cfgs:
         cs, cities_out, search_idx, prev = process_country(
             c_cfg,
@@ -627,6 +666,10 @@ def main() -> None:
         founded_delta = _preserve_founded_metadata(cities_out, cs, cpath)
         if old_total_founded is not None:
             old_total_founded += founded_delta
+        width_delta = _preserve_width_metadata(cities_out, cs, cpath)
+        if old_total_width is not None:
+            old_total_width += width_delta
+        rebuilt_with_width += sum(1 for c in cities_out if c.get("mean_width_m") is not None)
         existing_summaries[code] = cs
         all_prevalence[code] = prev
 
@@ -679,6 +722,12 @@ def main() -> None:
     }
     if old_total_founded is not None:
         summary["total_with_founded_year"] = old_total_founded
+    if old_total_width is not None:
+        summary["total_with_road_width"] = old_total_width
+        summary["ms_road_detections_drop"] = old_ms_drop or MS_ROAD_DETECTIONS_DROP
+    elif not selected_codes and rebuilt_with_width > 0:
+        summary["total_with_road_width"] = rebuilt_with_width
+        summary["ms_road_detections_drop"] = old_ms_drop or MS_ROAD_DETECTIONS_DROP
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"\nWrote {summary_path} ({summary['total_countries']} countries, {summary['total_cities']:,} cities)")
 

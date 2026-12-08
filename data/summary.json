@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-08",
-  "updated_at_iso": "2026-12-08 10:34 UTC",
+  "updated_at_iso": "2026-12-08 17:07 UTC",
   "overture_release": "2026-11-18.0",
   "default_metric": "sqrt",
   "min_population": 10000,
@@ -258,7 +258,25 @@
       ],
       "founded_coverage_pct": 5.2,
       "median_founded_year": 1522,
-      "spearman_founded_rarity": -0.282
+      "spearman_founded_rarity": -0.282,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.87,
+      "mean_width_m": 10.91,
+      "median_p25_width_m": 8.4,
+      "median_p90_width_m": 14.19,
+      "median_wide_road_pct": 11.6,
+      "spearman_len_width": -0.145,
+      "spearman_width_rarity": -0.083,
+      "widest_city": {
+        "name": "Pero",
+        "mean_width_m": 13.8,
+        "median_street_m": 232.1
+      },
+      "narrowest_city": {
+        "name": "Eppan an der Weinstraße - Appiano sulla Strada del Vino",
+        "mean_width_m": 9.51,
+        "median_street_m": 861.6
+      }
     },
     {
       "code": "FR",
@@ -509,7 +527,25 @@
       ],
       "founded_coverage_pct": 12.7,
       "median_founded_year": 1904,
-      "spearman_founded_rarity": -0.066
+      "spearman_founded_rarity": -0.066,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.56,
+      "mean_width_m": 10.59,
+      "median_p25_width_m": 8.53,
+      "median_p90_width_m": 13.58,
+      "median_wide_road_pct": 8.6,
+      "spearman_len_width": -0.01,
+      "spearman_width_rarity": 0.114,
+      "widest_city": {
+        "name": "Saint-Jean-de-Védas",
+        "mean_width_m": 12.7,
+        "median_street_m": 176.8
+      },
+      "narrowest_city": {
+        "name": "Saint-Omer",
+        "mean_width_m": 9.22,
+        "median_street_m": 171.9
+      }
     },
     {
       "code": "DE",
@@ -760,7 +796,25 @@
       ],
       "founded_coverage_pct": 14.4,
       "median_founded_year": 1300,
-      "spearman_founded_rarity": -0.028
+      "spearman_founded_rarity": -0.028,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 9.61,
+      "mean_width_m": 9.64,
+      "median_p25_width_m": 7.62,
+      "median_p90_width_m": 12.41,
+      "median_wide_road_pct": 3.6,
+      "spearman_len_width": -0.265,
+      "spearman_width_rarity": -0.131,
+      "widest_city": {
+        "name": "Stuttgart-Mitte",
+        "mean_width_m": 12.49,
+        "median_street_m": 234.5
+      },
+      "narrowest_city": {
+        "name": "Kirchhundem",
+        "mean_width_m": 8.33,
+        "median_street_m": 361.3
+      }
     },
     {
       "code": "ES",
@@ -1014,7 +1068,25 @@
       ],
       "founded_coverage_pct": 12.9,
       "median_founded_year": 1268,
-      "spearman_founded_rarity": 0.165
+      "spearman_founded_rarity": 0.165,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 11.28,
+      "mean_width_m": 11.3,
+      "median_p25_width_m": 9.36,
+      "median_p90_width_m": 14.85,
+      "median_wide_road_pct": 13.6,
+      "spearman_len_width": 0.048,
+      "spearman_width_rarity": -0.265,
+      "widest_city": {
+        "name": "Linares",
+        "mean_width_m": 14.43,
+        "median_street_m": 172.4
+      },
+      "narrowest_city": {
+        "name": "Tarazona",
+        "mean_width_m": 9.51,
+        "median_street_m": 128.1
+      }
     },
     {
       "code": "CH",
@@ -1267,7 +1339,25 @@
       ],
       "founded_coverage_pct": 13.0,
       "median_founded_year": 1080,
-      "spearman_founded_rarity": -0.325
+      "spearman_founded_rarity": -0.325,
+      "width_coverage_pct": 81.5,
+      "median_mean_width_m": 10.25,
+      "mean_width_m": 10.29,
+      "median_p25_width_m": 7.48,
+      "median_p90_width_m": 13.81,
+      "median_wide_road_pct": 7.8,
+      "spearman_len_width": -0.077,
+      "spearman_width_rarity": 0.275,
+      "widest_city": {
+        "name": "Wallisellen",
+        "mean_width_m": 11.66,
+        "median_street_m": 235.9
+      },
+      "narrowest_city": {
+        "name": "Illnau-Effretikon",
+        "mean_width_m": 9.23,
+        "median_street_m": 336.7
+      }
     },
     {
       "code": "PL",
@@ -1518,7 +1608,25 @@
       ],
       "founded_coverage_pct": 15.9,
       "median_founded_year": 1296,
-      "spearman_founded_rarity": -0.103
+      "spearman_founded_rarity": -0.103,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 9.65,
+      "mean_width_m": 9.59,
+      "median_p25_width_m": 7.47,
+      "median_p90_width_m": 12.52,
+      "median_wide_road_pct": 2.3,
+      "spearman_len_width": 0.171,
+      "spearman_width_rarity": 0.215,
+      "widest_city": {
+        "name": "Siewierz",
+        "mean_width_m": 10.89,
+        "median_street_m": 374.8
+      },
+      "narrowest_city": {
+        "name": "Skwierzyna",
+        "mean_width_m": 7.8,
+        "median_street_m": 386.2
+      }
     },
     {
       "code": "IL",
@@ -1764,7 +1872,25 @@
       ],
       "founded_coverage_pct": 89.4,
       "median_founded_year": 1934,
-      "spearman_founded_rarity": -0.113
+      "spearman_founded_rarity": -0.113,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 13.97,
+      "mean_width_m": 13.88,
+      "median_p25_width_m": 11.07,
+      "median_p90_width_m": 19.14,
+      "median_wide_road_pct": 39.3,
+      "spearman_len_width": -0.052,
+      "spearman_width_rarity": -0.124,
+      "widest_city": {
+        "name": "Ramat HaSharon",
+        "mean_width_m": 15.77,
+        "median_street_m": 192.7
+      },
+      "narrowest_city": {
+        "name": "Daliyat al-Karmel",
+        "mean_width_m": 11.95,
+        "median_street_m": 191.8
+      }
     },
     {
       "code": "RS",
@@ -2015,7 +2141,25 @@
       ],
       "founded_coverage_pct": 2.3,
       "median_founded_year": 1957,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.14,
+      "mean_width_m": 10.15,
+      "median_p25_width_m": 8.34,
+      "median_p90_width_m": 12.82,
+      "median_wide_road_pct": 4.5,
+      "spearman_len_width": -0.433,
+      "spearman_width_rarity": 0.144,
+      "widest_city": {
+        "name": "Belgrade",
+        "mean_width_m": 11.15,
+        "median_street_m": 277.4
+      },
+      "narrowest_city": {
+        "name": "Kovin",
+        "mean_width_m": 9.24,
+        "median_street_m": 849.4
+      }
     },
     {
       "code": "HR",
@@ -2260,7 +2404,25 @@
       ],
       "founded_coverage_pct": 26.3,
       "median_founded_year": 977,
-      "spearman_founded_rarity": -0.624
+      "spearman_founded_rarity": -0.624,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.89,
+      "mean_width_m": 10.89,
+      "median_p25_width_m": 8.42,
+      "median_p90_width_m": 14.04,
+      "median_wide_road_pct": 10.8,
+      "spearman_len_width": 0.307,
+      "spearman_width_rarity": -0.155,
+      "widest_city": {
+        "name": "Đakovo",
+        "mean_width_m": 11.79,
+        "median_street_m": 374.8
+      },
+      "narrowest_city": {
+        "name": "Rovinj",
+        "mean_width_m": 9.46,
+        "median_street_m": 216.8
+      }
     },
     {
       "code": "BA",
@@ -2499,7 +2661,25 @@
       ],
       "founded_coverage_pct": 56.7,
       "median_founded_year": 1991,
-      "spearman_founded_rarity": -0.015
+      "spearman_founded_rarity": -0.015,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.28,
+      "mean_width_m": 10.26,
+      "median_p25_width_m": 8.44,
+      "median_p90_width_m": 12.77,
+      "median_wide_road_pct": 4.5,
+      "spearman_len_width": 0.197,
+      "spearman_width_rarity": 0.038,
+      "widest_city": {
+        "name": "Tuzla",
+        "mean_width_m": 10.79,
+        "median_street_m": 739.6
+      },
+      "narrowest_city": {
+        "name": "Goražde",
+        "mean_width_m": 9.5,
+        "median_street_m": 492.0
+      }
     },
     {
       "code": "ME",
@@ -2738,7 +2918,25 @@
       ],
       "founded_coverage_pct": 27.3,
       "median_founded_year": 1382,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 11.11,
+      "mean_width_m": 11.15,
+      "median_p25_width_m": 8.82,
+      "median_p90_width_m": 14.01,
+      "median_wide_road_pct": 10.2,
+      "spearman_len_width": -0.515,
+      "spearman_width_rarity": -0.487,
+      "widest_city": {
+        "name": "Bar",
+        "mean_width_m": 11.68,
+        "median_street_m": 342.1
+      },
+      "narrowest_city": {
+        "name": "Nikšić",
+        "mean_width_m": 10.69,
+        "median_street_m": 326.2
+      }
     },
     {
       "code": "MK",
@@ -2978,7 +3176,25 @@
       ],
       "founded_coverage_pct": 9.5,
       "median_founded_year": 1306,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 11.03,
+      "mean_width_m": 11.04,
+      "median_p25_width_m": 9.77,
+      "median_p90_width_m": 13.48,
+      "median_wide_road_pct": 9.8,
+      "spearman_len_width": 0.208,
+      "spearman_width_rarity": -0.27,
+      "widest_city": {
+        "name": "Radovish",
+        "mean_width_m": 11.38,
+        "median_street_m": 328.5
+      },
+      "narrowest_city": {
+        "name": "Kavadarci",
+        "mean_width_m": 10.28,
+        "median_street_m": 254.4
+      }
     },
     {
       "code": "NY",
@@ -3229,7 +3445,25 @@
       ],
       "founded_coverage_pct": 60.7,
       "median_founded_year": 1798,
-      "spearman_founded_rarity": -0.053
+      "spearman_founded_rarity": -0.053,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 11.92,
+      "mean_width_m": 11.94,
+      "median_p25_width_m": 9.01,
+      "median_p90_width_m": 15.06,
+      "median_wide_road_pct": 19.6,
+      "spearman_len_width": -0.157,
+      "spearman_width_rarity": 0.046,
+      "widest_city": {
+        "name": "Manhattan",
+        "mean_width_m": 13.86,
+        "median_street_m": 459.1
+      },
+      "narrowest_city": {
+        "name": "Plattsburgh",
+        "mean_width_m": 10.68,
+        "median_street_m": 279.1
+      }
     },
     {
       "code": "GB",
@@ -3481,7 +3715,25 @@
       ],
       "founded_coverage_pct": 0.0,
       "median_founded_year": null,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 9.58,
+      "mean_width_m": 9.54,
+      "median_p25_width_m": 7.81,
+      "median_p90_width_m": 12.19,
+      "median_wide_road_pct": 3.6,
+      "spearman_len_width": -0.374,
+      "spearman_width_rarity": -0.5,
+      "widest_city": {
+        "name": "Redbridge",
+        "mean_width_m": 10.8,
+        "median_street_m": 215.1
+      },
+      "narrowest_city": {
+        "name": "Highland",
+        "mean_width_m": 8.11,
+        "median_street_m": 341.5
+      }
     },
     {
       "code": "IE",
@@ -3727,7 +3979,25 @@
       ],
       "founded_coverage_pct": 11.4,
       "median_founded_year": 812,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 9.55,
+      "mean_width_m": 9.65,
+      "median_p25_width_m": 7.86,
+      "median_p90_width_m": 12.12,
+      "median_wide_road_pct": 2.8,
+      "spearman_len_width": -0.061,
+      "spearman_width_rarity": -0.141,
+      "widest_city": {
+        "name": "Waterford",
+        "mean_width_m": 10.47,
+        "median_street_m": 189.6
+      },
+      "narrowest_city": {
+        "name": "Maynooth",
+        "mean_width_m": 9.15,
+        "median_street_m": 214.3
+      }
     },
     {
       "code": "PT",
@@ -3978,7 +4248,25 @@
       ],
       "founded_coverage_pct": 53.1,
       "median_founded_year": 2013,
-      "spearman_founded_rarity": -0.064
+      "spearman_founded_rarity": -0.064,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 12.06,
+      "mean_width_m": 12.02,
+      "median_p25_width_m": 9.87,
+      "median_p90_width_m": 15.39,
+      "median_wide_road_pct": 14.7,
+      "spearman_len_width": -0.009,
+      "spearman_width_rarity": -0.096,
+      "widest_city": {
+        "name": "São Domingos de Benfica",
+        "mean_width_m": 14.59,
+        "median_street_m": 199.2
+      },
+      "narrowest_city": {
+        "name": "Évora (São Mamede, Sé, São Pedro e Santo Antão)",
+        "mean_width_m": 10.14,
+        "median_street_m": 91.2
+      }
     },
     {
       "code": "NL",
@@ -4229,7 +4517,25 @@
       ],
       "founded_coverage_pct": 8.8,
       "median_founded_year": 1260,
-      "spearman_founded_rarity": 0.15
+      "spearman_founded_rarity": 0.15,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 9.47,
+      "mean_width_m": 9.53,
+      "median_p25_width_m": 7.39,
+      "median_p90_width_m": 11.88,
+      "median_wide_road_pct": 4.6,
+      "spearman_len_width": -0.136,
+      "spearman_width_rarity": 0.055,
+      "widest_city": {
+        "name": "Voorburg",
+        "mean_width_m": 10.7,
+        "median_street_m": 219.4
+      },
+      "narrowest_city": {
+        "name": "Boskoop",
+        "mean_width_m": 8.56,
+        "median_street_m": 269.5
+      }
     },
     {
       "code": "BE",
@@ -4482,7 +4788,25 @@
       ],
       "founded_coverage_pct": 13.8,
       "median_founded_year": 1310,
-      "spearman_founded_rarity": -0.309
+      "spearman_founded_rarity": -0.309,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.12,
+      "mean_width_m": 10.16,
+      "median_p25_width_m": 8.22,
+      "median_p90_width_m": 12.83,
+      "median_wide_road_pct": 4.8,
+      "spearman_len_width": -0.219,
+      "spearman_width_rarity": -0.16,
+      "widest_city": {
+        "name": "Nazareth",
+        "mean_width_m": 12.14,
+        "median_street_m": 596.4
+      },
+      "narrowest_city": {
+        "name": "Riemst",
+        "mean_width_m": 8.99,
+        "median_street_m": 416.1
+      }
     },
     {
       "code": "LU",
@@ -4716,7 +5040,25 @@
       ],
       "founded_coverage_pct": 80.0,
       "median_founded_year": 1462,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.65,
+      "mean_width_m": 10.49,
+      "median_p25_width_m": 8.52,
+      "median_p90_width_m": 13.94,
+      "median_wide_road_pct": 8.9,
+      "spearman_len_width": 0.9,
+      "spearman_width_rarity": 0.1,
+      "widest_city": {
+        "name": "Luxembourg",
+        "mean_width_m": 11.27,
+        "median_street_m": 279.6
+      },
+      "narrowest_city": {
+        "name": "Differdange",
+        "mean_width_m": 9.5,
+        "median_street_m": 204.6
+      }
     },
     {
       "code": "AT",
@@ -4961,7 +5303,25 @@
       ],
       "founded_coverage_pct": 14.5,
       "median_founded_year": 1169,
-      "spearman_founded_rarity": -0.238
+      "spearman_founded_rarity": -0.238,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.0,
+      "mean_width_m": 9.97,
+      "median_p25_width_m": 8.01,
+      "median_p90_width_m": 12.89,
+      "median_wide_road_pct": 4.3,
+      "spearman_len_width": -0.05,
+      "spearman_width_rarity": -0.153,
+      "widest_city": {
+        "name": "Gleisdorf",
+        "mean_width_m": 10.65,
+        "median_street_m": 353.4
+      },
+      "narrowest_city": {
+        "name": "Seekirchen am Wallersee",
+        "mean_width_m": 9.06,
+        "median_street_m": 419.6
+      }
     },
     {
       "code": "CZ",
@@ -5212,7 +5572,25 @@
       ],
       "founded_coverage_pct": 100.0,
       "median_founded_year": 1253,
-      "spearman_founded_rarity": -0.088
+      "spearman_founded_rarity": -0.088,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 9.87,
+      "mean_width_m": 9.88,
+      "median_p25_width_m": 7.75,
+      "median_p90_width_m": 12.92,
+      "median_wide_road_pct": 4.0,
+      "spearman_len_width": 0.05,
+      "spearman_width_rarity": 0.219,
+      "widest_city": {
+        "name": "Olomouc",
+        "mean_width_m": 10.68,
+        "median_street_m": 280.1
+      },
+      "narrowest_city": {
+        "name": "Litvínov",
+        "mean_width_m": 9.15,
+        "median_street_m": 482.2
+      }
     },
     {
       "code": "SK",
@@ -5457,7 +5835,25 @@
       ],
       "founded_coverage_pct": 100.0,
       "median_founded_year": 1245,
-      "spearman_founded_rarity": -0.21
+      "spearman_founded_rarity": -0.21,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.19,
+      "mean_width_m": 10.23,
+      "median_p25_width_m": 7.87,
+      "median_p90_width_m": 13.41,
+      "median_wide_road_pct": 7.2,
+      "spearman_len_width": -0.156,
+      "spearman_width_rarity": 0.217,
+      "widest_city": {
+        "name": "Old Town",
+        "mean_width_m": 11.55,
+        "median_street_m": 236.9
+      },
+      "narrowest_city": {
+        "name": "Levice",
+        "mean_width_m": 9.21,
+        "median_street_m": 400.5
+      }
     },
     {
       "code": "HU",
@@ -5708,7 +6104,25 @@
       ],
       "founded_coverage_pct": 20.1,
       "median_founded_year": 1246,
-      "spearman_founded_rarity": -0.473
+      "spearman_founded_rarity": -0.473,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.4,
+      "mean_width_m": 10.38,
+      "median_p25_width_m": 8.84,
+      "median_p90_width_m": 12.97,
+      "median_wide_road_pct": 5.0,
+      "spearman_len_width": 0.044,
+      "spearman_width_rarity": 0.02,
+      "widest_city": {
+        "name": "Tolna",
+        "mean_width_m": 11.43,
+        "median_street_m": 376.2
+      },
+      "narrowest_city": {
+        "name": "Nagykőrös",
+        "mean_width_m": 9.42,
+        "median_street_m": 260.2
+      }
     },
     {
       "code": "SI",
@@ -5948,7 +6362,25 @@
       ],
       "founded_coverage_pct": 0.0,
       "median_founded_year": null,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.45,
+      "mean_width_m": 10.47,
+      "median_p25_width_m": 7.52,
+      "median_p90_width_m": 13.97,
+      "median_wide_road_pct": 9.7,
+      "spearman_len_width": -0.287,
+      "spearman_width_rarity": 0.227,
+      "widest_city": {
+        "name": "Murska Sobota",
+        "mean_width_m": 10.92,
+        "median_street_m": 495.8
+      },
+      "narrowest_city": {
+        "name": "Kamnik",
+        "mean_width_m": 10.0,
+        "median_street_m": 368.1
+      }
     },
     {
       "code": "DK",
@@ -6193,7 +6625,25 @@
       ],
       "founded_coverage_pct": 98.4,
       "median_founded_year": 2007,
-      "spearman_founded_rarity": -0.113
+      "spearman_founded_rarity": -0.113,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 9.0,
+      "mean_width_m": 8.99,
+      "median_p25_width_m": 7.2,
+      "median_p90_width_m": 11.46,
+      "median_wide_road_pct": 2.4,
+      "spearman_len_width": 0.04,
+      "spearman_width_rarity": 0.199,
+      "widest_city": {
+        "name": "Copenhagen Municipality",
+        "mean_width_m": 9.64,
+        "median_street_m": 247.6
+      },
+      "narrowest_city": {
+        "name": "Dragør Municipality",
+        "mean_width_m": 8.57,
+        "median_street_m": 268.0
+      }
     },
     {
       "code": "SE",
@@ -6444,7 +6894,25 @@
       ],
       "founded_coverage_pct": 100.0,
       "median_founded_year": 1971,
-      "spearman_founded_rarity": 0.115
+      "spearman_founded_rarity": 0.115,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 8.52,
+      "mean_width_m": 8.44,
+      "median_p25_width_m": 6.62,
+      "median_p90_width_m": 10.99,
+      "median_wide_road_pct": 1.9,
+      "spearman_len_width": -0.4,
+      "spearman_width_rarity": 0.093,
+      "widest_city": {
+        "name": "Solna kommun",
+        "mean_width_m": 9.36,
+        "median_street_m": 287.1
+      },
+      "narrowest_city": {
+        "name": "Kiruna",
+        "mean_width_m": 6.2,
+        "median_street_m": 414.8
+      }
     },
     {
       "code": "NO",
@@ -6689,7 +7157,25 @@
       ],
       "founded_coverage_pct": 84.6,
       "median_founded_year": 1838,
-      "spearman_founded_rarity": -0.069
+      "spearman_founded_rarity": -0.069,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 8.31,
+      "mean_width_m": 8.25,
+      "median_p25_width_m": 6.38,
+      "median_p90_width_m": 11.0,
+      "median_wide_road_pct": 1.7,
+      "spearman_len_width": 0.306,
+      "spearman_width_rarity": 0.062,
+      "widest_city": {
+        "name": "Vefsn",
+        "mean_width_m": 10.94,
+        "median_street_m": 433.9
+      },
+      "narrowest_city": {
+        "name": "Alta",
+        "mean_width_m": 6.02,
+        "median_street_m": 380.1
+      }
     },
     {
       "code": "FI",
@@ -6935,7 +7421,25 @@
       ],
       "founded_coverage_pct": 78.6,
       "median_founded_year": 1865,
-      "spearman_founded_rarity": -0.395
+      "spearman_founded_rarity": -0.395,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 7.47,
+      "mean_width_m": 7.5,
+      "median_p25_width_m": 5.28,
+      "median_p90_width_m": 10.59,
+      "median_wide_road_pct": 1.4,
+      "spearman_len_width": -0.415,
+      "spearman_width_rarity": -0.278,
+      "widest_city": {
+        "name": "Muurame",
+        "mean_width_m": 9.22,
+        "median_street_m": 241.9
+      },
+      "narrowest_city": {
+        "name": "Rovaniemi",
+        "mean_width_m": 6.22,
+        "median_street_m": 378.0
+      }
     },
     {
       "code": "IS",
@@ -7174,7 +7678,25 @@
       ],
       "founded_coverage_pct": 50.0,
       "median_founded_year": 1832,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 7.45,
+      "mean_width_m": 7.47,
+      "median_p25_width_m": 5.22,
+      "median_p90_width_m": 10.7,
+      "median_wide_road_pct": 1.6,
+      "spearman_len_width": 0.482,
+      "spearman_width_rarity": -0.424,
+      "widest_city": {
+        "name": "Selfoss",
+        "mean_width_m": 7.84,
+        "median_street_m": 298.4
+      },
+      "narrowest_city": {
+        "name": "Akureyrarbær",
+        "mean_width_m": 7.13,
+        "median_street_m": 234.9
+      }
     },
     {
       "code": "EE",
@@ -7413,7 +7935,25 @@
       ],
       "founded_coverage_pct": 78.6,
       "median_founded_year": 1241,
-      "spearman_founded_rarity": -0.46
+      "spearman_founded_rarity": -0.46,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 8.48,
+      "mean_width_m": 8.32,
+      "median_p25_width_m": 6.56,
+      "median_p90_width_m": 11.02,
+      "median_wide_road_pct": 1.2,
+      "spearman_len_width": -0.119,
+      "spearman_width_rarity": 0.009,
+      "widest_city": {
+        "name": "Tartu",
+        "mean_width_m": 8.91,
+        "median_street_m": 388.7
+      },
+      "narrowest_city": {
+        "name": "Sillamäe linn",
+        "mean_width_m": 7.68,
+        "median_street_m": 582.3
+      }
     },
     {
       "code": "LV",
@@ -7652,7 +8192,25 @@
       ],
       "founded_coverage_pct": 64.3,
       "median_founded_year": 1670,
-      "spearman_founded_rarity": 0.633
+      "spearman_founded_rarity": 0.633,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 8.81,
+      "mean_width_m": 8.82,
+      "median_p25_width_m": 7.15,
+      "median_p90_width_m": 11.09,
+      "median_wide_road_pct": 1.1,
+      "spearman_len_width": -0.409,
+      "spearman_width_rarity": -0.224,
+      "widest_city": {
+        "name": "Sigulda",
+        "mean_width_m": 9.37,
+        "median_street_m": 314.6
+      },
+      "narrowest_city": {
+        "name": "Mārupe",
+        "mean_width_m": 8.26,
+        "median_street_m": 351.9
+      }
     },
     {
       "code": "LT",
@@ -7897,7 +8455,25 @@
       ],
       "founded_coverage_pct": 87.5,
       "median_founded_year": 1446,
-      "spearman_founded_rarity": -0.47
+      "spearman_founded_rarity": -0.47,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 9.07,
+      "mean_width_m": 9.1,
+      "median_p25_width_m": 6.91,
+      "median_p90_width_m": 12.21,
+      "median_wide_road_pct": 2.8,
+      "spearman_len_width": -0.169,
+      "spearman_width_rarity": -0.284,
+      "widest_city": {
+        "name": "Grigiškės",
+        "mean_width_m": 9.71,
+        "median_street_m": 373.9
+      },
+      "narrowest_city": {
+        "name": "Šilutė",
+        "mean_width_m": 8.69,
+        "median_street_m": 329.5
+      }
     },
     {
       "code": "RO",
@@ -8148,7 +8724,25 @@
       ],
       "founded_coverage_pct": 65.0,
       "median_founded_year": 1406,
-      "spearman_founded_rarity": -0.191
+      "spearman_founded_rarity": -0.191,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.57,
+      "mean_width_m": 10.51,
+      "median_p25_width_m": 8.79,
+      "median_p90_width_m": 13.64,
+      "median_wide_road_pct": 8.2,
+      "spearman_len_width": -0.266,
+      "spearman_width_rarity": 0.014,
+      "widest_city": {
+        "name": "Scornicești",
+        "mean_width_m": 11.73,
+        "median_street_m": 446.4
+      },
+      "narrowest_city": {
+        "name": "Vișeu de Sus",
+        "mean_width_m": 8.75,
+        "median_street_m": 373.8
+      }
     },
     {
       "code": "BG",
@@ -8393,7 +8987,25 @@
       ],
       "founded_coverage_pct": 0.0,
       "median_founded_year": null,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.8,
+      "mean_width_m": 10.84,
+      "median_p25_width_m": 9.54,
+      "median_p90_width_m": 13.24,
+      "median_wide_road_pct": 8.3,
+      "spearman_len_width": -0.082,
+      "spearman_width_rarity": 0.179,
+      "widest_city": {
+        "name": "Pernik",
+        "mean_width_m": 11.62,
+        "median_street_m": 345.1
+      },
+      "narrowest_city": {
+        "name": "Popovo",
+        "mean_width_m": 10.13,
+        "median_street_m": 342.8
+      }
     },
     {
       "code": "GR",
@@ -8638,7 +9250,25 @@
       ],
       "founded_coverage_pct": 11.0,
       "median_founded_year": 2011,
-      "spearman_founded_rarity": -0.063
+      "spearman_founded_rarity": -0.063,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.83,
+      "mean_width_m": 10.82,
+      "median_p25_width_m": 9.02,
+      "median_p90_width_m": 13.65,
+      "median_wide_road_pct": 9.5,
+      "spearman_len_width": -0.188,
+      "spearman_width_rarity": 0.154,
+      "widest_city": {
+        "name": "Heraklion",
+        "mean_width_m": 11.77,
+        "median_street_m": 175.7
+      },
+      "narrowest_city": {
+        "name": "Orestiada",
+        "mean_width_m": 9.85,
+        "median_street_m": 600.4
+      }
     },
     {
       "code": "CY",
@@ -8878,7 +9508,25 @@
       ],
       "founded_coverage_pct": 16.7,
       "median_founded_year": 1986,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 13.29,
+      "mean_width_m": 13.0,
+      "median_p25_width_m": 11.75,
+      "median_p90_width_m": 15.59,
+      "median_wide_road_pct": 17.8,
+      "spearman_len_width": -0.203,
+      "spearman_width_rarity": 0.07,
+      "widest_city": {
+        "name": "Latsia",
+        "mean_width_m": 13.62,
+        "median_street_m": 157.7
+      },
+      "narrowest_city": {
+        "name": "Paralimni",
+        "mean_width_m": 12.08,
+        "median_street_m": 267.1
+      }
     },
     {
       "code": "MT",
@@ -9118,7 +9766,25 @@
       ],
       "founded_coverage_pct": 5.9,
       "median_founded_year": 1565,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 12.02,
+      "mean_width_m": 11.93,
+      "median_p25_width_m": 10.62,
+      "median_p90_width_m": 15.45,
+      "median_wide_road_pct": 16.0,
+      "spearman_len_width": -0.424,
+      "spearman_width_rarity": 0.221,
+      "widest_city": {
+        "name": "Naxxar",
+        "mean_width_m": 12.87,
+        "median_street_m": 146.5
+      },
+      "narrowest_city": {
+        "name": "Sliema",
+        "mean_width_m": 9.99,
+        "median_street_m": 188.7
+      }
     },
     {
       "code": "AL",
@@ -9357,7 +10023,25 @@
       ],
       "founded_coverage_pct": 8.8,
       "median_founded_year": -314,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.48,
+      "mean_width_m": 10.52,
+      "median_p25_width_m": 8.07,
+      "median_p90_width_m": 13.29,
+      "median_wide_road_pct": 6.4,
+      "spearman_len_width": 0.026,
+      "spearman_width_rarity": -0.042,
+      "widest_city": {
+        "name": "Kavaja",
+        "mean_width_m": 11.6,
+        "median_street_m": 473.2
+      },
+      "narrowest_city": {
+        "name": "Rrethinat",
+        "mean_width_m": 9.75,
+        "median_street_m": 431.7
+      }
     },
     {
       "code": "XK",
@@ -9597,7 +10281,25 @@
       ],
       "founded_coverage_pct": 12.5,
       "median_founded_year": 2013,
-      "spearman_founded_rarity": null
+      "spearman_founded_rarity": null,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.66,
+      "mean_width_m": 10.62,
+      "median_p25_width_m": 8.75,
+      "median_p90_width_m": 13.99,
+      "median_wide_road_pct": 7.0,
+      "spearman_len_width": 0.405,
+      "spearman_width_rarity": 0.048,
+      "widest_city": {
+        "name": "Pristina",
+        "mean_width_m": 11.07,
+        "median_street_m": 226.9
+      },
+      "narrowest_city": {
+        "name": "Gjilan",
+        "mean_width_m": 10.19,
+        "median_street_m": 244.0
+      }
     },
     {
       "code": "UA",
@@ -9848,7 +10550,25 @@
       ],
       "founded_coverage_pct": 83.3,
       "median_founded_year": 1795,
-      "spearman_founded_rarity": -0.35
+      "spearman_founded_rarity": -0.35,
+      "width_coverage_pct": 99.1,
+      "median_mean_width_m": 9.78,
+      "mean_width_m": 9.78,
+      "median_p25_width_m": 8.2,
+      "median_p90_width_m": 12.39,
+      "median_wide_road_pct": 2.5,
+      "spearman_len_width": 0.071,
+      "spearman_width_rarity": -0.128,
+      "widest_city": {
+        "name": "Slobozhanske",
+        "mean_width_m": 11.04,
+        "median_street_m": 497.9
+      },
+      "narrowest_city": {
+        "name": "Horodyshche",
+        "mean_width_m": 8.34,
+        "median_street_m": 588.6
+      }
     },
     {
       "code": "BY",
@@ -10093,7 +10813,25 @@
       ],
       "founded_coverage_pct": 77.1,
       "median_founded_year": 1482,
-      "spearman_founded_rarity": -0.048
+      "spearman_founded_rarity": -0.048,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 9.63,
+      "mean_width_m": 9.57,
+      "median_p25_width_m": 7.76,
+      "median_p90_width_m": 12.37,
+      "median_wide_road_pct": 2.9,
+      "spearman_len_width": 0.146,
+      "spearman_width_rarity": 0.052,
+      "widest_city": {
+        "name": "Maskowski District",
+        "mean_width_m": 10.4,
+        "median_street_m": 432.9
+      },
+      "narrowest_city": {
+        "name": "Novalukoml",
+        "mean_width_m": 8.18,
+        "median_street_m": 541.2
+      }
     },
     {
       "code": "MD",
@@ -10340,7 +11078,25 @@
       ],
       "founded_coverage_pct": 97.6,
       "median_founded_year": 1603,
-      "spearman_founded_rarity": 0.006
+      "spearman_founded_rarity": 0.006,
+      "width_coverage_pct": 97.6,
+      "median_mean_width_m": 10.21,
+      "mean_width_m": 10.2,
+      "median_p25_width_m": 8.88,
+      "median_p90_width_m": 12.83,
+      "median_wide_road_pct": 4.0,
+      "spearman_len_width": 0.096,
+      "spearman_width_rarity": 0.21,
+      "widest_city": {
+        "name": "Drochia",
+        "mean_width_m": 10.75,
+        "median_street_m": 488.4
+      },
+      "narrowest_city": {
+        "name": "Singera",
+        "mean_width_m": 9.5,
+        "median_street_m": 434.2
+      }
     },
     {
       "code": "RU",
@@ -10591,7 +11347,25 @@
       ],
       "founded_coverage_pct": 88.0,
       "median_founded_year": 1781,
-      "spearman_founded_rarity": -0.202
+      "spearman_founded_rarity": -0.202,
+      "width_coverage_pct": 98.5,
+      "median_mean_width_m": 8.77,
+      "mean_width_m": 8.92,
+      "median_p25_width_m": 6.9,
+      "median_p90_width_m": 11.62,
+      "median_wide_road_pct": 1.9,
+      "spearman_len_width": 0.226,
+      "spearman_width_rarity": 0.018,
+      "widest_city": {
+        "name": "Sirius",
+        "mean_width_m": 12.14,
+        "median_street_m": 639.4
+      },
+      "narrowest_city": {
+        "name": "Usinsk",
+        "mean_width_m": 4.2,
+        "median_street_m": 959.7
+      }
     },
     {
       "code": "BR",
@@ -10843,7 +11617,25 @@
       ],
       "founded_coverage_pct": 30.3,
       "median_founded_year": 1912,
-      "spearman_founded_rarity": -0.272
+      "spearman_founded_rarity": -0.272,
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 12.98,
+      "mean_width_m": 13.01,
+      "median_p25_width_m": 11.09,
+      "median_p90_width_m": 15.76,
+      "median_wide_road_pct": 28.0,
+      "spearman_len_width": 0.057,
+      "spearman_width_rarity": -0.186,
+      "widest_city": {
+        "name": "Milagres",
+        "mean_width_m": 15.73,
+        "median_street_m": 422.9
+      },
+      "narrowest_city": {
+        "name": "Itaqui",
+        "mean_width_m": 11.09,
+        "median_street_m": 382.8
+      }
     }
   ],
   "cross_country_shared": [
@@ -11342,5 +12134,7 @@
       }
     }
   ],
-  "total_with_founded_year": 4287
+  "total_with_founded_year": 4287,
+  "total_with_road_width": 12812,
+  "ms_road_detections_drop": "2025.04.28"
 }

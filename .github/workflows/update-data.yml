@@ -43,6 +43,12 @@ jobs:
       - name: Enrich cities with Wikidata founding years
         run: python scripts/enrich_wikidata.py
 
+      - name: Enrich cities with Microsoft ML Road Detections widths
+        run: python scripts/enrich_road_width.py --workers 4
+
+      - name: Refresh global anomalies dataset
+        run: python scripts/build_anomalies.py
+
       - name: Run tests
         run: pytest -q
 

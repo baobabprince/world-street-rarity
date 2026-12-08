@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from enrich_road_width import ISO2_TO_MS_CODES  # noqa: E402
 from normalize import (  # noqa: E402
     build_multilingual_equiv_map,
     normalize_street,
@@ -576,6 +577,17 @@ def test_resolve_country_lang_tags_and_universal_rules():
     )[0] == "greenfield"
 
 
+def test_road_width_country_mapping():
+    cfg = json.loads((ROOT / "config" / "countries.json").read_text(encoding="utf-8"))
+    for c in cfg["countries"]:
+        code = c["code"]
+        assert code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[code], f"Missing Microsoft Road Detections mapping for {code}"
+    assert ISO2_TO_MS_CODES["XK"] == ["XKS"]
+    assert ISO2_TO_MS_CODES["IL"] == ["ISR", "XXW", "XXH"]
+    assert ISO2_TO_MS_CODES["FI"] == ["FIN", "ALA"]
+    assert ISO2_TO_MS_CODES["NY"] == ["USA"]
+
+
 def test_generated_outputs_integrity():
     summary_path = ROOT / "data" / "summary.json"
     if not summary_path.exists():
@@ -583,6 +595,7 @@ def test_generated_outputs_integrity():
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     countries = summary.get("countries", [])
     assert len(countries) >= 1
+    assert summary.get("total_with_road_width", 0) > 10000
 
     for c in countries:
         code = c["code"]
@@ -608,6 +621,19 @@ def test_generated_outputs_integrity():
             assert city["muni_area_km2"] is not None and city["built_area_km2"] <= city["muni_area_km2"] + 0.05, city["name"]
             assert city["total_street_km"] > 0 and city["median_street_m"] > 0, city["name"]
             assert city["lat"] is not None and city["lon"] is not None, city["name"]
+            if city.get("mean_width_m") is not None:
+                assert 2.0 <= city["mean_width_m"] <= 45.0, city["name"]
+                assert (
+                    city["p25_width_m"]
+                    <= city["median_width_m"]
+                    <= city["p75_width_m"]
+                    <= city["p90_width_m"]
+                ), city["name"]
+                assert 0.0 <= city["wide_road_pct"] <= 100.0, city["name"]
+                assert city["ms_road_segs"] >= 10, city["name"]
+                if code == "FI" and city["name"] in ("Kajaani", "Muurame"):
+                    assert city["mean_width_m"] < 12.0, f"CNN artifact regression in {city['name']}: {city['mean_width_m']}"
+                    assert city["median_width_m"] < 15.0, f"CNN artifact regression in {city['name']}: {city['median_width_m']}"
 
     be_search_path = ROOT / "data" / "search" / "BE.json"
     be_cities_path = ROOT / "data" / "countries" / "BE.json"
@@ -639,3 +665,35 @@ def test_generated_outputs_integrity():
             and "gare" in bahnhof_entry[3]
             and "stazione" in bahnhof_entry[3]
         )
+
+
+def test_anomalies_json_integrity():
+    anom_path = ROOT / "data" / "anomalies.json"
+    assert anom_path.exists(), f"Missing {anom_path}"
+    data = json.loads(anom_path.read_text(encoding="utf-8"))
+
+    pc = data.get("prestige_countries", {})
+    for cc in ("IL", "IT", "BY"):
+        assert cc in pc, f"Missing {cc} in prestige_countries"
+        entry = pc[cc]
+        assert entry["cities_count"] > 0
+        assert entry["match_pct"] > 80.0
+        assert len(entry["items"]) >= 20
+        for item in entry["items"]:
+            assert item["len_m"] > 0
+            assert 3.0 <= item["width_m"] <= 45.0
+            assert item["n"] >= 5
+        assert entry["asymmetric"].get("short_narrow")
+
+    il_cats = data.get("il_category_summary", [])
+    assert len(il_cats) == 6
+    intl = data.get("international_divide", [])
+    assert len(intl) >= 6
+    cross = data.get("cross_border_cliches", [])
+    assert len(cross) >= 15 and cross[0]["n_countries"] >= 15
+    audit = data.get("ml_artifact_audit", [])
+    assert len(audit) >= 4
+    for row in audit:
+        if not row["is_control"]:
+            assert row["after_mean_w"] < row["before_mean_w"]
+            assert row["after_mean_w"] < 12.0

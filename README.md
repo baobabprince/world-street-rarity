@@ -28,11 +28,18 @@ https://baobabprince.github.io/world-street-rarity/
   - **Dual-Carriageway-Corrected Street Length:** Filters to urban road classes only (`primary`, `secondary`, `tertiary`, `residential`, `unclassified`, `living_street`, `pedestrian` — excluding `service`, `footway`, `cycleway`, `track`, `motorway`, `trunk`) and applies a 0.5× correction to one-way arterial segments (`primary`/`secondary`/`tertiary`) so divided boulevards aren't double-counted.
   - **Length-Weighted Rarity & Boulevard Cliché Gap:** Compares count-weighted vs length-weighted rarity (`rarity_mean_sqrt - rarity_len_sqrt`) and street lengths across rarity tiers.
   - **Power-Law Scaling Laws:** Empirical log-log scaling fits on active built-up area (`streets ~ built_area^α`, `population ~ built_area^γ`, `streets ~ population^β`).
+- **Street Length & Microsoft ML Road Width Comparison Tab (`scripts/enrich_road_width.py`):**
+  - **Street Length (Overture Maps / OSM):** City median & mean dual-carriageway-corrected street lengths.
+  - **Street Width (Microsoft Bing Maps ML Road Detections, ODbL-1.0):** Length-weighted mean road width, median, `p25`–`p90` quantiles, and share of wide arterials (`≥14m`) from `microsoft/RoadDetections` (`WidthMeters`), spatially joined inside active 250m urban-core cells with an automated CNN-hallucination cell filter (removing dense high-width micro-segment snow/forest artifacts such as Kajaani/Muurame while keeping clean cities untouched).
+- **Anomalies & Commemoration Prestige (`scripts/build_anomalies.py` → `data/anomalies.json`):**
+  - Segment-level spatial joins pairing Overture street lengths & road classes with Microsoft ML road widths in Israel, Italy, and Belarus, exposing how political/state icons command wide arterials while poets, cultural figures, and women sit systematically on shorter, narrower residential streets—alongside cross-border clichés, structural city outliers, and the CNN quality audit.
 
 ## Local Usage
 ```bash
 pip install -r requirements.txt
 python scripts/build_data.py --countries IT
 python scripts/build_data.py
+python scripts/enrich_road_width.py --workers 4
+python scripts/build_anomalies.py
 pytest
 ```
