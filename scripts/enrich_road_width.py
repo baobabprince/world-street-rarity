@@ -87,6 +87,39 @@ ISO2_TO_MS_CODES: dict[str, list[str]] = {
     "MD": ["MDA"],
     "RU": ["RUS"],
     "BR": ["BRA"],
+    "AR": ["ARG"],
+    "CO": ["COL"],
+    "PE": ["PER"],
+    "VE": ["VEN"],
+    "CL": ["CHL"],
+    "EC": ["ECU"],
+    "BO": ["BOL"],
+    "PY": ["PRY"],
+    "UY": ["URY"],
+    "GY": ["GUY"],
+    "SR": ["SUR"],
+    "GF": ["GUF"],
+    "US": ["USA"],
+    "CA": ["CAN"],
+    "MX": ["MEX"],
+    "BZ": ["BLZ"],
+    "GT": ["GTM"],
+    "HN": ["HND"],
+    "SV": ["SLV"],
+    "NI": ["NIC"],
+    "CR": ["CRI"],
+    "PA": ["PAN"],
+    "CU": ["CUB"],
+    "DO": ["DOM"],
+    "HT": ["HTI"],
+    "PR": ["PRI"],
+    "GP": ["GLP"],
+    "MQ": ["MTQ"],
+    "JM": ["JAM"],
+    "TT": ["TTO"],
+    "BS": ["BHS"],
+    "LC": ["LCA"],
+    "KY": ["CYM"],
 }
 
 WIDTH_FIELDS = (
@@ -147,6 +180,7 @@ def fetch_city_polygons(
         overture_country = c_cfg.get("overture_country", code)
         area_mode = c_cfg.get("area_mode", "locality")
         subtype = _AREA_MODE_TO_SUBTYPE.get(area_mode, "locality")
+        allow_county = area_mode == "locality_or_county_spatial"
         allow_region = bool(c_cfg.get("unify_regions"))
         for city in clist:
             wanted_rows.append({
@@ -154,21 +188,35 @@ def fetch_city_polygons(
                 "overture_country": overture_country,
                 "city_id": city["id"],
                 "allowed_subtype": subtype,
+                "allow_county": allow_county,
                 "allow_region": allow_region,
             })
 
+    existing_ccs: set[str] = set()
     if polygons_pq.exists() and not force:
         con = duckdb.connect()
-        cached_cnt = con.execute(
-            f"SELECT COUNT(*) FROM read_parquet('{polygons_pq.as_posix()}')"
-        ).fetchone()[0]
+        cached_cnt, existing_rows = (
+            con.execute(f"SELECT COUNT(*) FROM read_parquet('{polygons_pq.as_posix()}')").fetchone()[0],
+            con.execute(f"SELECT DISTINCT country_code FROM read_parquet('{polygons_pq.as_posix()}')").fetchall(),
+        )
         con.close()
-        if cached_cnt >= int(len(wanted_rows) * 0.95):
+        existing_ccs = {r[0] for r in existing_rows}
+        wanted_ccs = {r["country_code"] for r in wanted_rows}
+        if not (wanted_ccs - existing_ccs) and cached_cnt >= int(len(wanted_rows) * 0.95):
             print(
                 f"Using cached city polygons ({cached_cnt:,}/{len(wanted_rows):,}): {polygons_pq.name}",
                 flush=True,
             )
             return polygons_pq
+        if existing_ccs and (wanted_ccs - existing_ccs):
+            wanted_rows = [r for r in wanted_rows if r["country_code"] not in existing_ccs]
+            print(
+                f"Incremental polygon fetch: keeping {len(existing_ccs)} cached countries, "
+                f"fetching {len(wanted_ccs - existing_ccs)} new countries ({len(wanted_rows):,} cities)...",
+                flush=True,
+            )
+        else:
+            existing_ccs = set()
 
     wanted_df = pd.DataFrame(wanted_rows)
     ov_countries = sorted(wanted_df["overture_country"].unique().tolist())
@@ -177,16 +225,33 @@ def fetch_city_polygons(
 
     # Build strict per-(overture_country, subtype) filter so giant region/county polygons
     # (e.g. RU oblasts, BR states, DE/FR regions) are never read when only localities are needed.
+    cfg_by_cc = {c["code"]: c for c in cfg["countries"]}
     subtypes_by_ov: dict[str, set[str]] = {}
+    regions_by_ov: dict[str, set[str] | None] = {}
     for r in wanted_rows:
-        st_set = subtypes_by_ov.setdefault(r["overture_country"], set())
+        oc = r["overture_country"]
+        st_set = subtypes_by_ov.setdefault(oc, set())
         st_set.add(r["allowed_subtype"])
+        if r["allow_county"]:
+            st_set.add("county")
         if r["allow_region"]:
             st_set.add("region")
+        ov_reg = cfg_by_cc.get(r["country_code"], {}).get("overture_region")
+        if ov_reg is None:
+            regions_by_ov[oc] = None
+        elif oc not in regions_by_ov:
+            regions_by_ov[oc] = {ov_reg}
+        elif regions_by_ov[oc] is not None:
+            regions_by_ov[oc].add(ov_reg)
     ov_subtype_clauses: list[str] = []
     for oc, sts in sorted(subtypes_by_ov.items()):
         st_sql = ", ".join(f"'{s}'" for s in sorted(sts))
-        extra = " AND a.region = 'US-NY'" if oc == "US" else ""
+        regs = regions_by_ov.get(oc)
+        if regs:
+            reg_sql = ", ".join(f"'{rg}'" for rg in sorted(regs))
+            extra = f" AND a.region IN ({reg_sql})"
+        else:
+            extra = ""
         ov_subtype_clauses.append(f"(a.country = '{oc}' AND a.subtype IN ({st_sql}){extra})")
     ov_subtype_sql = " OR ".join(ov_subtype_clauses)
 
@@ -206,11 +271,21 @@ def fetch_city_polygons(
         JOIN wanted_cities w
           ON a.division_id = w.city_id
          AND a.country = w.overture_country
-         AND (a.subtype = w.allowed_subtype OR (w.allow_region AND a.subtype = 'region'))
+         AND (
+             a.subtype = w.allowed_subtype
+             OR (w.allow_county AND a.subtype = 'county')
+             OR (w.allow_region AND a.subtype = 'region')
+         )
         WHERE a.country IN ({ov_sql})
           AND a.is_land = true
           AND ({ov_subtype_sql})
         """
+    )
+    tmp_pq = polygons_pq.with_suffix(".tmp.parquet")
+    union_existing_sql = (
+        f"UNION ALL SELECT country_code, city_id, geom_wkb, xmin, xmax, ymin, ymax FROM read_parquet('{polygons_pq.as_posix()}')"
+        if existing_ccs
+        else ""
     )
     con.execute(
         f"""
@@ -230,9 +305,13 @@ def fetch_city_polygons(
               AND ({ov_subtype_sql})
               AND a.id IN (SELECT area_id FROM matched_area_ids)
             GROUP BY m.country_code, a.division_id
-        ) TO '{polygons_pq.as_posix()}' (FORMAT PARQUET)
+            {union_existing_sql}
+        ) TO '{tmp_pq.as_posix()}' (FORMAT PARQUET)
         """
     )
+    con.close()
+    tmp_pq.replace(polygons_pq)
+    con = duckdb.connect()
     stats = con.execute(
         f"""
         SELECT country_code, COUNT(*) AS cnt
@@ -330,9 +409,7 @@ def extract_country_widths(
                                CAST(FLOOR(m.mid_lat * 111320.0 / 250.0) AS BIGINT) AS gy
                         FROM cities c
                         JOIN ms m
-                          ON m.bbox.xmin <= c.xmax AND m.bbox.xmax >= c.xmin
-                         AND m.bbox.ymin <= c.ymax AND m.bbox.ymax >= c.ymin
-                         AND ST_Within(m.pt, c.geom)
+                          ON ST_Within(m.pt, c.geom)
                     ),
                     cell_dens AS (
                         SELECT city_id, gx, gy,

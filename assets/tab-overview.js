@@ -335,7 +335,7 @@
 
         <section id="ov-sec-regions">
           <h2>
-            <span>Macro-Regional Comparison (6 Regions · 44 Countries)</span>
+            <span>Macro-Regional Comparison (${MACRO_REGIONS.length} Regions · ${SUMMARY.total_countries} Countries)</span>
             <div class="seg-btns" id="ov-macro-metric">
               <button type="button" data-mm="rarity" class="active">Rarity &amp; Excl %</button>
               <button type="button" data-mm="length">Med Length (m)</button>

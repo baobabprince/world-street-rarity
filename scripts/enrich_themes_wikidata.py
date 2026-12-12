@@ -1,0 +1,1374 @@
+#!/usr/bin/env python3
+"""Hybrid Wikidata Universal Concept, Thematic DNA & Gender Layer for World Street Rarity.
+
+Operates strictly on top of existing `data/search/*.json`, `data/summary.json`,
+and `config/wikidata_concepts.json` via the Wikidata Action API (never re-pulls S3
+and never alters existing rarity scores):
+
+Stage 1 (Top-Down Universal Concepts):
+  - Fetches Wikidata entities (`props=labels|aliases|claims|sitelinks`) in batches of 50,
+    reading `labels['mul']`, `aliases['mul']`, 35+ language labels, and all Wikipedia sitelinks.
+  - Expands stems with language-aware morphology & precision guardrails (e.g. mandatory saint
+    prefixes for saints; `strict_stems_only` to prevent DE `Bach` brooks matching J. S. Bach).
+  - Performs exact normalized-key matching + deduplicated `city_idxs` union per country across
+    all 44 search indices (`data/search/*.json`).
+
+Stage 2 (Bottom-Up National Top-N Linking & Automatic Gender Balance):
+  - Evaluates the top N recurring streets per country across all 44 countries.
+  - Resolves unmatched streets via multi-language `wbsearchentities` + batch `wbgetentities`
+    with strict `P31` noise filtering, token/surname fidelity checks, and country relevance.
+  - Derives automatic 9-theme profiles and Wikidata `P21` gender balance for every country,
+    plus a merged 44-country international people leaderboard.
+
+Outputs `data/themes.json` (plus reusable `.cache/wikidata_*.json` caches).
+"""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import random
+import re
+import sys
+import threading
+import time
+from typing import Any
+import unicodedata
+
+import requests
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPT_DIR.parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from normalize import fold_for_key, load_lang_rules  # noqa: E402
+
+DATA_DIR = ROOT / "data"
+SEARCH_DIR = DATA_DIR / "search"
+CACHE_DIR = ROOT / ".cache"
+COUNTRIES_CFG_PATH = ROOT / "config" / "countries.json"
+CONCEPTS_CFG_PATH = ROOT / "config" / "wikidata_concepts.json"
+SUMMARY_PATH = DATA_DIR / "summary.json"
+OUTPUT_PATH = DATA_DIR / "themes.json"
+
+CONCEPT_ENTITIES_CACHE = CACHE_DIR / "wikidata_concept_entities.json"
+STREET_SEARCH_CACHE = CACHE_DIR / "wikidata_street_links.json"
+LINKED_ENTITIES_CACHE = CACHE_DIR / "wikidata_linked_entities.json"
+
+USER_AGENT = (
+    "WorldStreetRarity/1.0 "
+    "(https://github.com/baobabprince/world-street-rarity; world-street-rarity@example.org)"
+)
+WIKIDATA_API = "https://www.wikidata.org/w/api.php"
+
+ENTITY_LANGS = {
+    "mul", "en", "it", "fr", "de", "es", "ca", "eu", "gl", "pt", "nl", "pl",
+    "he", "ar", "sr", "hr", "bs", "mk", "ru", "uk", "be", "cs", "sk", "hu",
+    "sl", "da", "sv", "nb", "nn", "no", "fi", "is", "et", "lv", "lt", "ro",
+    "bg", "el", "mt", "sq", "cy", "ga", "lb",
+}
+SITELINK_WIKIS = {f"{lg}wiki" for lg in ENTITY_LANGS if lg != "mul"} | {"simplewiki"}
+
+SAINT_PREFIXES = (
+    "saint ", "st ", "san ", "santa ", "santo ", "sao ", "sankt ", "sint ",
+    "sw ", "swietego ", "swietej ", "sv ", "sveti ", "svetog ", "svete ",
+    "svata ", "svateho ", "svate ", "sf ", "sfantul ", "sfanta ", "agios ",
+    "agias ", "agioy ", "agion ", "szent ", "pyhan ", "sant ", "sainte ",
+    "notre dame", "marien", "mariacka", "nossa senhora", "madonna",
+    "virgen", "vergine", "onze lieve vrouw", "johannis", "georgen", "martini",
+    "nikolai", "nicolai", "petri", "pauli", "michaelis", "josefs", "jakobi",
+    "andreae", "stephani", "katharinen", "santiago",
+)
+
+LEADING_ARTICLES = (
+    "the ", "la ", "le ", "les ", "l ", "der ", "die ", "das ",
+    "el ", "los ", "las ", "de ", "het ", "een ", "un ", "una ",
+    "il ", "lo ", "gli ", "i ", "o ", "a ", "os ", "as ",
+)
+
+# Instances definitely not valid street commemoration concepts
+BLOCKED_P31 = {
+    "Q4167410",   # Wikimedia disambiguation page
+    "Q11266439",  # Wikimedia template
+    "Q4167836",   # Wikimedia category
+    "Q17633526",  # Wikinews article
+    "Q13406463",  # Wikimedia list article
+    "Q11424",     # film
+    "Q24869",     # feature film
+    "Q5398426",   # television series
+    "Q21191270",  # television series episode
+    "Q15416",     # television program
+    "Q7366",      # song
+    "Q105543609", # musical work/composition
+    "Q482994",    # album
+    "Q134556",    # single
+    "Q7889",      # video game
+    "Q215380",    # musical group / band
+    "Q571",       # book
+    "Q7725634",   # literary work
+    "Q8261",      # novel
+    "Q5185279",   # poem
+    "Q11032",     # newspaper
+    "Q41298",     # magazine
+    "Q196600",    # media franchise
+    "Q1114461",   # comics
+    "Q13442814",  # scholarly article
+    "Q928830",    # metro station
+    "Q79007",     # street
+    "Q34442",     # road
+    "Q83620",     # thoroughfare
+    "Q101352",    # family name
+    "Q202444",    # given name
+    "Q12308941",  # male given name
+    "Q11879590",  # female given name
+    "Q3409032",   # unisex given name
+    "Q4113954",   # surname
+    "Q82799",     # name
+    "Q476028",    # association football club
+    "Q847017",    # sports club
+    "Q4830453",   # business / enterprise
+    "Q783794",    # company
+    "Q3863",      # asteroid
+    "Q82059",     # mine
+    "Q2761147",   # surname variant / name
+    "Q19847637",  # fictional character
+    "Q15632617",  # fictional human
+    "Q14897293",  # fictional entity
+    "Q21199",     # natural number
+    "Q28920044",  # positive integer
+    "Q11563",     # number
+    "Q28640",     # profession
+    "Q12737077",  # occupation
+    "Q4164871",   # position / office
+}
+BLOCKED_QIDS = {"Q6458", "Q79007", "Q34442", "Q83620", "Q35355"}
+
+FEMALE_GENDERS = {"Q6581072", "Q1052281"}
+MALE_GENDERS = {"Q6581097", "Q2449503"}
+
+P31_FLORA = {
+    "Q16521", "Q756", "Q10884", "Q506", "Q34740", "Q7432", "Q36732",
+    "Q22715", "Q4421", "Q236371", "Q1107656", "Q22698", "Q188869",
+}
+P31_NATURE = {
+    "Q8502", "Q54050", "Q39816", "Q4022", "Q23397", "Q165", "Q40080",
+    "Q525", "Q523", "Q405", "Q634", "Q3504248", "Q124714", "Q55983715",
+    "Q355304", "Q23442", "Q34763", "Q1620908",
+}
+P31_CIVIC = {
+    "Q55488", "Q1339195", "Q3914", "Q44494", "Q38720", "Q185187",
+    "Q12280", "Q23413", "Q57821", "Q330284", "Q132510", "Q83405",
+    "Q44782", "Q25550691", "Q35054", "Q16917", "Q3918", "Q7075",
+    "Q11635", "Q33506", "Q12518", "Q483110", "Q22667", "Q41176",
+    "Q174782", "Q62832", "Q4989906", "Q16560", "Q1248784", "Q811979",
+}
+P31_RELIGION = {
+    "Q16970", "Q2977", "Q108325", "Q44613", "Q160742", "Q32815",
+    "Q34627", "Q43249", "Q9174", "Q178885", "Q43115", "Q22989102",
+    "Q205985", "Q1310239", "Q39614",
+}
+P31_IDEALS = {
+    "Q454", "Q2979", "Q37055", "Q50000", "Q7270", "Q7755", "Q1312",
+    "Q190007", "Q10931", "Q47499", "Q7174", "Q815726", "Q13416790",
+    "Q1197685", "Q132241", "Q47028", "Q7870", "Q491", "Q190507",
+}
+P31_GEOGRAPHY = {
+    "Q515", "Q1549591", "Q6256", "Q3624078", "Q5119", "Q10864048",
+    "Q35657", "Q15284", "Q203300", "Q82794", "Q46831", "Q1620908",
+    "Q532", "Q486972", "Q10742", "Q123705", "Q5107", "Q7275",
+    "Q3957", "Q512187", "Q484170",
+}
+P31_LEADERS_EVENTS = {
+    "Q178561", "Q198", "Q131569", "Q2401485", "Q176799", "Q1261152",
+    "Q159719", "Q192909", "Q132241", "Q1190554",
+}
+
+SCI_OCC = {
+    "Q169470", "Q593644", "Q170790", "Q11063", "Q864503", "Q39631",
+    "Q205375", "Q81096", "Q901", "Q2095549", "Q4964182", "Q15976092",
+    "Q1706722", "Q188094", "Q1622272", "Q212980", "Q1556464",
+}
+ART_OCC = {
+    "Q36180", "Q49757", "Q6625963", "Q214917", "Q36834", "Q1028181",
+    "Q1281618", "Q639669", "Q177220", "Q33999", "Q2526255", "Q42973",
+    "Q482980", "Q33231", "Q486748", "Q18814623", "Q28389", "Q1930187",
+    "Q11774202", "Q753110",
+}
+REL_OCC = {
+    "Q42603", "Q29182", "Q133485", "Q1234713", "Q43115", "Q19546",
+    "Q611644", "Q250867", "Q2539346", "Q1423891",
+}
+LDR_OCC = {
+    "Q82955", "Q372436", "Q47064", "Q189290", "Q116", "Q12097",
+    "Q16511993", "Q30461", "Q14212", "Q3242115", "Q15253558",
+    "Q1397808", "Q4175034", "Q193391", "Q16533", "Q40348", "Q131512",
+    "Q1255921", "Q19972536",
+}
+
+
+def _strip_parens(s: str) -> str:
+    return re.sub(r"\s*\([^)]*\)\s*$", "", s).strip()
+
+
+def _claims_ids(claims: dict[str, Any], prop: str) -> list[str]:
+    out: list[str] = []
+    for cl in claims.get(prop, []) or []:
+        ms = cl.get("mainsnak") or {}
+        dv = ms.get("datavalue") or {}
+        if dv.get("type") == "wikibase-entityid":
+            qid = (dv.get("value") or {}).get("id")
+            if qid:
+                out.append(qid)
+    return out
+
+
+class PoliteWikidataClient:
+    """Thread-safe Wikidata Action API client with pacing & exponential retry on 429."""
+
+    def __init__(self, min_interval: float = 0.09) -> None:
+        self.min_interval = min_interval
+        self._lock = threading.Lock()
+        self._last_req = 0.0
+        self._local = threading.local()
+
+    def _session(self) -> requests.Session:
+        sess = getattr(self._local, "sess", None)
+        if sess is None:
+            sess = requests.Session()
+            sess.headers.update({"User-Agent": USER_AGENT})
+            self._local.sess = sess
+        return sess
+
+    def get_json(self, params: dict[str, Any]) -> dict[str, Any]:
+        for attempt in range(6):
+            with self._lock:
+                now = time.monotonic()
+                wait = self.min_interval - (now - self._last_req)
+                if wait > 0:
+                    time.sleep(wait)
+                self._last_req = time.monotonic()
+            try:
+                resp = self._session().get(WIKIDATA_API, params=params, timeout=25)
+                if resp.status_code == 429:
+                    ra = float(resp.headers.get("Retry-After", 2.0 + attempt * 2.0))
+                    time.sleep(min(20.0, ra + random.uniform(0.2, 0.8)))
+                    continue
+                if resp.status_code >= 500:
+                    time.sleep(1.2 * (attempt + 1))
+                    continue
+                resp.raise_for_status()
+                return resp.json()
+            except (requests.RequestException, ValueError):
+                time.sleep(1.2 * (attempt + 1) + random.uniform(0.0, 0.5))
+        return {}
+
+
+def _slim_entity(ent: dict[str, Any]) -> dict[str, Any]:
+    labels_raw = ent.get("labels") or {}
+    aliases_raw = ent.get("aliases") or {}
+    descs_raw = ent.get("descriptions") or {}
+    sl_raw = ent.get("sitelinks") or {}
+    claims = ent.get("claims") or {}
+
+    labels = {
+        lg: v["value"]
+        for lg, v in labels_raw.items()
+        if lg in ENTITY_LANGS and isinstance(v, dict) and v.get("value")
+    }
+    aliases: dict[str, list[str]] = {}
+    for lg, items in aliases_raw.items():
+        if lg in ENTITY_LANGS and isinstance(items, list):
+            vals = [it["value"] for it in items if isinstance(it, dict) and it.get("value")]
+            if vals:
+                aliases[lg] = vals[:8]
+
+    sl_by_lang: dict[str, str] = {}
+    sl_titles: list[str] = []
+    for k, v in sl_raw.items():
+        if k in SITELINK_WIKIS and isinstance(v, dict) and v.get("title"):
+            t = _strip_parens(v["title"])
+            sl_titles.append(t)
+            lg = "en" if k == "simplewiki" else k[:-4]
+            sl_by_lang[lg] = t
+    return {
+        "labels": labels,
+        "aliases": aliases,
+        "desc_en": ((descs_raw.get("en") or {}).get("value") or "").strip(),
+        "sitelink_count": len(sl_raw),
+        "sl_titles": sl_titles,
+        "sl_by_lang": sl_by_lang,
+        "p31": _claims_ids(claims, "P31"),
+        "p279": _claims_ids(claims, "P279"),
+        "p21": _claims_ids(claims, "P21"),
+        "p106": _claims_ids(claims, "P106"),
+        "p27": _claims_ids(claims, "P27"),
+        "p17": _claims_ids(claims, "P17"),
+        "p411": _claims_ids(claims, "P411"),
+    }
+
+
+def fetch_entities_cached(
+    qids: list[str],
+    cache_path: Path,
+    client: PoliteWikidataClient,
+    workers: int = 4,
+    require_sl_by_lang: bool = False,
+) -> dict[str, dict[str, Any]]:
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cached: dict[str, dict[str, Any]] = {}
+    if cache_path.exists():
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+
+    missing = sorted({
+        q for q in qids
+        if q and (q not in cached or (require_sl_by_lang and "sl_by_lang" not in cached[q]))
+    })
+    if not missing:
+        return cached
+
+    batches = [missing[i : i + 50] for i in range(0, len(missing), 50)]
+    print(f"Fetching {len(missing):,} Wikidata entities in {len(batches)} batches ({cache_path.name})...", flush=True)
+    t0 = time.time()
+
+    def _work(batch: list[str]) -> dict[str, dict[str, Any]]:
+        data = client.get_json({
+            "action": "wbgetentities",
+            "ids": "|".join(batch),
+            "props": "labels|aliases|descriptions|claims|sitelinks",
+            "format": "json",
+        })
+        out: dict[str, dict[str, Any]] = {}
+        for q, ent in (data.get("entities") or {}).items():
+            if not ent.get("missing"):
+                out[q] = _slim_entity(ent)
+        return out
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = [pool.submit(_work, b) for b in batches]
+        done = 0
+        for fut in as_completed(futs):
+            res = fut.result()
+            cached.update(res)
+            done += 1
+            if done % 10 == 0 or done == len(batches):
+                print(f"  {done}/{len(batches)} entity batches ({time.time() - t0:.1f}s)...", flush=True)
+
+    cache_path.write_text(json.dumps(cached, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return cached
+
+
+def _strip_article(s: str) -> list[str]:
+    out = [s]
+    for art in LEADING_ARTICLES:
+        if s.startswith(art) and len(s) > len(art) + 2:
+            out.append(s[len(art):].strip())
+    # Hebrew definite article ה
+    if re.match(r"^[\u05d0-\u05ea]", s):
+        if s.startswith("ה") and len(s) >= 3:
+            out.append(s[1:])
+        elif not s.startswith("ה") and " " not in s and len(s) >= 2:
+            out.append("ה" + s)
+    return out
+
+
+def _expand_word_morphology(w: str) -> set[str]:
+    """Conservative, high-precision stems for single-word street tokens."""
+    out: set[str] = {w}
+    if len(w) < 4 or " " in w:
+        return out
+    # Romance/English plural stripping & adding
+    if w.endswith("es") and len(w) >= 6:
+        out.add(w[:-2])
+        out.add(w[:-1])
+    elif w.endswith("s") and len(w) >= 5 and not w.endswith(("ss", "us", "is", "as", "os")):
+        out.add(w[:-1])
+    elif w.endswith(("e", "a", "o", "i")) and len(w) >= 4:
+        out.add(w + "s")
+    # German compound stemmer & weak plurals (-en, -n, -e)
+    if w.endswith("en") and len(w) >= 6:
+        out.add(w[:-2])
+    elif w.endswith("e") and len(w) >= 5:
+        out.add(w[:-1])
+        out.add(w + "n")
+    # Slavic & Greek genitive inflections for single surname tokens
+    if re.search(r"[a-z]$", w):
+        out.add(w + "a")
+    return out
+
+
+def _gender_of(ent: dict[str, Any]) -> str | None:
+    p21 = set(ent.get("p21") or [])
+    if p21 & FEMALE_GENDERS:
+        return "female"
+    if p21 & MALE_GENDERS:
+        return "male"
+    return None
+
+
+def _is_saint_prefixed(stem: str) -> bool:
+    return any(stem == p.strip() or stem.startswith(p) for p in SAINT_PREFIXES)
+
+
+def build_concept_stem_index(
+    concepts: list[dict[str, Any]],
+    entities: dict[str, dict[str, Any]],
+) -> tuple[dict[str, tuple[str, int]], dict[str, dict[str, tuple[str, int]]], dict[str, dict[str, Any]]]:
+    """Map folded norm_keys -> (concept_id, priority), scoping non-person labels strictly by language."""
+    global_stems: dict[str, tuple[str, int]] = {}
+    stem_by_lang: dict[str, dict[str, tuple[str, int]]] = defaultdict(dict)
+    concept_meta: dict[str, dict[str, Any]] = {}
+
+    def _put(target: dict[str, tuple[str, int]], stem: str, cid: str, prio: int) -> None:
+        prev = target.get(stem)
+        if prev is None or prio > prev[1]:
+            target[stem] = (cid, prio)
+
+    for c in concepts:
+        cid = c["id"]
+        primary_qid = c["qids"][0]
+        prim_ent = entities.get(primary_qid, {})
+        is_person = bool(c.get("is_person"))
+        gender = _gender_of(prim_ent) if is_person else None
+        concept_meta[cid] = {
+            "id": cid,
+            "label": c["label"],
+            "qid": primary_qid,
+            "qids": c["qids"],
+            "theme": c["theme"],
+            "is_person": is_person,
+            "gender": gender,
+        }
+
+        explicit_set: set[str] = set()
+        for raw in (c.get("extra_stems") or []) + (c.get("match_surnames") or []):
+            f = fold_for_key(raw)
+            if len(f) >= 2:
+                explicit_set.add(f)
+
+        req_saint = bool(c.get("require_saint_prefix"))
+        base_prio = 100 + min(40, len(c["label"]))
+        if req_saint:
+            base_prio += 40
+
+        for s in explicit_set:
+            if not req_saint or _is_saint_prefixed(s):
+                _put(global_stems, s, cid, base_prio + 50)
+
+        for lg, stems_raw in (c.get("lang_stems") or {}).items():
+            for raw in stems_raw:
+                f = fold_for_key(raw)
+                if len(f) >= 2 and (not req_saint or _is_saint_prefixed(f)):
+                    _put(stem_by_lang[lg], f, cid, base_prio + 45)
+
+        if not c.get("strict_stems_only"):
+            for q in c["qids"]:
+                ent = entities.get(q)
+                if not ent:
+                    continue
+                tagged_pool: list[tuple[str, str]] = []
+                for lg, val in (ent.get("labels") or {}).items():
+                    tagged_pool.append((lg, _strip_parens(val)))
+                for lg, vals in (ent.get("aliases") or {}).items():
+                    for val in vals:
+                        tagged_pool.append((lg, _strip_parens(val)))
+                for lg, t in (ent.get("sl_by_lang") or {}).items():
+                    tagged_pool.append((lg, t))
+
+                for lg, raw in tagged_pool:
+                    f = fold_for_key(raw)
+                    if not f or len(f) < 2 or len(f) > 52 or f.isdigit():
+                        continue
+                    for variant in _strip_article(f):
+                        if len(variant) < 2:
+                            continue
+                        if is_person:
+                            if len(variant) >= 3 and (
+                                " " in variant or any(variant == s or variant.startswith(s) for s in explicit_set)
+                            ):
+                                if not req_saint or _is_saint_prefixed(variant):
+                                    _put(global_stems, variant, cid, base_prio)
+                        else:
+                            if len(variant.split()) > 2:
+                                continue
+                            forms = {variant}
+                            if " " not in variant and not req_saint:
+                                forms.update(_expand_word_morphology(variant))
+                            for s in forms:
+                                if len(s) < 2:
+                                    continue
+                                if req_saint and not _is_saint_prefixed(s):
+                                    continue
+                                if s in {"new", "old", "the", "van", "von", "san", "st", "la", "le", "de"} and s not in explicit_set:
+                                    continue
+                                target = global_stems if lg == "mul" else stem_by_lang[lg]
+                                _put(target, s, cid, base_prio)
+
+    return global_stems, stem_by_lang, concept_meta
+
+
+_NATIVE_CYR_EL_PREF = (
+    "улица", "вулиця", "вуліца", "вулица", "проспект", "праспект", "бульвар", "булевар",
+    "переулок", "провулок", "завулак", "площадь", "площа", "плоштад", "шоссе", "шосе",
+    "набережная", "набережна", "аллея", "алея", "проезд", "тупик", "узвіз", "майдан",
+    "трг", "пут", "кеј", "оδός", "οδος", "οδός", "λεωφόρος", "πλατεία", "ulice", "trida",
+    "namesti", "náměstí", "třída",
+)
+
+
+def _extract_clean_street_queries(disp: str, norm_key: str, langs: list[str], rules: dict[str, Any]) -> list[str]:
+    """Preserve native diacritics & scripts while stripping street prefixes/suffixes + genitive fallback."""
+    raw = unicodedata.normalize("NFC", disp.strip())
+    if " / " in raw:
+        raw = raw.split(" / ", 1)[0].strip()
+    elif " - " in raw:
+        raw = raw.split(" - ", 1)[0].strip()
+    raw = re.sub(r"\s*\([^)]*\)\s*$", "", raw).strip()
+
+    pref_list: list[str] = list(_NATIVE_CYR_EL_PREF)
+    suf_list: list[str] = list(_NATIVE_CYR_EL_PREF) + ["g.", "pr.", "al."]
+    fused_list: list[str] = []
+    conn_list: list[str] = ["имени", "ім.", "им.", "кнеза", "краља", "цара", "κνέζα"]
+    title_list: list[str] = ["генерала", "маршала", "академика", "академіка", "професора", "св.", "святого"]
+    for lg in langs:
+        lr = rules.get(lg, {})
+        pref_list.extend(lr.get("prefixes", []))
+        suf_list.extend(lr.get("suffixes", []))
+        fused_list.extend(lr.get("fused_suffixes", []))
+        conn_list.extend(lr.get("connectors", []))
+        title_list.extend(lr.get("titles", []))
+        title_list.extend(lr.get("titles_multi", []))
+
+    pref_list = sorted({p.lower() for p in pref_list if p}, key=len, reverse=True)
+    suf_list = sorted({s.lower() for s in suf_list if s}, key=len, reverse=True)
+    fused_list = sorted({s.lower() for s in fused_list if s}, key=len, reverse=True)
+    conn_list = sorted({c.lower() for c in conn_list if c}, key=len, reverse=True)
+    title_list = sorted({t.lower() for t in title_list if t}, key=len, reverse=True)
+
+    cur = raw.lower()
+    for _ in range(3):
+        changed = False
+        for p in pref_list:
+            if cur.startswith(p + " "):
+                cand = cur[len(p):].strip()
+                if cand:
+                    cur = cand
+                    changed = True
+                    break
+        for c in conn_list:
+            if c.endswith("'") and cur.startswith(c) and len(cur) > len(c) + 1:
+                cur = cur[len(c):].strip()
+                changed = True
+            elif cur.startswith(c + " ") and len(cur) > len(c) + 2:
+                cur = cur[len(c):].strip()
+                changed = True
+        if not changed:
+            break
+
+    for s in suf_list:
+        if cur.endswith(" " + s) and len(cur) > len(s) + 2:
+            cur = cur[: -(len(s) + 1)].strip()
+            break
+
+    for s in fused_list:
+        if cur.endswith("-" + s) and len(cur) > len(s) + 3:
+            cur = cur[: -(len(s) + 1)].strip()
+            break
+        if cur.endswith(s) and len(cur) >= len(s) + 3:
+            cur = cur[: -len(s)].strip()
+            if cur.endswith("-") and len(cur) >= 3:
+                cur = cur[:-1].strip()
+            break
+
+    words = cur.split()
+    if len(words) >= 2:
+        for t in title_list:
+            if cur.startswith(t + " "):
+                rem = cur[len(t):].strip()
+                if len(rem) >= 3:
+                    cur = rem
+                    break
+
+    cur = re.sub(r"[-_/]+", " ", cur).strip()
+    cur = re.sub(r"\s+", " ", cur).strip()
+    if len(cur) < 2:
+        cur = norm_key
+
+    queries: list[str] = [cur]
+    primary = langs[0] if langs else ""
+    if primary == "he" and re.match(r"^ה[\u05d0-\u05ea]{2,}", cur):
+        queries.append(cur[1:])
+
+    if re.search(r"[\u0400-\u04ff]", cur):
+        parts = cur.split()
+        last = parts[-1]
+        if last.endswith(("ского", "цкого", "ського", "цького")) and len(last) >= 7:
+            queries.append((" ".join(parts[:-1]) + " " + last[:-3] + "ий").strip())
+        elif last.endswith(("ова", "ева", "ина", "ына", "іва")) and len(last) >= 5 and len(parts) <= 2:
+            queries.append((" ".join(parts[:-1]) + " " + last[:-1]).strip())
+        elif last.endswith("ого") and len(last) >= 5 and len(parts) <= 2:
+            queries.append((" ".join(parts[:-1]) + " " + last[:-3] + "ий").strip())
+        elif last.endswith("енка") and len(last) >= 6:
+            queries.append((" ".join(parts[:-1]) + " " + last[:-1] + "о").strip())
+        elif last.endswith("ская") and len(last) >= 7:
+            queries.append(last[:-4])
+        elif last.endswith(("ая", "ое", "ий")) and len(last) >= 6:
+            queries.append(last[:-2])
+        elif last.endswith(("а", "я")) and len(last) >= 4 and len(parts) <= 2:
+            queries.append((" ".join(parts[:-1]) + " " + last[:-1]).strip())
+
+    if primary == "el":
+        parts = cur.split()
+        last = parts[-1]
+        if last.endswith("ου") and len(last) >= 5:
+            queries.append((" ".join(parts[:-1]) + " " + last[:-2] + "ος").strip())
+        elif last.endswith("η") and len(last) >= 5:
+            queries.append((" ".join(parts[:-1]) + " " + last + "ς").strip())
+
+    if primary in ("pl", "cs", "sk", "sr"):
+        parts = cur.split()
+        last = parts[-1]
+        if last.endswith(("skiej", "ckiej")) and len(last) >= 6:
+            queries.append((" ".join(parts[:-1]) + " " + last[:-2] + "a").strip())
+        elif last.endswith("owej") and len(last) >= 5:
+            queries.append((" ".join(parts[:-1]) + " " + last[:-2] + "a").strip())
+        elif last.endswith("ého") and len(last) >= 6:
+            queries.append((" ".join(parts[:-1]) + " " + last[:-3] + "ý").strip())
+        elif last.endswith("ova") and len(last) >= 5 and len(parts) == 1:
+            queries.append(last[:-3])
+        elif last.endswith("iego") and len(last) >= 6:
+            queries.append((" ".join(parts[:-1]) + " " + last[:-4] + "i").strip())
+        elif last.endswith("a") and len(last) >= 5 and len(parts) <= 2:
+            queries.append((" ".join(parts[:-1]) + " " + last[:-1]).strip())
+
+    if primary == "fi" and len(cur) >= 6 and cur.endswith("n"):
+        queries.append(cur[:-1])
+
+    if norm_key and fold_for_key(cur) != norm_key and norm_key not in queries:
+        queries.append(norm_key)
+
+    dedup: list[str] = []
+    for q in queries:
+        q = q.strip()
+        if q and q not in dedup:
+            dedup.append(q)
+    return dedup[:3]
+
+
+def search_street_candidates(
+    queries: list[str],
+    search_langs: list[str],
+    cache: dict[str, list[str]],
+    client: PoliteWikidataClient,
+) -> list[str]:
+    """Query `wbsearchentities` (cached per query|lang) and return deduplicated candidate QIDs."""
+    langs_to_try = list(dict.fromkeys([*search_langs[:2], "en"]))
+    found_qids: list[str] = []
+    for q in queries[:2]:
+        for lg in langs_to_try[:2]:
+            ckey = f"{lg}|{q}"
+            if ckey in cache:
+                cands = cache[ckey]
+            else:
+                data = client.get_json({
+                    "action": "wbsearchentities",
+                    "search": q,
+                    "language": lg,
+                    "uselang": "en",
+                    "type": "item",
+                    "limit": 6,
+                    "format": "json",
+                })
+                cands = [h["id"] for h in (data.get("search") or []) if h.get("id")]
+                cache[ckey] = cands
+            for qid in cands:
+                if qid not in found_qids:
+                    found_qids.append(qid)
+            if len(found_qids) >= 6:
+                break
+        if len(found_qids) >= 6:
+            break
+    return found_qids[:8]
+
+
+def _classify_linked_entity(ent: dict[str, Any]) -> tuple[str | None, str | None]:
+    """Classify a verified Wikidata entity into (theme_id, gender)."""
+    p31 = set(ent.get("p31") or [])
+    p279 = set(ent.get("p279") or [])
+    all_types = p31 | p279
+    desc = (ent.get("desc_en") or "").lower()
+
+    if "Q5" in p31:
+        gender = _gender_of(ent)
+        p106 = set(ent.get("p106") or [])
+        p411 = ent.get("p411") or []
+        # Check strong political/statesman/military roles BEFORE beatification P411 or philosopher
+        if any(k in desc for k in (
+            "prime minister", "president", "king of", "queen of", "emperor", "empress",
+            "monarch", "politician", "statesman", "marxist", "communist", "socialist",
+            "revolutionary", "carabinieri", "general", "marshal", "commander",
+            "military", "partisan", "independence", "mayor",
+        )):
+            return "leaders", gender
+        if p411 or any(k in desc for k in ("saint", "apostle", "pope", "bishop", "rabbi", "theologian", "prophet", "archbishop")):
+            return "religion", gender
+        if any(k in desc for k in ("physicist", "chemist", "mathematician", "astronomer", "cosmonaut", "astronaut", "biologist", "physician", "doctor", "inventor", "engineer", "scientist", "botanist", "nobel", "philosopher")):
+            return "science", gender
+        if any(k in desc for k in ("poet", "composer", "painter", "novelist", "writer", "author", "playwright", "dramatist", "musician", "singer", "pianist", "violinist", "sculptor", "architect", "artist")):
+            return "arts", gender
+        if any(k in desc for k in ("activist", "duke", "prince", "explorer", "navigator", "hero")):
+            return "leaders", gender
+        if p106 & SCI_OCC:
+            return "science", gender
+        if p106 & ART_OCC:
+            return "arts", gender
+        if p106 & LDR_OCC:
+            return "leaders", gender
+        if p106 & REL_OCC:
+            return "religion", gender
+        return "leaders", gender
+
+    # Strict exact Wikidata class match FIRST before English description heuristics
+    if all_types & P31_RELIGION:
+        return "religion", None
+    if all_types & P31_FLORA:
+        return "flora", None
+    if all_types & P31_GEOGRAPHY:
+        return "geography", None
+    if all_types & P31_CIVIC:
+        return "civic", None
+    if all_types & P31_NATURE:
+        return "nature", None
+    if all_types & P31_IDEALS:
+        return "ideals", None
+    if all_types & P31_LEADERS_EVENTS:
+        return "leaders", None
+
+    # Careful English description fallbacks (no bare "natural" or "school" or "sea" traps)
+    if any(k in desc for k in ("church", "cathedral", "chapel", "monastery", "abbey", "mosque", "synagogue", "temple", "virgin mary")):
+        return "religion", None
+    if any(k in desc for k in ("genus of plants", "species of plant", "flowering plant", "botanical garden", "forest", "meadow", "orchard", "vineyard")):
+        return "flora", None
+    if any(k in desc for k in ("city in ", "town in ", "capital of ", "municipality of ", "commune in ", "country in ", "province of ", "cardinal direction", "mountain range")):
+        return "geography", None
+    if any(k in desc for k in ("railway station", "school building", "educational institution", "university", "hospital", "bridge", "castle", "fortress", "windmill", "market", "factory", "harbor", "library", "museum", "theater", "theatre", "tower", "city hall", "town square", "stadium", "post office")):
+        return "civic", None
+    if any(k in desc for k in ("planet", "star", "constellation", "river in ", "lake in ", "mountain in ", "valley in ", "island in ", "genus of birds", "species of bird", "watercourse", "natural region")):
+        return "nature", None
+    if any(k in desc for k in ("liberty", "freedom", "independence", "republic", "constitution", "revolution", "public holiday", "national day", "commemoration", "anniversary of the liberation", "victory in europe")):
+        return "ideals", None
+    if any(k in desc for k in ("battle", "war ", "treaty", "military", "political party", "resistance", "armed forces", "dynasty")):
+        return "leaders", None
+    return None, None
+
+
+def pick_best_entity_for_street(
+    queries: list[str],
+    norm_key: str,
+    candidate_qids: list[str],
+    entities: dict[str, dict[str, Any]],
+    country_meta: dict[str, Any],
+) -> tuple[str, dict[str, Any], str, str | None] | None:
+    """Apply strict disambiguation guardrails to select the best Wikidata entity for a street."""
+    target_qids = {country_meta["qid"], *(country_meta.get("hist_qids") or [])}
+    folded_queries = {fold_for_key(q) for q in queries if q}
+    if norm_key:
+        folded_queries.add(norm_key)
+    folded_queries = {fq for fq in folded_queries if len(fq) >= 3}
+
+    best: tuple[float, str, dict[str, Any], str, str | None] | None = None
+
+    for rank_idx, qid in enumerate(candidate_qids):
+        if qid in BLOCKED_QIDS:
+            continue
+        ent = entities.get(qid)
+        if not ent:
+            continue
+        p31 = set(ent.get("p31") or [])
+        if p31 & BLOCKED_P31:
+            continue
+
+        sl = int(ent.get("sitelink_count") or 0)
+        is_human = "Q5" in p31
+        country_links = set(ent.get("p27") or []) | set(ent.get("p17") or [])
+        in_country = bool(country_links & target_qids)
+
+        min_sl = 5 if (is_human and in_country) else (9 if is_human else 11)
+        if sl < min_sl:
+            continue
+
+        # Reject ambiguous settlements unless very famous or strongly country-matched
+        if ("Q532" in p31 or "Q486972" in p31) and sl < 22:
+            continue
+
+        # Collect folded labels, aliases, sitelinks for fidelity check
+        ent_forms: set[str] = set()
+        for val in (ent.get("labels") or {}).values():
+            ent_forms.add(fold_for_key(_strip_parens(val)))
+        for vals in (ent.get("aliases") or {}).values():
+            for val in vals:
+                ent_forms.add(fold_for_key(_strip_parens(val)))
+        for t in (ent.get("sl_titles") or [])[:25]:
+            ent_forms.add(fold_for_key(t))
+        ent_forms.discard("")
+
+        matched = False
+        exact_hit = False
+        for fq in folded_queries:
+            if fq in ent_forms:
+                matched = True
+                exact_hit = True
+                break
+            fq_toks = fq.split()
+            for ef in ent_forms:
+                ef_toks = ef.split()
+                if is_human and len(fq_toks) == 1 and len(fq_toks[0]) >= 5 and ef_toks:
+                    w = fq_toks[0]
+                    last = ef_toks[-1]
+                    if last == w or (len(w) >= 6 and (last == w[:-1] or last == w[:-2] or w.rstrip("aoyei") == last.rstrip("aoyei") and len(last.rstrip("aoyei")) >= 5)):
+                        matched = True
+                        break
+                if len(fq_toks) >= 2 and all(
+                    t in ef_toks or (is_human and len(t) >= 5 and any(et.startswith(t[:5]) for et in ef_toks))
+                    for t in fq_toks
+                ):
+                    matched = True
+                    break
+            if matched:
+                break
+
+        if not matched:
+            continue
+
+        theme, gender = _classify_linked_entity(ent)
+        if not theme:
+            continue
+
+        score = float(sl) * (1.0 / (1.0 + 0.08 * rank_idx))
+        if in_country:
+            score *= 2.8
+        if exact_hit:
+            score *= 1.6
+        if is_human:
+            score *= 1.35
+
+        if best is None or score > best[0]:
+            best = (score, qid, ent, theme, gender)
+
+    if best is None:
+        return None
+    _, qid, ent, theme, gender = best
+    return qid, ent, theme, gender
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build Wikidata universal concepts, themes & gender layer")
+    parser.add_argument("--top-n", type=int, default=80, help="Top recurring streets per country for Stage 2 linking")
+    parser.add_argument("--workers", type=int, default=4, help="Concurrent entity batch workers")
+    args = parser.parse_args()
+
+    t0 = time.time()
+    countries_cfg = json.loads(COUNTRIES_CFG_PATH.read_text(encoding="utf-8"))
+    concepts_cfg = json.loads(CONCEPTS_CFG_PATH.read_text(encoding="utf-8"))
+    summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
+    rules = load_lang_rules()
+
+    themes_meta = concepts_cfg["themes_meta"]
+    countries_meta = concepts_cfg["countries_meta"]
+    concepts = concepts_cfg["concepts"]
+    cfg_by_cc = {c["code"]: c for c in countries_cfg["countries"]}
+
+    client = PoliteWikidataClient(min_interval=0.07)
+
+    # ---- STAGE 1: Top-Down Universal Concepts ----
+    concept_qids = [q for c in concepts for q in c["qids"]]
+    concept_entities = fetch_entities_cached(
+        concept_qids, CONCEPT_ENTITIES_CACHE, client, workers=args.workers, require_sl_by_lang=True
+    )
+    global_stems, stem_by_lang, concept_meta = build_concept_stem_index(concepts, concept_entities)
+    print(
+        f"Stage 1 ready: {len(concepts)} curated concepts -> "
+        f"{len(global_stems):,} global + {sum(len(m) for m in stem_by_lang.values()):,} lang-scoped stems.",
+        flush=True,
+    )
+
+    # Load all 44 search indices once
+    search_by_cc: dict[str, dict[str, Any]] = {}
+    for cs in summary["countries"]:
+        cc = cs["code"]
+        search_by_cc[cc] = json.loads((SEARCH_DIR / f"{cc}.json").read_text(encoding="utf-8"))
+
+    # Match concepts across all 44 countries with deduplicated union of city_idxs
+    concept_country_matches: dict[str, dict[str, tuple[str, str, int]]] = defaultdict(dict)
+    street_stage1_map: dict[tuple[str, str], str] = {}
+
+    for cc, idx in search_by_cc.items():
+        cc_langs = set(cfg_by_cc[cc]["languages"]) | set(countries_meta[cc]["search_langs"])
+        if "en" not in cfg_by_cc[cc]["languages"]:
+            cc_langs.discard("en")
+        if "no" in cc_langs or "nb" in cc_langs or "nn" in cc_langs:
+            cc_langs |= {"no", "nb", "nn"}
+        if cc in ("AT", "CH"):
+            cc_langs.add("de")
+        stem_dicts = [global_stems, *(stem_by_lang[lg] for lg in sorted(cc_langs) if lg in stem_by_lang)]
+
+        city_unions: dict[str, set[int]] = defaultdict(set)
+        best_repr: dict[str, tuple[int, str, str]] = {}
+
+        for key, val in idx["streets"].items():
+            disp, _n_cit, city_idxs = val[0], val[1], val[2]
+            aliases = val[3] if len(val) >= 4 and isinstance(val[3], list) else []
+            cand_keys = [key, *aliases]
+            chosen: tuple[str, int] | None = None
+            for ck in cand_keys:
+                if cc == "FI" and ck == "back":
+                    continue
+                for sd in stem_dicts:
+                    hit = sd.get(ck)
+                    if hit and (chosen is None or hit[1] > chosen[1]):
+                        chosen = hit
+            if chosen is None:
+                continue
+            cid = chosen[0]
+            street_stage1_map[(cc, key)] = cid
+            city_unions[cid].update(city_idxs)
+            prev = best_repr.get(cid)
+            if prev is None or len(city_idxs) > prev[0]:
+                best_repr[cid] = (len(city_idxs), disp, key)
+
+        for cid, cset in city_unions.items():
+            _, best_disp, best_key = best_repr[cid]
+            concept_country_matches[cid][cc] = (best_disp, best_key, len(cset))
+
+    # Build universal_concepts sorted by (n_countries DESC, total_cities DESC)
+    universal_concepts: list[dict[str, Any]] = []
+    for cid, cinfo in concept_meta.items():
+        by_cc_raw = concept_country_matches.get(cid, {})
+        if len(by_cc_raw) < 2:
+            continue
+        sorted_cc = sorted(by_cc_raw.items(), key=lambda kv: (-kv[1][2], kv[0]))
+        total_cities = sum(v[2] for v in by_cc_raw.values())
+        universal_concepts.append({
+            "id": cid,
+            "label": cinfo["label"],
+            "qid": cinfo["qid"],
+            "theme": cinfo["theme"],
+            "gender": cinfo["gender"],
+            "n_countries": len(by_cc_raw),
+            "total_cities": total_cities,
+            "by_country": {cc: [disp, key, cnt] for cc, (disp, key, cnt) in sorted_cc},
+        })
+    universal_concepts.sort(key=lambda x: (-x["n_countries"], -x["total_cities"], x["label"]))
+    print(
+        f"Stage 1 matched {len(universal_concepts)} universal concepts across ≥2 countries "
+        f"(top: {universal_concepts[0]['label']} in {universal_concepts[0]['n_countries']}c / {universal_concepts[0]['total_cities']:,} cities).",
+        flush=True,
+    )
+
+    # ---- STAGE 2: Bottom-Up Top-N National Entity Linking ----
+    search_cache: dict[str, list[str]] = {}
+    if STREET_SEARCH_CACHE.exists():
+        search_cache = json.loads(STREET_SEARCH_CACHE.read_text(encoding="utf-8"))
+    before_cache_size = len(search_cache)
+
+    top_items_by_cc: dict[str, list[tuple[str, str, int, list[str], str | None]]] = {}
+    search_jobs: list[tuple[str, str, list[str], list[str]]] = []
+
+    for cs in summary["countries"]:
+        cc = cs["code"]
+        idx = search_by_cc[cc]
+        min_occ = 2 if idx["cities_count"] < 15 else 3
+        langs = cfg_by_cc[cc]["languages"]
+        s_langs = countries_meta[cc]["search_langs"]
+
+        ranked = sorted(
+            ((k, v[0], v[1]) for k, v in idx["streets"].items() if v[1] >= min_occ),
+            key=lambda x: (-x[2], x[0]),
+        )[: args.top_n]
+
+        items_list: list[tuple[str, str, int, list[str], str | None]] = []
+        for k, disp, n_cit in ranked:
+            s1_cid = street_stage1_map.get((cc, k))
+            if s1_cid:
+                items_list.append((k, disp, n_cit, [], s1_cid))
+            else:
+                queries = _extract_clean_street_queries(disp, k, langs, rules)
+                items_list.append((k, disp, n_cit, queries, None))
+                search_jobs.append((cc, k, queries, s_langs))
+        top_items_by_cc[cc] = items_list
+
+    # Fast Stage 2A: resolve exact native Wikipedia article titles in batches of 50 (with redirects)
+    wp_by_lang: dict[str, set[str]] = defaultdict(set)
+    for cc, k, queries, s_langs in search_jobs:
+        lg0 = s_langs[0] if s_langs else "en"
+        for q in queries[:2]:
+            if f"wp|{lg0}|{q}" not in search_cache and f"{lg0}|{q}" not in search_cache:
+                wp_by_lang[lg0].add(q)
+
+    if wp_by_lang:
+        print(f"Stage 2A resolving exact native Wikipedia titles in batches across {len(wp_by_lang)} languages...", flush=True)
+        sess_wp = requests.Session()
+        sess_wp.headers.update({"User-Agent": USER_AGENT})
+        for lg, titles_set in sorted(wp_by_lang.items()):
+            titles_list = sorted(titles_set)
+            for i in range(0, len(titles_list), 50):
+                batch = titles_list[i : i + 50]
+                api_lg = "no" if lg == "nb" else lg
+                wp_url = f"https://{api_lg}.wikipedia.org/w/api.php"
+                # Format titlecase variants as well so e.g. 'benjamin zeev herzl' matches Wikipedia articles
+                t_map = {t.title() if t.isascii() else t: t for t in batch}
+                try:
+                    resp = sess_wp.get(
+                        wp_url,
+                        params={
+                            "action": "query",
+                            "prop": "pageprops",
+                            "ppprop": "wikibase_item",
+                            "redirects": 1,
+                            "titles": "|".join(t_map.keys()),
+                            "format": "json",
+                        },
+                        timeout=20,
+                    )
+                    if resp.status_code != 200:
+                        continue
+                    qdata = resp.json().get("query") or {}
+                    norm_map = {n["from"]: n["to"] for n in (qdata.get("normalized") or [])}
+                    redir_map = {r["from"]: r["to"] for r in (qdata.get("redirects") or [])}
+                    title_to_qid: dict[str, str] = {}
+                    for p in (qdata.get("pages") or {}).values():
+                        qid = (p.get("pageprops") or {}).get("wikibase_item")
+                        if qid and p.get("title"):
+                            title_to_qid[p["title"]] = qid
+                    for req_t, orig_q in t_map.items():
+                        cur_t = norm_map.get(req_t, req_t)
+                        for _ in range(3):
+                            if cur_t in redir_map:
+                                cur_t = redir_map[cur_t]
+                            else:
+                                break
+                        qid = title_to_qid.get(cur_t)
+                        if qid:
+                            search_cache[f"wp|{lg}|{orig_q}"] = [qid]
+                except (requests.RequestException, ValueError):
+                    pass
+                time.sleep(0.06)
+
+    # Deduplicate remaining Stage 2B queries needing wbsearchentities
+    cache_lock = threading.Lock()
+    uncached_map: dict[tuple[str, str], tuple[list[str], list[str]]] = {}
+    for _, _, queries, s_langs in search_jobs:
+        lg0 = s_langs[0] if s_langs else "en"
+        q0 = queries[0] if queries else ""
+        has_wp = any(f"wp|{lg0}|{q}" in search_cache for q in queries[:2])
+        has_ws = any(f"{lg0}|{q}" in search_cache for q in queries[:2])
+        if not has_wp and not has_ws and q0:
+            uncached_map[(lg0, q0)] = (queries, s_langs)
+
+    uncached_jobs = list(uncached_map.values())
+    if uncached_jobs:
+        print(f"Stage 2B searching Wikidata API for {len(uncached_jobs):,} remaining national top streets...", flush=True)
+        t_s2 = time.time()
+
+        def _search_task(job: tuple[list[str], list[str]]) -> list[str]:
+            qs, sls = job
+            lg0 = sls[0] if sls else "en"
+            found: list[str] = []
+            # Query primary language cleanly and return as soon as any candidates exist
+            for q in qs[:2]:
+                ckey = f"{lg0}|{q}"
+                with cache_lock:
+                    cands = search_cache.get(ckey)
+                if cands is None:
+                    data = client.get_json({
+                        "action": "wbsearchentities",
+                        "search": q,
+                        "language": lg0,
+                        "uselang": "en",
+                        "type": "item",
+                        "limit": 6,
+                        "format": "json",
+                    })
+                    cands = [h["id"] for h in (data.get("search") or []) if h.get("id")]
+                    with cache_lock:
+                        search_cache[ckey] = cands
+                for qid in cands:
+                    if qid not in found:
+                        found.append(qid)
+                if found:
+                    return found
+
+            # English fallback only when primary language yielded 0 candidates on ASCII query
+            if lg0 != "en" and qs and qs[0].isascii():
+                ckey = f"en|{qs[0]}"
+                with cache_lock:
+                    cands = search_cache.get(ckey)
+                if cands is None:
+                    data = client.get_json({
+                        "action": "wbsearchentities",
+                        "search": qs[0],
+                        "language": "en",
+                        "uselang": "en",
+                        "type": "item",
+                        "limit": 6,
+                        "format": "json",
+                    })
+                    cands = [h["id"] for h in (data.get("search") or []) if h.get("id")]
+                    with cache_lock:
+                        search_cache[ckey] = cands
+                for qid in cands:
+                    if qid not in found:
+                        found.append(qid)
+            return found
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futs = [pool.submit(_search_task, job) for job in uncached_jobs]
+            done = 0
+            for fut in as_completed(futs):
+                fut.result()
+                done += 1
+                if done % 200 == 0 or done == len(uncached_jobs):
+                    print(f"  Searched {done}/{len(uncached_jobs)} streets ({time.time() - t_s2:.1f}s)...", flush=True)
+                    with cache_lock:
+                        STREET_SEARCH_CACHE.write_text(
+                            json.dumps(search_cache, ensure_ascii=False, separators=(",", ":")),
+                            encoding="utf-8",
+                        )
+
+    if len(search_cache) != before_cache_size:
+        STREET_SEARCH_CACHE.write_text(
+            json.dumps(search_cache, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+
+    # Gather all candidate QIDs (Wikipedia batch + cached wbsearchentities) and batch-fetch wbgetentities
+    cand_qids_needed: set[str] = set()
+    street_cands: dict[tuple[str, str], list[str]] = {}
+    for cc, k, queries, s_langs in search_jobs:
+        lg0 = s_langs[0] if s_langs else "en"
+        cands: list[str] = []
+        for q in queries[:2]:
+            for qid in search_cache.get(f"wp|{lg0}|{q}", []):
+                if qid not in cands:
+                    cands.append(qid)
+            for lg in list(dict.fromkeys([*s_langs[:2], "en"]))[:2]:
+                for qid in search_cache.get(f"{lg}|{q}", []):
+                    if qid not in cands:
+                        cands.append(qid)
+        street_cands[(cc, k)] = cands[:8]
+        cand_qids_needed.update(cands[:8])
+
+    linked_entities = fetch_entities_cached(
+        sorted(cand_qids_needed),
+        LINKED_ENTITIES_CACHE,
+        client,
+        workers=args.workers,
+    )
+
+    # ---- STAGE 3: Disambiguate, Classify, Aggregate Profiles, Gender & Global People ----
+    theme_ids = [t["id"] for t in themes_meta]
+    country_profiles: list[dict[str, Any]] = []
+    gender_balance: list[dict[str, Any]] = []
+
+    # Track merged humans by Wikidata QID across Stage 1 + Stage 2
+    people_agg: dict[str, dict[str, Any]] = {}
+
+    total_eval = 0
+    total_cls = 0
+
+    for cs in summary["countries"]:
+        cc = cs["code"]
+        cname = cs["name"]
+        cmeta = countries_meta[cc]
+        items = top_items_by_cc[cc]
+
+        theme_weights: dict[str, int] = {tid: 0 for tid in theme_ids}
+        theme_counts: dict[str, int] = {tid: 0 for tid in theme_ids}
+        top_by_theme: dict[str, list[list[Any]]] = {tid: [] for tid in theme_ids}
+
+        seen_humans_qid: dict[str, dict[str, Any]] = {}
+        n_cls = 0
+
+        for k, disp, n_cit, queries, s1_cid in items:
+            resolved_theme: str | None = None
+            resolved_qid: str | None = None
+            resolved_label: str | None = None
+            resolved_gender: str | None = None
+            is_human = False
+
+            if s1_cid is not None:
+                cinfo = concept_meta[s1_cid]
+                resolved_theme = cinfo["theme"]
+                resolved_qid = cinfo["qid"]
+                resolved_label = cinfo["label"]
+                is_human = cinfo["is_person"]
+                resolved_gender = cinfo["gender"]
+            else:
+                cands = street_cands.get((cc, k), [])
+                picked = pick_best_entity_for_street(queries, k, cands, linked_entities, cmeta)
+                if picked is not None:
+                    resolved_qid, ent, resolved_theme, resolved_gender = picked
+                    lbs = ent.get("labels") or {}
+                    resolved_label = lbs.get("en") or lbs.get("mul") or (next(iter(lbs.values()), disp))
+                    is_human = "Q5" in (ent.get("p31") or [])
+
+            if resolved_theme is None:
+                continue
+
+            n_cls += 1
+            theme_weights[resolved_theme] += n_cit
+            theme_counts[resolved_theme] += 1
+            if len(top_by_theme[resolved_theme]) < 5:
+                top_by_theme[resolved_theme].append([disp, k, n_cit, resolved_label, resolved_qid])
+
+            if is_human and resolved_qid:
+                prev_h = seen_humans_qid.get(resolved_qid)
+                if prev_h is None or n_cit > prev_h["n"]:
+                    seen_humans_qid[resolved_qid] = {
+                        "name": disp,
+                        "key": k,
+                        "label": resolved_label or disp,
+                        "qid": resolved_qid,
+                        "gender": resolved_gender,
+                        "theme": resolved_theme,
+                        "n": max(n_cit, prev_h["n"] if prev_h else 0),
+                    }
+
+                p_entry = people_agg.setdefault(
+                    resolved_qid,
+                    {
+                        "qid": resolved_qid,
+                        "label": resolved_label or disp,
+                        "theme": resolved_theme,
+                        "gender": resolved_gender,
+                        "by_country": {},
+                    },
+                )
+                prev_pc = p_entry["by_country"].get(cc)
+                if prev_pc is None or n_cit > prev_pc[2]:
+                    p_entry["by_country"][cc] = [disp, k, n_cit]
+
+        # Also check Stage 1 people matching BEYOND top_n in each country so global_people has full 44-country reach!
+        for u in universal_concepts:
+            if u.get("gender") is None and not concept_meta[u["id"]]["is_person"]:
+                continue
+            by_cc_entry = u["by_country"].get(cc)
+            if not by_cc_entry:
+                continue
+            pqid = u["qid"]
+            p_entry = people_agg.setdefault(
+                pqid,
+                {
+                    "qid": pqid,
+                    "label": u["label"],
+                    "theme": u["theme"],
+                    "gender": u["gender"],
+                    "by_country": {},
+                },
+            )
+            prev_pc = p_entry["by_country"].get(cc)
+            if prev_pc is None or by_cc_entry[2] > prev_pc[2]:
+                p_entry["by_country"][cc] = [by_cc_entry[0], by_cc_entry[1], by_cc_entry[2]]
+
+        total_eval += len(items)
+        total_cls += n_cls
+
+        w_sum = sum(theme_weights.values())
+        if w_sum > 0:
+            raw_pcts = {tid: (theme_weights[tid] / w_sum * 100.0) for tid in theme_ids}
+            shares = {tid: round(v, 1) for tid, v in raw_pcts.items()}
+            # Adjust largest share so displayed rounded percentages sum cleanly to 100.0
+            diff = round(100.0 - sum(shares.values()), 1)
+            dom_tid = max(theme_ids, key=lambda t: (raw_pcts[t], -theme_ids.index(t)))
+            shares[dom_tid] = round(shares[dom_tid] + diff, 1)
+        else:
+            shares = {tid: 0.0 for tid in theme_ids}
+            dom_tid = "civic"
+
+        country_profiles.append({
+            "code": cc,
+            "name": cname,
+            "top_n_evaluated": len(items),
+            "classified_count": n_cls,
+            "classified_pct": round(n_cls / max(1, len(items)) * 100.0, 1),
+            "dominant_theme": dom_tid,
+            "theme_shares": shares,
+            "theme_counts": theme_counts,
+            "top_by_theme": {tid: rows for tid, rows in top_by_theme.items() if rows},
+        })
+
+        humans = [h for h in seen_humans_qid.values() if h["gender"] in ("female", "male")]
+        women = sorted([h for h in humans if h["gender"] == "female"], key=lambda x: -x["n"])
+        men = sorted([h for h in humans if h["gender"] == "male"], key=lambda x: -x["n"])
+        n_h = len(humans)
+        n_f = len(women)
+        n_m = len(men)
+        w_f = sum(h["n"] for h in women)
+        w_tot = sum(h["n"] for h in humans)
+        gender_balance.append({
+            "code": cc,
+            "name": cname,
+            "n_humans": n_h,
+            "n_female": n_f,
+            "n_male": n_m,
+            "female_pct": round(n_f / n_h * 100.0, 1) if n_h > 0 else None,
+            "weighted_female_pct": round(w_f / w_tot * 100.0, 1) if w_tot > 0 else None,
+            "top_women": [{"name": h["name"], "label": h["label"], "qid": h["qid"], "n": h["n"]} for h in women[:4]],
+            "top_men": [{"name": h["name"], "label": h["label"], "qid": h["qid"], "n": h["n"]} for h in men[:4]],
+        })
+
+    # Global people leaderboard
+    global_people: list[dict[str, Any]] = []
+    for pqid, info in people_agg.items():
+        if len(info["by_country"]) < 2:
+            continue
+        sorted_c = sorted(info["by_country"].items(), key=lambda kv: (-kv[1][2], kv[0]))
+        global_people.append({
+            "qid": pqid,
+            "label": info["label"],
+            "theme": info["theme"],
+            "gender": info["gender"],
+            "n_countries": len(sorted_c),
+            "total_cities": sum(v[2] for _, v in sorted_c),
+            "top_countries": [[cc, d, k, n] for cc, (d, k, n) in sorted_c[:10]],
+        })
+    global_people.sort(key=lambda x: (-x["n_countries"], -x["total_cities"], x["label"]))
+    global_people = global_people[:60]
+
+    total_humans_distinct = len(people_agg)
+    out = {
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "themes_meta": themes_meta,
+        "coverage_stats": {
+            "total_concepts_defined": len(concepts),
+            "concepts_matched_2plus": len(universal_concepts),
+            "top_streets_evaluated": total_eval,
+            "top_streets_classified": total_cls,
+            "classified_pct": round(total_cls / max(1, total_eval) * 100.0, 1),
+            "distinct_people_linked": total_humans_distinct,
+        },
+        "universal_concepts": universal_concepts,
+        "country_profiles": country_profiles,
+        "gender_balance": gender_balance,
+        "global_people": global_people,
+    }
+
+    OUTPUT_PATH.write_text(
+        json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False),
+        encoding="utf-8",
+    )
+    size_kb = OUTPUT_PATH.stat().st_size / 1024.0
+    print(
+        f"\nWROTE {OUTPUT_PATH} ({size_kb:.1f} KB) in {time.time() - t0:.1f}s — "
+        f"{len(universal_concepts)} universal concepts, {total_cls}/{total_eval} "
+        f"({out['coverage_stats']['classified_pct']}%) top streets classified!",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -38,7 +38,7 @@
       "cour", "esplanade", "faubourg", "galerie", "parvis", "promenade",
       "rampe", "rond-point", "rond point", "terrasse", "traverse", "villa",
       "voie", "ruelle", "venelle", "montee", "descente", "carrefour", "mail", "lotissement", "residence",
-      "chaussee", "dreve", "rangee"
+      "chaussee", "dreve", "rangee", "croissant", "autoroute", "entree", "entrée", "corridor", "carre", "carré"
     ],
     "connectors": [
       "de la", "de l'", "du", "des", "de", "d'", "au", "aux", "a la", "a l'"
@@ -104,6 +104,53 @@
       "comandante", "almirante", "teniente", "mariscal", "presidente", "alcalde",
       "obispo", "cardenal", "padre", "fray", "rey", "reina", "principe", "príncipe",
       "infanta", "don", "dona", "doña"
+    ]
+  },
+  "es_latam": {
+    "prefixes": [
+      "camino vecinal", "pueblo joven", "asentamiento humano",
+      "prolongacion", "prolongación", "prol.", "prol",
+      "continuacion", "continuación", "cont.",
+      "circunvalacion", "circunvalación", "costanera", "colectora",
+      "jiron", "jirón", "jr.", "jr",
+      "malecon", "malecón", "diagonal", "diag.", "diag", "dg.", "dg",
+      "transversal", "transv.", "tv.", "tv",
+      "carrera", "cra.", "cra", "kr.", "kr",
+      "circular", "circ.", "bulevar", "bv.", "bv", "blvd.", "blvd",
+      "pasaje", "pje.", "pje", "psj.", "psj", "psje.",
+      "cll.", "cll", "av", "carr.", "plz.", "pza",
+      "rotonda", "rampa", "peatonal", "cortada", "redoma", "escalinata", "callejuela",
+      "autopista", "aut.", "variante", "acceso", "ramal", "ruta",
+      "urb.", "urb", "urbanización", "asociacion", "asociación", "asoc.",
+      "manzana", "mz.", "mz", "sector", "vereda", "distribuidor", "elevado", "servidumbre",
+      "privada", "priv.", "priv", "cerrada", "cda.", "cda", "andador", "and.",
+      "circuito", "cto.", "calzada", "calz.", "retorno", "ret.", "eje",
+      "periferico", "periférico", "libramiento", "lib.",
+      "respaldo", "resp.", "proyecto", "final", "radial", "callejon", "callejón"
+    ],
+    "connectors": [
+      "a la", "a los", "a las", "al", "a"
+    ],
+    "directionals": [
+      "norte", "sur", "este", "oeste", "oriente", "poniente", "occidente",
+      "ote.", "ote", "pte.", "pte", "nte.", "nte",
+      "no", "ne", "so", "se", "n", "s", "e", "o"
+    ],
+    "suffixes": ["bis"],
+    "fused_suffixes": [],
+    "titles": [
+      "ingeniero", "ingeniera", "ing.", "ing",
+      "licenciado", "licenciada", "lic.", "lic",
+      "abogado", "abogada", "abog.",
+      "concejal", "presbitero", "presbítero", "pbro.", "pbro",
+      "periodista", "escultora", "escritora", "poetisa"
+    ],
+    "titles_multi": [
+      "gral.", "gral", "cnl.", "cnl", "tte.", "tte", "cap.", "almte.", "mcal.",
+      "brigadier", "comodoro", "sargento", "suboficial", "cabo", "soldado",
+      "intendente", "gobernador", "gobernadora", "senador", "senadora",
+      "diputado", "diputada", "libertador", "procer", "prócer",
+      "monsenor", "monseñor", "mons.", "mons", "sor", "hermano", "hermana"
     ]
   },
   "ca": {
@@ -254,7 +301,8 @@
       "highway", "hwy", "turnpike", "tpke", "expressway", "expy", "freeway", "fwy",
       "concourse", "row", "walk", "slip", "bridge", "crossing", "xing",
       "path", "pike", "run", "trace", "oval", "mews", "extension", "ext",
-      "bypass", "causeway", "promenade", "esplanade", "viaduct"
+      "bypass", "causeway", "promenade", "esplanade", "viaduct",
+      "close", "cl.", "cl", "cove", "cv.", "cv", "private", "pvt.", "pvt", "circular", "quay"
     ],
     "directionals": [
       "north", "south", "east", "west", "northeast", "northwest", "southeast", "southwest",
@@ -268,6 +316,23 @@
       "major", "admiral", "president", "governor", "senator", "bishop",
       "reverend", "rev.", "rev", "sir", "lord", "king", "queen", "prince", "princess"
     ]
+  },
+  "en_us": {
+    "prefixes": [
+      "calle de la", "calle de los", "calle de las", "calle del", "calle de",
+      "via de la", "via de los", "via de las", "via del", "via de",
+      "camino de la", "camino de los", "camino del", "camino de",
+      "avenida de la", "avenida del", "avenida de",
+      "calle", "via", "camino", "avenida", "paseo"
+    ],
+    "connectors": [],
+    "suffixes": [
+      "cove", "cv.", "cv", "bend", "bnd.", "bnd", "hollow", "holw.", "holw",
+      "aly.", "aly", "pkwy", "blvd", "ave", "dr", "ln", "ct", "cir", "trl", "plz"
+    ],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": []
   },
   "pt": {
     "prefixes": [

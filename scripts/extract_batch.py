@@ -47,6 +47,14 @@ TILES: list[tuple[str, list[str]]] = [
     ("Cyprus", ["CY"]),
     ("Malta", ["MT"]),
     ("East-Europe", ["UA", "BY", "MD"]),
+    ("SA-Andes-North", ["CO", "EC", "VE"]),
+    ("SA-Andes-Central", ["PE", "BO"]),
+    ("SA-Southern-Cone", ["AR", "CL", "UY", "PY"]),
+    ("SA-Guianas", ["GY", "GF"]),
+    ("NA-Mexico", ["MX"]),
+    ("NA-Central-America", ["GT", "HN", "SV", "NI", "CR", "PA"]),
+    ("NA-Greater-Antilles", ["CU", "DO", "HT", "PR", "JM", "KY", "BS"]),
+    ("NA-Lesser-Antilles", ["GP", "MQ", "TT", "LC"]),
 ]
 
 
@@ -135,6 +143,14 @@ def main() -> None:
     n_locs = con.execute("SELECT COUNT(*) FROM all_locs").fetchone()[0]
     print(f"  Loaded {n_locs:,} localities (pop>={min_pop}) in {time.time() - t0:.1f}s", flush=True)
 
+    spatial_subtypes = {
+        "localadmin_spatial": "localadmin",
+        "county_spatial": "county",
+        "region_spatial": "region",
+    }
+    needed_subtypes = sorted({spatial_subtypes.get(c.get("area_mode", "locality"), "locality") for c in all_needed})
+    subtypes_sql = ", ".join(f"'{s}'" for s in needed_subtypes)
+
     t_area = time.time()
     con.execute(
         f"""
@@ -148,7 +164,7 @@ def main() -> None:
         FROM read_parquet('{area_url}') a
         WHERE a.country IN ({all_codes_sql})
           AND a.is_land = true
-          AND a.subtype IN ('locality', 'localadmin', 'county', 'region')
+          AND a.subtype IN ({subtypes_sql})
         """
     )
     n_areas = con.execute("SELECT COUNT(*) FROM all_areas").fetchone()[0]
@@ -172,12 +188,6 @@ def main() -> None:
         )
         """
     )
-
-    spatial_subtypes = {
-        "localadmin_spatial": "localadmin",
-        "county_spatial": "county",
-        "region_spatial": "region",
-    }
 
     for c_cfg in all_needed:
         code = c_cfg["code"]
@@ -287,9 +297,7 @@ def main() -> None:
                    CAST(FLOOR(r.mid_lat * 111320.0 / 250.0) AS BIGINT) AS gy
             FROM tile_cities c
             JOIN roads r
-              ON r.bbox.xmin <= c.bbox.xmax AND r.bbox.xmax >= c.bbox.xmin
-             AND r.bbox.ymin <= c.bbox.ymax AND r.bbox.ymax >= c.bbox.ymin
-             AND ST_Within(r.pt, c.geom)
+              ON ST_Within(r.pt, c.geom)
             """
         )
         print(f"    Tile {tname} spatial join finished in {time.time() - t1:.1f}s — writing per-country caches...", flush=True)

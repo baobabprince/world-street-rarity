@@ -445,6 +445,343 @@
       "center": [-14.2, -51.9],
       "zoom": 4,
       "color": "#16a34a"
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "languages": ["es", "es_latam"],
+      "bbox": [-73.6, -55.2, -53.5, -21.7],
+      "road_bboxes": [
+        [-73.6, -55.2, -65.0, -21.7],
+        [-65.0, -45.0, -58.0, -21.7],
+        [-58.0, -41.0, -53.5, -24.0]
+      ],
+      "center": [-34.6, -64.0],
+      "zoom": 4,
+      "color": "#38bdf8"
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "languages": ["es", "es_latam"],
+      "area_mode": "county_spatial",
+      "bbox": [-79.1, -4.3, -66.8, 12.6],
+      "center": [4.6, -74.1],
+      "zoom": 5,
+      "color": "#eab308"
+    },
+    {
+      "code": "PE",
+      "name": "Peru",
+      "languages": ["es", "es_latam"],
+      "bbox": [-81.4, -18.4, -68.6, 0.1],
+      "center": [-9.2, -75.0],
+      "zoom": 5,
+      "color": "#ef4444"
+    },
+    {
+      "code": "VE",
+      "name": "Venezuela",
+      "languages": ["es", "es_latam"],
+      "bbox": [-73.4, 0.6, -59.7, 12.3],
+      "center": [7.1, -66.2],
+      "zoom": 5,
+      "color": "#f97316"
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "languages": ["es", "es_latam"],
+      "bbox": [-75.7, -56.0, -66.4, -17.4],
+      "center": [-33.5, -70.6],
+      "zoom": 4,
+      "color": "#2563eb"
+    },
+    {
+      "code": "EC",
+      "name": "Ecuador",
+      "languages": ["es", "es_latam"],
+      "area_mode": "county_spatial",
+      "bbox": [-92.0, -5.1, -75.1, 1.5],
+      "center": [-1.8, -78.2],
+      "zoom": 6,
+      "color": "#f59e0b"
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "languages": ["es", "es_latam"],
+      "bbox": [-69.7, -22.9, -57.4, -9.6],
+      "center": [-16.5, -64.7],
+      "zoom": 5,
+      "color": "#22c55e"
+    },
+    {
+      "code": "PY",
+      "name": "Paraguay",
+      "languages": ["es", "es_latam"],
+      "bbox": [-62.7, -27.6, -54.2, -19.2],
+      "center": [-23.4, -58.4],
+      "zoom": 6,
+      "color": "#e11d48"
+    },
+    {
+      "code": "UY",
+      "name": "Uruguay",
+      "languages": ["es", "es_latam"],
+      "bbox": [-58.5, -35.0, -53.0, -30.0],
+      "center": [-32.5, -55.8],
+      "zoom": 6,
+      "color": "#0ea5e9"
+    },
+    {
+      "code": "GY",
+      "name": "Guyana",
+      "languages": ["en"],
+      "area_mode": "county_spatial",
+      "bbox": [-61.5, 1.1, -56.4, 8.6],
+      "center": [4.9, -58.9],
+      "zoom": 6,
+      "color": "#10b981"
+    },
+    {
+      "code": "SR",
+      "name": "Suriname",
+      "languages": ["nl"],
+      "area_mode": "county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "SR-PM",
+          "name": "Paramaribo",
+          "local_name": "Paramaribo"
+        }
+      ],
+      "bbox": [-58.1, 1.8, -53.9, 6.1],
+      "center": [3.9, -56.0],
+      "zoom": 7,
+      "color": "#14b8a6"
+    },
+    {
+      "code": "GF",
+      "name": "French Guiana",
+      "languages": ["fr"],
+      "area_mode": "county_spatial",
+      "bbox": [-54.7, 2.0, -51.5, 5.8],
+      "center": [3.9, -53.1],
+      "zoom": 6,
+      "color": "#6366f1"
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "exclude_names": ["New York"],
+      "languages": ["en", "en_us"],
+      "bbox": [-167.0, 18.8, -66.8, 71.5],
+      "center": [39.5, -98.35],
+      "zoom": 4,
+      "color": "#3b82f6"
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "exclude_names": ["Sudbury", "Beloeil"],
+      "languages": ["en", "fr"],
+      "area_mode": "locality_or_county_spatial",
+      "bbox": [-141.0, 41.6, -52.6, 83.2],
+      "center": [56.1, -106.3],
+      "zoom": 3,
+      "color": "#ef4444"
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "languages": ["es", "es_latam"],
+      "area_mode": "county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "MX-CMX",
+          "name": "Mexico City",
+          "local_name": "Ciudad de México"
+        }
+      ],
+      "bbox": [-118.5, 14.5, -86.7, 32.8],
+      "center": [23.6, -102.5],
+      "zoom": 5,
+      "color": "#10b981"
+    },
+    {
+      "code": "BZ",
+      "name": "Belize",
+      "languages": ["en", "es", "es_latam"],
+      "bbox": [-89.3, 15.8, -87.4, 18.5],
+      "center": [17.2, -88.5],
+      "zoom": 7,
+      "color": "#06b6d4"
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "languages": ["es", "es_latam"],
+      "area_mode": "county_spatial",
+      "bbox": [-92.3, 13.7, -88.2, 17.9],
+      "center": [15.7, -90.2],
+      "zoom": 7,
+      "color": "#3b82f6"
+    },
+    {
+      "code": "HN",
+      "name": "Honduras",
+      "languages": ["es", "es_latam"],
+      "area_mode": "county_spatial",
+      "bbox": [-89.4, 12.9, -83.1, 16.6],
+      "center": [15.0, -86.5],
+      "zoom": 7,
+      "color": "#0ea5e9"
+    },
+    {
+      "code": "SV",
+      "name": "El Salvador",
+      "languages": ["es", "es_latam"],
+      "area_mode": "county_spatial",
+      "bbox": [-90.2, 13.1, -87.6, 14.5],
+      "center": [13.8, -88.9],
+      "zoom": 8,
+      "color": "#6366f1"
+    },
+    {
+      "code": "NI",
+      "name": "Nicaragua",
+      "languages": ["es", "es_latam"],
+      "area_mode": "county_spatial",
+      "bbox": [-87.7, 10.7, -82.7, 15.1],
+      "center": [12.9, -85.2],
+      "zoom": 7,
+      "color": "#8b5cf6"
+    },
+    {
+      "code": "CR",
+      "name": "Costa Rica",
+      "languages": ["es", "es_latam"],
+      "bbox": [-86.0, 8.0, -82.5, 11.3],
+      "center": [9.7, -84.0],
+      "zoom": 7,
+      "color": "#14b8a6"
+    },
+    {
+      "code": "PA",
+      "name": "Panama",
+      "languages": ["es", "es_latam"],
+      "bbox": [-83.1, 7.2, -77.1, 9.7],
+      "center": [8.5, -80.1],
+      "zoom": 7,
+      "color": "#ec4899"
+    },
+    {
+      "code": "CU",
+      "name": "Cuba",
+      "languages": ["es", "es_latam"],
+      "bbox": [-85.0, 19.8, -74.1, 23.3],
+      "center": [21.5, -79.5],
+      "zoom": 6,
+      "color": "#ef4444"
+    },
+    {
+      "code": "DO",
+      "name": "Dominican Republic",
+      "languages": ["es", "es_latam"],
+      "area_mode": "county_spatial",
+      "bbox": [-72.1, 17.4, -68.3, 20.0],
+      "center": [18.9, -70.2],
+      "zoom": 7,
+      "color": "#f59e0b"
+    },
+    {
+      "code": "HT",
+      "name": "Haiti",
+      "languages": ["fr"],
+      "area_mode": "localadmin_spatial",
+      "bbox": [-74.5, 18.0, -71.6, 20.1],
+      "center": [19.0, -72.8],
+      "zoom": 7,
+      "color": "#3b82f6"
+    },
+    {
+      "code": "PR",
+      "name": "Puerto Rico",
+      "languages": ["es", "es_latam"],
+      "area_mode": "region_spatial",
+      "bbox": [-67.3, 17.9, -65.2, 18.6],
+      "center": [18.22, -66.59],
+      "zoom": 8,
+      "color": "#0ea5e9"
+    },
+    {
+      "code": "GP",
+      "name": "Guadeloupe",
+      "languages": ["fr"],
+      "bbox": [-61.9, 15.8, -61.0, 16.55],
+      "center": [16.25, -61.55],
+      "zoom": 9,
+      "color": "#3b82f6"
+    },
+    {
+      "code": "MQ",
+      "name": "Martinique",
+      "languages": ["fr"],
+      "bbox": [-61.25, 14.35, -60.8, 14.9],
+      "center": [14.64, -61.02],
+      "zoom": 9,
+      "color": "#f97316"
+    },
+    {
+      "code": "JM",
+      "name": "Jamaica",
+      "languages": ["en"],
+      "area_mode": "region_spatial",
+      "bbox": [-78.4, 17.7, -76.1, 18.6],
+      "center": [18.1, -77.3],
+      "zoom": 8,
+      "color": "#22c55e"
+    },
+    {
+      "code": "TT",
+      "name": "Trinidad and Tobago",
+      "languages": ["en"],
+      "area_mode": "region_spatial",
+      "bbox": [-62.0, 10.0, -60.5, 11.4],
+      "center": [10.69, -61.22],
+      "zoom": 8,
+      "color": "#ef4444"
+    },
+    {
+      "code": "BS",
+      "name": "Bahamas",
+      "languages": ["en"],
+      "area_mode": "region_spatial",
+      "bbox": [-79.3, 20.9, -72.7, 27.3],
+      "center": [24.2, -76.0],
+      "zoom": 6,
+      "color": "#38bdf8"
+    },
+    {
+      "code": "LC",
+      "name": "Saint Lucia",
+      "languages": ["en"],
+      "area_mode": "region_spatial",
+      "bbox": [-61.1, 13.7, -60.8, 14.15],
+      "center": [13.91, -60.98],
+      "zoom": 10,
+      "color": "#0284c7"
+    },
+    {
+      "code": "KY",
+      "name": "Cayman Islands",
+      "languages": ["en"],
+      "area_mode": "region_spatial",
+      "bbox": [-81.5, 19.2, -79.7, 19.8],
+      "center": [19.32, -81.15],
+      "zoom": 9,
+      "color": "#6366f1"
     }
   ]
 }

@@ -20,6 +20,11 @@ let ATLAS_SELECTED_CITY = null;
     { id: 'nordics', label: 'Nordics', center: [62.0, 16.0], zoom: 5 },
     { id: 'il', label: 'Israel', center: [31.65, 34.95], zoom: 8 },
     { id: 'ny', label: 'New York', center: [42.2, -75.0], zoom: 7 },
+    { id: 'us', label: 'USA', center: [39.5, -98.35], zoom: 4 },
+    { id: 'ca', label: 'Canada', center: [54.0, -98.0], zoom: 3 },
+    { id: 'mx', label: 'Mexico', center: [23.6, -102.5], zoom: 5 },
+    { id: 'centam', label: 'Central Am. & Carib.', center: [16.5, -78.0], zoom: 5 },
+    { id: 'southam', label: 'South America', center: [-16.0, -60.0], zoom: 3 },
     { id: 'br', label: 'Brazil', center: [-14.2, -51.9], zoom: 4 }
   ];
 

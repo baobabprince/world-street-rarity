@@ -49,6 +49,9 @@ jobs:
       - name: Refresh global anomalies dataset
         run: python scripts/build_anomalies.py
 
+      - name: Enrich universal themes & gender via Wikidata
+        run: python scripts/enrich_themes_wikidata.py
+
       - name: Run tests
         run: pytest -q
 

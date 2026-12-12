@@ -685,6 +685,18 @@ def main() -> None:
     cfg_order = {c["code"]: i for i, c in enumerate(cfg["countries"])}
     ordered_summaries = sorted(existing_summaries.values(), key=lambda x: cfg_order.get(x["code"], 999))
 
+    for cs in ordered_summaries:
+        cc = cs["code"]
+        if cc not in all_prevalence:
+            spath = DATA_DIR / "search" / f"{cc}.json"
+            if spath.exists():
+                sdata = json.loads(spath.read_text(encoding="utf-8"))
+                all_prevalence[cc] = {
+                    k: (v[0], int(v[1]))
+                    for k, v in sdata.get("streets", {}).items()
+                    if isinstance(v, list) and len(v) >= 2 and int(v[1]) >= 3
+                }
+
     cross_hits: dict[str, dict[str, int]] = defaultdict(dict)
     cross_disp: dict[str, str] = {}
     for code, prev in all_prevalence.items():
@@ -718,7 +730,7 @@ def main() -> None:
         "total_countries": len(ordered_summaries),
         "total_cities": sum(c["cities_count"] for c in ordered_summaries),
         "countries": ordered_summaries,
-        "cross_country_shared": existing_cross_shared if selected_codes and existing_cross_shared else cross_shared[:25],
+        "cross_country_shared": cross_shared[:25] if cross_shared else existing_cross_shared,
     }
     if old_total_founded is not None:
         summary["total_with_founded_year"] = old_total_founded

@@ -24,7 +24,8 @@ _HIGHWAY_CODE_RE = re.compile(
     r"^(?:"
     r"(?:a|b|c|d|e|f|i|k|l|m|n|r|s|t|ss|sp|sr|sc|ap|au|cm|cv|gi|gr|ma|na|dk|dw|dp|rn|rd|cd|ch|cr|vc|v|us|ny|nj|ct|pa|vt|rt|rte)\s*[-/]?\s*\d+[a-z]?(?:\s+(?:bis|ter|dir|var|nord|sud|est|ovest|north|south|east|west|alt|bus|byp|spur))?"
     r"|(?:autostrada|autoroute|autobahn|autovia|autopista|autoput|strada statale|strada provinciale|strada regionale|route departementale|route nationale|droga krajowa|droga wojewodzka|bundesstrasse|landstrasse|state route|county route|county road|us route|us highway|interstate|new york state route|state highway|כביש)\s+[a-z0-9]{1,3}[-/]?\d+[a-z]?(?:\s+(?:north|south|east|west|nord|sud|est|ovest|bis|ter))?"
-    r"|(?:autostrada|autoroute|autobahn|autovia|autopista|autoput|strada statale|strada provinciale|strada regionale|route departementale|route nationale|droga krajowa|droga wojewodzka|bundesstrasse|landstrasse|state route|county route|county road|us route|us highway|interstate|new york state route|state highway|כביש)\s+\d+[a-z]?(?:\s+(?:north|south|east|west|nord|sud|est|ovest|bis|ter))?"
+    r"|(?:autostrada|autoroute|autobahn|autovia|autopista|autoput|strada statale|strada provinciale|strada regionale|route departementale|route nationale|droga krajowa|droga wojewodzka|bundesstrasse|landstrasse|state route|county route|county road|us route|us highway|interstate|new york state route|state highway|כביש)\s+(?:no\s*)?(?:#\s*)?\d+[a-z]?(?:\s+(?:north|south|east|west|nord|sud|est|ovest|bis|ter))?"
+    r"|(?:ancienne\s+)?(?:route\s+)?nationale\s*(?:no\s*)?(?:#\s*)?\d+[a-z]?"
     r")$",
     re.IGNORECASE,
 )
@@ -64,6 +65,64 @@ _BR_ORDINAL_PREFIX_RE = re.compile(
 _BR_GRID_CODE_RE = re.compile(
     r"^(?:sq[ns]w?|cl[ns]w?|eq(?:n|s|sw|nw|rsw)|qrsw|ccsw|qmsw|q[nsr][a-z]?|c[ns][a-z]|sh[ic][ns]w?(?:\s+q[il])?|aos|sw)"
     r"\s+\d+(?:\s+\d+)?(?:\s+[a-z])?$",
+    re.IGNORECASE,
+)
+
+# Latin American Spanish highway/route codes (e.g. "RN 9", "RP 11", "Ruta Nacional 40", "Ruta 5 Sur", "PE-1N", "PY02", "CH-57", "PR-102", "CA-1")
+_ES_LATAM_HIGHWAY_RE = re.compile(
+    r"^(?:"
+    r"(?:ruta\s+(?:nacional|provincial|estatal|departamental|regional|interprovincial|py)|rn|rp|pe|py|ch|pr|ca)\s*[-/]?\s*\d+[a-z]?(?:\s+(?:norte|sur|este|oeste|oriente|poniente|n|s|e|o|km\s*\d+))?"
+    r"|ruta\s+\d+[a-z]?(?:\s+(?:norte|sur|este|oeste|km\s*\d+))?"
+    r"|(?:au|autopista)\s+\d+[a-z]?"
+    r"|(?:troncal|local|ramal)\s+\d+[a-z]?"
+    r"|carretera\s+(?:federal|estatal|libre|cuota|mex|panamericana|interamericana|pr|ca)\s*[-/]?\s*\d+[a-z]?"
+    r"|(?:kilometro|km)\s+\d+(?:\s+\d+)?"
+    r")$",
+    re.IGNORECASE,
+)
+# Latin American Spanish placeholder/unnamed streets (e.g. "Calle Sin Nombre", "S/N", "Calle Proyectada 2")
+_ES_LATAM_NOISE_RE = re.compile(
+    r"^(?:sin nombre|sin denominacion|s n|por designar|a designar|no identificada|"
+    r"proyectad[ao](?:\s+(?:[a-z]|\d+[a-z]?|uno|una|dos|tres|cuatro|cinco|seis|sete|siete|ocho|nueve|diez))?)$",
+    re.IGNORECASE,
+)
+# Standalone numbered/ordinal Spanish streets (e.g. "1ra Avenida", "Segunda Calle", "2.° Vereda", "Calle 10 Sur", "3a Calle A", "2a Calle Zona 1")
+_ES_LATAM_ORDINAL_STREET_RE = re.compile(
+    r"^(?:\d+(?:\s*[°ºªo])?(?:ra|da|ta|ma|va|na|er|ro|to|mo|no|vo|o|a)?|primer[ao]|segund[ao]|tercer[ao]|cuart[ao]|quint[ao]|sext[ao]|septim[ao]|octav[ao]|noven[ao]|decim[ao])"
+    r"\s+(?:calle|avenida|carrera|pasaje|jiron|diagonal|transversal|via|senda|manzana|cuadra|vereda|callejon|proyectad[ao]|metros)(?:\s+[a-z])?(?:\s+zona\s+\d+)?$",
+    re.IGNORECASE,
+)
+_ES_LATAM_ORDINAL_PREFIX_RE = re.compile(
+    r"^(?:\d+(?:\s*[°ºª]|\s+[oa](?=\s+(?:calle|avenida|carrera|pasaje|jiron|diagonal|transversal|callejon|vereda)))|\d+(?:ra|da|ta|ma|va|na|er|ro|to|mo|no|vo))\s+"
+    r"(?=(?:calle|avenida|carrera|pasaje|jiron|diagonal|transversal|callejon|vereda)\s+\S)",
+    re.IGNORECASE,
+)
+_ES_LATAM_GRID_NUM_RE = re.compile(
+    r"^(?:"
+    r"\d+[a-z]?(?:\s+(?:bis|[a-z]{1,2}|norte|sur|este|oeste|occidente|oriente|poniente|n|s|e|o|no|ne|so|se|proyectad[ao]|metros|\d+)){1,4}"
+    r"|[a-z]\s+\d+[a-z]?"
+    r"|\d+\s+[a-z]\s+\d+"
+    r")$",
+    re.IGNORECASE,
+)
+_ES_LATAM_TRAILING_QUAD_RE = re.compile(r"\s+(?:no|ne|so|se|n\s*o|n\s*e|s\s*o|s\s*e)$", re.IGNORECASE)
+
+# French/Quebec ordinal numbered streets (e.g. "16e Rue", "9e Rue Sud", "1re Avenue") & Western Canadian Dominion grid roads
+_FR_ORDINAL_STREET_RE = re.compile(
+    r"^\d+(?:e|er|ere|re|eme)\s+(?:rue|avenue|av|rang|boulevard)(?:\s+(?:nord|sud|est|ouest|n|s|e|o))?$",
+    re.IGNORECASE,
+)
+_CA_GRID_RE = re.compile(
+    r"^(?:(?:range|township)\s+(?:road|rd)|concession(?:\s+road)?)\s+\d+[a-z]?$",
+    re.IGNORECASE,
+)
+
+# US state/county/FM highway route codes (e.g. "FM 1960", "SH 121", "TX 71", "CA 1", "State Road 7")
+_US_HIGHWAY_RE = re.compile(
+    r"^(?:"
+    r"(?:fm|rm|sh|tx|ca|fl|il|oh|mi|wa|az|nv|ut|id|mt|wy|ok|ia|ks|ne|nm|ky|tn|ga|nc|va|md|wv|wi|mn|mo|ak|hi)\s*[-/]?\s*\d+[a-z]?(?:\s+(?:north|south|east|west|n|s|e|o|bus|alt|byp|spur|loop))?"
+    r"|(?:state road|farm to market(?: road)?|ranch(?: to market)? road)\s+\d+[a-z]?"
+    r")$",
     re.IGNORECASE,
 )
 
@@ -631,12 +690,22 @@ def normalize_street(
         return "", "", False
 
     is_br = "pt_br" in languages
+    is_latam_es = "es_latam" in languages
+    is_us = "en_us" in languages
+    if is_us and _US_HIGHWAY_RE.match(key):
+        return "", "", False
     if is_br:
         if _BR_HIGHWAY_RE.match(key) or _BR_NOISE_RE.match(key):
             return "", "", False
         if _BR_ORDINAL_STREET_RE.match(key) or _BR_GRID_CODE_RE.match(key):
             return "", clean_display(chosen), True
         key = _BR_ORDINAL_PREFIX_RE.sub("", key).strip()
+    if is_latam_es:
+        if _ES_LATAM_HIGHWAY_RE.match(key) or _ES_LATAM_NOISE_RE.match(key):
+            return "", "", False
+        if _ES_LATAM_ORDINAL_STREET_RE.match(key):
+            return "", clean_display(chosen), True
+        key = _ES_LATAM_ORDINAL_PREFIX_RE.sub("", key).strip()
 
     prefixes, connectors, suffixes, directionals, fused_suffixes, titles, titles_multi = (
         _prepare_lang_affixes(languages, rules)
@@ -644,7 +713,7 @@ def normalize_street(
 
     key = _strip_affixes(key, prefixes, connectors, suffixes, directionals, fused_suffixes)
 
-    if is_br:
+    if is_br or is_latam_es:
         nxt = _strip_prefix_list(key, prefixes)
         if nxt != key:
             key = _strip_prefix_list(nxt, connectors) if connectors else nxt
@@ -666,6 +735,21 @@ def normalize_street(
             return "", "", False
         if _BR_GRID_CODE_RE.match(key):
             return "", clean_display(chosen), True
+    if is_latam_es:
+        if _ES_LATAM_HIGHWAY_RE.match(key) or _ES_LATAM_NOISE_RE.match(key):
+            return "", "", False
+        if _ES_LATAM_ORDINAL_STREET_RE.match(key) or _ES_LATAM_GRID_NUM_RE.match(key):
+            return "", clean_display(chosen), True
+        cand_q = _ES_LATAM_TRAILING_QUAD_RE.sub("", key).strip()
+        if cand_q and cand_q != key and cand_q != "no lo" and len(cand_q) >= 2:
+            key = cand_q
+            if _PURE_NUMERIC_RE.match(key) or _ES_LATAM_GRID_NUM_RE.match(key) or _ES_LATAM_ORDINAL_STREET_RE.match(key):
+                return "", clean_display(chosen), True
+
+    if "fr" in languages and _FR_ORDINAL_STREET_RE.match(key):
+        return "", clean_display(chosen), True
+    if "en" in languages and _CA_GRID_RE.match(key):
+        return "", clean_display(chosen), True
 
     # Check if purely numeric / ordinal street (e.g. "42", "1st", "10a")
     if _PURE_NUMERIC_RE.match(key):

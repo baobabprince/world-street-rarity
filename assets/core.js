@@ -25,6 +25,7 @@ const TABS = [
     subnav: [
       { href: '#names-sec-search', label: 'Street Search' },
       { href: '#names-sec-cliches', label: 'National Icons' },
+      { href: '#names-sec-themes', label: 'Universal Themes & Gender' },
       { href: '#names-sec-rankings', label: 'Rankings & Boulevard Gap' },
       { href: '#names-sec-numbered', label: 'Numbered Grids' }
     ]
@@ -86,7 +87,10 @@ const MACRO_REGIONS = [
   { id: 'north', name: 'Northern Europe', color: '#38bdf8', codes: ['DK', 'SE', 'NO', 'FI', 'IS', 'EE', 'LV', 'LT'] },
   { id: 'east', name: 'Central & Eastern Europe', color: '#f59e0b', codes: ['PL', 'CZ', 'SK', 'HU', 'RO', 'BG', 'UA', 'BY', 'MD', 'RU'] },
   { id: 'balkans', name: 'Balkans', color: '#f97316', codes: ['SI', 'HR', 'RS', 'BA', 'ME', 'MK', 'AL', 'XK'] },
-  { id: 'bench', name: 'Benchmarks (IL · NY · BR)', color: '#a855f7', codes: ['IL', 'NY', 'BR'] }
+  { id: 'southam', name: 'South America', color: '#16a34a', codes: ['BR', 'AR', 'CO', 'PE', 'VE', 'CL', 'EC', 'BO', 'PY', 'UY', 'GY', 'SR', 'GF'] },
+  { id: 'northam', name: 'North America', color: '#6366f1', codes: ['US', 'CA', 'MX'] },
+  { id: 'centam', name: 'Central America & Caribbean', color: '#06b6d4', codes: ['BZ', 'GT', 'HN', 'SV', 'NI', 'CR', 'PA', 'CU', 'DO', 'HT', 'PR', 'GP', 'MQ', 'JM', 'TT', 'BS', 'LC', 'KY'] },
+  { id: 'bench', name: 'Benchmarks (IL · NY)', color: '#a855f7', codes: ['IL', 'NY'] }
 ];
 
 const HISTORICAL_ERAS = [
@@ -105,6 +109,7 @@ let SEARCH_CACHE = {};
 let ALL_CITIES_FLAT = [];
 let GLOBAL_PCT_POOLS = {};
 let ANOMALIES_DATA = null;
+let THEMES_DATA = null;
 
 let ACTIVE_TAB = 'overview';
 let TAB_DIRTY = { overview: true, atlas: true, names: true, dimensions: true, urban: true, history: true, anomalies: true, cities: true };
@@ -556,7 +561,7 @@ function renderSubnav(tabId) {
     nav.innerHTML = tab.subnav.map(s => `<a href="${esc(s.href)}">${esc(s.label)}</a>`).join('');
   }
   if (scope) {
-    const cname = ACTIVE_COUNTRY === 'ALL' ? `All ${SUMMARY?.total_countries || 44} Countries` : (COUNTRY_MAP[ACTIVE_COUNTRY]?.name || ACTIVE_COUNTRY);
+    const cname = ACTIVE_COUNTRY === 'ALL' ? `All ${SUMMARY?.total_countries || SUMMARY?.countries?.length || ''} Countries` : (COUNTRY_MAP[ACTIVE_COUNTRY]?.name || ACTIVE_COUNTRY);
     scope.innerHTML = `<span>Scope: <strong>${esc(cname)}</strong> · ≥${fmt(MIN_STREETS)} sts · ${esc(metricLabel())}</span>`;
   }
 }

@@ -45,7 +45,8 @@ def _connect() -> duckdb.DuckDBPyConnection:
         "INSTALL spatial; LOAD spatial; "
         "INSTALL httpfs; LOAD httpfs; "
         "SET s3_region='us-west-2'; "
-        "SET geometry_always_xy = true;"
+        "SET geometry_always_xy = true; "
+        "SET threads = 4;"
     )
     return con
 
@@ -87,20 +88,38 @@ def _build_roads_cte(
     road_bboxes: list[list[float]] | None,
     lang_tags: list[str] | None = None,
 ) -> str:
-    """Build the Overture road-segment CTE, splitting wide countries into Parquet-friendly bands."""
+    """Build the Overture road-segment CTE in a single Parquet scan across all road_bboxes."""
     if not road_bboxes or len(road_bboxes) <= 1:
         bx1, by1, bx2, by2 = road_bboxes[0] if road_bboxes else bbox
         return _road_band_select(seg_url, bx1, by1, bx2, by2, lang_tags=lang_tags)
 
-    bands: list[str] = []
-    last_idx = len(road_bboxes) - 1
-    for i, (bx1, by1, bx2, by2) in enumerate(road_bboxes):
-        op = "<=" if i == last_idx else "<"
-        mid_filter = f"(s.bbox.xmin + s.bbox.xmax) / 2.0 >= {bx1} AND (s.bbox.xmin + s.bbox.xmax) / 2.0 {op} {bx2}"
-        bands.append(
-            _road_band_select(seg_url, bx1, by1, bx2, by2, mid_lon_filter=mid_filter, pad=0.1, lang_tags=lang_tags)
-        )
-    return "\n            UNION ALL\n".join(bands)
+    ox1 = min(b[0] for b in road_bboxes) - 0.1
+    oy1 = min(b[1] for b in road_bboxes) - 0.1
+    ox2 = max(b[2] for b in road_bboxes) + 0.1
+    oy2 = max(b[3] for b in road_bboxes) + 0.1
+    band_conds = " OR ".join(
+        f"(s.bbox.xmin >= {bx1 - 0.1} AND s.bbox.xmax <= {bx2 + 0.1} "
+        f"AND s.bbox.ymin >= {by1 - 0.1} AND s.bbox.ymax <= {by2 + 0.1})"
+        for bx1, by1, bx2, by2 in road_bboxes
+    )
+    lang_cols = "".join(
+        f"\n                   s.names.common['{lg}'] AS name_{lg}," for lg in (lang_tags or [])
+    )
+    return f"""            SELECT s.names.primary AS street_name,{lang_cols}
+                   s.geometry,
+                   s.class AS road_class,
+                   COALESCE(({ONEWAY_EXPR}), false) AS is_oneway,
+                   (s.bbox.xmin + s.bbox.xmax) / 2.0 AS mid_lon,
+                   (s.bbox.ymin + s.bbox.ymax) / 2.0 AS mid_lat,
+                   ST_Point((s.bbox.xmin + s.bbox.xmax) / 2.0, (s.bbox.ymin + s.bbox.ymax) / 2.0) AS pt,
+                   s.bbox
+            FROM read_parquet('{seg_url}') s
+            WHERE s.subtype = 'road'
+              AND s.names.primary IS NOT NULL
+              AND s.class IN ({URBAN_ROAD_CLASSES})
+              AND s.bbox.xmin >= {ox1} AND s.bbox.xmax <= {ox2}
+              AND s.bbox.ymin >= {oy1} AND s.bbox.ymax <= {oy2}
+              AND ({band_conds})"""
 
 
 def _build_pairs_sql(
@@ -173,9 +192,11 @@ def _build_cities_sql(
         exclude_filter_d = f"AND d.names.primary NOT IN ({quoted})"
 
     unify_exclude_d = ""
+    unify_exclude_a = ""
     if unify_regions:
         rc_quoted = ", ".join("'" + u["overture_region"].replace("'", "''") + "'" for u in unify_regions)
         unify_exclude_d = f"AND (d.region IS NULL OR d.region NOT IN ({rc_quoted}))"
+        unify_exclude_a = f"AND (a.region IS NULL OR a.region NOT IN ({rc_quoted}))"
 
     div_url = f"s3://overturemaps-us-west-2/release/{release}/theme=divisions/type=division/*"
     area_url = f"s3://overturemaps-us-west-2/release/{release}/theme=divisions/type=division_area/*"
@@ -194,55 +215,6 @@ def _build_cities_sql(
             ")"
         )
     )
-
-    spatial_subtypes = {
-        "localadmin_spatial": "localadmin",
-        "county_spatial": "county",
-        "region_spatial": "region",
-    }
-
-    if area_mode in spatial_subtypes:
-        area_subtype = spatial_subtypes[area_mode]
-        return f"""
-            CREATE TEMP TABLE cities_geom AS
-            WITH locs AS (
-                SELECT d.id, d.names.primary AS loc_name, d.names.common['en'] AS en_name,
-                       d.population, d.geometry, d.bbox,
-                       {region_expr} AS region_name
-                FROM read_parquet('{div_url}') d
-                WHERE d.country = '{overture_country}'
-                  {region_filter_d}
-                  {exclude_filter_d}
-                  AND d.subtype = 'locality'
-                  AND d.population >= {min_population}
-            ),
-            areas AS (
-                SELECT a.division_id, a.names.primary AS area_name, a.names.common['en'] AS area_en,
-                       a.region, a.geometry, a.bbox
-                FROM read_parquet('{area_url}') a
-                WHERE a.country = '{overture_country}'
-                  {region_filter_a}
-                  AND a.is_land = true
-                  AND a.subtype = '{area_subtype}'
-            )
-            SELECT
-                a.division_id AS city_id,
-                COALESCE(ANY_VALUE(a.area_en), ANY_VALUE(l.en_name), ANY_VALUE(a.area_name)) AS name,
-                ANY_VALUE(a.area_name) AS local_name,
-                COALESCE(ANY_VALUE(l.region_name), ANY_VALUE(a.region)) AS region,
-                MAX(l.population) AS population,
-                ROUND(ST_Area_Spheroid(ANY_VALUE(a.geometry)) / 1e6, 2) AS muni_area_km2,
-                ROUND(ST_Y(ST_Centroid(ANY_VALUE(a.geometry))), 5) AS lat,
-                ROUND(ST_X(ST_Centroid(ANY_VALUE(a.geometry))), 5) AS lon,
-                ANY_VALUE(a.geometry) AS geom,
-                ANY_VALUE(a.bbox) AS bbox
-            FROM areas a
-            JOIN locs l
-              ON l.bbox.xmin >= a.bbox.xmin AND l.bbox.xmax <= a.bbox.xmax
-             AND l.bbox.ymin >= a.bbox.ymin AND l.bbox.ymax <= a.bbox.ymax
-             AND ST_Within(l.geometry, a.geometry)
-            GROUP BY a.division_id
-            """
 
     area_bbox_filter = (
         f"AND a.bbox.xmin >= {px1} AND a.bbox.xmax <= {px2}\n"
@@ -272,7 +244,17 @@ def _build_cities_sql(
                 {name_expr} AS name,
                 {local_expr} AS local_name,
                 ANY_VALUE(d.names.primary) AS region,
-                MAX(d.population) AS population,
+                COALESCE(
+                    MAX(d.population),
+                    (
+                        SELECT MAX(l2.population)
+                        FROM read_parquet('{div_url}') l2
+                        WHERE l2.country = '{overture_country}'
+                          AND l2.region = '{rc}'
+                          AND l2.subtype = 'locality'
+                          AND l2.population >= {min_population}
+                    )
+                ) AS population,
                 ROUND(SUM(ST_Area_Spheroid(a.geometry)) / 1e6, 2) AS muni_area_km2,
                 ROUND(COALESCE(ANY_VALUE(ST_Y(ST_Centroid(d.geometry))), ST_Y(ST_Centroid(ANY_VALUE(a.geometry)))), 5) AS lat,
                 ROUND(COALESCE(ANY_VALUE(ST_X(ST_Centroid(d.geometry))), ST_X(ST_Centroid(ANY_VALUE(a.geometry)))), 5) AS lon,
@@ -294,6 +276,176 @@ def _build_cities_sql(
         )
 
     unify_sql = "".join(unify_parts)
+
+    spatial_subtypes = {
+        "localadmin_spatial": "localadmin",
+        "county_spatial": "county",
+        "region_spatial": "region",
+    }
+
+    if area_mode == "locality_or_county_spatial":
+        return f"""
+            CREATE TEMP TABLE cities_geom AS
+            WITH locs AS (
+                SELECT d.id,
+                       COALESCE(d.names.common['en'], d.names.primary) AS name,
+                       d.names.primary AS local_name,
+                       {region_expr} AS region_name,
+                       d.population,
+                       d.geometry,
+                       d.bbox,
+                       ST_Y(d.geometry) AS pt_lat,
+                       ST_X(d.geometry) AS pt_lon
+                FROM read_parquet('{div_url}') d
+                WHERE d.country = '{overture_country}'
+                  {region_filter_d}
+                  {exclude_filter_d}
+                  {unify_exclude_d}
+                  AND d.subtype = 'locality'
+                  AND d.population >= {min_population}
+            ),
+            loc_areas AS (
+                SELECT a.division_id, a.geometry, a.bbox
+                FROM read_parquet('{area_url}') a
+                WHERE a.country = '{overture_country}'
+                  {region_filter_a}
+                  {unify_exclude_a}
+                  AND a.subtype = 'locality'
+                  AND a.is_land = true
+                  {area_bbox_filter}
+            ),
+            loc_matched AS (
+                SELECT
+                    l.id AS city_id,
+                    ANY_VALUE(l.name) AS name,
+                    ANY_VALUE(l.local_name) AS local_name,
+                    ANY_VALUE(l.region_name) AS region,
+                    MAX(l.population) AS population,
+                    ROUND(SUM(ST_Area_Spheroid(a.geometry)) / 1e6, 2) AS muni_area_km2,
+                    ROUND(COALESCE(ANY_VALUE(l.pt_lat), ST_Y(ST_Centroid(ANY_VALUE(a.geometry)))), 5) AS lat,
+                    ROUND(COALESCE(ANY_VALUE(l.pt_lon), ST_X(ST_Centroid(ANY_VALUE(a.geometry)))), 5) AS lon,
+                    ANY_VALUE(a.geometry) AS geom,
+                    ANY_VALUE(a.bbox) AS bbox,
+                    ANY_VALUE(l.geometry) AS pt
+                FROM locs l
+                JOIN loc_areas a ON a.division_id = l.id
+                GROUP BY l.id
+            ),
+            missing_locs AS (
+                SELECT l.*
+                FROM locs l
+                WHERE l.id NOT IN (SELECT city_id FROM loc_matched)
+            ),
+            counties AS (
+                SELECT a.division_id, a.names.primary AS area_name, a.names.common['en'] AS area_en,
+                       a.region, a.geometry, a.bbox
+                FROM read_parquet('{area_url}') a
+                WHERE a.country = '{overture_country}'
+                  {region_filter_a}
+                  {unify_exclude_a}
+                  AND a.is_land = true
+                  AND a.subtype = 'county'
+                  {area_bbox_filter}
+            ),
+            county_cands AS (
+                SELECT
+                    c.division_id,
+                    c.area_name,
+                    c.area_en,
+                    c.region,
+                    c.geometry AS c_geom,
+                    c.bbox AS c_bbox,
+                    m.name AS loc_name,
+                    m.local_name AS loc_local_name,
+                    m.region_name AS loc_region_name,
+                    m.population
+                FROM counties c
+                JOIN missing_locs m
+                  ON m.bbox.xmin >= c.bbox.xmin AND m.bbox.xmax <= c.bbox.xmax
+                 AND m.bbox.ymin >= c.bbox.ymin AND m.bbox.ymax <= c.bbox.ymax
+                 AND ST_Within(m.geometry, c.geometry)
+            ),
+            county_matched AS (
+                SELECT
+                    cc.division_id AS city_id,
+                    COALESCE(ANY_VALUE(cc.area_en), ANY_VALUE(cc.loc_name), ANY_VALUE(cc.area_name)) AS name,
+                    ANY_VALUE(cc.area_name) AS local_name,
+                    COALESCE(ANY_VALUE(cc.loc_region_name), ANY_VALUE(cc.region)) AS region,
+                    MAX(cc.population) AS population,
+                    ROUND(ST_Area_Spheroid(ANY_VALUE(cc.c_geom)) / 1e6, 2) AS muni_area_km2,
+                    ROUND(ST_Y(ST_Centroid(ANY_VALUE(cc.c_geom))), 5) AS lat,
+                    ROUND(ST_X(ST_Centroid(ANY_VALUE(cc.c_geom))), 5) AS lon,
+                    ANY_VALUE(cc.c_geom) AS geom,
+                    ANY_VALUE(cc.c_bbox) AS bbox
+                FROM county_cands cc
+                WHERE (
+                    LOWER(cc.area_name) IN (
+                        LOWER(cc.loc_local_name),
+                        'city of ' || LOWER(cc.loc_local_name),
+                        'municipality of ' || LOWER(cc.loc_local_name),
+                        'town of ' || LOWER(cc.loc_local_name),
+                        'ville de ' || LOWER(cc.loc_local_name)
+                    )
+                    OR NOT EXISTS (
+                        SELECT 1 FROM loc_matched lm
+                        WHERE ST_Within(lm.pt, cc.c_geom)
+                    )
+                )
+                GROUP BY cc.division_id
+            )
+            SELECT city_id, name, local_name, region, population, muni_area_km2, lat, lon, geom, bbox
+            FROM loc_matched
+            UNION ALL
+            SELECT city_id, name, local_name, region, population, muni_area_km2, lat, lon, geom, bbox
+            FROM county_matched
+            {unify_sql}
+            """
+
+    if area_mode in spatial_subtypes:
+        area_subtype = spatial_subtypes[area_mode]
+        return f"""
+            CREATE TEMP TABLE cities_geom AS
+            WITH locs AS (
+                SELECT d.id, d.names.primary AS loc_name, d.names.common['en'] AS en_name,
+                       d.population, d.geometry, d.bbox,
+                       {region_expr} AS region_name
+                FROM read_parquet('{div_url}') d
+                WHERE d.country = '{overture_country}'
+                  {region_filter_d}
+                  {exclude_filter_d}
+                  {unify_exclude_d}
+                  AND d.subtype = 'locality'
+                  AND d.population >= {min_population}
+            ),
+            areas AS (
+                SELECT a.division_id, a.names.primary AS area_name, a.names.common['en'] AS area_en,
+                       a.region, a.geometry, a.bbox
+                FROM read_parquet('{area_url}') a
+                WHERE a.country = '{overture_country}'
+                  {region_filter_a}
+                  {unify_exclude_a}
+                  AND a.is_land = true
+                  AND a.subtype = '{area_subtype}'
+            )
+            SELECT
+                a.division_id AS city_id,
+                COALESCE(ANY_VALUE(a.area_en), ANY_VALUE(l.en_name), ANY_VALUE(a.area_name)) AS name,
+                ANY_VALUE(a.area_name) AS local_name,
+                COALESCE(ANY_VALUE(l.region_name), ANY_VALUE(a.region)) AS region,
+                MAX(l.population) AS population,
+                ROUND(ST_Area_Spheroid(ANY_VALUE(a.geometry)) / 1e6, 2) AS muni_area_km2,
+                ROUND(ST_Y(ST_Centroid(ANY_VALUE(a.geometry))), 5) AS lat,
+                ROUND(ST_X(ST_Centroid(ANY_VALUE(a.geometry))), 5) AS lon,
+                ANY_VALUE(a.geometry) AS geom,
+                ANY_VALUE(a.bbox) AS bbox
+            FROM areas a
+            JOIN locs l
+              ON l.bbox.xmin >= a.bbox.xmin AND l.bbox.xmax <= a.bbox.xmax
+             AND l.bbox.ymin >= a.bbox.ymin AND l.bbox.ymax <= a.bbox.ymax
+             AND ST_Within(l.geometry, a.geometry)
+            GROUP BY a.division_id
+            {unify_sql}
+            """
     return f"""
             CREATE TEMP TABLE cities_geom AS
             WITH locs AS (
@@ -371,38 +523,72 @@ def extract_country(
     t1 = time.time()
     print(f"[{code}] Extracting urban roads (dual-carriageway adjusted) + 250m active built-up grid...", flush=True)
 
-    # Materialize joined road segments once in temp table so we compute BOTH
+    # Materialize joined road segments in temp table so we compute BOTH
     # dual-carriageway-corrected street lengths AND 250m x 250m active built-up area!
-    roads_cte = _build_roads_cte(
-        seg_url,
-        country_cfg["bbox"],
-        country_cfg.get("road_bboxes"),
-        lang_tags=lang_tags or None,
-    )
     joined_lang_cols = "".join(f"\n               r.name_{lg}," for lg in lang_tags)
+    lang_schema_cols = "".join(f", name_{lg} VARCHAR" for lg in lang_tags)
+    road_bboxes = country_cfg.get("road_bboxes") or [country_cfg["bbox"]]
+
     con.execute(
         f"""
-        CREATE TEMP TABLE joined_roads AS
-        WITH roads AS (
-{roads_cte}
+        CREATE TEMP TABLE joined_roads (
+            city_id VARCHAR,
+            street_name VARCHAR{lang_schema_cols},
+            adj_len_m DOUBLE,
+            gx BIGINT,
+            gy BIGINT
         )
-        SELECT c.city_id,
-               r.street_name,{joined_lang_cols}
-               CASE
-                 WHEN r.road_class IN ('primary', 'secondary', 'tertiary')
-                  AND r.is_oneway
-                 THEN ST_Length_Spheroid(r.geometry) * 0.5
-                 ELSE ST_Length_Spheroid(r.geometry)
-               END AS adj_len_m,
-               CAST(FLOOR(r.mid_lon * 111320.0 * COS(RADIANS(c.lat)) / 250.0) AS BIGINT) AS gx,
-               CAST(FLOOR(r.mid_lat * 111320.0 / 250.0) AS BIGINT) AS gy
-        FROM cities_geom c
-        JOIN roads r
-          ON r.bbox.xmin <= c.bbox.xmax AND r.bbox.xmax >= c.bbox.xmin
-         AND r.bbox.ymin <= c.bbox.ymax AND r.bbox.ymax >= c.bbox.ymin
-         AND ST_Within(r.pt, c.geom)
         """
     )
+
+    band_starts = {b[0] for b in road_bboxes}
+    for bi, (bx1, by1, bx2, by2) in enumerate(road_bboxes):
+        lon_op = "<" if (len(road_bboxes) > 1 and bx2 in band_starts and bx2 != bx1) else "<="
+        mid_filter = (
+            f"(s.bbox.xmin + s.bbox.xmax) / 2.0 >= {bx1} "
+            f"AND (s.bbox.xmin + s.bbox.xmax) / 2.0 {lon_op} {bx2} "
+            f"AND (s.bbox.ymin + s.bbox.ymax) / 2.0 >= {by1} "
+            f"AND (s.bbox.ymin + s.bbox.ymax) / 2.0 <= {by2}"
+        )
+        band_sql = _road_band_select(
+            seg_url,
+            bx1,
+            by1,
+            bx2,
+            by2,
+            mid_lon_filter=mid_filter,
+            pad=0.1 if len(road_bboxes) > 1 else 0.0,
+            lang_tags=lang_tags or None,
+        )
+        tb = time.time()
+        con.execute(
+            f"""
+            INSERT INTO joined_roads
+            WITH band_cities AS (
+                SELECT * FROM cities_geom
+                WHERE bbox.xmax >= {bx1 - 0.1} AND bbox.xmin <= {bx2 + 0.1}
+                  AND bbox.ymax >= {by1 - 0.1} AND bbox.ymin <= {by2 + 0.1}
+            ),
+            roads AS (
+{band_sql}
+            )
+            SELECT c.city_id,
+                   r.street_name,{joined_lang_cols}
+                   CASE
+                     WHEN r.road_class IN ('primary', 'secondary', 'tertiary')
+                      AND r.is_oneway
+                     THEN ST_Length_Spheroid(r.geometry) * 0.5
+                     ELSE ST_Length_Spheroid(r.geometry)
+                   END AS adj_len_m,
+                   CAST(FLOOR(r.mid_lon * 111320.0 * COS(RADIANS(c.lat)) / 250.0) AS BIGINT) AS gx,
+                   CAST(FLOOR(r.mid_lat * 111320.0 / 250.0) AS BIGINT) AS gy
+            FROM band_cities c
+            JOIN roads r
+              ON ST_Within(r.pt, c.geom)
+            """
+        )
+        if len(road_bboxes) > 1:
+            print(f"[{code}]   Band {bi + 1}/{len(road_bboxes)} ({bx1}..{bx2}, {by1}..{by2}) done in {time.time() - tb:.1f}s", flush=True)
 
     # Save cities with BOTH muni_area_km2 and built_area_km2 (active 250m x 250m urban cells: >=2 streets OR >=300m road)
     con.execute(

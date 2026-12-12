@@ -162,8 +162,9 @@ def main() -> None:
     summary_path = DATA_DIR / "summary.json"
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
 
-    overture_countries = [c.get("overture_country", c["code"]) for c in cfg["countries"]]
-    all_city_ids: set[str] = set()
+    ov_by_cc = {c["code"]: c.get("overture_country", c["code"]) for c in cfg["countries"]}
+    missing_city_ids: set[str] = set()
+    missing_ov_countries: set[str] = set()
     cities_by_cc: dict[str, list[dict[str, Any]]] = {}
     for cs in summary["countries"]:
         code = cs["code"]
@@ -171,11 +172,13 @@ def main() -> None:
         clist = json.loads(cpath.read_text(encoding="utf-8"))
         cities_by_cc[code] = clist
         for c in clist:
-            all_city_ids.add(c["id"])
+            if "founded_year" not in c:
+                missing_city_ids.add(c["id"])
+                missing_ov_countries.add(ov_by_cc.get(code, code))
 
-    qid_map = fetch_overture_qids(release, all_city_ids, overture_countries)
-    needed_qids = {qid_map[cid] for cid in all_city_ids if cid in qid_map}
-    founded_map = fetch_wikidata_years(needed_qids)
+    qid_map = fetch_overture_qids(release, missing_city_ids, sorted(missing_ov_countries)) if missing_city_ids else {}
+    needed_qids = {qid_map[cid] for cid in missing_city_ids if cid in qid_map}
+    founded_map = fetch_wikidata_years(needed_qids) if needed_qids else {}
 
     total_with_year = 0
     total_cities = 0
@@ -188,11 +191,16 @@ def main() -> None:
         clist = cities_by_cc[code]
         xs, ys = [], []
         yrs = []
+        changed = False
         for c in clist:
-            qid = qid_map.get(c["id"])
-            yr, ftype = founded_map.get(qid, [None, None]) if qid else (None, None)
-            c["founded_year"] = yr
-            c["founded_type"] = ftype
+            if "founded_year" in c:
+                yr = c.get("founded_year")
+            else:
+                qid = qid_map.get(c["id"])
+                yr, ftype = founded_map.get(qid, [None, None]) if qid else (None, None)
+                c["founded_year"] = yr
+                c["founded_type"] = ftype
+                changed = True
             if yr is not None:
                 yrs.append(yr)
                 xs.append(float(yr))
@@ -207,10 +215,11 @@ def main() -> None:
         total_with_year += len(yrs)
         total_cities += len(clist)
 
-        (DATA_DIR / "countries" / f"{code}.json").write_text(
-            json.dumps(clist, ensure_ascii=False, separators=(",", ":")),
-            encoding="utf-8",
-        )
+        if changed:
+            (DATA_DIR / "countries" / f"{code}.json").write_text(
+                json.dumps(clist, ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8",
+            )
         rho_s = f"{rho:+.3f}" if rho is not None else "   —  "
         med_s = f"{med_yr:6d}" if med_yr is not None else "     —"
         print(f"{code:4} {cs['name'][:22]:22} {len(clist):6d} {len(yrs):6d} {cov_pct:5.1f}% {med_s} {rho_s:>11}")

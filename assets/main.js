@@ -16,13 +16,15 @@ function resolveTabFromHash(h) {
 async function main() {
   const loadingEl = document.getElementById('global-loading');
   try {
-    const [rs, ra] = await Promise.all([
+    const [rs, ra, rt] = await Promise.all([
       fetch('data/summary.json?t=' + Date.now()),
-      fetch('data/anomalies.json?t=' + Date.now()).catch(() => null)
+      fetch('data/anomalies.json?t=' + Date.now()).catch(() => null),
+      fetch('data/themes.json?t=' + Date.now()).catch(() => null)
     ]);
     if (!rs.ok) throw new Error('summary');
     SUMMARY = await rs.json();
     if (ra && ra.ok) ANOMALIES_DATA = await ra.json();
+    if (rt && rt.ok) THEMES_DATA = await rt.json();
     for (const c of SUMMARY.countries) COUNTRY_MAP[c.code] = c;
     await ensureAllCountriesLoaded();
   } catch (e) {

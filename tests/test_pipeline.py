@@ -396,6 +396,90 @@ def test_brazilian_portuguese_normalization():
     )
 
 
+def test_latam_spanish_normalization():
+    langs = ["es", "es_latam"]
+
+    # South American prefixes & connectors
+    assert normalize_street("Jirón de la Unión", langs)[0] == "union"
+    assert normalize_street("Jr. Cusco", langs)[0] == "cusco"
+    assert normalize_street("Malecón de la Reserva", langs)[0] == "reserva"
+    assert normalize_street("Prolongación Avenida Javier Prado", langs)[0] == "javier prado"
+    assert normalize_street("Diagonal 74", langs) == ("", "Diagonal 74", True)
+    assert normalize_street("Pasaje Libertad", langs)[0] == "libertad"
+    assert normalize_street("Avenida Costanera", langs)[0] == "costanera"
+
+    # Titles & military/honorific guards
+    assert normalize_street("Avenida General José de San Martín", langs)[0] == "jose de san martin"
+    assert normalize_street("Calle General Paz", langs)[0] == "general paz"
+    assert normalize_street("Avenida Libertador Bernardo O'Higgins", langs)[0] == "bernardo o'higgins"
+    assert normalize_street("Avenida Libertador", langs)[0] == "libertador"
+    assert normalize_street("Calle Ingeniero Luis Huergo", langs)[0] == "luis huergo"
+
+    # Colombian / La Plata / LatAm numbered grids vs historical dates
+    for num_st in (
+        "Calle 10", "Carrera 7", "Diagonal 23", "Transversal 12",
+        "Calle 10 Sur", "Carrera 15A", "Calle 12 Bis", "Calle 50 Bis A",
+        "1ra Avenida", "Segunda Calle", "2 Poniente", "6ta. Proyectada",
+        "Calle 17 Metros", "Calle 45 NO",
+    ):
+        k, _, is_num = normalize_street(num_st, langs)
+        assert k == "" and is_num is True, num_st
+
+    assert normalize_street("Continuación España", langs)[0] == "espana"
+    assert normalize_street("Rivadavia bis", langs)[0] == "rivadavia"
+
+    assert normalize_street("Avenida 9 de Julio", langs) == ("9 de julio", "Avenida 9 de Julio", False)
+    assert normalize_street("Calle 25 de Mayo", langs) == ("25 de mayo", "Calle 25 de Mayo", False)
+    assert normalize_street("Avenida 28 de Julio", langs) == ("28 de julio", "Avenida 28 de Julio", False)
+    assert normalize_street("Calle Primera Junta", langs) == ("primera junta", "Calle Primera Junta", False)
+
+    # South American highway codes & placeholder noise dropped
+    for noise in (
+        "RN 9", "RP 11", "Ruta Nacional 40", "Ruta 5 Sur", "PE-1N", "PY02", "CH-57",
+        "Calle Sin Nombre", "S/N", "Calle Proyectada", "Calle Proyectada 2",
+    ):
+        assert normalize_street(noise, langs) == ("", "", False), noise
+
+
+def test_us_english_normalization():
+    langs = ["en", "en_us"]
+    assert normalize_street("Auburn Cove", langs)[0] == "auburn"
+    assert normalize_street("Norvista Cove Southeast", langs)[0] == "norvista"
+    assert normalize_street("Oak Hollow", langs)[0] == "oak"
+    assert normalize_street("Via Margarita", langs)[0] == "margarita"
+    assert normalize_street("Via Los Robles Street", langs)[0] == "los robles"
+    assert normalize_street("Calle del Pajarito", langs)[0] == "pajarito"
+    assert normalize_street("De Kalb Avenue", langs)[0] == "de kalb"
+    assert normalize_street("Buena Vista Boulevard", langs)[0] == "buena vista"
+    assert normalize_street("1450 South", langs) == ("", "1450 South", True)
+    assert normalize_street("NW 23rd Avenue", langs) == ("", "NW 23rd Avenue", True)
+    for hwy in ("FM 1960", "SH 121", "TX 71", "State Road 7"):
+        assert normalize_street(hwy, langs) == ("", "", False), hwy
+
+
+def test_north_central_america_caribbean_normalization():
+    # Canada (bilingual EN/FR + Dominion grid + Quebec ordinal streets)
+    assert normalize_street("Croissant Pease", ["en", "fr"])[0] == "pease"
+    assert normalize_street("Gliderway Private", ["en", "fr"])[0] == "gliderway"
+    assert normalize_street("16e Rue", ["en", "fr"]) == ("", "16e Rue", True)
+    assert normalize_street("9e Rue Sud", ["en", "fr"]) == ("", "9e Rue Sud", True)
+    assert normalize_street("Range Road 224", ["en", "fr"])[2] is True
+    # Mexico, Central America, Dominican Republic & Puerto Rico (LatAm ES)
+    es_latam = ["es", "es_latam"]
+    assert normalize_street("Privada Independencia", es_latam)[0] == "independencia"
+    assert normalize_street("Cerrada Orión", es_latam)[0] == "orion"
+    assert normalize_street("Andador San Luis Potosí", es_latam)[0] == "san luis potosi"
+    assert normalize_street("Avenida Campo Real Poniente", es_latam)[0] == "campo real"
+    assert normalize_street("Respaldo 27 de Febrero", es_latam)[0] == "27 de febrero"
+    for grid in ("4a Calle Oriente", "3a Calle NO", "36a Avenida S.O.", "10a Avenida B", "2a Calle Zona 1"):
+        assert normalize_street(grid, es_latam)[2] is True, grid
+    for hwy in ("PR-102", "Calle Kilómetro 6.8", "CA-1 Oriente"):
+        assert normalize_street(hwy, es_latam) == ("", "", False), hwy
+    # Anglo Caribbean & Haiti
+    assert normalize_street("Pedro Close", ["en"])[0] == "pedro"
+    assert normalize_street("Route Nationale # 5", ["fr"]) == ("", "", False)
+
+
 def test_belgium_affixes_and_guards():
     langs = ["nl", "fr", "de"]
     # Dutch new fused suffixes & linking-s
@@ -586,6 +670,17 @@ def test_road_width_country_mapping():
     assert ISO2_TO_MS_CODES["IL"] == ["ISR", "XXW", "XXH"]
     assert ISO2_TO_MS_CODES["FI"] == ["FIN", "ALA"]
     assert ISO2_TO_MS_CODES["NY"] == ["USA"]
+    assert ISO2_TO_MS_CODES["US"] == ["USA"]
+    assert ISO2_TO_MS_CODES["CA"] == ["CAN"]
+    assert ISO2_TO_MS_CODES["MX"] == ["MEX"]
+    assert ISO2_TO_MS_CODES["PR"] == ["PRI"]
+    for sa_code in ("BR", "AR", "CO", "PE", "VE", "CL", "EC", "BO", "PY", "UY", "GY", "SR", "GF"):
+        assert sa_code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[sa_code]
+    for na_code in (
+        "US", "CA", "MX", "BZ", "GT", "HN", "SV", "NI", "CR", "PA",
+        "CU", "DO", "HT", "PR", "GP", "MQ", "JM", "TT", "BS", "LC", "KY",
+    ):
+        assert na_code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[na_code]
 
 
 def test_generated_outputs_integrity():
@@ -697,3 +792,61 @@ def test_anomalies_json_integrity():
         if not row["is_control"]:
             assert row["after_mean_w"] < row["before_mean_w"]
             assert row["after_mean_w"] < 12.0
+
+
+def test_themes_json_integrity():
+    themes_path = ROOT / "data" / "themes.json"
+    summary_path = ROOT / "data" / "summary.json"
+    assert themes_path.exists(), f"Missing {themes_path}"
+    data = json.loads(themes_path.read_text(encoding="utf-8"))
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    cities_by_cc = {c["code"]: c["cities_count"] for c in summary["countries"]}
+
+    themes_meta = data.get("themes_meta", [])
+    assert len(themes_meta) == 9
+    theme_ids = [t["id"] for t in themes_meta]
+
+    uni = data.get("universal_concepts", [])
+    assert len(uni) >= 100
+    by_id = {u["id"]: u for u in uni}
+
+    # Core cross-language recall checks
+    assert by_id["school"]["n_countries"] >= 25
+    assert by_id["church"]["n_countries"] >= 25
+    assert by_id["railway_station"]["n_countries"] >= 20
+    assert by_id["peace"]["n_countries"] >= 20
+    mc = by_id.get("marie_curie")
+    assert mc is not None and mc["qid"] == "Q7186"
+    assert mc["n_countries"] >= 10 and mc["total_cities"] >= 700
+    assert mc["gender"] == "female"
+
+    # Precision & deduplication checks
+    st_george = by_id.get("saint_george")
+    if st_george and "GB" in st_george["by_country"]:
+        assert st_george["by_country"]["GB"][1] not in ("george", "king george")
+    bach = by_id.get("bach")
+    if bach:
+        for cc in ("DE", "AT", "CH"):
+            if cc in bach["by_country"]:
+                assert bach["by_country"][cc][1] != "bach"
+
+    for u in uni:
+        for cc, val in u["by_country"].items():
+            assert 1 <= val[2] <= cities_by_cc[cc], f"{u['id']} {cc}: {val}"
+
+    profiles = data.get("country_profiles", [])
+    assert len(profiles) == len(summary["countries"]) == 77
+    for p in profiles:
+        if p["classified_count"] > 0:
+            s_pct = sum(p["theme_shares"][tid] for tid in theme_ids)
+            assert 99.0 <= s_pct <= 101.0, f"{p['code']} share sum {s_pct}"
+
+    genders = data.get("gender_balance", [])
+    assert len(genders) == len(summary["countries"])
+    for g in genders:
+        if g["female_pct"] is not None:
+            assert 0.0 <= g["female_pct"] <= 100.0, g
+
+    people = data.get("global_people", [])
+    assert len(people) >= 25
+

@@ -1,0 +1,6665 @@
+{
+  "themes_meta": [
+    {
+      "id": "flora",
+      "label": "Flora & Trees",
+      "color": "#10b981",
+      "description": "Trees, flowers, orchards, forests, meadows, and botanical street names"
+    },
+    {
+      "id": "nature",
+      "label": "Nature, Water & Cosmos",
+      "color": "#06b6d4",
+      "description": "Sun, stars, moons, rivers, lakes, hills, mountains, planets, and wildlife"
+    },
+    {
+      "id": "civic",
+      "label": "Civic, Urban & Trade",
+      "color": "#3b82f6",
+      "description": "Stations, schools, mills, castles, bridges, markets, theaters, libraries, and main streets"
+    },
+    {
+      "id": "religion",
+      "label": "Religion & Saints",
+      "color": "#a855f7",
+      "description": "Churches, chapels, monasteries, and patron saints (requiring saint prefixes)"
+    },
+    {
+      "id": "ideals",
+      "label": "Ideals, Seasons & Dates",
+      "color": "#f59e0b",
+      "description": "Peace, freedom, republic, constitution, spring, solidarity, and national holidays"
+    },
+    {
+      "id": "arts",
+      "label": "Arts, Literature & Music",
+      "color": "#ec4899",
+      "description": "Poets, novelists, composers, painters, sculptors, and playwrights"
+    },
+    {
+      "id": "science",
+      "label": "Science, Medicine & Space",
+      "color": "#14b8a6",
+      "description": "Physicists, chemists, doctors, astronomers, philosophers, and cosmonauts"
+    },
+    {
+      "id": "leaders",
+      "label": "Leaders, History & Heroes",
+      "color": "#ef4444",
+      "description": "Statesmen, revolutionaries, monarchs, resistance heroes, and historical events"
+    },
+    {
+      "id": "geography",
+      "label": "Places, Regions & Directions",
+      "color": "#64748b",
+      "description": "Capital cities, countries, rivers, mountain ranges, and compass directions"
+    }
+  ],
+  "countries_meta": {
+    "IT": {
+      "qid": "Q38",
+      "hist_qids": [
+        "Q172579"
+      ],
+      "search_langs": [
+        "it",
+        "de",
+        "en"
+      ]
+    },
+    "FR": {
+      "qid": "Q142",
+      "hist_qids": [
+        "Q70972",
+        "Q71084"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "DE": {
+      "qid": "Q183",
+      "hist_qids": [
+        "Q43287",
+        "Q1206012",
+        "Q16957",
+        "Q713750",
+        "Q12548"
+      ],
+      "search_langs": [
+        "de",
+        "en"
+      ]
+    },
+    "ES": {
+      "qid": "Q29",
+      "hist_qids": [],
+      "search_langs": [
+        "es",
+        "ca",
+        "gl",
+        "eu",
+        "en"
+      ]
+    },
+    "CH": {
+      "qid": "Q39",
+      "hist_qids": [],
+      "search_langs": [
+        "de",
+        "fr",
+        "it",
+        "en"
+      ]
+    },
+    "PL": {
+      "qid": "Q36",
+      "hist_qids": [
+        "Q207272",
+        "Q172107",
+        "Q34266"
+      ],
+      "search_langs": [
+        "pl",
+        "en"
+      ]
+    },
+    "IL": {
+      "qid": "Q801",
+      "hist_qids": [
+        "Q193714"
+      ],
+      "search_langs": [
+        "he",
+        "ar",
+        "en"
+      ]
+    },
+    "RS": {
+      "qid": "Q403",
+      "hist_qids": [
+        "Q83286",
+        "Q37024"
+      ],
+      "search_langs": [
+        "sr",
+        "en"
+      ]
+    },
+    "HR": {
+      "qid": "Q224",
+      "hist_qids": [
+        "Q83286",
+        "Q28513"
+      ],
+      "search_langs": [
+        "hr",
+        "sr",
+        "en"
+      ]
+    },
+    "BA": {
+      "qid": "Q225",
+      "hist_qids": [
+        "Q83286",
+        "Q28513"
+      ],
+      "search_langs": [
+        "bs",
+        "hr",
+        "sr",
+        "en"
+      ]
+    },
+    "ME": {
+      "qid": "Q236",
+      "hist_qids": [
+        "Q83286"
+      ],
+      "search_langs": [
+        "sr",
+        "en"
+      ]
+    },
+    "MK": {
+      "qid": "Q221",
+      "hist_qids": [
+        "Q83286"
+      ],
+      "search_langs": [
+        "mk",
+        "sr",
+        "en"
+      ]
+    },
+    "NY": {
+      "qid": "Q30",
+      "hist_qids": [
+        "Q1384"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "GB": {
+      "qid": "Q145",
+      "hist_qids": [
+        "Q174193",
+        "Q179876",
+        "Q230791"
+      ],
+      "search_langs": [
+        "en",
+        "cy"
+      ]
+    },
+    "IE": {
+      "qid": "Q27",
+      "hist_qids": [
+        "Q174193"
+      ],
+      "search_langs": [
+        "en",
+        "ga"
+      ]
+    },
+    "PT": {
+      "qid": "Q45",
+      "hist_qids": [
+        "Q45670"
+      ],
+      "search_langs": [
+        "pt",
+        "en"
+      ]
+    },
+    "NL": {
+      "qid": "Q55",
+      "hist_qids": [
+        "Q29999"
+      ],
+      "search_langs": [
+        "nl",
+        "en"
+      ]
+    },
+    "BE": {
+      "qid": "Q31",
+      "hist_qids": [],
+      "search_langs": [
+        "nl",
+        "fr",
+        "de",
+        "en"
+      ]
+    },
+    "LU": {
+      "qid": "Q32",
+      "hist_qids": [],
+      "search_langs": [
+        "fr",
+        "de",
+        "lb",
+        "en"
+      ]
+    },
+    "AT": {
+      "qid": "Q40",
+      "hist_qids": [
+        "Q28513",
+        "Q131964"
+      ],
+      "search_langs": [
+        "de",
+        "en"
+      ]
+    },
+    "CZ": {
+      "qid": "Q213",
+      "hist_qids": [
+        "Q33946",
+        "Q28513"
+      ],
+      "search_langs": [
+        "cs",
+        "en"
+      ]
+    },
+    "SK": {
+      "qid": "Q214",
+      "hist_qids": [
+        "Q33946",
+        "Q28513"
+      ],
+      "search_langs": [
+        "sk",
+        "cs",
+        "en"
+      ]
+    },
+    "HU": {
+      "qid": "Q28",
+      "hist_qids": [
+        "Q28513",
+        "Q171150"
+      ],
+      "search_langs": [
+        "hu",
+        "en"
+      ]
+    },
+    "SI": {
+      "qid": "Q215",
+      "hist_qids": [
+        "Q83286",
+        "Q28513"
+      ],
+      "search_langs": [
+        "sl",
+        "it",
+        "en"
+      ]
+    },
+    "DK": {
+      "qid": "Q35",
+      "hist_qids": [],
+      "search_langs": [
+        "da",
+        "en"
+      ]
+    },
+    "SE": {
+      "qid": "Q34",
+      "hist_qids": [],
+      "search_langs": [
+        "sv",
+        "en"
+      ]
+    },
+    "NO": {
+      "qid": "Q20",
+      "hist_qids": [],
+      "search_langs": [
+        "nb",
+        "nn",
+        "no",
+        "en"
+      ]
+    },
+    "FI": {
+      "qid": "Q33",
+      "hist_qids": [
+        "Q34266",
+        "Q186096"
+      ],
+      "search_langs": [
+        "fi",
+        "sv",
+        "en"
+      ]
+    },
+    "IS": {
+      "qid": "Q189",
+      "hist_qids": [],
+      "search_langs": [
+        "is",
+        "en"
+      ]
+    },
+    "EE": {
+      "qid": "Q191",
+      "hist_qids": [
+        "Q15180",
+        "Q34266"
+      ],
+      "search_langs": [
+        "et",
+        "en"
+      ]
+    },
+    "LV": {
+      "qid": "Q211",
+      "hist_qids": [
+        "Q15180",
+        "Q34266"
+      ],
+      "search_langs": [
+        "lv",
+        "en"
+      ]
+    },
+    "LT": {
+      "qid": "Q37",
+      "hist_qids": [
+        "Q15180",
+        "Q34266",
+        "Q172107"
+      ],
+      "search_langs": [
+        "lt",
+        "en"
+      ]
+    },
+    "RO": {
+      "qid": "Q218",
+      "hist_qids": [
+        "Q203493"
+      ],
+      "search_langs": [
+        "ro",
+        "en"
+      ]
+    },
+    "BG": {
+      "qid": "Q219",
+      "hist_qids": [],
+      "search_langs": [
+        "bg",
+        "en"
+      ]
+    },
+    "GR": {
+      "qid": "Q41",
+      "hist_qids": [
+        "Q209065"
+      ],
+      "search_langs": [
+        "el",
+        "en"
+      ]
+    },
+    "CY": {
+      "qid": "Q229",
+      "hist_qids": [
+        "Q41"
+      ],
+      "search_langs": [
+        "el",
+        "en"
+      ]
+    },
+    "MT": {
+      "qid": "Q233",
+      "hist_qids": [],
+      "search_langs": [
+        "mt",
+        "en"
+      ]
+    },
+    "AL": {
+      "qid": "Q222",
+      "hist_qids": [],
+      "search_langs": [
+        "sq",
+        "en"
+      ]
+    },
+    "XK": {
+      "qid": "Q1246",
+      "hist_qids": [
+        "Q222",
+        "Q403",
+        "Q83286"
+      ],
+      "search_langs": [
+        "sq",
+        "sr",
+        "en"
+      ]
+    },
+    "UA": {
+      "qid": "Q212",
+      "hist_qids": [
+        "Q15180",
+        "Q34266",
+        "Q133356"
+      ],
+      "search_langs": [
+        "uk",
+        "ru",
+        "en"
+      ]
+    },
+    "BY": {
+      "qid": "Q184",
+      "hist_qids": [
+        "Q15180",
+        "Q34266"
+      ],
+      "search_langs": [
+        "be",
+        "ru",
+        "en"
+      ]
+    },
+    "MD": {
+      "qid": "Q217",
+      "hist_qids": [
+        "Q15180",
+        "Q218"
+      ],
+      "search_langs": [
+        "ro",
+        "ru",
+        "uk",
+        "en"
+      ]
+    },
+    "RU": {
+      "qid": "Q159",
+      "hist_qids": [
+        "Q15180",
+        "Q34266",
+        "Q2184"
+      ],
+      "search_langs": [
+        "ru",
+        "en"
+      ]
+    },
+    "BR": {
+      "qid": "Q155",
+      "hist_qids": [
+        "Q217230",
+        "Q688318"
+      ],
+      "search_langs": [
+        "pt",
+        "en"
+      ]
+    },
+    "AR": {
+      "qid": "Q414",
+      "hist_qids": [
+        "Q186545",
+        "Q6500954"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "CO": {
+      "qid": "Q739",
+      "hist_qids": [
+        "Q199821",
+        "Q247746"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "PE": {
+      "qid": "Q419",
+      "hist_qids": [
+        "Q211435",
+        "Q28573"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "VE": {
+      "qid": "Q717",
+      "hist_qids": [
+        "Q199821",
+        "Q1518220"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "CL": {
+      "qid": "Q298",
+      "hist_qids": [
+        "Q211435",
+        "Q202863"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "EC": {
+      "qid": "Q736",
+      "hist_qids": [
+        "Q199821",
+        "Q247746"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "BO": {
+      "qid": "Q750",
+      "hist_qids": [
+        "Q211435"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "PY": {
+      "qid": "Q733",
+      "hist_qids": [
+        "Q186545"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "UY": {
+      "qid": "Q77",
+      "hist_qids": [
+        "Q186545",
+        "Q6500954"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "GY": {
+      "qid": "Q734",
+      "hist_qids": [
+        "Q918126"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "SR": {
+      "qid": "Q730",
+      "hist_qids": [
+        "Q1312803",
+        "Q55"
+      ],
+      "search_langs": [
+        "nl",
+        "en"
+      ]
+    },
+    "GF": {
+      "qid": "Q3769",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "US": {
+      "qid": "Q30",
+      "hist_qids": [
+        "Q179872",
+        "Q81931"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "CA": {
+      "qid": "Q16",
+      "hist_qids": [
+        "Q1121436",
+        "Q8680"
+      ],
+      "search_langs": [
+        "en",
+        "fr"
+      ]
+    },
+    "MX": {
+      "qid": "Q96",
+      "hist_qids": [
+        "Q170603",
+        "Q285658"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "BZ": {
+      "qid": "Q242",
+      "hist_qids": [
+        "Q1643555",
+        "Q8680"
+      ],
+      "search_langs": [
+        "en",
+        "es"
+      ]
+    },
+    "GT": {
+      "qid": "Q774",
+      "hist_qids": [
+        "Q170603",
+        "Q190025"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "HN": {
+      "qid": "Q783",
+      "hist_qids": [
+        "Q170603",
+        "Q190025"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "SV": {
+      "qid": "Q792",
+      "hist_qids": [
+        "Q170603",
+        "Q190025"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "NI": {
+      "qid": "Q811",
+      "hist_qids": [
+        "Q170603",
+        "Q190025"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "CR": {
+      "qid": "Q800",
+      "hist_qids": [
+        "Q170603",
+        "Q190025"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "PA": {
+      "qid": "Q804",
+      "hist_qids": [
+        "Q199821",
+        "Q1061488"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "CU": {
+      "qid": "Q241",
+      "hist_qids": [
+        "Q2039931",
+        "Q29"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "DO": {
+      "qid": "Q786",
+      "hist_qids": [
+        "Q29",
+        "Q790"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "HT": {
+      "qid": "Q790",
+      "hist_qids": [
+        "Q861551",
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "PR": {
+      "qid": "Q1183",
+      "hist_qids": [
+        "Q29",
+        "Q30"
+      ],
+      "search_langs": [
+        "es",
+        "en"
+      ]
+    },
+    "GP": {
+      "qid": "Q17012",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "MQ": {
+      "qid": "Q17054",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "JM": {
+      "qid": "Q766",
+      "hist_qids": [
+        "Q2526023",
+        "Q652560"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "TT": {
+      "qid": "Q754",
+      "hist_qids": [
+        "Q652560",
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "BS": {
+      "qid": "Q778",
+      "hist_qids": [
+        "Q920396",
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "LC": {
+      "qid": "Q760",
+      "hist_qids": [
+        "Q15238409",
+        "Q652560"
+      ],
+      "search_langs": [
+        "en",
+        "fr"
+      ]
+    },
+    "KY": {
+      "qid": "Q5785",
+      "hist_qids": [
+        "Q652560",
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "id": "rose",
+      "label": "Rose",
+      "theme": "flora",
+      "qids": [
+        "Q102231",
+        "Q34687"
+      ],
+      "extra_stems": [
+        "rose",
+        "roses",
+        "rosen",
+        "rosas",
+        "rosa",
+        "roza",
+        "rozana",
+        "rozowa",
+        "roos",
+        "roosje",
+        "ruusu",
+        "ruusujen",
+        "trandafir",
+        "trandafirilor",
+        "ruzsa",
+        "ruzova",
+        "ruze",
+        "vrtnica",
+        "הורד",
+        "ורד",
+        "שושנה",
+        "השושנה"
+      ]
+    },
+    {
+      "id": "linden",
+      "label": "Linden / Lime Tree",
+      "theme": "flora",
+      "qids": [
+        "Q127849",
+        "Q158746"
+      ],
+      "extra_stems": [
+        "linden",
+        "linde",
+        "lipowa",
+        "lipova",
+        "lipovaja",
+        "tilleul",
+        "tilleuls",
+        "tigli",
+        "tiglio",
+        "tilia",
+        "tilos",
+        "lehmus",
+        "harsfa",
+        "teiului",
+        "lind",
+        "התרזה",
+        "liepu"
+      ]
+    },
+    {
+      "id": "birch",
+      "label": "Birch Tree",
+      "theme": "flora",
+      "qids": [
+        "Q25243"
+      ],
+      "extra_stems": [
+        "birch",
+        "birken",
+        "birke",
+        "brzozowa",
+        "berezovaja",
+        "bereza",
+        "brizova",
+        "koivu",
+        "bjork",
+        "berken",
+        "bouleau",
+        "bouleaux",
+        "betulla",
+        "betulle",
+        "berzu",
+        "berzo",
+        "kase",
+        "nyirfa",
+        "brezova",
+        "השדר"
+      ]
+    },
+    {
+      "id": "oak",
+      "label": "Oak Tree",
+      "theme": "flora",
+      "qids": [
+        "Q12004"
+      ],
+      "extra_stems": [
+        "oak",
+        "oaks",
+        "eichen",
+        "eiche",
+        "debowa",
+        "dubova",
+        "dubovaja",
+        "chene",
+        "chenes",
+        "quercia",
+        "querce",
+        "roble",
+        "robles",
+        "carvalho",
+        "eiken",
+        "tammi",
+        "tamm",
+        "tolgy",
+        "tolgyfa",
+        "hrastova",
+        "stejarului",
+        "האלון",
+        "אלון"
+      ]
+    },
+    {
+      "id": "pine",
+      "label": "Pine Tree",
+      "theme": "flora",
+      "qids": [
+        "Q12024",
+        "Q133128"
+      ],
+      "extra_stems": [
+        "pine",
+        "pines",
+        "kiefer",
+        "kiefern",
+        "sosnowa",
+        "sosnovaja",
+        "borova",
+        "pins",
+        "pino",
+        "pini",
+        "pinheiro",
+        "pinheiros",
+        "dennen",
+        "manty",
+        "tall",
+        "furu",
+        "mand",
+        "fenyo",
+        "borovica",
+        "האורן",
+        "אורן"
+      ]
+    },
+    {
+      "id": "willow",
+      "label": "Willow Tree",
+      "theme": "flora",
+      "qids": [
+        "Q36050"
+      ],
+      "extra_stems": [
+        "willow",
+        "weiden",
+        "wierzbowa",
+        "ivovaja",
+        "vrbova",
+        "saule",
+        "saules",
+        "salice",
+        "salci",
+        "sauce",
+        "sauces",
+        "wilgen",
+        "paju",
+        "fuzfa",
+        "salciei",
+        "הערבה",
+        "ערבה"
+      ]
+    },
+    {
+      "id": "poplar",
+      "label": "Poplar Tree",
+      "theme": "flora",
+      "qids": [
+        "Q25356"
+      ],
+      "extra_stems": [
+        "poplar",
+        "poplars",
+        "pappel",
+        "pappeln",
+        "topolowa",
+        "topolinaja",
+        "topolova",
+        "peuplier",
+        "peupliers",
+        "pioppo",
+        "pioppi",
+        "alamo",
+        "alamos",
+        "populier",
+        "nyarfa",
+        "plopului",
+        "haapa",
+        "poppel",
+        "הצפצפה"
+      ]
+    },
+    {
+      "id": "beech",
+      "label": "Beech Tree",
+      "theme": "flora",
+      "qids": [
+        "Q25403"
+      ],
+      "extra_stems": [
+        "beech",
+        "buchen",
+        "buche",
+        "bukowa",
+        "bukova",
+        "hetre",
+        "hetres",
+        "faggio",
+        "faggi",
+        "haya",
+        "beuken",
+        "beuk",
+        "bukk",
+        "pyokki",
+        "האשור"
+      ]
+    },
+    {
+      "id": "maple",
+      "label": "Maple Tree",
+      "theme": "flora",
+      "qids": [
+        "Q42292"
+      ],
+      "extra_stems": [
+        "maple",
+        "ahorn",
+        "klonowa",
+        "klenovaja",
+        "javorova",
+        "erable",
+        "erables",
+        "acero",
+        "aceri",
+        "arce",
+        "esdoorn",
+        "vaahtera",
+        "lonn",
+        "juhar",
+        "artarului",
+        "האדר"
+      ]
+    },
+    {
+      "id": "chestnut",
+      "label": "Chestnut Tree",
+      "theme": "flora",
+      "qids": [
+        "Q22699",
+        "Q129324",
+        "Q26899"
+      ],
+      "extra_stems": [
+        "chestnut",
+        "kastanien",
+        "kasztanowa",
+        "kastanovaja",
+        "kestenova",
+        "marronnier",
+        "chataignier",
+        "castagno",
+        "castagni",
+        "castano",
+        "kastanje",
+        "hevoskastanja",
+        "gesztenye",
+        "castanilor",
+        "הערמון",
+        "ערמון"
+      ]
+    },
+    {
+      "id": "spruce",
+      "label": "Spruce / Fir",
+      "theme": "flora",
+      "qids": [
+        "Q26782",
+        "Q25350"
+      ],
+      "extra_stems": [
+        "spruce",
+        "fichten",
+        "tannen",
+        "swierkowa",
+        "jodlowa",
+        "elovaja",
+        "smrkova",
+        "jedlova",
+        "kuusi",
+        "gran",
+        "sapin",
+        "sapins",
+        "abete",
+        "abeti",
+        "spar",
+        "bradului",
+        "האשוח"
+      ]
+    },
+    {
+      "id": "acacia",
+      "label": "Acacia / Locust Tree",
+      "theme": "flora",
+      "qids": [
+        "Q81666",
+        "Q157417"
+      ],
+      "extra_stems": [
+        "acacia",
+        "acacias",
+        "akazien",
+        "akacjowa",
+        "akacij",
+        "akac",
+        "akacfa",
+        "akatie",
+        "akaci",
+        "salcamilor",
+        "gaggiani",
+        "robinia",
+        "השיטה",
+        "שיטה"
+      ]
+    },
+    {
+      "id": "olive",
+      "label": "Olive Tree",
+      "theme": "flora",
+      "qids": [
+        "Q37083"
+      ],
+      "extra_stems": [
+        "olive",
+        "olives",
+        "ulivi",
+        "olivo",
+        "olivi",
+        "olivar",
+        "olivos",
+        "oliviers",
+        "oliveira",
+        "oliveiras",
+        "maslinova",
+        "olajfa",
+        "elaias",
+        "maslinilor",
+        "הזית",
+        "זית",
+        "זיתים"
+      ]
+    },
+    {
+      "id": "cypress",
+      "label": "Cypress",
+      "theme": "flora",
+      "qids": [
+        "Q146911"
+      ],
+      "extra_stems": [
+        "cypress",
+        "cipressi",
+        "cipresso",
+        "cypres",
+        "cipreses",
+        "zypressen",
+        "kipariss",
+        "ciprus",
+        "הברוש",
+        "ברוש"
+      ]
+    },
+    {
+      "id": "cherry",
+      "label": "Cherry Tree",
+      "theme": "flora",
+      "qids": [
+        "Q165137",
+        "Q131517",
+        "Q871991"
+      ],
+      "extra_stems": [
+        "cherry",
+        "kirsch",
+        "kirschen",
+        "wisniowa",
+        "visnevaja",
+        "tresnova",
+        "cerisier",
+        "cerisiers",
+        "ciliegio",
+        "ciliegi",
+        "cerezo",
+        "cerejos",
+        "cerejeira",
+        "kersen",
+        "kirsikka",
+        "korsbars",
+        "cseresznye",
+        "meggy",
+        "ciresilor",
+        "הדובדבן",
+        "visneva",
+        "vysniu"
+      ]
+    },
+    {
+      "id": "apple",
+      "label": "Apple Tree",
+      "theme": "flora",
+      "qids": [
+        "Q89"
+      ],
+      "extra_stems": [
+        "apple",
+        "apfel",
+        "jablon",
+        "jabloniowa",
+        "jablonevaja",
+        "jablonova",
+        "pommier",
+        "pommiers",
+        "melograno",
+        "manzano",
+        "macieira",
+        "appel",
+        "omena",
+        "almafa",
+        "marului",
+        "התפוח"
+      ]
+    },
+    {
+      "id": "plum",
+      "label": "Plum Tree",
+      "theme": "flora",
+      "qids": [
+        "Q44120"
+      ],
+      "extra_stems": [
+        "plum",
+        "pflaumen",
+        "sliwkowa",
+        "slivovaja",
+        "svestkova",
+        "prunier",
+        "pruniers",
+        "pruime",
+        "luumu",
+        "szilva",
+        "prunilor",
+        "השזיף"
+      ]
+    },
+    {
+      "id": "pear",
+      "label": "Pear Tree",
+      "theme": "flora",
+      "qids": [
+        "Q434",
+        "Q146281"
+      ],
+      "extra_stems": [
+        "pear",
+        "birnen",
+        "birnbaum",
+        "gruszowa",
+        "grusevaja",
+        "hruskova",
+        "poirier",
+        "poiriers",
+        "pero",
+        "peri",
+        "pereira",
+        "peral",
+        "peren",
+        "paaryna",
+        "paron",
+        "kortefa",
+        "parului",
+        "האגס"
+      ]
+    },
+    {
+      "id": "walnut",
+      "label": "Walnut Tree",
+      "theme": "flora",
+      "qids": [
+        "Q46871",
+        "Q2453469"
+      ],
+      "extra_stems": [
+        "walnut",
+        "nussbaum",
+        "walnuss",
+        "orzechowa",
+        "orehovaja",
+        "orechova",
+        "noyer",
+        "noyers",
+        "noci",
+        "noce",
+        "nogal",
+        "nogueira",
+        "noten",
+        "diofa",
+        "nucilor",
+        "האגוז"
+      ]
+    },
+    {
+      "id": "ash_tree",
+      "label": "Ash Tree",
+      "theme": "flora",
+      "qids": [
+        "Q128887"
+      ],
+      "extra_stems": [
+        "ash",
+        "eschen",
+        "esche",
+        "jesionowa",
+        "jasenevaja",
+        "jasanova",
+        "frene",
+        "frenes",
+        "frassino",
+        "fresno",
+        "essen",
+        "saarni",
+        "ask",
+        "korisfa",
+        "frasinului"
+      ]
+    },
+    {
+      "id": "elm",
+      "label": "Elm Tree",
+      "theme": "flora",
+      "qids": [
+        "Q131113"
+      ],
+      "extra_stems": [
+        "elm",
+        "ulmen",
+        "wiazowa",
+        "jilmova",
+        "orme",
+        "ormes",
+        "olmo",
+        "olmi",
+        "iepen",
+        "jalava",
+        "szilfa",
+        "ulmului"
+      ]
+    },
+    {
+      "id": "alder",
+      "label": "Alder Tree",
+      "theme": "flora",
+      "qids": [
+        "Q25239"
+      ],
+      "extra_stems": [
+        "alder",
+        "erlen",
+        "olchowa",
+        "olhovaja",
+        "olsova",
+        "aulne",
+        "aulnes",
+        "ontano",
+        "elzen",
+        "leppa",
+        "egerfa",
+        "arinului"
+      ]
+    },
+    {
+      "id": "hazel",
+      "label": "Hazel / Hazelnut",
+      "theme": "flora",
+      "qids": [
+        "Q124969"
+      ],
+      "extra_stems": [
+        "hazel",
+        "hasel",
+        "haselnuss",
+        "leszczynowa",
+        "orehovaja",
+        "liskova",
+        "noisetier",
+        "nocciolo",
+        "avellano",
+        "hazelnoot",
+        "pahkina",
+        "hassel",
+        "mogyoro",
+        "alunului",
+        "הלוז"
+      ]
+    },
+    {
+      "id": "rowan",
+      "label": "Rowan / Mountain Ash",
+      "theme": "flora",
+      "qids": [
+        "Q157964"
+      ],
+      "extra_stems": [
+        "rowan",
+        "ebereschen",
+        "jarzebinowa",
+        "rjabinovaja",
+        "jerabova",
+        "sorbier",
+        "pihlaja",
+        "ronn",
+        "berkenye"
+      ]
+    },
+    {
+      "id": "hawthorn",
+      "label": "Hawthorn",
+      "theme": "flora",
+      "qids": [
+        "Q132557"
+      ],
+      "extra_stems": [
+        "hawthorn",
+        "weissdorn",
+        "glogowa",
+        "bojarisnik",
+        "aubepine",
+        "aubepines",
+        "biancospino",
+        "meidoorn",
+        "orapihlaja",
+        "hagtorn",
+        "galagonya"
+      ]
+    },
+    {
+      "id": "cedar",
+      "label": "Cedar",
+      "theme": "flora",
+      "qids": [
+        "Q128550"
+      ],
+      "extra_stems": [
+        "cedar",
+        "cedres",
+        "cedri",
+        "cedro",
+        "cedros",
+        "zedern",
+        "cedrowa",
+        "kedrovaja",
+        "הארז",
+        "ארז"
+      ]
+    },
+    {
+      "id": "palm",
+      "label": "Palm Tree",
+      "theme": "flora",
+      "qids": [
+        "Q14080"
+      ],
+      "extra_stems": [
+        "palm",
+        "palms",
+        "palmen",
+        "palmiers",
+        "palmeiras",
+        "palmeras",
+        "palme",
+        "palmy",
+        "palmova",
+        "paltma",
+        "התמר",
+        "תמר",
+        "דקל",
+        "הדקל"
+      ]
+    },
+    {
+      "id": "lily",
+      "label": "Lily",
+      "theme": "flora",
+      "qids": [
+        "Q5194627"
+      ],
+      "extra_stems": [
+        "lily",
+        "lilien",
+        "lilii",
+        "lilia",
+        "liljas",
+        "lilje",
+        "lilas",
+        "lelies",
+        "giglio",
+        "gigli",
+        "azucena",
+        "azucenas",
+        "lirio",
+        "lirios",
+        "liljom",
+        "החבצלת",
+        "חבצלת"
+      ]
+    },
+    {
+      "id": "tulip",
+      "label": "Tulip",
+      "theme": "flora",
+      "qids": [
+        "Q93201"
+      ],
+      "extra_stems": [
+        "tulip",
+        "tulips",
+        "tulpen",
+        "tulipan",
+        "tulipanowa",
+        "tulipany",
+        "tulpan",
+        "tulipes",
+        "tulipano",
+        "tulipani",
+        "tulipanen",
+        "tulppaani",
+        "הצבעוני",
+        "צבעוני"
+      ]
+    },
+    {
+      "id": "iris",
+      "label": "Iris",
+      "theme": "flora",
+      "qids": [
+        "Q156901"
+      ],
+      "extra_stems": [
+        "iris",
+        "kosaciec",
+        "kosatcova",
+        "kurjenmiekka",
+        "האירוס",
+        "אירוס"
+      ]
+    },
+    {
+      "id": "violet",
+      "label": "Violet",
+      "theme": "flora",
+      "qids": [
+        "Q146095"
+      ],
+      "extra_stems": [
+        "violet",
+        "violets",
+        "violetta",
+        "violette",
+        "violettes",
+        "veilchen",
+        "fiolkowa",
+        "fialkova",
+        "viola",
+        "viole",
+        "violetas",
+        "viooltje",
+        "orvokki",
+        "ibolya",
+        "הסיגל",
+        "סיגל"
+      ]
+    },
+    {
+      "id": "jasmine",
+      "label": "Jasmine",
+      "theme": "flora",
+      "qids": [
+        "Q82014"
+      ],
+      "extra_stems": [
+        "jasmine",
+        "jasmin",
+        "jasmijn",
+        "jasminova",
+        "jasminowa",
+        "jasmini",
+        "gelsomino",
+        "gelsomini",
+        "jazmin",
+        "jazmines",
+        "jasmim",
+        "היסמין",
+        "יסמין"
+      ]
+    },
+    {
+      "id": "lavender",
+      "label": "Lavender",
+      "theme": "flora",
+      "qids": [
+        "Q171892"
+      ],
+      "extra_stems": [
+        "lavender",
+        "lavande",
+        "lavanda",
+        "lavendel",
+        "lawendowa",
+        "lavandula",
+        "אזוביון"
+      ]
+    },
+    {
+      "id": "poppy",
+      "label": "Poppy",
+      "theme": "flora",
+      "qids": [
+        "Q967457",
+        "Q130201"
+      ],
+      "extra_stems": [
+        "poppy",
+        "mohn",
+        "makowa",
+        "makova",
+        "coquelicot",
+        "coquelicots",
+        "papaveri",
+        "amapola",
+        "amapolas",
+        "papaver",
+        "unikko",
+        "pipacs",
+        "macilor",
+        "הפרג",
+        "פרג"
+      ]
+    },
+    {
+      "id": "sunflower",
+      "label": "Sunflower",
+      "theme": "flora",
+      "qids": [
+        "Q171497",
+        "Q26949"
+      ],
+      "extra_stems": [
+        "sunflower",
+        "sonnenblumen",
+        "slonecznikowa",
+        "podsolnecnaja",
+        "slunecnicova",
+        "tournesol",
+        "girasole",
+        "girasol",
+        "girasoles",
+        "zonnebloem",
+        "auringonkukka",
+        "solros",
+        "napraforgo",
+        "floarea soarelui",
+        "החמניה"
+      ]
+    },
+    {
+      "id": "daisy",
+      "label": "Daisy",
+      "theme": "flora",
+      "qids": [
+        "Q26158"
+      ],
+      "extra_stems": [
+        "daisy",
+        "marguerite",
+        "marguerites",
+        "margherite",
+        "margarita",
+        "margaridas",
+        "margarida",
+        "marigold",
+        "stokrotkowa",
+        "sedmikraskova",
+        "madeliefje",
+        "kaunokki",
+        "החרצית",
+        "מרגנית"
+      ]
+    },
+    {
+      "id": "flower",
+      "label": "Flower / Flowers",
+      "theme": "flora",
+      "qids": [
+        "Q506"
+      ],
+      "extra_stems": [
+        "flower",
+        "flowers",
+        "blumen",
+        "kwiatowa",
+        "cvetocnaja",
+        "kvetova",
+        "kvetinova",
+        "fleurs",
+        "fiori",
+        "flores",
+        "bloemen",
+        "bloem",
+        "kukka",
+        "blomster",
+        "virag",
+        "florilor",
+        "הפרח",
+        "פרחים",
+        "geliu"
+      ]
+    },
+    {
+      "id": "garden",
+      "label": "Garden",
+      "theme": "flora",
+      "qids": [
+        "Q1107656"
+      ],
+      "extra_stems": [
+        "garden",
+        "gardens",
+        "garten",
+        "gartner",
+        "ogrodowa",
+        "sadovaja",
+        "zahradni",
+        "jardin",
+        "jardins",
+        "giardino",
+        "giardini",
+        "jardim",
+        "tuin",
+        "tuinen",
+        "tradgard",
+        "tradgards",
+        "puutarha",
+        "kert",
+        "gradinii",
+        "vrtna",
+        "הגן",
+        "הגנים",
+        "sadova",
+        "sodu"
+      ]
+    },
+    {
+      "id": "orchard",
+      "label": "Orchard / Vineyard",
+      "theme": "flora",
+      "qids": [
+        "Q236371",
+        "Q22715"
+      ],
+      "extra_stems": [
+        "orchard",
+        "vineyard",
+        "obst",
+        "weinberg",
+        "vignes",
+        "vigne",
+        "vigneto",
+        "vina",
+        "vinha",
+        "viinitarha",
+        "szolo",
+        "viilor",
+        "הכרם",
+        "כרם",
+        "הפרדס",
+        "פרדס"
+      ]
+    },
+    {
+      "id": "forest",
+      "label": "Forest / Woods",
+      "theme": "flora",
+      "qids": [
+        "Q4421"
+      ],
+      "extra_stems": [
+        "forest",
+        "woods",
+        "wald",
+        "forst",
+        "lesna",
+        "lesnaja",
+        "lesni",
+        "ljasnaja",
+        "foret",
+        "bois",
+        "bosco",
+        "boschi",
+        "bosque",
+        "bosques",
+        "bossen",
+        "skog",
+        "skogs",
+        "metsa",
+        "erdo",
+        "padurii",
+        "gozdna",
+        "sumska",
+        "היער",
+        "יער"
+      ]
+    },
+    {
+      "id": "meadow",
+      "label": "Meadow / Field",
+      "theme": "flora",
+      "qids": [
+        "Q7777019",
+        "Q188869"
+      ],
+      "extra_stems": [
+        "meadow",
+        "field",
+        "wiese",
+        "wiesen",
+        "feld",
+        "acker",
+        "lakowa",
+        "polna",
+        "polevaja",
+        "lugovaja",
+        "lucni",
+        "pres",
+        "champs",
+        "champ",
+        "prato",
+        "prati",
+        "campo",
+        "campos",
+        "prado",
+        "beemd",
+        "weide",
+        "niitty",
+        "mezoi",
+        "livadska",
+        "השדה",
+        "האחו",
+        "lugavaja"
+      ]
+    },
+    {
+      "id": "park",
+      "label": "Park",
+      "theme": "flora",
+      "qids": [
+        "Q22698"
+      ],
+      "extra_stems": [
+        "park",
+        "parks",
+        "parkova",
+        "parkovaja",
+        "parkowa",
+        "parc",
+        "parco",
+        "parque",
+        "puisto",
+        "הפארק"
+      ]
+    },
+    {
+      "id": "sun",
+      "label": "Sun / Sunny",
+      "theme": "nature",
+      "qids": [
+        "Q525"
+      ],
+      "extra_stems": [
+        "sun",
+        "sunny",
+        "sonne",
+        "sonnen",
+        "sloneczna",
+        "solnecnaja",
+        "slunecni",
+        "slnecna",
+        "soleil",
+        "sole",
+        "sol",
+        "solis",
+        "zonne",
+        "aurinko",
+        "sols",
+        "napfeny",
+        "soarelui",
+        "soncna",
+        "suncana",
+        "השמש",
+        "שמש"
+      ],
+      "lang_stems": {
+        "hu": [
+          "nap"
+        ],
+        "nl": [
+          "zon"
+        ]
+      }
+    },
+    {
+      "id": "star",
+      "label": "Star",
+      "theme": "nature",
+      "qids": [
+        "Q523"
+      ],
+      "extra_stems": [
+        "star",
+        "stars",
+        "stern",
+        "sternen",
+        "gwiezdna",
+        "zvezdnaja",
+        "hvezdna",
+        "etoile",
+        "etoiles",
+        "stella",
+        "stelle",
+        "estrella",
+        "estrellas",
+        "estrela",
+        "estrelas",
+        "ster",
+        "sterren",
+        "tahti",
+        "stjarna",
+        "csillag",
+        "stelelor",
+        "הכוכב",
+        "כוכב"
+      ]
+    },
+    {
+      "id": "moon",
+      "label": "Moon",
+      "theme": "nature",
+      "qids": [
+        "Q405"
+      ],
+      "extra_stems": [
+        "moon",
+        "mond",
+        "ksiezycowa",
+        "lunnaja",
+        "mesicni",
+        "lune",
+        "luna",
+        "maan",
+        "mane",
+        "hold",
+        "lunii",
+        "הירח",
+        "ירח"
+      ]
+    },
+    {
+      "id": "mountain",
+      "label": "Mountain / Hill",
+      "theme": "nature",
+      "qids": [
+        "Q8502",
+        "Q54050"
+      ],
+      "extra_stems": [
+        "mountain",
+        "hill",
+        "berg",
+        "berge",
+        "hugel",
+        "gorna",
+        "gornaja",
+        "horska",
+        "vrch",
+        "mont",
+        "montagne",
+        "colline",
+        "monte",
+        "monti",
+        "collina",
+        "montana",
+        "cerro",
+        "heuvel",
+        "vuori",
+        "maki",
+        "bjerg",
+        "hegy",
+        "domb",
+        "muntelui",
+        "ההר",
+        "הגבעה"
+      ],
+      "lang_stems": {
+        "fi": [
+          "maki"
+        ]
+      }
+    },
+    {
+      "id": "valley",
+      "label": "Valley",
+      "theme": "nature",
+      "qids": [
+        "Q39816"
+      ],
+      "extra_stems": [
+        "valley",
+        "dolina",
+        "dolinna",
+        "udolni",
+        "vallee",
+        "valle",
+        "vale",
+        "laakso",
+        "volgy",
+        "vaii",
+        "העמק",
+        "עמק"
+      ]
+    },
+    {
+      "id": "river",
+      "label": "River / Stream / Brook",
+      "theme": "nature",
+      "qids": [
+        "Q4022"
+      ],
+      "extra_stems": [
+        "river",
+        "fluss",
+        "flusse",
+        "rzeczna",
+        "recnaja",
+        "ricni",
+        "potok",
+        "riviere",
+        "fleuve",
+        "fiume",
+        "rio",
+        "ribeira",
+        "rivier",
+        "beek",
+        "joki",
+        "puro",
+        "folyo",
+        "raului",
+        "reka",
+        "הנחל",
+        "הנהר"
+      ],
+      "lang_stems": {
+        "de": [
+          "bach",
+          "bache"
+        ],
+        "nb": [
+          "bekk"
+        ],
+        "nn": [
+          "bekk"
+        ],
+        "no": [
+          "bekk"
+        ]
+      }
+    },
+    {
+      "id": "lake",
+      "label": "Lake",
+      "theme": "nature",
+      "qids": [
+        "Q23397"
+      ],
+      "extra_stems": [
+        "lake",
+        "seen",
+        "jeziorna",
+        "ozernaja",
+        "jezerni",
+        "lac",
+        "lago",
+        "laguna",
+        "lagoa",
+        "meer",
+        "jarvi",
+        "lacului",
+        "jezero",
+        "האגם"
+      ],
+      "lang_stems": {
+        "de": [
+          "see",
+          "seen"
+        ],
+        "sv": [
+          "sjo"
+        ],
+        "hu": [
+          "to"
+        ]
+      }
+    },
+    {
+      "id": "sea",
+      "label": "Sea / Coast / Beach",
+      "theme": "nature",
+      "qids": [
+        "Q165",
+        "Q40080"
+      ],
+      "extra_stems": [
+        "sea",
+        "ocean",
+        "beach",
+        "coast",
+        "meer",
+        "strand",
+        "morska",
+        "morskaja",
+        "primorskaja",
+        "mer",
+        "mare",
+        "mar",
+        "marina",
+        "maritima",
+        "praia",
+        "playa",
+        "plage",
+        "spiaggia",
+        "zee",
+        "meri",
+        "ranta",
+        "hav",
+        "tenger",
+        "marii",
+        "הים",
+        "החוף"
+      ]
+    },
+    {
+      "id": "spring_water",
+      "label": "Spring / Fountain",
+      "theme": "nature",
+      "qids": [
+        "Q124714",
+        "Q483453"
+      ],
+      "extra_stems": [
+        "spring",
+        "fountain",
+        "brunnen",
+        "quelle",
+        "zrodlo",
+        "zrodlana",
+        "rodnik",
+        "kljuc",
+        "fontaine",
+        "source",
+        "sources",
+        "fontana",
+        "fonte",
+        "fuente",
+        "bron",
+        "lahde",
+        "kalla",
+        "forras",
+        "fantana",
+        "izvor",
+        "המעיין",
+        "מעיין"
+      ]
+    },
+    {
+      "id": "aurora",
+      "label": "Dawn / Aurora",
+      "theme": "nature",
+      "qids": [
+        "Q40609"
+      ],
+      "extra_stems": [
+        "aurora",
+        "dawn",
+        "jutrzenki",
+        "zori",
+        "zarecnaja",
+        "svitanja",
+        "aurore",
+        "alba",
+        "alvorada",
+        "amanecer",
+        "morgenrot",
+        "aamurusko",
+        "hajnal",
+        "zorilor",
+        "השחר",
+        "שחר",
+        "ausros"
+      ]
+    },
+    {
+      "id": "eagle",
+      "label": "Eagle",
+      "theme": "nature",
+      "qids": [
+        "Q2092297"
+      ],
+      "extra_stems": [
+        "eagle",
+        "adler",
+        "orla",
+        "orlow",
+        "orlinaja",
+        "aigle",
+        "aquila",
+        "aguila",
+        "aguia",
+        "arend",
+        "kotka",
+        "vulturului",
+        "הנשר",
+        "נשר"
+      ]
+    },
+    {
+      "id": "nightingale",
+      "label": "Nightingale",
+      "theme": "nature",
+      "qids": [
+        "Q25393"
+      ],
+      "extra_stems": [
+        "nightingale",
+        "nachtigall",
+        "slowikowa",
+        "solovinaja",
+        "slavik",
+        "rossignol",
+        "usignolo",
+        "ruisenor",
+        "rouxinol",
+        "nachtegaal",
+        "satakieli",
+        "nattergal",
+        "csalogany",
+        "privighetorii",
+        "הזמיר"
+      ]
+    },
+    {
+      "id": "dove",
+      "label": "Dove / Pigeon",
+      "theme": "nature",
+      "qids": [
+        "Q10856"
+      ],
+      "extra_stems": [
+        "dove",
+        "pigeon",
+        "tauben",
+        "golab",
+        "golub",
+        "golubinaja",
+        "colombe",
+        "colomba",
+        "paloma",
+        "duif",
+        "kyyhky",
+        "duva",
+        "galamb",
+        "porumbel",
+        "היונה"
+      ]
+    },
+    {
+      "id": "swan",
+      "label": "Swan",
+      "theme": "nature",
+      "qids": [
+        "Q29564928"
+      ],
+      "extra_stems": [
+        "swan",
+        "schwan",
+        "labedzia",
+        "lebedinaja",
+        "labuti",
+        "cygne",
+        "cigno",
+        "cisne",
+        "zwaan",
+        "joutsen",
+        "svan",
+        "hattyu",
+        "lebedei",
+        "הברבור"
+      ]
+    },
+    {
+      "id": "deer",
+      "label": "Deer / Stag",
+      "theme": "nature",
+      "qids": [
+        "Q23390"
+      ],
+      "extra_stems": [
+        "deer",
+        "stag",
+        "hirsch",
+        "jelenia",
+        "jeleni",
+        "cerf",
+        "cerfs",
+        "cervo",
+        "ciervo",
+        "hert",
+        "herten",
+        "peura",
+        "hjort",
+        "szarvas",
+        "cerbului",
+        "האיל",
+        "יעל"
+      ]
+    },
+    {
+      "id": "wolf",
+      "label": "Wolf",
+      "theme": "nature",
+      "qids": [
+        "Q18498"
+      ],
+      "extra_stems": [
+        "wolf",
+        "wolfs",
+        "wilcza",
+        "volcja",
+        "vlci",
+        "loup",
+        "loups",
+        "lupo",
+        "lobo",
+        "susi",
+        "farkas",
+        "lupului",
+        "הזאב"
+      ]
+    },
+    {
+      "id": "fox",
+      "label": "Fox",
+      "theme": "nature",
+      "qids": [
+        "Q185194"
+      ],
+      "extra_stems": [
+        "fox",
+        "fuchs",
+        "lisia",
+        "lisja",
+        "liska",
+        "renard",
+        "renards",
+        "volpe",
+        "zorro",
+        "kettu",
+        "roka",
+        "vulpii",
+        "השועל"
+      ]
+    },
+    {
+      "id": "bear",
+      "label": "Bear",
+      "theme": "nature",
+      "qids": [
+        "Q11788"
+      ],
+      "extra_stems": [
+        "bear",
+        "baren",
+        "niedzwiedzia",
+        "medvezja",
+        "medvedi",
+        "ours",
+        "orso",
+        "karhu",
+        "bjorn",
+        "medve",
+        "ursului",
+        "הדוב"
+      ]
+    },
+    {
+      "id": "jupiter",
+      "label": "Jupiter (Planet)",
+      "theme": "nature",
+      "qids": [
+        "Q319"
+      ],
+      "extra_stems": [
+        "jupiter",
+        "giove"
+      ]
+    },
+    {
+      "id": "venus",
+      "label": "Venus (Planet)",
+      "theme": "nature",
+      "qids": [
+        "Q313"
+      ],
+      "extra_stems": [
+        "venus",
+        "venere",
+        "venera"
+      ]
+    },
+    {
+      "id": "mars",
+      "label": "Mars (Planet)",
+      "theme": "nature",
+      "qids": [
+        "Q111"
+      ],
+      "extra_stems": [
+        "mars",
+        "marte"
+      ]
+    },
+    {
+      "id": "orion",
+      "label": "Orion",
+      "theme": "nature",
+      "qids": [
+        "Q8860"
+      ],
+      "extra_stems": [
+        "orion",
+        "orione"
+      ]
+    },
+    {
+      "id": "railway_station",
+      "label": "Railway Station",
+      "theme": "civic",
+      "qids": [
+        "Q55488",
+        "Q1339195"
+      ],
+      "extra_stems": [
+        "station",
+        "railway station",
+        "bahnhof",
+        "bahnhofs",
+        "gare",
+        "stazione",
+        "estacion",
+        "estacao",
+        "dworcowa",
+        "dworzec",
+        "vokzalnaja",
+        "vokzal",
+        "vakzalnaja",
+        "nadrazni",
+        "nadrazi",
+        "stanicni",
+        "stanica",
+        "kolodvorska",
+        "zeleznicka",
+        "asema",
+        "rautatieasema",
+        "jarnvag",
+        "spoor",
+        "stations",
+        "stathmoy",
+        "raudtee",
+        "stacijas",
+        "stoties",
+        "allomas",
+        "vasutallomas",
+        "garii",
+        "gara",
+        "הרכבת",
+        "התחנה"
+      ]
+    },
+    {
+      "id": "school",
+      "label": "School",
+      "theme": "civic",
+      "qids": [
+        "Q3914"
+      ],
+      "extra_stems": [
+        "school",
+        "schools",
+        "schul",
+        "schule",
+        "skol",
+        "skola",
+        "skolen",
+        "skole",
+        "koulu",
+        "szkolna",
+        "skolnaja",
+        "skolska",
+        "ecole",
+        "ecoles",
+        "scuola",
+        "scuole",
+        "escuela",
+        "escola",
+        "iskola",
+        "scolii",
+        "scholioy",
+        "kooli",
+        "skolas",
+        "mokyklos",
+        "shkolla",
+        "בית הספר",
+        "skolni",
+        "skilna"
+      ]
+    },
+    {
+      "id": "mill",
+      "label": "Mill / Windmill",
+      "theme": "civic",
+      "qids": [
+        "Q44494",
+        "Q38720",
+        "Q185187"
+      ],
+      "extra_stems": [
+        "mill",
+        "windmill",
+        "muhle",
+        "muhlen",
+        "muehle",
+        "molen",
+        "moulin",
+        "moulins",
+        "mulino",
+        "molino",
+        "moinho",
+        "mlyn",
+        "mlynska",
+        "mlynowa",
+        "melnica",
+        "melnicnaja",
+        "mylly",
+        "kvarn",
+        "molle",
+        "malom",
+        "morii",
+        "mlinska",
+        "הטחנה"
+      ]
+    },
+    {
+      "id": "bridge",
+      "label": "Bridge",
+      "theme": "civic",
+      "qids": [
+        "Q12280"
+      ],
+      "extra_stems": [
+        "bridge",
+        "brucke",
+        "brucken",
+        "most",
+        "mostowa",
+        "mostova",
+        "mostovaja",
+        "pont",
+        "ponts",
+        "ponte",
+        "ponti",
+        "puente",
+        "brug",
+        "silta",
+        "podului",
+        "הגשר"
+      ]
+    },
+    {
+      "id": "castle",
+      "label": "Castle / Fortress",
+      "theme": "civic",
+      "qids": [
+        "Q23413",
+        "Q57821"
+      ],
+      "extra_stems": [
+        "castle",
+        "fortress",
+        "burg",
+        "schloss",
+        "zamek",
+        "zamkowa",
+        "zamkova",
+        "zamkovaja",
+        "chateau",
+        "castello",
+        "castillo",
+        "castelo",
+        "kasteel",
+        "slot",
+        "slott",
+        "linna",
+        "linnoitus",
+        "cetatii",
+        "tvrdjava",
+        "grad",
+        "המצודה",
+        "המבצר"
+      ],
+      "lang_stems": {
+        "hu": [
+          "var"
+        ]
+      }
+    },
+    {
+      "id": "market",
+      "label": "Market / Fair",
+      "theme": "civic",
+      "qids": [
+        "Q330284",
+        "Q132510"
+      ],
+      "extra_stems": [
+        "market",
+        "markt",
+        "rynek",
+        "rynkowa",
+        "trzni",
+        "targowa",
+        "marche",
+        "mercato",
+        "mercado",
+        "feira",
+        "piac",
+        "piata",
+        "pijaca",
+        "tori",
+        "torg",
+        "torget",
+        "bazar",
+        "השוק"
+      ]
+    },
+    {
+      "id": "factory",
+      "label": "Factory / Industrial",
+      "theme": "civic",
+      "qids": [
+        "Q83405"
+      ],
+      "extra_stems": [
+        "factory",
+        "fabrik",
+        "fabryczna",
+        "zavodskaja",
+        "tovarni",
+        "tovarnicka",
+        "usine",
+        "usines",
+        "fabbrica",
+        "fabrica",
+        "fabriek",
+        "tehdas",
+        "gyar",
+        "uzinei",
+        "התעשייה",
+        "המלאכה",
+        "חרושת"
+      ]
+    },
+    {
+      "id": "harbor",
+      "label": "Harbor / Port",
+      "theme": "civic",
+      "qids": [
+        "Q44782"
+      ],
+      "extra_stems": [
+        "harbor",
+        "harbour",
+        "port",
+        "hafen",
+        "portowa",
+        "portovaja",
+        "pristavni",
+        "porto",
+        "puerto",
+        "haven",
+        "satama",
+        "hamn",
+        "kikoto",
+        "liman",
+        "הנמל",
+        "נמל"
+      ]
+    },
+    {
+      "id": "town_hall",
+      "label": "Town Hall / Municipal",
+      "theme": "civic",
+      "qids": [
+        "Q25550691"
+      ],
+      "extra_stems": [
+        "town hall",
+        "city hall",
+        "rathaus",
+        "ratuszowa",
+        "radnicni",
+        "mairie",
+        "hotel de ville",
+        "municipio",
+        "ayuntamiento",
+        "stadhuis",
+        "raadhuis",
+        "kaupungintalo",
+        "radhus",
+        "varoshaza",
+        "primariei",
+        "העירייה"
+      ]
+    },
+    {
+      "id": "post_office",
+      "label": "Post Office",
+      "theme": "civic",
+      "qids": [
+        "Q35054"
+      ],
+      "extra_stems": [
+        "post",
+        "post office",
+        "pocztowa",
+        "poctovaja",
+        "postovni",
+        "poste",
+        "posta",
+        "correos",
+        "correios",
+        "posti",
+        "הדואר"
+      ]
+    },
+    {
+      "id": "hospital",
+      "label": "Hospital",
+      "theme": "civic",
+      "qids": [
+        "Q16917"
+      ],
+      "extra_stems": [
+        "hospital",
+        "krankenhaus",
+        "spital",
+        "szpitalna",
+        "bolnicnaja",
+        "nemocnicni",
+        "hopital",
+        "ospedale",
+        "ziekenhuis",
+        "sairaala",
+        "sjukhus",
+        "korhaz",
+        "spitalului",
+        "בית החולים"
+      ]
+    },
+    {
+      "id": "sport",
+      "label": "Sport / Stadium",
+      "theme": "civic",
+      "qids": [
+        "Q349",
+        "Q483110"
+      ],
+      "extra_stems": [
+        "sport",
+        "sports",
+        "stadium",
+        "stade",
+        "stadio",
+        "estadio",
+        "stadion",
+        "sportowa",
+        "sportivnaja",
+        "sportovni",
+        "idrott",
+        "urheilu",
+        "sportului",
+        "הספורט"
+      ]
+    },
+    {
+      "id": "main_central",
+      "label": "Central / Main Street",
+      "theme": "civic",
+      "qids": [
+        "Q1006835",
+        "Q1308100"
+      ],
+      "extra_stems": [
+        "main",
+        "central",
+        "centralna",
+        "centralnaja",
+        "centralni",
+        "centrale",
+        "zentral",
+        "haupt",
+        "high",
+        "mayor",
+        "maggiore",
+        "storgata",
+        "keskus",
+        "kozpont",
+        "glavna",
+        "glavnaja",
+        "המרכזית",
+        "ראשי",
+        "hlavni"
+      ],
+      "lang_stems": {
+        "pt": [
+          "principal"
+        ]
+      }
+    },
+    {
+      "id": "railway",
+      "label": "Railway / Railroad",
+      "theme": "civic",
+      "qids": [
+        "Q22667"
+      ],
+      "extra_stems": [
+        "railway",
+        "railroad",
+        "eisenbahn",
+        "kolejowa",
+        "zeleznodoroznaja",
+        "cygunacnaja",
+        "zaliznycna",
+        "chemin de fer",
+        "ferrovia",
+        "ferrocarril",
+        "spoorweg",
+        "rautatie",
+        "jarnvag",
+        "vasut",
+        "vasuti",
+        "המסילה"
+      ]
+    },
+    {
+      "id": "village",
+      "label": "Village",
+      "theme": "civic",
+      "qids": [
+        "Q532"
+      ],
+      "extra_stems": [
+        "village",
+        "dorf",
+        "dorps",
+        "wiejska",
+        "selskaja",
+        "vesnicka",
+        "paese",
+        "pueblo",
+        "kyla",
+        "falu",
+        "satului",
+        "הכפר"
+      ],
+      "lang_stems": {
+        "da": [
+          "by"
+        ],
+        "sv": [
+          "by"
+        ],
+        "nb": [
+          "by"
+        ],
+        "no": [
+          "by"
+        ]
+      }
+    },
+    {
+      "id": "library",
+      "label": "Library",
+      "theme": "civic",
+      "qids": [
+        "Q7075"
+      ],
+      "extra_stems": [
+        "library",
+        "bibliothek",
+        "bibliotheque",
+        "biblioteca",
+        "biblioteka",
+        "biblioteczna",
+        "kirjasto",
+        "bibliotek",
+        "konyvtar",
+        "הספרייה"
+      ]
+    },
+    {
+      "id": "theater",
+      "label": "Theater",
+      "theme": "civic",
+      "qids": [
+        "Q11635"
+      ],
+      "extra_stems": [
+        "theater",
+        "theatre",
+        "teatro",
+        "teatr",
+        "teatralnaja",
+        "teatralna",
+        "teatteri",
+        "szinhaz",
+        "teatrului",
+        "התיאטרון"
+      ]
+    },
+    {
+      "id": "university",
+      "label": "University / Academy",
+      "theme": "civic",
+      "qids": [
+        "Q3918"
+      ],
+      "extra_stems": [
+        "university",
+        "universite",
+        "universita",
+        "universidad",
+        "universidade",
+        "universitat",
+        "uniwersytecka",
+        "universitetskaja",
+        "yliopisto",
+        "egyetem",
+        "universitatii",
+        "האוניברסיטה"
+      ]
+    },
+    {
+      "id": "museum",
+      "label": "Museum",
+      "theme": "civic",
+      "qids": [
+        "Q33506"
+      ],
+      "extra_stems": [
+        "museum",
+        "musee",
+        "museo",
+        "museu",
+        "muzeum",
+        "muzejnaja",
+        "muzealna",
+        "museo",
+        "המוזיאון"
+      ]
+    },
+    {
+      "id": "tower",
+      "label": "Tower",
+      "theme": "civic",
+      "qids": [
+        "Q12518"
+      ],
+      "extra_stems": [
+        "tower",
+        "turm",
+        "tour",
+        "torre",
+        "torri",
+        "wieza",
+        "basnja",
+        "toren",
+        "torni",
+        "torn",
+        "torony",
+        "turnului",
+        "המגדל"
+      ]
+    },
+    {
+      "id": "old_town",
+      "label": "Old Town / Historic Core",
+      "theme": "civic",
+      "qids": [
+        "Q676050"
+      ],
+      "extra_stems": [
+        "old town",
+        "altstadt",
+        "vieille ville",
+        "citta vecchia",
+        "centro storico",
+        "stare miasto",
+        "staromestska",
+        "stary rynek",
+        "oude",
+        "gamla stan",
+        "ovaros",
+        "העיר העתיקה"
+      ]
+    },
+    {
+      "id": "church",
+      "label": "Church",
+      "theme": "religion",
+      "qids": [
+        "Q16970",
+        "Q34651"
+      ],
+      "extra_stems": [
+        "church",
+        "kirch",
+        "kirche",
+        "kirchen",
+        "kerk",
+        "kerke",
+        "kirkko",
+        "kirkkokatu",
+        "kyrk",
+        "kyrko",
+        "kirke",
+        "eglise",
+        "chiesa",
+        "iglesia",
+        "esglesia",
+        "igreja",
+        "koscielna",
+        "kosciol",
+        "cerkovnaja",
+        "kostelni",
+        "kostolna",
+        "biserica",
+        "bisericii",
+        "crkvena",
+        "templom",
+        "ekklisias",
+        "kiriku",
+        "baznicas",
+        "baznycios",
+        "הכנסייה"
+      ]
+    },
+    {
+      "id": "chapel",
+      "label": "Chapel",
+      "theme": "religion",
+      "qids": [
+        "Q108325"
+      ],
+      "extra_stems": [
+        "chapel",
+        "kapell",
+        "kapelle",
+        "kapel",
+        "kapellen",
+        "kapliczna",
+        "kaple",
+        "kaplnka",
+        "chapelle",
+        "cappella",
+        "capilla",
+        "capela",
+        "capel",
+        "kappeli",
+        "kapolna",
+        "kapela"
+      ]
+    },
+    {
+      "id": "monastery",
+      "label": "Monastery / Abbey",
+      "theme": "religion",
+      "qids": [
+        "Q44613",
+        "Q160742"
+      ],
+      "extra_stems": [
+        "monastery",
+        "abbey",
+        "kloster",
+        "abdij",
+        "klasztorna",
+        "monastyrskaja",
+        "klasterni",
+        "abbaye",
+        "couvent",
+        "monastere",
+        "abbazia",
+        "convento",
+        "monasterio",
+        "mosteiro",
+        "luostari",
+        "kolostor",
+        "apatsag",
+        "manastirii",
+        "המנזר"
+      ]
+    },
+    {
+      "id": "cemetery",
+      "label": "Cemetery",
+      "theme": "religion",
+      "qids": [
+        "Q39614"
+      ],
+      "extra_stems": [
+        "cemetery",
+        "friedhof",
+        "kerkhof",
+        "begraafplaats",
+        "cmentarna",
+        "kladbiscenskaja",
+        "hrbitovni",
+        "cimetiere",
+        "cimitero",
+        "cementerio",
+        "cemiterio",
+        "hautausmaa",
+        "temeto",
+        "cimitirului",
+        "groblje"
+      ]
+    },
+    {
+      "id": "virgin_mary",
+      "label": "Virgin Mary / Notre-Dame",
+      "theme": "religion",
+      "qids": [
+        "Q345"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "notre dame",
+        "santa maria",
+        "sainte marie",
+        "marien",
+        "mariacka",
+        "nossa senhora",
+        "madonna",
+        "virgen",
+        "vergine",
+        "onze lieve vrouw",
+        "szuz maria",
+        "sfanta maria",
+        "sveta marija"
+      ]
+    },
+    {
+      "id": "saint_john",
+      "label": "Saint John",
+      "theme": "religion",
+      "qids": [
+        "Q40662"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint jean",
+        "san giovanni",
+        "san juan",
+        "sao joao",
+        "st john",
+        "saint john",
+        "sant joan",
+        "sankt johann",
+        "johannis",
+        "sint jan",
+        "svetog jovana",
+        "svetog ivana",
+        "swietego jana",
+        "sfantul ioan",
+        "szent janos",
+        "agios ioannis",
+        "agioy ioannoy"
+      ]
+    },
+    {
+      "id": "saint_joseph",
+      "label": "Saint Joseph",
+      "theme": "religion",
+      "qids": [
+        "Q128267"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "sao jose",
+        "san jose",
+        "san giuseppe",
+        "saint joseph",
+        "sant josep",
+        "st joseph",
+        "sint jozef",
+        "sankt josef",
+        "josefs",
+        "swietego jozefa",
+        "svetog josipa",
+        "sfantul iosif",
+        "szent jozsef"
+      ]
+    },
+    {
+      "id": "saint_anthony",
+      "label": "Saint Anthony",
+      "theme": "religion",
+      "qids": [
+        "Q167477",
+        "Q170547"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "santo antonio",
+        "san antonio",
+        "sant antonio",
+        "sant antoni",
+        "saint antoine",
+        "st anthony",
+        "saint anthony",
+        "sankt anton",
+        "sint antonius",
+        "swietego antoniego",
+        "svetog antuna"
+      ]
+    },
+    {
+      "id": "saint_martin",
+      "label": "Saint Martin",
+      "theme": "religion",
+      "qids": [
+        "Q133704"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint martin",
+        "san martino",
+        "san martin",
+        "sao martinho",
+        "sankt martin",
+        "martini",
+        "sint maarten",
+        "sint martinus",
+        "st martin",
+        "szent marton",
+        "svetog martina",
+        "swietego marcina"
+      ]
+    },
+    {
+      "id": "saint_peter",
+      "label": "Saint Peter",
+      "theme": "religion",
+      "qids": [
+        "Q33923"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint pierre",
+        "san pietro",
+        "san pedro",
+        "sao pedro",
+        "st peter",
+        "saint peter",
+        "sant pere",
+        "sankt peter",
+        "petri",
+        "sint pieter",
+        "swietego piotra",
+        "svetog petra",
+        "sfantul petru",
+        "szent peter"
+      ]
+    },
+    {
+      "id": "saint_paul",
+      "label": "Saint Paul",
+      "theme": "religion",
+      "qids": [
+        "Q9200"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "sao paulo",
+        "san pablo",
+        "san paolo",
+        "saint paul",
+        "st paul",
+        "sant pau",
+        "sankt paul",
+        "pauli",
+        "sint paulus",
+        "swietego pawla",
+        "svetog pavla",
+        "sfantul pavel"
+      ]
+    },
+    {
+      "id": "saint_francis",
+      "label": "Saint Francis",
+      "theme": "religion",
+      "qids": [
+        "Q676555"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "san francesco",
+        "san francisco",
+        "sao francisco",
+        "saint francois",
+        "st francis",
+        "saint francis",
+        "sant francesc",
+        "sankt franz",
+        "swietego franciszka",
+        "svetog franje"
+      ]
+    },
+    {
+      "id": "saint_george",
+      "label": "Saint George",
+      "theme": "religion",
+      "qids": [
+        "Q48438"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint george",
+        "st george",
+        "st georges",
+        "saint georges",
+        "san giorgio",
+        "san jorge",
+        "sao jorge",
+        "sant jordi",
+        "sankt georg",
+        "georgen",
+        "sint joris",
+        "swietego jerzego",
+        "svetog djordja",
+        "sfantul gheorghe",
+        "agioy georgioy",
+        "szent gyorgy"
+      ]
+    },
+    {
+      "id": "saint_michael",
+      "label": "Saint Michael",
+      "theme": "religion",
+      "qids": [
+        "Q45581"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint michel",
+        "san michele",
+        "san miguel",
+        "sao miguel",
+        "st michael",
+        "saint michael",
+        "sankt michael",
+        "michaelis",
+        "sint michiel",
+        "swietego michala",
+        "svetog mihaila",
+        "sfantul mihail",
+        "szent mihaly"
+      ]
+    },
+    {
+      "id": "saint_nicholas",
+      "label": "Saint Nicholas",
+      "theme": "religion",
+      "qids": [
+        "Q44269"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint nicolas",
+        "san nicola",
+        "san nicolas",
+        "sao nicolau",
+        "st nicholas",
+        "saint nicholas",
+        "sankt nikolaus",
+        "nikolai",
+        "nicolai",
+        "sint niklaas",
+        "swietego mikolaja",
+        "svetog nikole",
+        "sfantul nicolae",
+        "agioy nikolaoy",
+        "szent miklos"
+      ]
+    },
+    {
+      "id": "saint_anne",
+      "label": "Saint Anne",
+      "theme": "religion",
+      "qids": [
+        "Q164294"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "sainte anne",
+        "sant anna",
+        "santa ana",
+        "sant ana",
+        "st anne",
+        "saint anne",
+        "sankt anna",
+        "sint anna",
+        "swietej anny",
+        "svete ane",
+        "szent anna"
+      ]
+    },
+    {
+      "id": "saint_sebastian",
+      "label": "Saint Sebastian",
+      "theme": "religion",
+      "qids": [
+        "Q183332"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "sao sebastiao",
+        "san sebastian",
+        "san sebastiano",
+        "saint sebastien",
+        "st sebastian",
+        "sankt sebastian"
+      ]
+    },
+    {
+      "id": "saint_stephen",
+      "label": "Saint Stephen",
+      "theme": "religion",
+      "qids": [
+        "Q161775"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint etienne",
+        "santo stefano",
+        "san esteban",
+        "st stephen",
+        "sankt stephan",
+        "szent istvan",
+        "sfantul stefan",
+        "svetog stefana",
+        "stephani"
+      ]
+    },
+    {
+      "id": "saint_florian",
+      "label": "Saint Florian",
+      "theme": "religion",
+      "qids": [
+        "Q298845"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "swietego floriana",
+        "st florian",
+        "sankt florian",
+        "san floriano"
+      ]
+    },
+    {
+      "id": "saint_barbara",
+      "label": "Saint Barbara",
+      "theme": "religion",
+      "qids": [
+        "Q192816"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "santa barbara",
+        "sainte barbe",
+        "sankt barbara",
+        "st barbara",
+        "swietej barbary"
+      ]
+    },
+    {
+      "id": "saint_catherine",
+      "label": "Saint Catherine",
+      "theme": "religion",
+      "qids": [
+        "Q179718"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "sainte catherine",
+        "santa caterina",
+        "santa catalina",
+        "st catherine",
+        "sankt katharina",
+        "katharinen",
+        "swietej katarzyny"
+      ]
+    },
+    {
+      "id": "saint_andrew",
+      "label": "Saint Andrew",
+      "theme": "religion",
+      "qids": [
+        "Q43399"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint andre",
+        "sant andrea",
+        "san andres",
+        "santo andre",
+        "st andrew",
+        "sankt andreas",
+        "andreae",
+        "swietego andrzeja",
+        "sfantul andrei"
+      ]
+    },
+    {
+      "id": "saint_james",
+      "label": "Saint James / Santiago",
+      "theme": "religion",
+      "qids": [
+        "Q43999"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint jacques",
+        "san giacomo",
+        "santiago",
+        "sao tiago",
+        "st james",
+        "sankt jakob",
+        "jakobi",
+        "swietego jakuba"
+      ]
+    },
+    {
+      "id": "saint_mark",
+      "label": "Saint Mark",
+      "theme": "religion",
+      "qids": [
+        "Q31966"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint marc",
+        "san marco",
+        "san marcos",
+        "sao marcos",
+        "st mark",
+        "sankt markus"
+      ]
+    },
+    {
+      "id": "saint_luke",
+      "label": "Saint Luke",
+      "theme": "religion",
+      "qids": [
+        "Q128538"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint luc",
+        "san luca",
+        "san lucas",
+        "sao lucas",
+        "st luke",
+        "sankt lukas"
+      ]
+    },
+    {
+      "id": "saint_christopher",
+      "label": "Saint Christopher",
+      "theme": "religion",
+      "qids": [
+        "Q193507"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "sao cristovao",
+        "san cristobal",
+        "san cristoforo",
+        "saint christophe",
+        "st christopher",
+        "sankt christoph"
+      ]
+    },
+    {
+      "id": "saint_lawrence",
+      "label": "Saint Lawrence",
+      "theme": "religion",
+      "qids": [
+        "Q17590"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint laurent",
+        "san lorenzo",
+        "sao lourenco",
+        "st lawrence",
+        "sankt lorenz"
+      ]
+    },
+    {
+      "id": "saint_roch",
+      "label": "Saint Roch",
+      "theme": "religion",
+      "qids": [
+        "Q152457"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "saint roch",
+        "san rocco",
+        "san roque",
+        "sao roque",
+        "sankt rochus",
+        "st roch"
+      ]
+    },
+    {
+      "id": "saint_patrick",
+      "label": "Saint Patrick",
+      "theme": "religion",
+      "qids": [
+        "Q165479"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "st patrick",
+        "saint patrick",
+        "san patricio",
+        "san patrizio"
+      ]
+    },
+    {
+      "id": "saint_vincent",
+      "label": "Saint Vincent",
+      "theme": "religion",
+      "qids": [
+        "Q318974"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "sao vicente",
+        "san vicente",
+        "san vincenzo",
+        "saint vincent",
+        "st vincent",
+        "svetog vinka"
+      ]
+    },
+    {
+      "id": "saint_sava",
+      "label": "Saint Sava",
+      "theme": "religion",
+      "qids": [
+        "Q138465"
+      ],
+      "require_saint_prefix": true,
+      "extra_stems": [
+        "svetog save",
+        "sveti sava",
+        "saint sava"
+      ]
+    },
+    {
+      "id": "peace",
+      "label": "Peace",
+      "theme": "ideals",
+      "qids": [
+        "Q454"
+      ],
+      "extra_stems": [
+        "peace",
+        "paix",
+        "pace",
+        "paz",
+        "frieden",
+        "friedens",
+        "pokoju",
+        "mira",
+        "mir",
+        "miru",
+        "vrede",
+        "vredes",
+        "rauha",
+        "rauhan",
+        "fred",
+        "freds",
+        "beke",
+        "pacii",
+        "eirenis",
+        "eirinis",
+        "השלום",
+        "שלום",
+        "taikos"
+      ]
+    },
+    {
+      "id": "freedom",
+      "label": "Freedom / Liberty",
+      "theme": "ideals",
+      "qids": [
+        "Q2979"
+      ],
+      "extra_stems": [
+        "freedom",
+        "liberty",
+        "liberte",
+        "liberta",
+        "libertad",
+        "liberdade",
+        "freiheit",
+        "freiheits",
+        "wolnosci",
+        "svobody",
+        "svabodu",
+        "slobode",
+        "slobody",
+        "vrijheid",
+        "vrijheids",
+        "frihet",
+        "frihets",
+        "vapaus",
+        "vapauden",
+        "szabadsag",
+        "libertatii",
+        "eleytherias",
+        "liri",
+        "החירות",
+        "חירות"
+      ]
+    },
+    {
+      "id": "independence",
+      "label": "Independence",
+      "theme": "ideals",
+      "qids": [
+        "Q37055"
+      ],
+      "extra_stems": [
+        "independence",
+        "independance",
+        "indipendenza",
+        "independencia",
+        "niepodleglosci",
+        "nezavisimosti",
+        "nezalezhnosti",
+        "nezavisnosti",
+        "unabhangigkeit",
+        "itsenaisyys",
+        "itsenaisyyden",
+        "pavaresia",
+        "העצמאות",
+        "עצמאות"
+      ]
+    },
+    {
+      "id": "victory",
+      "label": "Victory",
+      "theme": "ideals",
+      "qids": [
+        "Q50000"
+      ],
+      "extra_stems": [
+        "victory",
+        "victoire",
+        "vittoria",
+        "victoria",
+        "vitoria",
+        "sieg",
+        "sieges",
+        "zwyciestwa",
+        "pobedy",
+        "vitezstvi",
+        "vitazstva",
+        "overwinning",
+        "seger",
+        "voitto",
+        "gyozelem",
+        "victoriei",
+        "nikis",
+        "הניצחון"
+      ]
+    },
+    {
+      "id": "republic",
+      "label": "Republic",
+      "theme": "ideals",
+      "qids": [
+        "Q7270"
+      ],
+      "extra_stems": [
+        "republic",
+        "republique",
+        "repubblica",
+        "republica",
+        "republik",
+        "rzeczpospolitej",
+        "respubliki",
+        "republiek",
+        "tasavalta",
+        "tasavallan",
+        "republiken",
+        "koztarsasag",
+        "republicii",
+        "dimokratias"
+      ]
+    },
+    {
+      "id": "constitution",
+      "label": "Constitution",
+      "theme": "ideals",
+      "qids": [
+        "Q7755"
+      ],
+      "extra_stems": [
+        "constitution",
+        "constitucion",
+        "constituicao",
+        "costituzione",
+        "verfassung",
+        "konstytucji",
+        "konstitucii",
+        "ustavna",
+        "ustave",
+        "grunnlov",
+        "alkotmany",
+        "constitutiei"
+      ]
+    },
+    {
+      "id": "unity_solidarity",
+      "label": "Solidarity & Unity",
+      "theme": "ideals",
+      "qids": [
+        "Q815726"
+      ],
+      "extra_stems": [
+        "solidarity",
+        "solidarite",
+        "solidarnosc",
+        "solidarnosci",
+        "unity",
+        "union",
+        "unita",
+        "uniao",
+        "einheit",
+        "jednosci",
+        "edinstva",
+        "ednosti",
+        "jednoty",
+        "unirii",
+        "eenheid",
+        "enhet",
+        "האחדות"
+      ]
+    },
+    {
+      "id": "equality",
+      "label": "Equality & Fraternity",
+      "theme": "ideals",
+      "qids": [
+        "Q13416790",
+        "Q5868822"
+      ],
+      "extra_stems": [
+        "equality",
+        "egalite",
+        "igualdad",
+        "igualdade",
+        "gleichheit",
+        "rownosci",
+        "ravenstva",
+        "fraternite",
+        "fraternita",
+        "fraternidad",
+        "bratstva",
+        "testveriseg",
+        "השוויון"
+      ]
+    },
+    {
+      "id": "justice",
+      "label": "Justice",
+      "theme": "ideals",
+      "qids": [
+        "Q13189320"
+      ],
+      "extra_stems": [
+        "justice",
+        "justicia",
+        "giustizia",
+        "gerechtigkeit",
+        "sprawiedliwosci",
+        "pravosudija",
+        "spravedlnosti",
+        "oikeus",
+        "igazsag",
+        "הצדק"
+      ]
+    },
+    {
+      "id": "youth",
+      "label": "Youth",
+      "theme": "ideals",
+      "qids": [
+        "Q190007"
+      ],
+      "extra_stems": [
+        "youth",
+        "jeunesse",
+        "gioventu",
+        "juventud",
+        "juventude",
+        "jugend",
+        "mlodziezy",
+        "molodezi",
+        "mladeze",
+        "omladinska",
+        "nuoriso",
+        "ifjusag",
+        "tineretului",
+        "הנוער",
+        "molodizna",
+        "maladzeznaja"
+      ]
+    },
+    {
+      "id": "spring",
+      "label": "Spring (Season)",
+      "theme": "ideals",
+      "qids": [
+        "Q1312"
+      ],
+      "extra_stems": [
+        "printemps",
+        "primavera",
+        "fruhling",
+        "wiosenna",
+        "vesennjaja",
+        "jarni",
+        "jaro",
+        "lente",
+        "kevat",
+        "varvagen",
+        "tavasz",
+        "primaverii",
+        "proletna",
+        "האביב",
+        "אביב"
+      ]
+    },
+    {
+      "id": "hope",
+      "label": "Hope",
+      "theme": "ideals",
+      "qids": [
+        "Q190507"
+      ],
+      "extra_stems": [
+        "hope",
+        "esperance",
+        "speranza",
+        "esperanza",
+        "esperanca",
+        "hoffnung",
+        "nadziei",
+        "nadezdy",
+        "hoop",
+        "toivo",
+        "remeny",
+        "sperantei",
+        "התקווה",
+        "תקווה"
+      ]
+    },
+    {
+      "id": "revolution",
+      "label": "Revolution / May Day / October",
+      "theme": "ideals",
+      "qids": [
+        "Q10931",
+        "Q47499"
+      ],
+      "extra_stems": [
+        "revolution",
+        "rivoluzione",
+        "revolucion",
+        "revolucao",
+        "rewolucji",
+        "revoljucii",
+        "revolt",
+        "may day",
+        "1 mai",
+        "1er mai",
+        "primeiro de maio",
+        "primero de mayo",
+        "primo maggio",
+        "1 maja",
+        "pierwszego maja",
+        "pervomajskaja",
+        "persamajskaja",
+        "oktjabrskaja",
+        "kastrycnickaja",
+        "1 maj",
+        "majus 1"
+      ]
+    },
+    {
+      "id": "democracy",
+      "label": "Democracy",
+      "theme": "ideals",
+      "qids": [
+        "Q7174"
+      ],
+      "extra_stems": [
+        "democracy",
+        "democratie",
+        "democrazia",
+        "democracia",
+        "demokratie",
+        "demokracji",
+        "demokracii",
+        "dimokratia"
+      ]
+    },
+    {
+      "id": "friendship",
+      "label": "Friendship",
+      "theme": "ideals",
+      "qids": [
+        "Q491"
+      ],
+      "extra_stems": [
+        "friendship",
+        "amitie",
+        "amicizia",
+        "amistad",
+        "amizade",
+        "freundschaft",
+        "przyjazni",
+        "druzby",
+        "pratelstvi",
+        "prieteniei",
+        "baratsag",
+        "הידידות"
+      ]
+    },
+    {
+      "id": "work",
+      "label": "Labor / Work",
+      "theme": "ideals",
+      "qids": [
+        "Q192581"
+      ],
+      "extra_stems": [
+        "labor",
+        "labour",
+        "travail",
+        "lavoro",
+        "trabajo",
+        "trabalho",
+        "arbeit",
+        "pracy",
+        "truda",
+        "prace",
+        "munka",
+        "muncii",
+        "radnicka",
+        "arbete",
+        "העבודה"
+      ]
+    },
+    {
+      "id": "mozart",
+      "label": "Wolfgang Amadeus Mozart",
+      "theme": "arts",
+      "qids": [
+        "Q254"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "mozart",
+        "amadeus mozart",
+        "wolfgang amadeus mozart",
+        "mocarta"
+      ]
+    },
+    {
+      "id": "beethoven",
+      "label": "Ludwig van Beethoven",
+      "theme": "arts",
+      "qids": [
+        "Q255"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "beethoven",
+        "van beethoven",
+        "ludwig van beethoven",
+        "beethovena"
+      ]
+    },
+    {
+      "id": "chopin",
+      "label": "Frédéric Chopin",
+      "theme": "arts",
+      "qids": [
+        "Q1268"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "chopin",
+        "szopen",
+        "frederic chopin",
+        "fryderyka chopina",
+        "szopena",
+        "chopina"
+      ]
+    },
+    {
+      "id": "goethe",
+      "label": "Johann Wolfgang von Goethe",
+      "theme": "arts",
+      "qids": [
+        "Q5879"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "goethe",
+        "johann wolfgang von goethe",
+        "gete",
+        "goethego"
+      ]
+    },
+    {
+      "id": "schiller",
+      "label": "Friedrich Schiller",
+      "theme": "arts",
+      "qids": [
+        "Q22670"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "schiller",
+        "friedrich schiller",
+        "schillera"
+      ]
+    },
+    {
+      "id": "verdi",
+      "label": "Giuseppe Verdi",
+      "theme": "arts",
+      "qids": [
+        "Q7317"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "verdi",
+        "giuseppe verdi"
+      ]
+    },
+    {
+      "id": "vivaldi",
+      "label": "Antonio Vivaldi",
+      "theme": "arts",
+      "qids": [
+        "Q1340"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "vivaldi",
+        "antonio vivaldi"
+      ]
+    },
+    {
+      "id": "bach",
+      "label": "Johann Sebastian Bach",
+      "theme": "arts",
+      "qids": [
+        "Q1339"
+      ],
+      "is_person": true,
+      "strict_stems_only": true,
+      "match_surnames": [
+        "johann sebastian bach",
+        "sebastian bach",
+        "js bach",
+        "j s bach",
+        "jana sebastiana bacha",
+        "bacha",
+        "יואן סבסטיאן באך",
+        "סבסטיאן באך"
+      ]
+    },
+    {
+      "id": "schubert",
+      "label": "Franz Schubert",
+      "theme": "arts",
+      "qids": [
+        "Q7312"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "schubert",
+        "franz schubert",
+        "schuberta"
+      ]
+    },
+    {
+      "id": "tchaikovsky",
+      "label": "Pyotr Ilyich Tchaikovsky",
+      "theme": "arts",
+      "qids": [
+        "Q7315"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "tchaikovsky",
+        "cajkovsk",
+        "cajkovskogo",
+        "tschaikowski",
+        "czajkowskiego"
+      ]
+    },
+    {
+      "id": "victor_hugo",
+      "label": "Victor Hugo",
+      "theme": "arts",
+      "qids": [
+        "Q535"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "victor hugo",
+        "victora hugo"
+      ]
+    },
+    {
+      "id": "jules_verne",
+      "label": "Jules Verne",
+      "theme": "arts",
+      "qids": [
+        "Q33977"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "jules verne",
+        "julio verne",
+        "verne"
+      ]
+    },
+    {
+      "id": "voltaire",
+      "label": "Voltaire",
+      "theme": "arts",
+      "qids": [
+        "Q9068"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "voltaire",
+        "volter",
+        "voltera"
+      ]
+    },
+    {
+      "id": "moliere",
+      "label": "Molière",
+      "theme": "arts",
+      "qids": [
+        "Q687"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "moliere",
+        "molier"
+      ]
+    },
+    {
+      "id": "dante",
+      "label": "Dante Alighieri",
+      "theme": "arts",
+      "qids": [
+        "Q1067"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "dante",
+        "dante alighieri",
+        "alighieri"
+      ]
+    },
+    {
+      "id": "cervantes",
+      "label": "Miguel de Cervantes",
+      "theme": "arts",
+      "qids": [
+        "Q5682"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "cervantes",
+        "miguel de cervantes"
+      ]
+    },
+    {
+      "id": "shakespeare",
+      "label": "William Shakespeare",
+      "theme": "arts",
+      "qids": [
+        "Q692"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "shakespeare",
+        "sekspir",
+        "sekspira",
+        "szekspira",
+        "william shakespeare"
+      ]
+    },
+    {
+      "id": "leonardo",
+      "label": "Leonardo da Vinci",
+      "theme": "arts",
+      "qids": [
+        "Q762"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "leonardo da vinci",
+        "da vinci",
+        "leonarda da vinci"
+      ]
+    },
+    {
+      "id": "michelangelo",
+      "label": "Michelangelo",
+      "theme": "arts",
+      "qids": [
+        "Q5592"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "michelangelo",
+        "michelangelo buonarroti",
+        "michel ange"
+      ]
+    },
+    {
+      "id": "rembrandt",
+      "label": "Rembrandt",
+      "theme": "arts",
+      "qids": [
+        "Q5598"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "rembrandt",
+        "rembrandta"
+      ]
+    },
+    {
+      "id": "picasso",
+      "label": "Pablo Picasso",
+      "theme": "arts",
+      "qids": [
+        "Q5593"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "picasso",
+        "pablo picasso",
+        "picassa"
+      ]
+    },
+    {
+      "id": "van_gogh",
+      "label": "Vincent van Gogh",
+      "theme": "arts",
+      "qids": [
+        "Q5582"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "van gogh",
+        "vincent van gogh"
+      ]
+    },
+    {
+      "id": "monet",
+      "label": "Claude Monet",
+      "theme": "arts",
+      "qids": [
+        "Q296"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "claude monet",
+        "monet"
+      ]
+    },
+    {
+      "id": "renoir",
+      "label": "Pierre-Auguste Renoir",
+      "theme": "arts",
+      "qids": [
+        "Q39931"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "renoir",
+        "auguste renoir"
+      ]
+    },
+    {
+      "id": "cezanne",
+      "label": "Paul Cézanne",
+      "theme": "arts",
+      "qids": [
+        "Q35548"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "cezanne",
+        "paul cezanne"
+      ]
+    },
+    {
+      "id": "debussy",
+      "label": "Claude Debussy",
+      "theme": "arts",
+      "qids": [
+        "Q4700"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "debussy",
+        "claude debussy"
+      ]
+    },
+    {
+      "id": "ravel",
+      "label": "Maurice Ravel",
+      "theme": "arts",
+      "qids": [
+        "Q1178"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ravel",
+        "maurice ravel"
+      ]
+    },
+    {
+      "id": "pushkin",
+      "label": "Alexander Pushkin",
+      "theme": "arts",
+      "qids": [
+        "Q7200"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "pushkin",
+        "puskin",
+        "puskina",
+        "puskinst",
+        "puszkina",
+        "aleksandra puskina"
+      ]
+    },
+    {
+      "id": "tolstoy",
+      "label": "Leo Tolstoy",
+      "theme": "arts",
+      "qids": [
+        "Q7243"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "tolstoy",
+        "tolstoj",
+        "tolstogo",
+        "tolstoga",
+        "lva tolstogo",
+        "leo tolstoi",
+        "leon tolstoi"
+      ]
+    },
+    {
+      "id": "chekhov",
+      "label": "Anton Chekhov",
+      "theme": "arts",
+      "qids": [
+        "Q5685"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "chekhov",
+        "cehov",
+        "cehova",
+        "cehava",
+        "czechowa",
+        "tschechow",
+        "antona cehova"
+      ]
+    },
+    {
+      "id": "gogol",
+      "label": "Nikolai Gogol",
+      "theme": "arts",
+      "qids": [
+        "Q43718"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "gogol",
+        "gogolja",
+        "gogola",
+        "gogolya"
+      ]
+    },
+    {
+      "id": "dostoevsky",
+      "label": "Fyodor Dostoevsky",
+      "theme": "arts",
+      "qids": [
+        "Q991"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "dostoevsky",
+        "dostoevskogo",
+        "dostojevskij",
+        "dostoievski"
+      ]
+    },
+    {
+      "id": "gorky",
+      "label": "Maxim Gorky",
+      "theme": "arts",
+      "qids": [
+        "Q12706"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "gorky",
+        "gorkogo",
+        "maksima gorkogo",
+        "maksima gorkaga",
+        "maksim gorki"
+      ]
+    },
+    {
+      "id": "mickiewicz",
+      "label": "Adam Mickiewicz",
+      "theme": "arts",
+      "qids": [
+        "Q79822"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "mickiewicz",
+        "mickiewicza",
+        "adama mickiewicza",
+        "mickevica"
+      ]
+    },
+    {
+      "id": "shevchenko",
+      "label": "Taras Shevchenko",
+      "theme": "arts",
+      "qids": [
+        "Q134958"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "shevchenko",
+        "sevcenko",
+        "sevcenka",
+        "tarasa sevcenka",
+        "tarasa sevce"
+      ],
+      "extra_stems": [
+        "sevcenka",
+        "sevce"
+      ]
+    },
+    {
+      "id": "heine",
+      "label": "Heinrich Heine",
+      "theme": "arts",
+      "qids": [
+        "Q44403"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "heinrich heine",
+        "heine"
+      ]
+    },
+    {
+      "id": "andersen",
+      "label": "Hans Christian Andersen",
+      "theme": "arts",
+      "qids": [
+        "Q5673"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "hans christian andersen",
+        "h c andersen",
+        "hc andersen",
+        "andersen",
+        "andersena"
+      ]
+    },
+    {
+      "id": "astrid_lindgren",
+      "label": "Astrid Lindgren",
+      "theme": "arts",
+      "qids": [
+        "Q55767"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "astrid lindgren",
+        "lindgren"
+      ]
+    },
+    {
+      "id": "selma_lagerlof",
+      "label": "Selma Lagerlöf",
+      "theme": "arts",
+      "qids": [
+        "Q44519"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "selma lagerlof",
+        "lagerlof"
+      ]
+    },
+    {
+      "id": "george_sand",
+      "label": "George Sand",
+      "theme": "arts",
+      "qids": [
+        "Q3816"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "george sand"
+      ]
+    },
+    {
+      "id": "grazia_deledda",
+      "label": "Grazia Deledda",
+      "theme": "arts",
+      "qids": [
+        "Q7728"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "grazia deledda",
+        "deledda"
+      ]
+    },
+    {
+      "id": "clara_schumann",
+      "label": "Clara Schumann",
+      "theme": "arts",
+      "qids": [
+        "Q132232"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "clara schumann",
+        "klara schumann"
+      ]
+    },
+    {
+      "id": "naomi_shemer",
+      "label": "Naomi Shemer",
+      "theme": "arts",
+      "qids": [
+        "Q465850"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "naomi shemer",
+        "נעמי שמר"
+      ]
+    },
+    {
+      "id": "wagner",
+      "label": "Richard Wagner",
+      "theme": "arts",
+      "qids": [
+        "Q1511"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "richard wagner",
+        "wagner",
+        "wagnera"
+      ]
+    },
+    {
+      "id": "haydn",
+      "label": "Joseph Haydn",
+      "theme": "arts",
+      "qids": [
+        "Q7349"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "haydn",
+        "joseph haydn"
+      ]
+    },
+    {
+      "id": "liszt",
+      "label": "Franz Liszt",
+      "theme": "arts",
+      "qids": [
+        "Q41309"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "liszt",
+        "franz liszt",
+        "liszt ferenc",
+        "ferenc liszt"
+      ]
+    },
+    {
+      "id": "bartok",
+      "label": "Béla Bartók",
+      "theme": "arts",
+      "qids": [
+        "Q83326"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "bartok",
+        "bartok bela",
+        "bela bartok"
+      ]
+    },
+    {
+      "id": "dvorak",
+      "label": "Antonín Dvořák",
+      "theme": "arts",
+      "qids": [
+        "Q7298"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "dvorak",
+        "antonin dvorak",
+        "dvorakova"
+      ]
+    },
+    {
+      "id": "sibelius",
+      "label": "Jean Sibelius",
+      "theme": "arts",
+      "qids": [
+        "Q45682"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "sibelius",
+        "jean sibelius",
+        "sibeliusen"
+      ]
+    },
+    {
+      "id": "grieg",
+      "label": "Edvard Grieg",
+      "theme": "arts",
+      "qids": [
+        "Q80621"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "grieg",
+        "edvard grieg",
+        "griega"
+      ]
+    },
+    {
+      "id": "ibsen",
+      "label": "Henrik Ibsen",
+      "theme": "arts",
+      "qids": [
+        "Q36661"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ibsen",
+        "henrik ibsen",
+        "ibsena"
+      ]
+    },
+    {
+      "id": "goya",
+      "label": "Francisco Goya",
+      "theme": "arts",
+      "qids": [
+        "Q5432"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "goya",
+        "francisco goya",
+        "francisco de goya"
+      ]
+    },
+    {
+      "id": "lorca",
+      "label": "Federico García Lorca",
+      "theme": "arts",
+      "qids": [
+        "Q41408"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "garcia lorca",
+        "federico garcia lorca",
+        "lorca"
+      ]
+    },
+    {
+      "id": "eminescu",
+      "label": "Mihai Eminescu",
+      "theme": "arts",
+      "qids": [
+        "Q184935"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "mihai eminescu",
+        "eminescu"
+      ]
+    },
+    {
+      "id": "petofi",
+      "label": "Sándor Petőfi",
+      "theme": "arts",
+      "qids": [
+        "Q81219"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "petofi",
+        "petofi sandor",
+        "sandor petofi"
+      ]
+    },
+    {
+      "id": "karel_capek",
+      "label": "Karel Čapek",
+      "theme": "arts",
+      "qids": [
+        "Q155855"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "karel capek",
+        "capek",
+        "capkova"
+      ]
+    },
+    {
+      "id": "homer",
+      "label": "Homer",
+      "theme": "arts",
+      "qids": [
+        "Q6691"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "homer",
+        "omiroy",
+        "omero",
+        "omira"
+      ]
+    },
+    {
+      "id": "durer",
+      "label": "Albrecht Dürer",
+      "theme": "arts",
+      "qids": [
+        "Q5580"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "albrecht durer",
+        "durer"
+      ]
+    },
+    {
+      "id": "petrarch",
+      "label": "Petrarch",
+      "theme": "arts",
+      "qids": [
+        "Q1401"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "petrarca",
+        "petrarch",
+        "francesco petrarca"
+      ]
+    },
+    {
+      "id": "marie_curie",
+      "label": "Marie Curie",
+      "theme": "science",
+      "qids": [
+        "Q7186"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "marie curie",
+        "curie",
+        "pierre et marie curie",
+        "marii sklodowskiej curie",
+        "sklodowskiej curie",
+        "sklodowskiej",
+        "madame curie",
+        "maria curie",
+        "מארי קירי",
+        "קירי"
+      ]
+    },
+    {
+      "id": "maria_montessori",
+      "label": "Maria Montessori",
+      "theme": "science",
+      "qids": [
+        "Q131117"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "maria montessori",
+        "montessori"
+      ]
+    },
+    {
+      "id": "einstein",
+      "label": "Albert Einstein",
+      "theme": "science",
+      "qids": [
+        "Q937"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "einstein",
+        "albert einstein",
+        "ejnstejna",
+        "אינשטיין",
+        "איינשטיין",
+        "אלברט איינשטיין"
+      ]
+    },
+    {
+      "id": "pasteur",
+      "label": "Louis Pasteur",
+      "theme": "science",
+      "qids": [
+        "Q529"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "pasteur",
+        "louis pasteur",
+        "pastera",
+        "פסטר"
+      ]
+    },
+    {
+      "id": "gagarin",
+      "label": "Yuri Gagarin",
+      "theme": "science",
+      "qids": [
+        "Q7327"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "gagarin",
+        "gagarina",
+        "jurija gagarina",
+        "yuri gagarin",
+        "gagarine"
+      ],
+      "extra_stems": [
+        "gagaryna",
+        "gagarinova"
+      ]
+    },
+    {
+      "id": "tesla",
+      "label": "Nikola Tesla",
+      "theme": "science",
+      "qids": [
+        "Q9036"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "tesla",
+        "nikola tesla",
+        "nikole tesle",
+        "tesly"
+      ]
+    },
+    {
+      "id": "copernicus",
+      "label": "Nicolaus Copernicus",
+      "theme": "science",
+      "qids": [
+        "Q619"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "copernicus",
+        "kopernik",
+        "kopernika",
+        "kopernikus",
+        "copernic",
+        "copernico",
+        "mikolaja kopernika"
+      ]
+    },
+    {
+      "id": "galileo",
+      "label": "Galileo Galilei",
+      "theme": "science",
+      "qids": [
+        "Q307"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "galileo",
+        "galilei",
+        "galileo galilei",
+        "galilee"
+      ]
+    },
+    {
+      "id": "newton",
+      "label": "Isaac Newton",
+      "theme": "science",
+      "qids": [
+        "Q935"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "newton",
+        "isaac newton",
+        "njutona"
+      ]
+    },
+    {
+      "id": "darwin",
+      "label": "Charles Darwin",
+      "theme": "science",
+      "qids": [
+        "Q1035"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "darwin",
+        "charles darwin",
+        "darwina"
+      ]
+    },
+    {
+      "id": "edison",
+      "label": "Thomas Edison",
+      "theme": "science",
+      "qids": [
+        "Q8743"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "edison",
+        "thomas edison",
+        "edisona"
+      ]
+    },
+    {
+      "id": "marconi",
+      "label": "Guglielmo Marconi",
+      "theme": "science",
+      "qids": [
+        "Q36488"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "marconi",
+        "guglielmo marconi"
+      ]
+    },
+    {
+      "id": "kepler",
+      "label": "Johannes Kepler",
+      "theme": "science",
+      "qids": [
+        "Q8963"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "kepler",
+        "johannes kepler",
+        "keplera"
+      ]
+    },
+    {
+      "id": "nobel",
+      "label": "Alfred Nobel",
+      "theme": "science",
+      "qids": [
+        "Q23810"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "nobel",
+        "alfred nobel",
+        "nobela"
+      ]
+    },
+    {
+      "id": "lomonosov",
+      "label": "Mikhail Lomonosov",
+      "theme": "science",
+      "qids": [
+        "Q58720"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "lomonosov",
+        "lomonosova",
+        "lamanosava",
+        "lomonosow"
+      ]
+    },
+    {
+      "id": "mendeleev",
+      "label": "Dmitri Mendeleev",
+      "theme": "science",
+      "qids": [
+        "Q9106"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "mendeleev",
+        "mendeleeva",
+        "mendelejev",
+        "mendelejeva"
+      ]
+    },
+    {
+      "id": "korolev",
+      "label": "Sergei Korolev",
+      "theme": "science",
+      "qids": [
+        "Q170842"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "korolev",
+        "koroleva",
+        "korolova",
+        "sergeja koroleva"
+      ]
+    },
+    {
+      "id": "humboldt",
+      "label": "Alexander von Humboldt",
+      "theme": "science",
+      "qids": [
+        "Q6694"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "humboldt",
+        "alexander von humboldt",
+        "von humboldt",
+        "humboldta"
+      ]
+    },
+    {
+      "id": "gutenberg",
+      "label": "Johannes Gutenberg",
+      "theme": "science",
+      "qids": [
+        "Q8958"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "gutenberg",
+        "gutenberga"
+      ]
+    },
+    {
+      "id": "linnaeus",
+      "label": "Carl Linnaeus",
+      "theme": "science",
+      "qids": [
+        "Q1043"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "linnaeus",
+        "linne",
+        "carl von linne",
+        "linneaus"
+      ]
+    },
+    {
+      "id": "freud",
+      "label": "Sigmund Freud",
+      "theme": "science",
+      "qids": [
+        "Q9215"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "freud",
+        "sigmund freud",
+        "זיגמונד פרויד",
+        "פרויד"
+      ]
+    },
+    {
+      "id": "volta",
+      "label": "Alessandro Volta",
+      "theme": "science",
+      "qids": [
+        "Q680"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "volta",
+        "alessandro volta"
+      ]
+    },
+    {
+      "id": "faraday",
+      "label": "Michael Faraday",
+      "theme": "science",
+      "qids": [
+        "Q8750"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "faraday"
+      ]
+    },
+    {
+      "id": "bohr",
+      "label": "Niels Bohr",
+      "theme": "science",
+      "qids": [
+        "Q7085"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "niels bohr",
+        "bohr"
+      ]
+    },
+    {
+      "id": "planck",
+      "label": "Max Planck",
+      "theme": "science",
+      "qids": [
+        "Q9021"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "max planck",
+        "planck"
+      ]
+    },
+    {
+      "id": "gauss",
+      "label": "Carl Friedrich Gauss",
+      "theme": "science",
+      "qids": [
+        "Q6722"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "gauss",
+        "carl friedrich gauss"
+      ]
+    },
+    {
+      "id": "kant",
+      "label": "Immanuel Kant",
+      "theme": "science",
+      "qids": [
+        "Q9312"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "immanuel kant",
+        "kant",
+        "kanta"
+      ]
+    },
+    {
+      "id": "descartes",
+      "label": "René Descartes",
+      "theme": "science",
+      "qids": [
+        "Q9191"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "descartes",
+        "rene descartes",
+        "kartezjusza"
+      ]
+    },
+    {
+      "id": "spinoza",
+      "label": "Baruch Spinoza",
+      "theme": "science",
+      "qids": [
+        "Q35802"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "spinoza",
+        "baruch spinoza",
+        "שפינוזה"
+      ]
+    },
+    {
+      "id": "fleming",
+      "label": "Alexander Fleming",
+      "theme": "science",
+      "qids": [
+        "Q37064"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "fleming",
+        "alexander fleming"
+      ]
+    },
+    {
+      "id": "roentgen",
+      "label": "Wilhelm Röntgen",
+      "theme": "science",
+      "qids": [
+        "Q35149"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "rontgen",
+        "roentgen"
+      ]
+    },
+    {
+      "id": "zamenhof",
+      "label": "L. L. Zamenhof",
+      "theme": "science",
+      "qids": [
+        "Q11758"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "zamenhof",
+        "zamenhofa",
+        "זמנהוף"
+      ]
+    },
+    {
+      "id": "archimedes",
+      "label": "Archimedes",
+      "theme": "science",
+      "qids": [
+        "Q8739"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "archimedes",
+        "archimede",
+        "archimedea",
+        "archimede"
+      ]
+    },
+    {
+      "id": "lenin",
+      "label": "Vladimir Lenin",
+      "theme": "leaders",
+      "qids": [
+        "Q1394"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "lenin",
+        "lenina",
+        "leninskaja",
+        "vladimira lenina",
+        "lenine"
+      ]
+    },
+    {
+      "id": "marx",
+      "label": "Karl Marx",
+      "theme": "leaders",
+      "qids": [
+        "Q9061"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "karl marx",
+        "karla marksa",
+        "marksa",
+        "marx"
+      ]
+    },
+    {
+      "id": "engels",
+      "label": "Friedrich Engels",
+      "theme": "leaders",
+      "qids": [
+        "Q34787"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "engels",
+        "engelsa",
+        "friedrich engels"
+      ]
+    },
+    {
+      "id": "garibaldi",
+      "label": "Giuseppe Garibaldi",
+      "theme": "leaders",
+      "qids": [
+        "Q539"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "garibaldi",
+        "giuseppe garibaldi",
+        "גריבלדי"
+      ]
+    },
+    {
+      "id": "columbus",
+      "label": "Christopher Columbus",
+      "theme": "leaders",
+      "qids": [
+        "Q7322"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "columbus",
+        "cristoforo colombo",
+        "cristobal colon",
+        "kolumba",
+        "colom",
+        "kolumbus",
+        "קולומבוס"
+      ]
+    },
+    {
+      "id": "kennedy",
+      "label": "John F. Kennedy",
+      "theme": "leaders",
+      "qids": [
+        "Q9696"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "kennedy",
+        "john fitzgerald kennedy",
+        "john f kennedy",
+        "jf kennedy",
+        "jfk",
+        "קנדי"
+      ]
+    },
+    {
+      "id": "roosevelt",
+      "label": "Franklin D. Roosevelt",
+      "theme": "leaders",
+      "qids": [
+        "Q8007"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "roosevelt",
+        "franklin roosevelt",
+        "רוזוולט"
+      ]
+    },
+    {
+      "id": "washington",
+      "label": "George Washington",
+      "theme": "leaders",
+      "qids": [
+        "Q23"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "washington",
+        "george washington",
+        "וושינגטון"
+      ]
+    },
+    {
+      "id": "lincoln",
+      "label": "Abraham Lincoln",
+      "theme": "leaders",
+      "qids": [
+        "Q91"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "lincoln",
+        "abraham lincoln",
+        "לינקולן"
+      ]
+    },
+    {
+      "id": "churchill",
+      "label": "Winston Churchill",
+      "theme": "leaders",
+      "qids": [
+        "Q8016"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "churchill",
+        "winston churchill",
+        "צ'רצ'יל"
+      ]
+    },
+    {
+      "id": "de_gaulle",
+      "label": "Charles de Gaulle",
+      "theme": "leaders",
+      "qids": [
+        "Q2042"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "de gaulle",
+        "charles de gaulle",
+        "דה גול"
+      ]
+    },
+    {
+      "id": "gambetta",
+      "label": "Léon Gambetta",
+      "theme": "leaders",
+      "qids": [
+        "Q295090"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "gambetta",
+        "leon gambetta"
+      ]
+    },
+    {
+      "id": "napoleon",
+      "label": "Napoleon Bonaparte",
+      "theme": "leaders",
+      "qids": [
+        "Q517"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "napoleon",
+        "napoleon bonaparte",
+        "napoleone",
+        "נפוליאון"
+      ]
+    },
+    {
+      "id": "joan_of_arc",
+      "label": "Joan of Arc",
+      "theme": "leaders",
+      "qids": [
+        "Q7226"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "jeanne d arc",
+        "jeanne d'arc",
+        "joan of arc",
+        "giovanna d'arco",
+        "juana de arco",
+        "ז'אן ד'ארק"
+      ]
+    },
+    {
+      "id": "louise_michel",
+      "label": "Louise Michel",
+      "theme": "leaders",
+      "qids": [
+        "Q216092"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "louise michel"
+      ]
+    },
+    {
+      "id": "simone_veil",
+      "label": "Simone Veil",
+      "theme": "leaders",
+      "qids": [
+        "Q298180"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "simone veil"
+      ]
+    },
+    {
+      "id": "luxemburg",
+      "label": "Rosa Luxemburg",
+      "theme": "leaders",
+      "qids": [
+        "Q7231"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "rosa luxemburg",
+        "rozy luksemburg",
+        "luxemburg"
+      ]
+    },
+    {
+      "id": "zetkin",
+      "label": "Clara Zetkin",
+      "theme": "leaders",
+      "qids": [
+        "Q75823"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "clara zetkin",
+        "klara cetkin",
+        "zetkin",
+        "cetkin",
+        "klary cetkin"
+      ]
+    },
+    {
+      "id": "sissi_elisabeth",
+      "label": "Empress Elisabeth",
+      "theme": "leaders",
+      "qids": [
+        "Q150782"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "kaiserin elisabeth",
+        "konigin elisabeth",
+        "erzsebet kiralyne"
+      ]
+    },
+    {
+      "id": "wilhelmina_nl",
+      "label": "Queen Wilhelmina",
+      "theme": "leaders",
+      "qids": [
+        "Q150747"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "wilhelmina",
+        "koningin wilhelmina"
+      ]
+    },
+    {
+      "id": "juliana_nl",
+      "label": "Queen Juliana",
+      "theme": "leaders",
+      "qids": [
+        "Q154946"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "juliana",
+        "koningin juliana"
+      ]
+    },
+    {
+      "id": "emma_nl",
+      "label": "Queen Emma",
+      "theme": "leaders",
+      "qids": [
+        "Q57664"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "emma",
+        "koningin emma"
+      ]
+    },
+    {
+      "id": "maria_theresa",
+      "label": "Maria Theresa",
+      "theme": "leaders",
+      "qids": [
+        "Q131706"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "maria theresien",
+        "maria theresia",
+        "marie terezie",
+        "maria terezia"
+      ]
+    },
+    {
+      "id": "queen_victoria",
+      "label": "Queen Victoria",
+      "theme": "leaders",
+      "qids": [
+        "Q9439"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "queen victoria",
+        "reine victoria",
+        "krolowej wiktorii"
+      ]
+    },
+    {
+      "id": "mandela",
+      "label": "Nelson Mandela",
+      "theme": "leaders",
+      "qids": [
+        "Q8023"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "mandela",
+        "nelson mandela",
+        "מנדלה"
+      ]
+    },
+    {
+      "id": "gandhi",
+      "label": "Mahatma Gandhi",
+      "theme": "leaders",
+      "qids": [
+        "Q1001"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "gandhi",
+        "mahatma gandhi",
+        "גנדי"
+      ]
+    },
+    {
+      "id": "martin_luther_king",
+      "label": "Martin Luther King Jr.",
+      "theme": "leaders",
+      "qids": [
+        "Q8027"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "martin luther king",
+        "martin luther king jr"
+      ]
+    },
+    {
+      "id": "luther",
+      "label": "Martin Luther",
+      "theme": "leaders",
+      "qids": [
+        "Q9554"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "martin luther",
+        "luther"
+      ]
+    },
+    {
+      "id": "jaures",
+      "label": "Jean Jaurès",
+      "theme": "leaders",
+      "qids": [
+        "Q12688"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "jean jaures",
+        "jaures"
+      ]
+    },
+    {
+      "id": "adenauer",
+      "label": "Konrad Adenauer",
+      "theme": "leaders",
+      "qids": [
+        "Q2492"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "adenauer",
+        "konrad adenauer"
+      ]
+    },
+    {
+      "id": "brandt",
+      "label": "Willy Brandt",
+      "theme": "leaders",
+      "qids": [
+        "Q2514"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "willy brandt",
+        "brandt"
+      ]
+    },
+    {
+      "id": "palme",
+      "label": "Olof Palme",
+      "theme": "leaders",
+      "qids": [
+        "Q53713"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "olof palme",
+        "palme"
+      ]
+    },
+    {
+      "id": "kosciuszko",
+      "label": "Tadeusz Kościuszko",
+      "theme": "leaders",
+      "qids": [
+        "Q191479"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "kosciuszko",
+        "kosciuszki",
+        "tadeusza kosciuszki"
+      ]
+    },
+    {
+      "id": "pilsudski",
+      "label": "Józef Piłsudski",
+      "theme": "leaders",
+      "qids": [
+        "Q885"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "pilsudski",
+        "pilsudskiego",
+        "jozefa pilsudskiego"
+      ]
+    },
+    {
+      "id": "kossuth",
+      "label": "Lajos Kossuth",
+      "theme": "leaders",
+      "qids": [
+        "Q157040"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "kossuth",
+        "kossuth lajos",
+        "lajos kossuth"
+      ]
+    },
+    {
+      "id": "masaryk",
+      "label": "Tomáš Garrigue Masaryk",
+      "theme": "leaders",
+      "qids": [
+        "Q78492"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "masaryk",
+        "masaryka",
+        "t g masaryka",
+        "tomas garrigue masaryk"
+      ]
+    },
+    {
+      "id": "jan_hus",
+      "label": "Jan Hus",
+      "theme": "leaders",
+      "qids": [
+        "Q43977"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "jan hus",
+        "jana husa",
+        "husova"
+      ]
+    },
+    {
+      "id": "herzl",
+      "label": "Theodor Herzl",
+      "theme": "leaders",
+      "qids": [
+        "Q44003"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "herzl",
+        "theodor herzl",
+        "הרצל",
+        "בנימין זאב הרצל",
+        "תיאודור הרצל"
+      ]
+    },
+    {
+      "id": "ben_gurion",
+      "label": "David Ben-Gurion",
+      "theme": "leaders",
+      "qids": [
+        "Q37610"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ben gurion",
+        "david ben gurion",
+        "בן גוריון",
+        "דוד בן גוריון"
+      ]
+    },
+    {
+      "id": "rabin",
+      "label": "Yitzhak Rabin",
+      "theme": "leaders",
+      "qids": [
+        "Q34060"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "yitzhak rabin",
+        "rabin",
+        "יצחק רבין",
+        "רבין"
+      ]
+    },
+    {
+      "id": "golda_meir",
+      "label": "Golda Meir",
+      "theme": "leaders",
+      "qids": [
+        "Q42992"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "golda meir",
+        "גולדה מאיר",
+        "גולדה"
+      ]
+    },
+    {
+      "id": "hannah_szenes",
+      "label": "Hannah Szenes",
+      "theme": "leaders",
+      "qids": [
+        "Q236094"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "hannah szenes",
+        "חנה סנש"
+      ]
+    },
+    {
+      "id": "tito",
+      "label": "Josip Broz Tito",
+      "theme": "leaders",
+      "qids": [
+        "Q9161"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "tito",
+        "tita",
+        "josipa broza tita",
+        "marsala tita"
+      ]
+    },
+    {
+      "id": "mazzini",
+      "label": "Giuseppe Mazzini",
+      "theme": "leaders",
+      "qids": [
+        "Q187336"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "mazzini",
+        "giuseppe mazzini"
+      ]
+    },
+    {
+      "id": "cavour",
+      "label": "Camillo Benso di Cavour",
+      "theme": "leaders",
+      "qids": [
+        "Q166092"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "cavour",
+        "camillo cavour"
+      ]
+    },
+    {
+      "id": "venizelos",
+      "label": "Eleftherios Venizelos",
+      "theme": "leaders",
+      "qids": [
+        "Q205545"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "venizelos",
+        "venizeloy",
+        "eleytherioy venizeloy"
+      ]
+    },
+    {
+      "id": "bolivar",
+      "label": "Simón Bolívar",
+      "theme": "leaders",
+      "qids": [
+        "Q8605"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "simon bolivar",
+        "bolivar"
+      ]
+    },
+    {
+      "id": "tiradentes",
+      "label": "Tiradentes",
+      "theme": "leaders",
+      "qids": [
+        "Q527112"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "tiradentes"
+      ]
+    },
+    {
+      "id": "ataturk",
+      "label": "Mustafa Kemal Atatürk",
+      "theme": "leaders",
+      "qids": [
+        "Q5152"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ataturk",
+        "kemal ataturk",
+        "mustafa kemal ataturk"
+      ]
+    },
+    {
+      "id": "alexander_great",
+      "label": "Alexander the Great",
+      "theme": "leaders",
+      "qids": [
+        "Q8409"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "alexander the great",
+        "megaloy alexandroy",
+        "megas alexandros",
+        "aleksandra makedonskog",
+        "aleksandar makedonski",
+        "אלכסנדר מוקדון"
+      ]
+    },
+    {
+      "id": "julius_caesar",
+      "label": "Julius Caesar",
+      "theme": "leaders",
+      "qids": [
+        "Q1048"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "julius caesar",
+        "giulio cesare",
+        "jules cesar",
+        "julio cesar",
+        "יוליוס קיסר"
+      ]
+    },
+    {
+      "id": "anne_frank",
+      "label": "Anne Frank",
+      "theme": "leaders",
+      "qids": [
+        "Q4583"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "anne frank",
+        "anna frank",
+        "ana frank",
+        "אנה פרנק"
+      ]
+    },
+    {
+      "id": "north",
+      "label": "North / Northern",
+      "theme": "geography",
+      "qids": [
+        "Q659"
+      ],
+      "extra_stems": [
+        "north",
+        "nord",
+        "norte",
+        "polnocna",
+        "severnaja",
+        "severni",
+        "noord",
+        "pohjois",
+        "eszak",
+        "nordului",
+        "הצפון"
+      ]
+    },
+    {
+      "id": "south",
+      "label": "South / Southern",
+      "theme": "geography",
+      "qids": [
+        "Q667"
+      ],
+      "extra_stems": [
+        "south",
+        "sued",
+        "poludniowa",
+        "juznaja",
+        "jizni",
+        "zuid",
+        "etela",
+        "sudului",
+        "הדרום"
+      ],
+      "lang_stems": {
+        "de": [
+          "sud"
+        ],
+        "fr": [
+          "sud"
+        ],
+        "it": [
+          "sud"
+        ],
+        "es": [
+          "sur"
+        ],
+        "pt": [
+          "sul"
+        ]
+      }
+    },
+    {
+      "id": "east",
+      "label": "East / Eastern",
+      "theme": "geography",
+      "qids": [
+        "Q684"
+      ],
+      "extra_stems": [
+        "east",
+        "este",
+        "leste",
+        "wschodnia",
+        "vostocnaja",
+        "vychodni",
+        "oost",
+        "kelet",
+        "המזרח"
+      ],
+      "lang_stems": {
+        "de": [
+          "ost"
+        ],
+        "fr": [
+          "est"
+        ],
+        "it": [
+          "est"
+        ],
+        "fi": [
+          "ita"
+        ]
+      }
+    },
+    {
+      "id": "west",
+      "label": "West / Western",
+      "theme": "geography",
+      "qids": [
+        "Q679"
+      ],
+      "extra_stems": [
+        "west",
+        "ouest",
+        "ovest",
+        "oeste",
+        "zachodnia",
+        "zapadnaja",
+        "zapadni",
+        "lansi",
+        "nyugat",
+        "המערב"
+      ]
+    },
+    {
+      "id": "europe",
+      "label": "Europe",
+      "theme": "geography",
+      "qids": [
+        "Q46"
+      ],
+      "extra_stems": [
+        "europe",
+        "europa",
+        "europy",
+        "evropy",
+        "evropa",
+        "eurooppa",
+        "אירופה"
+      ]
+    },
+    {
+      "id": "rome",
+      "label": "Rome",
+      "theme": "geography",
+      "qids": [
+        "Q220"
+      ],
+      "extra_stems": [
+        "rome",
+        "roma",
+        "rzymska",
+        "rimskaja",
+        "rooma",
+        "רומא"
+      ]
+    },
+    {
+      "id": "paris",
+      "label": "Paris",
+      "theme": "geography",
+      "qids": [
+        "Q90"
+      ],
+      "extra_stems": [
+        "paris",
+        "parigi",
+        "pariz",
+        "pariza",
+        "paryska",
+        "pariisi",
+        "פריז"
+      ]
+    },
+    {
+      "id": "berlin",
+      "label": "Berlin",
+      "theme": "geography",
+      "qids": [
+        "Q64"
+      ],
+      "extra_stems": [
+        "berlin",
+        "berliner",
+        "berlino",
+        "berlinska",
+        "berlinier",
+        "ברלין"
+      ]
+    },
+    {
+      "id": "london",
+      "label": "London",
+      "theme": "geography",
+      "qids": [
+        "Q84"
+      ],
+      "extra_stems": [
+        "london",
+        "londres",
+        "londra",
+        "londynska",
+        "lontoo",
+        "לונדון"
+      ]
+    },
+    {
+      "id": "vienna",
+      "label": "Vienna",
+      "theme": "geography",
+      "qids": [
+        "Q1741"
+      ],
+      "extra_stems": [
+        "vienna",
+        "vienne",
+        "wien",
+        "wiener",
+        "vedenska",
+        "wiedenska",
+        "becs",
+        "וינה"
+      ]
+    },
+    {
+      "id": "moscow",
+      "label": "Moscow",
+      "theme": "geography",
+      "qids": [
+        "Q649"
+      ],
+      "extra_stems": [
+        "moscow",
+        "moskau",
+        "mosca",
+        "moscu",
+        "moscou",
+        "moskwa",
+        "moskovskaja",
+        "moskova"
+      ]
+    },
+    {
+      "id": "jerusalem",
+      "label": "Jerusalem",
+      "theme": "geography",
+      "qids": [
+        "Q1218"
+      ],
+      "extra_stems": [
+        "jerusalem",
+        "gerusalemme",
+        "jeruzalem",
+        "ירושלים"
+      ]
+    },
+    {
+      "id": "athens",
+      "label": "Athens",
+      "theme": "geography",
+      "qids": [
+        "Q1524"
+      ],
+      "extra_stems": [
+        "athens",
+        "athenes",
+        "atene",
+        "atenas",
+        "athen",
+        "athin",
+        "athinon",
+        "אתונה"
+      ]
+    },
+    {
+      "id": "prague",
+      "label": "Prague",
+      "theme": "geography",
+      "qids": [
+        "Q1085"
+      ],
+      "extra_stems": [
+        "prague",
+        "prag",
+        "prager",
+        "praga",
+        "prazska",
+        "praha"
+      ]
+    },
+    {
+      "id": "warsaw",
+      "label": "Warsaw",
+      "theme": "geography",
+      "qids": [
+        "Q270"
+      ],
+      "extra_stems": [
+        "warsaw",
+        "warschau",
+        "varsovie",
+        "varsavia",
+        "warszawska",
+        "varsavskaja",
+        "varso"
+      ]
+    },
+    {
+      "id": "brussels",
+      "label": "Brussels",
+      "theme": "geography",
+      "qids": [
+        "Q240"
+      ],
+      "extra_stems": [
+        "brussels",
+        "bruxelles",
+        "brussel",
+        "brukselska",
+        "brussel"
+      ]
+    },
+    {
+      "id": "madrid",
+      "label": "Madrid",
+      "theme": "geography",
+      "qids": [
+        "Q2807"
+      ],
+      "extra_stems": [
+        "madrid"
+      ]
+    },
+    {
+      "id": "alps",
+      "label": "Alps",
+      "theme": "geography",
+      "qids": [
+        "Q1286"
+      ],
+      "extra_stems": [
+        "alps",
+        "alpes",
+        "alpen",
+        "alpi",
+        "alppien"
+      ]
+    },
+    {
+      "id": "danube",
+      "label": "Danube",
+      "theme": "geography",
+      "qids": [
+        "Q1653"
+      ],
+      "extra_stems": [
+        "danube",
+        "donau",
+        "danubio",
+        "dunaj",
+        "duna",
+        "dunarea",
+        "dunava",
+        "dunav"
+      ]
+    },
+    {
+      "id": "rhine",
+      "label": "Rhine",
+      "theme": "geography",
+      "qids": [
+        "Q584"
+      ],
+      "extra_stems": [
+        "rhine",
+        "rhein",
+        "rheiner",
+        "rijn",
+        "rhin",
+        "reno"
+      ]
+    },
+    {
+      "id": "ha_shomer",
+      "label": "HaShomer",
+      "theme": "leaders",
+      "qids": [
+        "Q1477293"
+      ],
+      "extra_stems": [
+        "השומר"
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@
   let ANOM_SPOT_MODE = 'long_narrow'; // 'long_narrow' | 'short_wide' | 'high_variance' | 'long_wide'
   let ANOM_CAT_METRIC = 'len';     // 'len' | 'width' | 'art'
   let ANOM_STRUCT_MODE = 'boulevard'; // 'boulevard' | 'size_rarity' | 'width_dev' | 'lw_paradox' | 'borders' | 'numbered'
+  let ANOM_CROSS_MODE = 'wikidata'; // 'wikidata' | 'raw'
 
   const PRESTIGE_OVERLAY_PLUGIN = {
     id: 'prestigeOverlay',
@@ -157,6 +158,12 @@
     const ilDiv = (ANOMALIES_DATA?.international_divide || []).find(d => d.code === 'IL');
     const byDiv = (ANOMALIES_DATA?.international_divide || []).find(d => d.code === 'BY');
     const totMatchedSegs = Object.values(ANOMALIES_DATA?.prestige_countries || {}).reduce((s, o) => s + (o.total_segments || 0), 0);
+    const topUni = (THEMES_DATA?.universal_concepts || [])[0];
+    const topRaw = (ANOMALIES_DATA?.cross_border_cliches || [])[0];
+    const crossNum = topUni ? `${topUni.n_countries} Countries` : `${topRaw?.n_countries || 17} Countries`;
+    const crossLbl = topUni
+      ? `Top Wikidata Concept (${topUni.label} · ${fmt(topUni.total_cities)} cities)`
+      : 'Top Pan-International Street Cliché (Flora · Nova · Iris)';
 
     el.innerHTML = `
       <div class="card"><div class="num amber">${ratio}×</div><div class="label">IL PMs vs Women Median Length (${pms?.med_len_m || 693}m vs ${women?.med_len_m || 193}m)</div></div>
@@ -164,7 +171,7 @@
       <div class="card"><div class="num">${ilDiv ? ilDiv.ratio_gap.toFixed(1) + '×' : '8.6×'}</div><div class="label">IL Extreme Split (Ben-Gurion 4.65× vs NILI 0.54×)</div></div>
       <div class="card"><div class="num cyan">${byDiv ? byDiv.ratio_gap.toFixed(1) + '×' : '5.8×'}</div><div class="label">Belarus Ideology Chasm (Soviet St 1.8km vs Chekhov 338m)</div></div>
       <div class="card"><div class="num green">${fmt(totMatchedSegs || 1723651)}</div><div class="label">Overture × MS ML Segments Matched (IL · IT · BY)</div></div>
-      <div class="card"><div class="num purple">${(ANOMALIES_DATA?.cross_border_cliches || [])[0]?.n_countries || 17} Countries</div><div class="label">Top Pan-International Street Cliché (Flora · Nova · Iris)</div></div>`;
+      <div class="card"><div class="num purple">${crossNum}</div><div class="label">${crossLbl}</div></div>`;
   }
 
   function renderPrestigeSection() {
@@ -312,7 +319,7 @@
     btnsWrap.querySelectorAll('[data-spot]').forEach(b => {
       b.onclick = () => {
         ANOM_SPOT_MODE = b.dataset.spot;
-        renderSpotRightTable(ANOM_DATA.prestige_countries[ANOM_CC]);
+        renderSpotRightTable(ANOMALIES_DATA.prestige_countries[ANOM_CC]);
       };
     });
 
@@ -496,9 +503,10 @@
         hiB.map(d => `<tr data-city-id="${esc(d.id)}"><td><strong>${esc(d.name)}</strong> ${countryBadge(d.country)}</td><td class="num-col"><span class="badge green">${d.built_share_pct.toFixed(1)}%</span></td><td class="num-col">${d.built_area_km2.toFixed(1)}</td><td class="num-col">${fmt(Math.round(d.muni_area_km2))}</td></tr>`).join(''));
     } else {
       const nAll = pool.filter(d => (d.numbered_pct || 0) > 0 && d.streets >= Math.max(80, MIN_STREETS));
-      const nonAm = nAll.filter(d => d.country !== 'NY' && d.country !== 'BR').sort((a, b) => b.numbered_pct - a.numbered_pct).slice(0, 12);
+      const americasCodes = new Set(['US', 'CA', 'MX', 'NY', 'BZ', 'GT', 'HN', 'SV', 'NI', 'CR', 'PA', 'CU', 'DO', 'HT', 'PR', 'GP', 'MQ', 'JM', 'TT', 'BS', 'LC', 'KY', 'BR', 'AR', 'CO', 'PE', 'VE', 'CL', 'EC', 'BO', 'PY', 'UY', 'GY', 'SR', 'GF']);
+      const nonAm = nAll.filter(d => !americasCodes.has(d.country)).sort((a, b) => b.numbered_pct - a.numbered_pct).slice(0, 12);
       const topAll = [...nAll].sort((a, b) => b.numbered_pct - a.numbered_pct).slice(0, 12);
-      renderListTable(leftEl, 'Numbered Street Anomalies Outside NY & Brazil', 'Russian military-industrial estates, Spanish suburbs & Macedonian grids relying heavily on numbered streets.', [['City', 0], ['Num %', 1], ['Streets', 1], ['Excl %', 1]],
+      renderListTable(leftEl, 'Numbered Street Anomalies Outside the Americas', 'Russian military-industrial estates, Spanish suburbs & Macedonian grids relying heavily on numbered streets.', [['City', 0], ['Num %', 1], ['Streets', 1], ['Excl %', 1]],
         nonAm.map(d => `<tr data-city-id="${esc(d.id)}"><td><strong>${esc(d.name)}</strong> ${countryBadge(d.country)}</td><td class="num-col"><span class="badge purple">${d.numbered_pct.toFixed(1)}%</span></td><td class="num-col">${fmt(d.streets)}</td><td class="num-col">${d.exclusive_pct.toFixed(1)}%</td></tr>`).join(''));
       renderListTable(rightEl, 'Global Numbered Grid Record Holders', 'Cities and planned estates with the highest share of numbered streets worldwide.', [['City', 0], ['Num %', 1], ['Streets', 1], ['Excl %', 1]],
         topAll.map(d => `<tr data-city-id="${esc(d.id)}"><td><strong>${esc(d.name)}</strong> ${countryBadge(d.country)}</td><td class="num-col"><strong>${d.numbered_pct.toFixed(1)}%</strong></td><td class="num-col">${fmt(d.streets)}</td><td class="num-col">${d.exclusive_pct.toFixed(1)}%</td></tr>`).join(''));
@@ -506,16 +514,28 @@
   }
 
   function renderCrossBorderAndAudit() {
-    const cross = (ANOMALIES_DATA?.cross_border_cliches || []).slice(0, 16);
+    const uni = THEMES_DATA?.universal_concepts || [];
+    const useWiki = ANOM_CROSS_MODE === 'wikidata' && uni.length > 0;
+    const themeColorMap = Object.fromEntries((THEMES_DATA?.themes_meta || []).map(t => [t.id, t.color]));
+    const subEl = document.getElementById('anom-cross-sub');
+    if (subEl) {
+      subEl.textContent = useWiki
+        ? `Cross-language universal concepts unified via Wikidata QIDs & morphological stems across all ${SUMMARY.countries.length} countries.`
+        : `Top exact normalized street keys sharing identical orthography across countries (all ${SUMMARY.countries.length} search indices).`;
+    }
+
+    const cross = useWiki ? uni.slice(0, 16) : (ANOMALIES_DATA?.cross_border_cliches || []).slice(0, 16);
     destroyChart('anomCross');
     CHARTS.anomCross = new Chart(document.getElementById('cAnomCross'), {
       type: 'bar',
       data: {
-        labels: cross.map(c => c.label),
+        labels: cross.map(c => useWiki ? `${c.label} (${c.qid})` : c.label),
         datasets: [{
-          label: 'Countries Sharing Normalized Key',
+          label: useWiki ? 'Countries (Wikidata Unified)' : 'Countries Sharing Normalized Key',
           data: cross.map(c => c.n_countries),
-          backgroundColor: cross.map((_, i) => i < 4 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(59, 130, 246, 0.8)'),
+          backgroundColor: cross.map((c, i) => useWiki
+            ? (themeColorMap[c.theme] || '#3b82f6') + 'd8'
+            : (i < 4 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(59, 130, 246, 0.8)')),
           borderRadius: 4
         }]
       },
@@ -523,19 +543,28 @@
         indexAxis: 'y',
         responsive: true,
         maintainAspectRatio: false,
+        onClick: (_, els) => {
+          if (useWiki && els && els.length && typeof window.searchUniversalConcept === 'function') {
+            window.searchUniversalConcept(cross[els[0].index].label);
+          }
+        },
         plugins: {
           legend: { display: false },
           tooltip: {
             callbacks: {
               label: ctx => {
                 const c = cross[ctx.dataIndex];
+                if (useWiki) {
+                  const ex = Object.entries(c.by_country || {}).slice(0, 5).map(([cc, v]) => `${cc}: ${v[0]}`).join(', ');
+                  return ` ${c.n_countries} countries · ${fmt(c.total_cities)} cities (${ex})`;
+                }
                 return ` ${c.n_countries} countries · ${fmt(c.total_cities)} cities (${c.countries.slice(0, 10).join(', ')}${c.countries.length > 10 ? '…' : ''})`;
               }
             }
           }
         },
         scales: {
-          x: { beginAtZero: true, max: 20, ticks: { color: '#8fa1bc', stepSize: 2 }, grid: { color: '#243247' } },
+          x: { beginAtZero: true, max: useWiki ? SUMMARY.countries.length : 20, ticks: { color: '#8fa1bc', stepSize: useWiki ? 5 : 2 }, grid: { color: '#243247' } },
           y: { ticks: { color: '#e8eef6', font: { size: 11 } }, grid: { display: false } }
         }
       }
@@ -630,7 +659,7 @@
 
         <section id="anom-sec-structural">
           <h2>
-            <span>Global City &amp; Form Anomalies (44 Countries · Filter-Responsive)</span>
+            <span>Global City &amp; Form Anomalies (${SUMMARY.countries.length} Countries · Filter-Responsive)</span>
             <div class="seg-btns" id="anom-struct-mode">
               <button type="button" data-sm="boulevard" class="active">Boulevard Gap</button>
               <button type="button" data-sm="size_rarity">Size vs Rarity</button>
@@ -649,8 +678,14 @@
 
         <div class="grid-2" id="anom-sec-crossborder">
           <section>
-            <h2><span>Pan-European &amp; Cross-Border Street Clichés</span></h2>
-            <p class="muted">Top normalized street keys appearing across the highest number of distinct countries (all 44 search indices).</p>
+            <h2>
+              <span>Pan-European &amp; Cross-Border Street Clichés</span>
+              <div class="seg-btns" id="anom-cross-mode">
+                <button type="button" data-acm="wikidata" class="active">Wikidata Concepts</button>
+                <button type="button" data-acm="raw">Raw Strings</button>
+              </div>
+            </h2>
+            <p class="muted" id="anom-cross-sub">Cross-language universal concepts unified via Wikidata QIDs across all ${SUMMARY.countries.length} search indices.</p>
             <div class="chart-wrap med" style="height:400px"><canvas id="cAnomCross"></canvas></div>
           </section>
 
@@ -691,9 +726,22 @@
           renderStructuralOutliers();
         };
       });
+      document.querySelectorAll('#anom-cross-mode button').forEach(b => {
+        b.onclick = () => {
+          ANOM_CROSS_MODE = b.dataset.acm;
+          document.querySelectorAll('#anom-cross-mode button').forEach(x => x.classList.toggle('active', x === b));
+          renderCrossBorderAndAudit();
+        };
+      });
     },
     async render() {
       await ensureAnomaliesLoaded();
+      if (!THEMES_DATA) {
+        try {
+          const rt = await fetch('data/themes.json?t=' + Date.now());
+          if (rt.ok) THEMES_DATA = await rt.json();
+        } catch (_) {}
+      }
       renderAnomKpis();
       renderPrestigeSection();
       renderCategoriesSection();
