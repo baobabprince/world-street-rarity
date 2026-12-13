@@ -879,6 +879,468 @@
       "search_langs": [
         "en"
       ]
+    },
+    "TR": {
+      "qid": "Q43",
+      "hist_qids": [
+        "Q12560"
+      ],
+      "search_langs": [
+        "tr",
+        "en"
+      ]
+    },
+    "MA": {
+      "qid": "Q1028",
+      "hist_qids": [],
+      "search_langs": [
+        "fr",
+        "ar",
+        "en"
+      ]
+    },
+    "DZ": {
+      "qid": "Q262",
+      "hist_qids": [
+        "Q12560",
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "ar",
+        "en"
+      ]
+    },
+    "TN": {
+      "qid": "Q948",
+      "hist_qids": [
+        "Q12560",
+        "Q142"
+      ],
+      "search_langs": [
+        "ar",
+        "fr",
+        "en"
+      ]
+    },
+    "LY": {
+      "qid": "Q1016",
+      "hist_qids": [
+        "Q12560"
+      ],
+      "search_langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "EG": {
+      "qid": "Q79",
+      "hist_qids": [
+        "Q12560",
+        "Q8680"
+      ],
+      "search_langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "SD": {
+      "qid": "Q1049",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "ML": {
+      "qid": "Q912",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "SN": {
+      "qid": "Q1041",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "GM": {
+      "qid": "Q1005",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "GN": {
+      "qid": "Q1006",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "SL": {
+      "qid": "Q1044",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "LR": {
+      "qid": "Q1014",
+      "hist_qids": [],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "CI": {
+      "qid": "Q1008",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "BF": {
+      "qid": "Q965",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "GH": {
+      "qid": "Q117",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "TG": {
+      "qid": "Q945",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "BJ": {
+      "qid": "Q962",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "NG": {
+      "qid": "Q1033",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "CV": {
+      "qid": "Q1011",
+      "hist_qids": [
+        "Q200464"
+      ],
+      "search_langs": [
+        "pt",
+        "en"
+      ]
+    },
+    "CM": {
+      "qid": "Q1009",
+      "hist_qids": [
+        "Q142",
+        "Q8680"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "GQ": {
+      "qid": "Q983",
+      "hist_qids": [
+        "Q29"
+      ],
+      "search_langs": [
+        "es",
+        "fr",
+        "en"
+      ]
+    },
+    "GA": {
+      "qid": "Q1000",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "CG": {
+      "qid": "Q971",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "CD": {
+      "qid": "Q974",
+      "hist_qids": [
+        "Q31"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "AO": {
+      "qid": "Q916",
+      "hist_qids": [
+        "Q200464"
+      ],
+      "search_langs": [
+        "pt",
+        "en"
+      ]
+    },
+    "SS": {
+      "qid": "Q958",
+      "hist_qids": [],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "DJ": {
+      "qid": "Q977",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "ar",
+        "en"
+      ]
+    },
+    "ET": {
+      "qid": "Q115",
+      "hist_qids": [],
+      "search_langs": [
+        "am",
+        "en"
+      ]
+    },
+    "SO": {
+      "qid": "Q1045",
+      "hist_qids": [],
+      "search_langs": [
+        "so",
+        "en"
+      ]
+    },
+    "KE": {
+      "qid": "Q114",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en",
+        "sw"
+      ]
+    },
+    "UG": {
+      "qid": "Q1036",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en",
+        "sw"
+      ]
+    },
+    "BI": {
+      "qid": "Q967",
+      "hist_qids": [
+        "Q31"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "TZ": {
+      "qid": "Q924",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "sw",
+        "en"
+      ]
+    },
+    "MW": {
+      "qid": "Q1020",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "MZ": {
+      "qid": "Q1029",
+      "hist_qids": [
+        "Q200464"
+      ],
+      "search_langs": [
+        "pt",
+        "en"
+      ]
+    },
+    "ZM": {
+      "qid": "Q953",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "ZW": {
+      "qid": "Q954",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "MG": {
+      "qid": "Q1019",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "mg",
+        "fr",
+        "en"
+      ]
+    },
+    "MU": {
+      "qid": "Q1027",
+      "hist_qids": [
+        "Q8680",
+        "Q142"
+      ],
+      "search_langs": [
+        "en",
+        "fr"
+      ]
+    },
+    "RE": {
+      "qid": "Q17070",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "YT": {
+      "qid": "Q17063",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "NA": {
+      "qid": "Q1030",
+      "hist_qids": [
+        "Q258",
+        "Q43287"
+      ],
+      "search_langs": [
+        "en",
+        "af",
+        "de"
+      ]
+    },
+    "BW": {
+      "qid": "Q963",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "ZA": {
+      "qid": "Q258",
+      "hist_qids": [
+        "Q8680",
+        "Q55"
+      ],
+      "search_langs": [
+        "en",
+        "af"
+      ]
+    },
+    "LS": {
+      "qid": "Q1013",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "SZ": {
+      "qid": "Q1050",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
     }
   },
   "concepts": [
@@ -2640,7 +3102,14 @@
         "shkolla",
         "בית הספר",
         "skolni",
-        "skilna"
+        "skilna",
+        "okul",
+        "okulu",
+        "mektep",
+        "المدرسة",
+        "مدرسة",
+        "shule",
+        "skool"
       ]
     },
     {
@@ -3181,7 +3650,12 @@
         "kiriku",
         "baznicas",
         "baznycios",
-        "הכנסייה"
+        "הכנסייה",
+        "kilise",
+        "kilisesi",
+        "الكنيسة",
+        "كنيسة",
+        "kanisa"
       ]
     },
     {
@@ -3840,7 +4314,11 @@
         "eirinis",
         "השלום",
         "שלום",
-        "taikos"
+        "taikos",
+        "baris",
+        "السلام",
+        "سلام",
+        "amani"
       ]
     },
     {
@@ -3875,7 +4353,13 @@
         "eleytherias",
         "liri",
         "החירות",
-        "חירות"
+        "חירות",
+        "ozgurluk",
+        "hurriyet",
+        "الحرية",
+        "حرية",
+        "uhuru",
+        "vryheid"
       ]
     },
     {
@@ -3899,7 +4383,12 @@
         "itsenaisyyden",
         "pavaresia",
         "העצמאות",
-        "עצמאות"
+        "עצמאות",
+        "istiklal",
+        "bagimsizlik",
+        "الاستقلال",
+        "استقلال",
+        "onafhanklikheid"
       ]
     },
     {
@@ -3927,7 +4416,12 @@
         "gyozelem",
         "victoriei",
         "nikis",
-        "הניצחון"
+        "הניצחון",
+        "zafer",
+        "النصر",
+        "نصر",
+        "ushindi",
+        "oorwinning"
       ]
     },
     {
@@ -3951,7 +4445,12 @@
         "republiken",
         "koztarsasag",
         "republicii",
-        "dimokratias"
+        "dimokratias",
+        "cumhuriyet",
+        "cumhuriyeti",
+        "الجمهورية",
+        "جمهورية",
+        "jamhuri"
       ]
     },
     {
@@ -6659,6 +7158,123 @@
       ],
       "extra_stems": [
         "השומר"
+      ]
+    },
+    {
+      "id": "mosque",
+      "label": "Mosque",
+      "theme": "religion",
+      "qids": [
+        "Q32815"
+      ],
+      "extra_stems": [
+        "mosque",
+        "moschee",
+        "mosquee",
+        "moskee",
+        "meczet",
+        "mezquita",
+        "mesquita",
+        "moschea",
+        "cami",
+        "camii",
+        "الجامع",
+        "جامع",
+        "المسجد",
+        "مسجد",
+        "msikiti"
+      ]
+    },
+    {
+      "id": "patrice_lumumba",
+      "label": "Patrice Lumumba",
+      "theme": "leaders",
+      "qids": [
+        "Q42834"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "patrice lumumba",
+        "lumumba",
+        "باتريس لومومبا",
+        "لومومبا"
+      ]
+    },
+    {
+      "id": "kwame_nkrumah",
+      "label": "Kwame Nkrumah",
+      "theme": "leaders",
+      "qids": [
+        "Q171072"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "kwame nkrumah",
+        "nkrumah",
+        "كوامي نكروما",
+        "نكروما"
+      ]
+    },
+    {
+      "id": "julius_nyerere",
+      "label": "Julius Nyerere",
+      "theme": "leaders",
+      "qids": [
+        "Q172181"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "julius nyerere",
+        "nyerere",
+        "mwalimu nyerere",
+        "جوليوس نيريري",
+        "نيريري"
+      ]
+    },
+    {
+      "id": "gamal_abdel_nasser",
+      "label": "Gamal Abdel Nasser",
+      "theme": "leaders",
+      "qids": [
+        "Q39524"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "gamal abdel nasser",
+        "abdel nasser",
+        "jamal abd al nasir",
+        "جمال عبد الناصر",
+        "عبد الناصر"
+      ]
+    },
+    {
+      "id": "habib_bourguiba",
+      "label": "Habib Bourguiba",
+      "theme": "leaders",
+      "qids": [
+        "Q191982"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "habib bourguiba",
+        "bourguiba",
+        "الحبيب بورقيبة",
+        "بورقيبة"
+      ]
+    },
+    {
+      "id": "haile_selassie",
+      "label": "Haile Selassie",
+      "theme": "leaders",
+      "qids": [
+        "Q154471"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "haile selassie",
+        "selassie",
+        "هيلا سيلاسي",
+        "ኃይለ ሥላሴ"
       ]
     }
   ]

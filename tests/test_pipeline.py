@@ -523,6 +523,39 @@ def test_belgium_affixes_and_guards():
     assert normalize_street("Rue Monpassage", langs)[0] == "monpassage"
 
 
+def test_turkish_normalization():
+    langs = ["tr"]
+    assert normalize_street("İstiklal Caddesi", langs) == ("istiklal", "İstiklal Caddesi", False)
+    assert normalize_street("Atatürk Bulvarı", langs) == ("ataturk", "Atatürk Bulvarı", False)
+    assert normalize_street("1042/1. Sokak", langs) == ("", "1042/1. Sokak", True)
+    assert normalize_street("25 No'lu Sokak", langs) == ("", "25 No'lu Sokak", True)
+    assert normalize_street("G-667 Sokağı", langs) == ("", "G-667 Sokağı", True)
+    assert normalize_street("100. Yıl Bulvarı", langs) == ("100 yil", "100. Yıl Bulvarı", False)
+    assert normalize_street("O-4", langs) == ("", "", False)
+    assert normalize_street("İsimsiz Sokak", langs) == ("", "", False)
+
+
+def test_arabic_and_african_normalization():
+    assert normalize_street("شارع التحرير", ["ar"]) == ("التحرير", "شارع التحرير", False)
+    assert normalize_street("طريق الجمهورية ٢٣", ["ar"]) == ("الجمهوريه 23", "طريق الجمهورية ٢٣", False)
+    assert normalize_street("Rue Mohamed V شارع محمد الخامس", ["fr", "ar"]) == ("mohamed v", "Rue Mohamed V", False)
+    assert normalize_street("Zankat Ahmed Rami", ["fr", "ar"]) == ("ahmed rami", "Zankat Ahmed Rami", False)
+    assert normalize_street("Abrid n Ait Arif", ["fr", "ar"]) == ("ait arif", "Abrid n Ait Arif", False)
+    assert normalize_street("Rue HLM-13", ["fr"]) == ("", "Rue HLM-13", True)
+    assert normalize_street("Rue 5.940", ["fr"]) == ("", "Rue 5.940", True)
+    assert normalize_street("Rue DF-08", ["fr"]) == ("", "Rue DF-08", True)
+    assert normalize_street("Rua 5.045", ["pt"]) == ("", "Rua 5.045", True)
+    assert normalize_street("BL_03_534 Street", ["en", "am"]) == ("", "BL_03_534 Street", True)
+    assert normalize_street("Gulele_08_1745 St", ["en", "am"]) == ("", "Gulele_08_1745 St", True)
+    assert normalize_street("ኃይለ ሥላሴ መንገድ", ["en", "am"]) == ("ኃይለ ሥላሴ", "ኃይለ ሥላሴ መንገድ", False)
+    assert normalize_street("83723 Track", ["en", "af"]) == ("", "83723 Track", True)
+    assert normalize_street("Voortrekkerweg", ["en", "af"]) == ("voortrekker", "Voortrekkerweg", False)
+    assert normalize_street("Layin Baba Manjo", ["en"]) == ("baba manjo", "Layin Baba Manjo", False)
+    assert normalize_street("Barabara ya Nyerere", ["en", "sw"]) == ("nyerere", "Barabara ya Nyerere", False)
+    assert normalize_street("Arabe Independence", ["mg", "fr"]) == ("independence", "Arabe Independence", False)
+    assert normalize_street("Wadada Maka Al-Mukarama", ["so", "en"]) == ("maka al mukarama", "Wadada Maka Al-Mukarama", False)
+
+
 def test_multilingual_tag_unification():
     langs = ["nl", "fr", "de"]
     tuples = [
@@ -694,6 +727,13 @@ def test_road_width_country_mapping():
         "CU", "DO", "HT", "PR", "GP", "MQ", "JM", "TT", "BS", "LC", "KY",
     ):
         assert na_code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[na_code]
+    for af_tr_code in (
+        "TR", "MA", "DZ", "TN", "LY", "EG", "SD", "ML", "SN", "GM", "GN", "SL",
+        "LR", "CI", "BF", "GH", "TG", "BJ", "NG", "CV", "CM", "GQ", "GA", "CG",
+        "CD", "AO", "SS", "DJ", "ET", "SO", "KE", "UG", "BI", "TZ", "MW", "MZ",
+        "ZM", "ZW", "MG", "MU", "RE", "YT", "NA", "BW", "ZA", "LS", "SZ",
+    ):
+        assert af_tr_code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[af_tr_code]
 
 
 def test_generated_outputs_integrity():
@@ -1141,7 +1181,7 @@ def test_themes_json_integrity():
             assert 1 <= val[2] <= cities_by_cc[cc], f"{u['id']} {cc}: {val}"
 
     profiles = data.get("country_profiles", [])
-    assert len(profiles) == len(summary["countries"]) == 77
+    assert len(profiles) == len(summary["countries"]) == 124
     for p in profiles:
         if p["classified_count"] > 0:
             s_pct = sum(p["theme_shares"][tid] for tid in theme_ids)

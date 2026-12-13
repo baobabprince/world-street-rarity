@@ -87,6 +87,12 @@ const MACRO_REGIONS = [
   { id: 'north', name: 'Northern Europe', color: '#38bdf8', codes: ['DK', 'SE', 'NO', 'FI', 'IS', 'EE', 'LV', 'LT'] },
   { id: 'east', name: 'Central & Eastern Europe', color: '#f59e0b', codes: ['PL', 'CZ', 'SK', 'HU', 'RO', 'BG', 'UA', 'BY', 'MD', 'RU'] },
   { id: 'balkans', name: 'Balkans', color: '#f97316', codes: ['SI', 'HR', 'RS', 'BA', 'ME', 'MK', 'AL', 'XK'] },
+  { id: 'tr', name: 'Turkey', color: '#e11d48', codes: ['TR'] },
+  { id: 'northaf', name: 'North Africa', color: '#d97706', codes: ['MA', 'DZ', 'TN', 'LY', 'EG', 'SD'] },
+  { id: 'westaf', name: 'West Africa', color: '#eab308', codes: ['ML', 'SN', 'GM', 'GN', 'SL', 'LR', 'CI', 'BF', 'GH', 'TG', 'BJ', 'NG', 'CV'] },
+  { id: 'centaf', name: 'Central Africa', color: '#14b8a6', codes: ['CM', 'GQ', 'GA', 'CG', 'CD', 'AO'] },
+  { id: 'eastaf', name: 'East Africa & Indian Ocean', color: '#22c55e', codes: ['SS', 'DJ', 'ET', 'SO', 'KE', 'UG', 'BI', 'TZ', 'MW', 'MZ', 'ZM', 'ZW', 'MG', 'MU', 'RE', 'YT'] },
+  { id: 'southaf', name: 'Southern Africa', color: '#8b5cf6', codes: ['NA', 'BW', 'ZA', 'LS', 'SZ'] },
   { id: 'southam', name: 'South America', color: '#16a34a', codes: ['BR', 'AR', 'CO', 'PE', 'VE', 'CL', 'EC', 'BO', 'PY', 'UY', 'GY', 'SR', 'GF'] },
   { id: 'northam', name: 'North America', color: '#6366f1', codes: ['US', 'CA', 'MX'] },
   { id: 'centam', name: 'Central America & Caribbean', color: '#06b6d4', codes: ['BZ', 'GT', 'HN', 'SV', 'NI', 'CR', 'PA', 'CU', 'DO', 'HT', 'PR', 'GP', 'MQ', 'JM', 'TT', 'BS', 'LC', 'KY'] },
@@ -201,11 +207,16 @@ const SCRIPT_MAP = {
   'φ':'f','χ':'ch','ψ':'ps','ω':'o','ώ':'o'
 };
 function foldQuery(s) {
-  const mapped = String(s || '').toLowerCase()
+  const mapped = String(s || '')
+    .replace(/[\u064b-\u065f\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/[٠-٩]/g, ch => String(ch.charCodeAt(0) - 0x0660))
+    .replace(/İ/g, 'i').replace(/ı/g, 'i')
+    .toLowerCase()
     .replace(/[\u0370-\u04ff]/g, ch => SCRIPT_MAP[ch] ?? ch)
     .replace(/đ/g, 'dj').replace(/ð/g, 'd').replace(/þ/g, 'th').replace(/ß/g, 'ss').replace(/ł/g, 'l');
   return mapped.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\u0590-\u05ff\u0600-\u06ff\s']/g, ' ').replace(/\s+/g, ' ').trim();
+    .replace(/[^a-z0-9\u0590-\u05ff\u0600-\u06ff\u1200-\u137f\s']/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function meanKey() { return METRIC === 'idf' ? 'rarity_mean_idf' : METRIC === 'log' ? 'rarity_mean_log' : 'rarity_mean_sqrt'; }

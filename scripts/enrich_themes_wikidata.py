@@ -71,6 +71,7 @@ ENTITY_LANGS = {
     "he", "ar", "sr", "hr", "bs", "mk", "ru", "uk", "be", "cs", "sk", "hu",
     "sl", "da", "sv", "nb", "nn", "no", "fi", "is", "et", "lv", "lt", "ro",
     "bg", "el", "mt", "sq", "cy", "ga", "lb",
+    "tr", "af", "sw", "mg", "so", "am",
 }
 SITELINK_WIKIS = {f"{lg}wiki" for lg in ENTITY_LANGS if lg != "mul"} | {"simplewiki"}
 
@@ -205,6 +206,7 @@ EXTRA_HIST_QIDS: dict[str, set[str]] = {
     "BA": {"Q131964", "Q191077", "Q3324486"},
     "GR": {"Q11772", "Q12544"},
     "CY": {"Q11772", "Q12544"},
+    "TR": {"Q12560"},
 }
 
 COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
@@ -245,6 +247,53 @@ COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
     "BR": ("brazilian",),
     "AR": ("argentine", "argentinian"),
     "IL": ("israeli", "jewish", "hebrew"),
+    "TR": ("turkish", "ottoman"),
+    "MA": ("moroccan",),
+    "DZ": ("algerian",),
+    "TN": ("tunisian",),
+    "LY": ("libyan",),
+    "EG": ("egyptian",),
+    "SD": ("sudanese",),
+    "ML": ("malian",),
+    "SN": ("senegalese",),
+    "GM": ("gambian",),
+    "GN": ("guinean",),
+    "SL": ("sierra leonean",),
+    "LR": ("liberian",),
+    "CI": ("ivorian",),
+    "BF": ("burkinabe", "burkinabé"),
+    "GH": ("ghanaian",),
+    "TG": ("togolese",),
+    "BJ": ("beninese",),
+    "NG": ("nigerian",),
+    "CV": ("cape verdean", "cabo verdean"),
+    "CM": ("cameroonian",),
+    "GQ": ("equatorial guinean", "equatoguinean"),
+    "GA": ("gabonese",),
+    "CG": ("congolese",),
+    "CD": ("congolese",),
+    "AO": ("angolan",),
+    "SS": ("south sudanese",),
+    "DJ": ("djiboutian",),
+    "ET": ("ethiopian",),
+    "SO": ("somali",),
+    "KE": ("kenyan",),
+    "UG": ("ugandan",),
+    "BI": ("burundian",),
+    "TZ": ("tanzanian",),
+    "MW": ("malawian",),
+    "MZ": ("mozambican",),
+    "ZM": ("zambian",),
+    "ZW": ("zimbabwean",),
+    "MG": ("malagasy",),
+    "MU": ("mauritian",),
+    "RE": ("reunionese", "french"),
+    "YT": ("mahoran", "french"),
+    "NA": ("namibian",),
+    "BW": ("botswanan", "motswana"),
+    "ZA": ("south african",),
+    "LS": ("basotho", "lesotho"),
+    "SZ": ("swazi", "emaswati"),
 }
 
 SINGLE_WORD_BLOCKED_PERSON_DESC = (
@@ -464,6 +513,12 @@ def _strip_article(s: str) -> list[str]:
             out.append(s[1:])
         elif not s.startswith("ה") and " " not in s and len(s) >= 2:
             out.append("ה" + s)
+    # Arabic definite article ال
+    if re.match(r"^[\u0600-\u06FF]", s):
+        if s.startswith("ال") and len(s) >= 4:
+            out.append(s[2:])
+        elif not s.startswith("ال") and " " not in s and len(s) >= 2:
+            out.append("ال" + s)
     return out
 
 

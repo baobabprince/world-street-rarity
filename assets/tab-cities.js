@@ -5,7 +5,8 @@ const CMP_PRESETS = [
   { id: 'capitals', label: 'European Capitals', picks: ['FR:Paris', 'ES:Madrid', 'PL:Warsaw', 'GR:Athens'] },
   { id: 'planned', label: 'Planned vs Historic', picks: ['BR:Brasília', 'NY:Manhattan', 'IT:Naples', 'PL:Krakow'] },
   { id: 'israel', label: 'Israel Cities', picks: ['IL:Tel-Aviv', 'IL:Haifa', 'IL:Ashdod', 'IL:Rishon LeZion'] },
-  { id: 'mega', label: 'Megacities', picks: ['BR:São Paulo', 'RU:Moscow', 'FR:Paris', 'NY:Brooklyn'] }
+  { id: 'mega', label: 'Megacities', picks: ['BR:São Paulo', 'RU:Moscow', 'FR:Paris', 'NY:Brooklyn'] },
+  { id: 'af_tr', label: 'Africa & Turkey', picks: ['EG:Cairo', 'ZA:Cape Town', 'MA:Casablanca', 'TR:Fatih'] }
 ];
 
 function applyComparePreset(presetId) {
@@ -363,7 +364,7 @@ function applyComparePreset(presetId) {
           </h2>
           <div class="compare-picker">
             <div class="ac-wrap">
-              <input id="cmp-search" type="search" placeholder="Add any city from all 12,863 cities…">
+              <input id="cmp-search" type="search" placeholder="Add any city from all ${fmt(SUMMARY.total_cities)} cities…">
               <div class="ac-list" id="cmp-ac-list"></div>
             </div>
             <div class="compare-chips" id="cmp-chips"></div>

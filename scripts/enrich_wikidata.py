@@ -59,7 +59,8 @@ USER_AGENT = (
 )
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 WIKIDATA_LANGS = (
-    "en|pt|es|fr|de|it|nl|da|sv|nb|no|sl|bg|el|sr|hr|bs|pl|ro|cs|sk|hu|fi|et|lv|lt|uk|ru|he|sq|ca|gl|eu|is|ga|cy|mt"
+    "en|pt|es|fr|de|it|nl|da|sv|nb|no|sl|bg|el|sr|hr|bs|pl|ro|cs|sk|hu|fi|et|lv|lt|uk|ru|he|sq|ca|gl|eu|is|ga|cy|mt|"
+    "tr|ar|af|sw|mg|so|am"
 )
 
 # Countries whose Overture `locality` divisions are often administrative municipalities/parishes
@@ -74,6 +75,9 @@ ADMIN_REFORM_P31 = {
     "Q2177636",   # municipality of Denmark
     "Q127448",    # municipality of Sweden
     "Q1131296",   # freguesia of Portugal
+    "Q1147395",   # district of Turkey
+    "Q191093",    # district municipality of South Africa
+    "Q1530824",   # metropolitan municipality of South Africa
 }
 
 _TIME_RE = re.compile(r"^([+-])(\d{1,5})-")
@@ -94,6 +98,23 @@ _ADMIN_PREFIXES = (
     "municipio de ",
     "municipality ",
     "concelho de ",
+    "commune de ",
+    "commune d'",
+    "préfecture de ",
+    "département de ",
+    "cercle de ",
+    "wilaya de ",
+    "wilaya d'",
+    "délégation de ",
+    "município de ",
+    "markaz ",
+    "kism ",
+    "qism ",
+    "قسم ",
+    "مركز ",
+    "بلدية ",
+    "ولاية ",
+    "معتمدية ",
     "mesto ",
     "grad ",
     "opština ",
@@ -112,11 +133,16 @@ _ADMIN_SUFFIXES = (
     ", d.c.",
     " municipality",
     " regional municipality",
+    " district municipality",
+    " local municipality",
+    " metropolitan municipality",
     " unitary authority",
     " metropolitan borough",
     " london borough",
     " county borough",
     " borough",
+    " sub-county",
+    " governorate",
     " district",
     " county",
     " commune",
@@ -127,6 +153,13 @@ _ADMIN_SUFFIXES = (
     " občina",
     " opština",
     " municipal council",
+    " merkez",
+    " belediyesi",
+    " ilçesi",
+    " wilaya",
+    " cercle",
+    " préfecture",
+    " département",
 )
 
 _WIKI_LANG_MAP = {

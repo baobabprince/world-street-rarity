@@ -368,7 +368,7 @@ def _build_cities_sql(
             county_matched AS (
                 SELECT
                     cc.division_id AS city_id,
-                    COALESCE(ANY_VALUE(cc.area_en), ANY_VALUE(cc.loc_name), ANY_VALUE(cc.area_name)) AS name,
+                    COALESCE(ANY_VALUE(cc.area_en), ARG_MAX(cc.loc_name, cc.population) FILTER (WHERE cc.loc_name IS NOT NULL), ANY_VALUE(cc.area_name)) AS name,
                     ANY_VALUE(cc.area_name) AS local_name,
                     COALESCE(ANY_VALUE(cc.loc_region_name), ANY_VALUE(cc.region)) AS region,
                     MAX(cc.population) AS population,
@@ -429,7 +429,7 @@ def _build_cities_sql(
             )
             SELECT
                 a.division_id AS city_id,
-                COALESCE(ANY_VALUE(a.area_en), ANY_VALUE(l.en_name), ANY_VALUE(a.area_name)) AS name,
+                COALESCE(ANY_VALUE(a.area_en), ARG_MAX(l.en_name, l.population) FILTER (WHERE l.en_name IS NOT NULL), ANY_VALUE(a.area_name)) AS name,
                 ANY_VALUE(a.area_name) AS local_name,
                 COALESCE(ANY_VALUE(l.region_name), ANY_VALUE(a.region)) AS region,
                 MAX(l.population) AS population,

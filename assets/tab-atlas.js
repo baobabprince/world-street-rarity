@@ -13,12 +13,18 @@ let ATLAS_SELECTED_CITY = null;
   let ATLAS_NEEDS_FIT = true;
 
   const CAMERA_PRESETS = [
-    { id: 'world', label: 'World', center: [22.0, -12.0], zoom: 2 },
+    { id: 'world', label: 'World', center: [16.0, 5.0], zoom: 2 },
     { id: 'europe', label: 'Europe', center: [50.5, 13.0], zoom: 4 },
     { id: 'westeu', label: 'West EU', center: [48.5, 4.5], zoom: 5 },
     { id: 'balkans', label: 'Balkans', center: [43.2, 20.5], zoom: 6 },
     { id: 'nordics', label: 'Nordics', center: [62.0, 16.0], zoom: 5 },
+    { id: 'tr', label: 'Turkey', center: [39.0, 35.2], zoom: 6 },
     { id: 'il', label: 'Israel', center: [31.65, 34.95], zoom: 8 },
+    { id: 'africa', label: 'Africa', center: [2.0, 20.0], zoom: 3 },
+    { id: 'northaf', label: 'North Africa', center: [28.0, 10.0], zoom: 4 },
+    { id: 'westaf', label: 'West Africa', center: [12.0, -4.0], zoom: 5 },
+    { id: 'eastafrica', label: 'East Africa', center: [1.0, 37.0], zoom: 5 },
+    { id: 'southaf', label: 'Southern Africa', center: [-24.0, 24.0], zoom: 5 },
     { id: 'ny', label: 'New York', center: [42.2, -75.0], zoom: 7 },
     { id: 'us', label: 'USA', center: [39.5, -98.35], zoom: 4 },
     { id: 'ca', label: 'Canada', center: [54.0, -98.0], zoom: 3 },
@@ -33,7 +39,7 @@ let ATLAS_SELECTED_CITY = null;
     const el = document.getElementById('atlas-map');
     if (!el) return;
     ATLAS_RENDERER = L.canvas({ padding: 0.5 });
-    ATLAS_MAP = L.map(el, { center: [22.0, -12.0], zoom: 2, minZoom: 2, maxZoom: 14, preferCanvas: true });
+    ATLAS_MAP = L.map(el, { center: [16.0, 5.0], zoom: 2, minZoom: 2, maxZoom: 14, preferCanvas: true });
     const esriDark = L.layerGroup([
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri', maxZoom: 16 }),
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 })
@@ -45,7 +51,7 @@ let ATLAS_SELECTED_CITY = null;
 
   function fitAtlasToCountry(code) {
     if (!ATLAS_MAP) return;
-    if (code === 'ALL') ATLAS_MAP.setView([22.0, -12.0], 2);
+    if (code === 'ALL') ATLAS_MAP.setView([16.0, 5.0], 2);
     else { const c = COUNTRY_MAP[code]; if (c) ATLAS_MAP.setView(c.center, c.zoom); }
   }
 
@@ -440,7 +446,7 @@ let ATLAS_SELECTED_CITY = null;
               <button type="button" data-gm="density">Built Density</button>
             </div>
           </h2>
-          <p class="muted">Inspect how latitude (including Microsoft's Z17 7-pixel resolution curve) and West→East European longitude correlate with street geometry and naming. Click any dot for city details.</p>
+          <p class="muted">Inspect how latitude (including Microsoft's Z17 7-pixel resolution curve) and West→East longitude correlate with street geometry and naming. Click any dot for city details.</p>
           <div class="grid-2">
             <div class="chart-wrap med" style="height:360px"><canvas id="cAtlasLat"></canvas></div>
             <div class="chart-wrap med" style="height:360px"><canvas id="cAtlasLon"></canvas></div>

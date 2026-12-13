@@ -126,8 +126,53 @@ _US_HIGHWAY_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Turkish highway codes, placeholder names, and numbered sub-streets
+_TR_HIGHWAY_RE = re.compile(
+    r"^(?:(?:o|d|e)\s*\d+[a-z]?|(?:otoyol|devlet yolu)\s+\d+|tem)$",
+    re.IGNORECASE,
+)
+_TR_NOISE_RE = re.compile(r"^(?:isimsiz|adsiz|isim yok)$", re.IGNORECASE)
+_TR_NUMERIC_RE = re.compile(
+    r"^(?:\d+(?:\s+\d+){1,2}(?:\s+[a-z])?|\d+\s+(?:no\s*'?\s*lu|nolu|no|inci|nci|uncu|[a-z])|[a-z]\s+\d+[a-z]?)$",
+    re.IGNORECASE,
+)
+# Francophone African numbered grid codes (e.g. "Rue HLM-13", "Rue BIS-02", "2x2", "Rue 5.940", "Rue 9.22", "Rue DF-08")
+_FR_AFRICA_GRID_RE = re.compile(
+    r"^(?:(?:hlm|bis|sicap|df|mz|gmb|gy|gd|nds|lec|fa|bg|lib|pa|dx|dg|fn|okm|cr|rs|ks)\s+\d{1,3}[a-z]?|\d+\s*x\s*\d+|\d{1,2}\s+\d{2,3}[a-z]?)$",
+    re.IGNORECASE,
+)
+# Addis Ababa sub-city grid street codes (e.g. "BL_03_534 Street", "Gulele_08_1745 St")
+_ET_GRID_RE = re.compile(r"^[a-z]{2,12}\s+\d{2}\s+\d{2,4}$", re.IGNORECASE)
+# Lusophone African (Mozambique) numbered sector-grid codes (e.g. "Rua 5.045")
+_PT_AFRICA_GRID_RE = re.compile(r"^\d{1,2}\s+\d{3}[a-z]?$", re.IGNORECASE)
+
+# Arabic orthographic & Eastern Arabic digit normalization
+_AR_NORM_TRANSLIT = str.maketrans({
+    "أ": "ا",
+    "إ": "ا",
+    "آ": "ا",
+    "ٱ": "ا",
+    "ى": "ي",
+    "ة": "ه",
+    "ؤ": "و",
+    "ئ": "ي",
+    "\u0640": "",
+    "٠": "0",
+    "١": "1",
+    "٢": "2",
+    "٣": "3",
+    "٤": "4",
+    "٥": "5",
+    "٦": "6",
+    "٧": "7",
+    "٨": "8",
+    "٩": "9",
+})
+
 # Special Latin & South Slavic Cyrillic transliterations before NFKD stripping
 _LATIN_TRANSLIT = str.maketrans({
+    "ı": "i",
+    "İ": "i",
     "ß": "ss",
     "ẞ": "ss",
     "ł": "l",
@@ -338,6 +383,7 @@ def fold_for_key(text: str) -> str:
     s = unicodedata.normalize("NFC", s)
     s = _HE_NIQQUD_RE.sub("", s)
     s = _AR_DIACRITICS_RE.sub("", s)
+    s = s.translate(_AR_NORM_TRANSLIT)
     s = s.translate(_LATIN_TRANSLIT).lower()
     # Strip combining marks (accents) from Latin scripts while preserving Hebrew/Arabic letters
     nfkd = unicodedata.normalize("NFKD", s)
@@ -592,6 +638,12 @@ def _pick_side_lang(
     return matches[best_lang][0], best_lang
 
 
+_LATIN_AR_SPACE_RE = re.compile(r"^([^\u0600-\u06FF]+?)\s+([\u0600-\u06FF].+)$")
+_AR_LATIN_SPACE_RE = re.compile(r"^([\u0600-\u06FF][^A-Za-z\u00C0-\u024F]+?)\s+([A-Za-z\u00C0-\u024F].+)$")
+_LATIN_LETTER_RE = re.compile(r"[A-Za-z\u00C0-\u024F]")
+_NON_LATIN_LANGS = {"ar", "he", "el", "ru", "uk", "be", "bg", "mk", "am"}
+
+
 def _resolve_bilingual(
     raw_name: str,
     languages: list[str],
@@ -599,6 +651,27 @@ def _resolve_bilingual(
 ) -> str:
     """Resolve dual-language street names ('Rue X - Xstraat', 'Chemin A / Aweg') to one canonical side."""
     if " / " not in raw_name and " - " not in raw_name and " – " not in raw_name and " — " not in raw_name:
+        sc = _scripts_of(raw_name)
+        if "latn" in sc and "ar" in sc:
+            lat_part: str | None = None
+            ar_part: str | None = None
+            m_la = _LATIN_AR_SPACE_RE.match(raw_name)
+            if m_la and not _LATIN_LETTER_RE.search(m_la.group(2)):
+                lat_part, ar_part = m_la.group(1).strip(), m_la.group(2).strip()
+            else:
+                m_al = _AR_LATIN_SPACE_RE.match(raw_name)
+                if m_al and not re.search(r"[\u0600-\u06FF]", m_al.group(2)):
+                    ar_part, lat_part = m_al.group(1).strip(), m_al.group(2).strip()
+            if lat_part and ar_part:
+                lat_langs = [lg for lg in languages if lg not in _NON_LATIN_LANGS]
+                lat_lang = lat_langs[0] if lat_langs else None
+                rank_lat = languages.index(lat_lang) if lat_lang in languages else 999
+                rank_ar = languages.index("ar") if "ar" in languages else 999
+                primary, fallback = (ar_part, lat_part) if rank_ar < rank_lat else (lat_part, ar_part)
+                p_fold = fold_for_key(primary)
+                if not p_fold or _HIGHWAY_CODE_RE.match(p_fold):
+                    return fallback
+                return primary
         return raw_name
 
     cur = raw_name
@@ -692,7 +765,10 @@ def normalize_street(
     is_br = "pt_br" in languages
     is_latam_es = "es_latam" in languages
     is_us = "en_us" in languages
+    is_tr = "tr" in languages
     if is_us and _US_HIGHWAY_RE.match(key):
+        return "", "", False
+    if is_tr and (_TR_HIGHWAY_RE.match(key) or _TR_NOISE_RE.match(key)):
         return "", "", False
     if is_br:
         if _BR_HIGHWAY_RE.match(key) or _BR_NOISE_RE.match(key):
@@ -746,9 +822,16 @@ def normalize_street(
             if _PURE_NUMERIC_RE.match(key) or _ES_LATAM_GRID_NUM_RE.match(key) or _ES_LATAM_ORDINAL_STREET_RE.match(key):
                 return "", clean_display(chosen), True
 
-    if "fr" in languages and _FR_ORDINAL_STREET_RE.match(key):
+    if is_tr:
+        if _TR_HIGHWAY_RE.match(key) or _TR_NOISE_RE.match(key):
+            return "", "", False
+        if _TR_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+    if "fr" in languages and (_FR_ORDINAL_STREET_RE.match(key) or _FR_AFRICA_GRID_RE.match(key)):
         return "", clean_display(chosen), True
-    if "en" in languages and _CA_GRID_RE.match(key):
+    if "pt" in languages and not is_br and _PT_AFRICA_GRID_RE.match(key):
+        return "", clean_display(chosen), True
+    if "en" in languages and (_CA_GRID_RE.match(key) or _ET_GRID_RE.match(key)):
         return "", clean_display(chosen), True
 
     # Check if purely numeric / ordinal street (e.g. "42", "1st", "10a")

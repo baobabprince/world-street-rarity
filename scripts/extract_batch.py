@@ -55,6 +55,17 @@ TILES: list[tuple[str, list[str]]] = [
     ("NA-Central-America", ["GT", "HN", "SV", "NI", "CR", "PA"]),
     ("NA-Greater-Antilles", ["CU", "DO", "HT", "PR", "JM", "KY", "BS"]),
     ("NA-Lesser-Antilles", ["GP", "MQ", "TT", "LC"]),
+    ("AF-North-Libya", ["LY"]),
+    ("AF-West-Coast", ["SN", "GM", "GN", "SL", "LR", "GH", "TG", "BJ"]),
+    ("AF-Sahel", ["ML", "BF"]),
+    ("AF-Nigeria", ["NG"]),
+    ("AF-Cabo-Verde", ["CV"]),
+    ("AF-Central", ["GA", "CG", "CD", "BI"]),
+    ("AF-Angola", ["AO"]),
+    ("AF-South-Sudan", ["SS"]),
+    ("AF-South-Central", ["MW", "ZM", "ZW"]),
+    ("AF-Southern-Small", ["BW", "LS", "SZ"]),
+    ("AF-Indian-Ocean", ["RE", "YT"]),
 ]
 
 
@@ -200,7 +211,7 @@ def main() -> None:
                 SELECT
                     '{code}' AS country,
                     a.division_id AS city_id,
-                    COALESCE(ANY_VALUE(a.area_en), ANY_VALUE(l.en_name), ANY_VALUE(a.area_name)) AS name,
+                    COALESCE(ANY_VALUE(a.area_en), ARG_MAX(l.en_name, l.population) FILTER (WHERE l.en_name IS NOT NULL), ANY_VALUE(a.area_name)) AS name,
                     ANY_VALUE(a.area_name) AS local_name,
                     COALESCE(ANY_VALUE(l.region_name), ANY_VALUE(a.region)) AS region,
                     MAX(l.population) AS population,

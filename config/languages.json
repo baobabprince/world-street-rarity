@@ -38,7 +38,9 @@
       "cour", "esplanade", "faubourg", "galerie", "parvis", "promenade",
       "rampe", "rond-point", "rond point", "terrasse", "traverse", "villa",
       "voie", "ruelle", "venelle", "montee", "descente", "carrefour", "mail", "lotissement", "residence",
-      "chaussee", "dreve", "rangee", "croissant", "autoroute", "entree", "entrée", "corridor", "carre", "carré"
+      "chaussee", "dreve", "rangee", "croissant", "autoroute", "entree", "entrée", "corridor", "carre", "carré",
+      "allees", "allées", "corniche", "rocade", "boucle", "bretelle", "piste", "troncon", "tronçon",
+      "zankat", "zenkat", "zanqat", "zenqa", "derb", "abrid n", "abrid"
     ],
     "connectors": [
       "de la", "de l'", "du", "des", "de", "d'", "au", "aux", "a la", "a l'"
@@ -51,7 +53,8 @@
     "titles_multi": [
       "general", "général", "colonel", "commandant", "capitaine", "lieutenant",
       "amiral", "president", "président", "cardinal", "monseigneur", "pasteur",
-      "baron", "pere", "père", "abbe", "abbé", "roi", "reine", "prince"
+      "baron", "pere", "père", "abbe", "abbé", "roi", "reine", "prince",
+      "cheikh", "serigne", "sérigne", "el hadj", "el hadji", "hadj", "imam", "emir", "émir", "chahid"
     ]
   },
   "de": {
@@ -245,11 +248,22 @@
   },
   "ar": {
     "prefixes": [
-      "شارع", "طريق", "جادة", "ميدان", "ساحة", "زقاق", "درب", "ممر", "حارة"
+      "شارع رئيسي", "طريق وطني", "طريق ولائي", "طريق جهوي",
+      "شارع", "طريق", "جادة", "ميدان", "ساحة", "زقاق", "درب", "ممر", "حارة",
+      "نهج", "زنقة", "زنيقة", "مفترق", "تقاطع", "محور", "عطفة", "حوش", "عقبة", "سبيل", "تجزئة", "إقامة"
     ],
     "connectors": [],
     "suffixes": [],
-    "fused_suffixes": []
+    "fused_suffixes": [],
+    "titles": [
+      "الدكتور", "دكتور", "د.", "المهندس", "مهندس", "م.", "الأستاذ", "أستاذ", "المستشار", "مستشار"
+    ],
+    "titles_multi": [
+      "الشهيد", "شهيد", "المجاهد", "مجاهد", "الشيخ", "شيخ", "الأمير", "أمير",
+      "الملك", "ملك", "السلطان", "سلطان", "الرئيس", "رئيس", "الجنرال", "جنرال",
+      "العقيد", "عقيد", "المقدم", "مقدم", "اللواء", "لواء", "الفريق", "فريق",
+      "الرائد", "رائد", "النقيب", "نقيب", "الإمام", "إمام", "الحاج", "حاج"
+    ]
   },
   "sr": {
     "prefixes": [
@@ -287,7 +301,7 @@
   "en": {
     "prefixes": [
       "avenue", "ave.", "ave", "street", "st.", "st", "boulevard", "blvd.", "blvd",
-      "road", "rd.", "rd", "route", "rte", "highway", "hwy"
+      "road", "rd.", "rd", "route", "rte", "highway", "hwy", "layin"
     ],
     "connectors": [
       "of the", "of"
@@ -302,7 +316,8 @@
       "concourse", "row", "walk", "slip", "bridge", "crossing", "xing",
       "path", "pike", "run", "trace", "oval", "mews", "extension", "ext",
       "bypass", "causeway", "promenade", "esplanade", "viaduct",
-      "close", "cl.", "cl", "cove", "cv.", "cv", "private", "pvt.", "pvt", "circular", "quay"
+      "close", "cl.", "cl", "cove", "cv.", "cv", "private", "pvt.", "pvt", "circular", "quay",
+      "av.", "av", "cres.", "cir.", "str.", "str", "link", "spur", "mall", "arcade", "track", "cresent", "crecent"
     ],
     "directionals": [
       "north", "south", "east", "west", "northeast", "northwest", "southeast", "southwest",
@@ -314,7 +329,10 @@
       "dr.", "dr", "doctor", "prof.", "prof", "professor",
       "general", "gen.", "gen", "colonel", "captain", "capt.", "capt",
       "major", "admiral", "president", "governor", "senator", "bishop",
-      "reverend", "rev.", "rev", "sir", "lord", "king", "queen", "prince", "princess"
+      "reverend", "rev.", "rev", "sir", "lord", "king", "queen", "prince", "princess",
+      "chief", "alhaji", "haji", "sheikh", "imam", "pastor", "emperor",
+      "ras", "dej", "dejazmach", "mwalimu", "mzee", "oba", "emir", "sultan",
+      "justice", "hon.", "hon", "engr.", "engr", "barr.", "barrister"
     ]
   },
   "en_us": {
@@ -339,7 +357,7 @@
       "rua", "r.", "avenida", "av.", "praca", "praça", "largo", "travessa", "tv.",
       "calcada", "calçada", "estrada", "alameda", "beco", "rotunda", "via",
       "caminho", "azinhaga", "escadinhas", "escadas", "passeio", "jardim",
-      "praceta", "urbanizacao", "quinta", "ponte", "loteamento"
+      "praceta", "urbanizacao", "quinta", "ponte", "loteamento", "trav.", "trav", "impasse"
     ],
     "connectors": [
       "da", "do", "das", "dos", "de", "d'"
@@ -679,6 +697,82 @@
     ],
     "connectors": ["y", "yr"],
     "suffixes": [],
+    "fused_suffixes": []
+  },
+  "tr": {
+    "prefixes": [],
+    "connectors": [],
+    "suffixes": [
+      "caddesi", "cadde", "cad.", "cad", "cd.", "cd",
+      "sokagi", "sokağı", "sokak", "sok.", "sok", "sk.", "sk",
+      "bulvari", "bulvarı", "bulvar", "bulv.", "bulv", "blv.", "blv",
+      "meydani", "meydanı", "meydan", "myd.",
+      "yolu", "yol", "cikmazi", "çıkmazı", "cikmaz", "çıkmaz",
+      "gecidi", "geçidi", "gecit", "geçit",
+      "kume evleri", "küme evleri", "kumeevleri", "kümeevleri", "kume evler", "küme evler",
+      "araligi", "aralığı", "kavsagi", "kavşağı", "koprusu", "köprüsü"
+    ],
+    "fused_suffixes": [],
+    "titles": [
+      "prof. dr.", "prof dr", "doc. dr.", "doç. dr.",
+      "prof.", "prof", "profesor", "profesör", "doktor", "dr.", "dr",
+      "avukat", "av.", "muhendis", "mühendis", "mimar", "ogretmen", "öğretmen"
+    ],
+    "titles_multi": [
+      "sehit", "şehit", "gazi", "general", "orgeneral", "korgeneral",
+      "tumgeneral", "tümgeneral", "tuggeneral", "tuğgeneral", "albay", "yarbay",
+      "binbasi", "binbaşı", "yuzbasi", "yüzbaşı", "tegmen", "teğmen", "ustegmen", "üsteğmen",
+      "maresal", "mareşal", "amiral", "baskan", "başkan", "vali", "sultan", "haci", "hacı", "hoca"
+    ]
+  },
+  "af": {
+    "prefixes": [],
+    "connectors": ["van de", "van der", "van den", "van", "de"],
+    "suffixes": [
+      "straat", "str.", "str", "weg", "laan", "rylaan", "singel", "plein", "hof", "oord",
+      "slot", "pad", "sirkel", "terras", "dreef", "steeg", "plek", "boulevard", "avenue", "deurloop"
+    ],
+    "fused_suffixes": [
+      "straat", "rylaan", "laan", "singel", "plein", "weg", "dreef", "pad",
+      "steeg", "sirkel", "terras", "oord", "deurloop"
+    ],
+    "titles": ["prof.", "prof", "professor", "dr.", "dr", "doktor"],
+    "titles_multi": [
+      "generaal", "genl.", "genl", "president", "pres.", "pres",
+      "kommandant", "kmdt.", "kolonel", "kaptein", "majoor",
+      "dominee", "ds.", "ds", "adv.", "advokaat", "koning", "koningin", "prins"
+    ]
+  },
+  "sw": {
+    "prefixes": [
+      "barabara ya", "barabara", "mtaa wa", "mtaa", "njia ya", "njia", "uwanja wa", "uwanja", "kiwanja cha"
+    ],
+    "connectors": ["ya", "wa", "la", "za", "cha", "vya"],
+    "suffixes": ["barabara", "mtaa", "njia"],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": ["mwalimu", "mzee", "sheikh", "rais", "jenerali", "kanali", "daktari", "dk.", "profesa"]
+  },
+  "mg": {
+    "prefixes": [
+      "araben'ny", "araben'", "arabe", "lalan'ny", "lalan'", "lalana", "làlana", "kianjan'ny", "kianjan'", "kianja"
+    ],
+    "connectors": ["ny"],
+    "suffixes": [],
+    "fused_suffixes": [],
+    "titles": ["dokotera", "dr.", "dr", "profesora", "prof."],
+    "titles_multi": ["jeneraly", "kolonely", "kapiteny", "filoha", "mpanjaka", "ampanjaka", "pastora", "mompera"]
+  },
+  "so": {
+    "prefixes": ["waddada", "wadada", "jidka", "jidda", "fagaaraha"],
+    "connectors": [],
+    "suffixes": ["waddada", "wadada", "jidka"],
+    "fused_suffixes": []
+  },
+  "am": {
+    "prefixes": [],
+    "connectors": [],
+    "suffixes": ["መንገድ", "ጎዳና", "አደባባይ", "አቬኑ"],
     "fused_suffixes": []
   }
 }

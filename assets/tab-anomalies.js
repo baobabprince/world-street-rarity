@@ -506,7 +506,7 @@
       const americasCodes = new Set(['US', 'CA', 'MX', 'NY', 'BZ', 'GT', 'HN', 'SV', 'NI', 'CR', 'PA', 'CU', 'DO', 'HT', 'PR', 'GP', 'MQ', 'JM', 'TT', 'BS', 'LC', 'KY', 'BR', 'AR', 'CO', 'PE', 'VE', 'CL', 'EC', 'BO', 'PY', 'UY', 'GY', 'SR', 'GF']);
       const nonAm = nAll.filter(d => !americasCodes.has(d.country)).sort((a, b) => b.numbered_pct - a.numbered_pct).slice(0, 12);
       const topAll = [...nAll].sort((a, b) => b.numbered_pct - a.numbered_pct).slice(0, 12);
-      renderListTable(leftEl, 'Numbered Street Anomalies Outside the Americas', 'Russian military-industrial estates, Spanish suburbs & Macedonian grids relying heavily on numbered streets.', [['City', 0], ['Num %', 1], ['Streets', 1], ['Excl %', 1]],
+      renderListTable(leftEl, 'Numbered Street Anomalies Outside the Americas', 'Cameroonian sector grids (Yaoundé) and Turkish metropolitan districts (Bağcılar, Bornova, Adana/Mersin, Denizli) relying heavily on numbered street systems.', [['City', 0], ['Num %', 1], ['Streets', 1], ['Excl %', 1]],
         nonAm.map(d => `<tr data-city-id="${esc(d.id)}"><td><strong>${esc(d.name)}</strong> ${countryBadge(d.country)}</td><td class="num-col"><span class="badge purple">${d.numbered_pct.toFixed(1)}%</span></td><td class="num-col">${fmt(d.streets)}</td><td class="num-col">${d.exclusive_pct.toFixed(1)}%</td></tr>`).join(''));
       renderListTable(rightEl, 'Global Numbered Grid Record Holders', 'Cities and planned estates with the highest share of numbered streets worldwide.', [['City', 0], ['Num %', 1], ['Streets', 1], ['Excl %', 1]],
         topAll.map(d => `<tr data-city-id="${esc(d.id)}"><td><strong>${esc(d.name)}</strong> ${countryBadge(d.country)}</td><td class="num-col"><strong>${d.numbered_pct.toFixed(1)}%</strong></td><td class="num-col">${fmt(d.streets)}</td><td class="num-col">${d.exclusive_pct.toFixed(1)}%</td></tr>`).join(''));
@@ -679,7 +679,7 @@
         <div class="grid-2" id="anom-sec-crossborder">
           <section>
             <h2>
-              <span>Pan-European &amp; Cross-Border Street Clichés</span>
+              <span>Global &amp; Cross-Border Street Clichés</span>
               <div class="seg-btns" id="anom-cross-mode">
                 <button type="button" data-acm="wikidata" class="active">Wikidata Concepts</button>
                 <button type="button" data-acm="raw">Raw Strings</button>
@@ -691,7 +691,7 @@
 
           <section>
             <h2><span>Microsoft ML Satellite-CNN Hallucination Audit</span></h2>
-            <p class="muted">Scanning all 12,863 cities exposed 250m cells in central/northern Finland (<strong>Kajaani</strong>, <strong>Muurame</strong>, <strong>Jyväskylä</strong>) where Bing Maps CNN segmentation emitted dense 11m micro-segments saturated at 20–27m width over snow/forest. Our surgical filter excludes anomalous cells (<code>≥15 segs, med_w≥20m, med_len≤25m</code>) while touching <strong>0%</strong> of clean cities like Tampere or Hadera.</p>
+            <p class="muted">Scanning all ${fmt(SUMMARY.total_cities)} cities exposed 250m cells in central/northern Finland (<strong>Kajaani</strong>, <strong>Muurame</strong>, <strong>Jyväskylä</strong>) where Bing Maps CNN segmentation emitted dense 11m micro-segments saturated at 20–27m width over snow/forest. Our surgical filter excludes anomalous cells (<code>≥15 segs, med_w≥20m, med_len≤25m</code>) while touching <strong>0%</strong> of clean cities like Tampere or Hadera.</p>
             <div class="table-wrap" style="max-height:360px">
               <table>
                 <thead><tr><th>City</th><th>Status</th><th class="num-col">Raw Mean (Med)</th><th class="num-col">Clean Mean (Med)</th><th class="num-col">Wide ≥14m</th><th class="num-col">Segments</th></tr></thead>
