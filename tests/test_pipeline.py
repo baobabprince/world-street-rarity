@@ -556,6 +556,36 @@ def test_arabic_and_african_normalization():
     assert normalize_street("Wadada Maka Al-Mukarama", ["so", "en"]) == ("maka al mukarama", "Wadada Maka Al-Mukarama", False)
 
 
+def test_indian_normalization():
+    langs = ["en", "en_in"]
+    # Road affixes & Indic scripts
+    assert normalize_street("Mahatma Gandhi Marg", langs) == ("mahatma gandhi", "Mahatma Gandhi Marg", False)
+    assert normalize_street("Anna Salai", langs) == ("anna", "Anna Salai", False)
+    assert normalize_street("PC Sarkar Sarani", langs) == ("pc sarkar", "PC Sarkar Sarani", False)
+    assert normalize_street("Shivaji Galli", langs) == ("shivaji", "Shivaji Galli", False)
+    assert normalize_street("ब्रजमोहन मार्ग", langs) == ("ब्रजमोहन", "ब्रजमोहन मार्ग", False)
+    assert normalize_street("Gandhi Chowk", langs) == ("gandhi", "Gandhi Chowk", False)
+    assert normalize_street("Salar Jung Pul", langs) == ("salar jung", "Salar Jung Pul", False)
+    # Dual-script Latin/Indic
+    assert normalize_street("MG Road / एमजी रोड", langs) == ("mg", "MG Road", False)
+    # Honorific titles & multi-token guard
+    assert normalize_street("Sardar Vallabhbhai Patel Road", langs) == ("vallabhbhai patel", "Sardar Vallabhbhai Patel Road", False)
+    assert normalize_street("Pandit Madan Mohan Malviya Marg", langs) == ("madan mohan malviya", "Pandit Madan Mohan Malviya Marg", False)
+    assert normalize_street("Sri Nagar Road", langs) == ("sri nagar", "Sri Nagar Road", False)
+    # Numbered grids
+    for num_st in ("1st Main Road", "7th B Cross Road", "Gali No. 8", "Street Number 3", "Lane 6/b", "V5 Road"):
+        assert normalize_street(num_st, langs) == ("", num_st, True), num_st
+    # Sub-lane collapsing
+    assert normalize_street("Ajit Nagar Gali No. 5", langs) == ("ajit nagar", "Ajit Nagar Gali No. 5", False)
+    assert normalize_street("Defence Colony 2nd Avenue", langs) == ("defence colony", "Defence Colony 2nd Avenue", False)
+    # Highways & generic OSM placeholder noise dropped
+    for noise in ("NH 44", "SH-35", "National Highway 44", "MDR 12", "Unknown Road", "Flyover", "Underpass", "Residential Road"):
+        assert normalize_street(noise, langs) == ("", "", False), noise
+    # Named streets preserved
+    assert normalize_street("100 Feet Road", langs) == ("100 feet", "100 Feet Road", False)
+    assert normalize_street("Main Road", langs) == ("main", "Main Road", False)
+
+
 def test_multilingual_tag_unification():
     langs = ["nl", "fr", "de"]
     tuples = [
@@ -734,6 +764,7 @@ def test_road_width_country_mapping():
         "ZM", "ZW", "MG", "MU", "RE", "YT", "NA", "BW", "ZA", "LS", "SZ",
     ):
         assert af_tr_code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[af_tr_code]
+    assert ISO2_TO_MS_CODES["IN"] == ["IND", "PAK"]
 
 
 def test_generated_outputs_integrity():
@@ -1176,22 +1207,53 @@ def test_themes_json_integrity():
             if cc in bach["by_country"]:
                 assert bach["by_country"][cc][1] != "bach"
 
+    kc = by_id.get("karel_capek")
+    if kc:
+        assert "IN" not in kc["by_country"]
+
     for u in uni:
         for cc, val in u["by_country"].items():
             assert 1 <= val[2] <= cities_by_cc[cc], f"{u['id']} {cc}: {val}"
 
     profiles = data.get("country_profiles", [])
-    assert len(profiles) == len(summary["countries"]) == 124
+    assert len(profiles) == len(summary["countries"]) == 125
+    prof_by_cc = {p["code"]: p for p in profiles}
+    for cc in ("US", "IN", "IL", "FR", "IT"):
+        assert prof_by_cc[cc]["top_n_evaluated"] == 250
     for p in profiles:
+        cc = p["code"]
         if p["classified_count"] > 0:
             s_pct = sum(p["theme_shares"][tid] for tid in theme_ids)
-            assert 99.0 <= s_pct <= 101.0, f"{p['code']} share sum {s_pct}"
+            assert 99.0 <= s_pct <= 101.0, f"{cc} share sum {s_pct}"
+        seen_qids: set[str] = set()
+        for rows in (p.get("top_by_theme") or {}).values():
+            for row in rows:
+                assert 1 <= row[2] <= cities_by_cc[cc], f"{cc}: {row}"
+                if row[4]:
+                    assert row[4] not in seen_qids, f"Duplicate QID {row[4]} in {cc} top_by_theme"
+                    seen_qids.add(row[4])
 
     genders = data.get("gender_balance", [])
     assert len(genders) == len(summary["countries"])
+    gb_by_cc = {g["code"]: g for g in genders}
     for g in genders:
+        cc = g["code"]
         if g["female_pct"] is not None:
             assert 0.0 <= g["female_pct"] <= 100.0, g
+        for h in g.get("top_women", []) + g.get("top_men", []):
+            assert 1 <= h["n"] <= cities_by_cc[cc], f"{cc}: {h}"
+
+    # Deduplicated multi-variant entity counts & precision checks
+    in_gandhi = next((h for h in gb_by_cc["IN"]["top_men"] if h["qid"] == "Q1001"), None)
+    assert in_gandhi is not None and in_gandhi["n"] >= 90
+    il_bg = next((h for h in gb_by_cc["IL"]["top_men"] if h["qid"] == "Q37610"), None)
+    assert il_bg is not None and il_bg["n"] >= 30
+    fr_curie = next((h for h in gb_by_cc["FR"]["top_women"] if h["qid"] == "Q7186"), None)
+    assert fr_curie is not None and fr_curie["n"] >= 300
+    il_shemer = next((h for h in gb_by_cc["IL"]["top_women"] if h["qid"] == "Q238719"), None)
+    assert il_shemer is not None and il_shemer["n"] >= 20
+    in_indira = next((h for h in gb_by_cc["IN"]["top_women"] if h["qid"] == "Q1149"), None)
+    assert in_indira is not None and in_indira["n"] == 9 and in_indira["name"] != "Indira Lane"
 
     people = data.get("global_people", [])
     assert len(people) >= 25

@@ -3,6 +3,7 @@
 dual-carriageway-corrected street lengths from Overture Maps via DuckDB."""
 from __future__ import annotations
 
+import os
 import re
 import sys
 import time
@@ -41,12 +42,13 @@ ONEWAY_EXPR = (
 
 def _connect() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
+    threads = min(16, max(4, os.cpu_count() or 4))
     con.execute(
         "INSTALL spatial; LOAD spatial; "
         "INSTALL httpfs; LOAD httpfs; "
         "SET s3_region='us-west-2'; "
         "SET geometry_always_xy = true; "
-        "SET threads = 4;"
+        f"SET threads = {threads};"
     )
     return con
 
@@ -426,6 +428,7 @@ def _build_cities_sql(
                   {unify_exclude_a}
                   AND a.is_land = true
                   AND a.subtype = '{area_subtype}'
+                  {area_bbox_filter}
             )
             SELECT
                 a.division_id AS city_id,

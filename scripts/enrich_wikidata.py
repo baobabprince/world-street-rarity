@@ -60,7 +60,7 @@ USER_AGENT = (
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 WIKIDATA_LANGS = (
     "en|pt|es|fr|de|it|nl|da|sv|nb|no|sl|bg|el|sr|hr|bs|pl|ro|cs|sk|hu|fi|et|lv|lt|uk|ru|he|sq|ca|gl|eu|is|ga|cy|mt|"
-    "tr|ar|af|sw|mg|so|am"
+    "tr|ar|af|sw|mg|so|am|hi"
 )
 
 # Countries whose Overture `locality` divisions are often administrative municipalities/parishes
@@ -78,6 +78,7 @@ ADMIN_REFORM_P31 = {
     "Q1147395",   # district of Turkey
     "Q191093",    # district municipality of South Africa
     "Q1530824",   # metropolitan municipality of South Africa
+    "Q1149652",   # district of India
 }
 
 _TIME_RE = re.compile(r"^([+-])(\d{1,5})-")
@@ -160,6 +161,9 @@ _ADMIN_SUFFIXES = (
     " cercle",
     " préfecture",
     " département",
+    " municipal corporation",
+    " tehsil",
+    " taluka",
 )
 
 _WIKI_LANG_MAP = {
@@ -168,6 +172,7 @@ _WIKI_LANG_MAP = {
     "pt_br": "pt",
     "es_latam": "es",
     "en_us": "en",
+    "en_in": "en",
 }
 
 

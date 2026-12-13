@@ -774,5 +774,35 @@
     "connectors": [],
     "suffixes": ["መንገድ", "ጎዳና", "አደባባይ", "አቬኑ"],
     "fused_suffixes": []
+  },
+  "en_in": {
+    "prefixes": [
+      "gali no.", "gali no", "gali number", "galli no.", "galli no", "galli number",
+      "street no.", "street no", "street number", "road no.", "road no", "road number",
+      "lane no.", "lane no", "lane number",
+      "gali", "galli", "gully", "lane", "ln.", "ln",
+      "marg", "marga", "salai", "sarani", "sarak", "sadak", "rasta", "rastha", "raasta", "veedhi", "vidhi"
+    ],
+    "connectors": [],
+    "suffixes": [
+      "main road", "main rd.", "main rd", "cross road", "cross rd.", "cross rd",
+      "by lane", "bye lane", "bylane",
+      "marg", "marga", "salai", "sarani", "gali", "galli", "gully",
+      "sarak", "sadak", "rasta", "rastha", "raasta", "veedhi", "vidhi",
+      "flyover", "pul", "chowk", "chawk", "chauraha", "main", "cross",
+      "मार्ग", "रोड", "सड़क", "गली", "पथ", "चौक", "रस्ता",
+      "ರಸ್ತೆ", "ಮಾರ್ಗ", "சாலை", "தெரு", "రోడ్డు", "వీధి", "റോഡ്", "সরণি", "রোড", "লেন",
+      "روڈ", "سڑک", "گلی"
+    ],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": [
+      "pandit", "pt.", "pt", "sardar", "netaji", "mahatma", "swami", "acharya",
+      "sant", "guru", "shri", "sri", "shree", "smt.", "smt", "shrimati",
+      "babasaheb", "lokmanya", "chhatrapati", "shaheed", "shahid", "veer",
+      "raja", "rani", "maharaja", "maharani", "babu", "lala", "maulana",
+      "chaudhary", "ch.", "thanthai", "periyar", "bharat ratna", "padma shri",
+      "adv.", "advocate"
+    ]
   }
 }

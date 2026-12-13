@@ -1,12 +1,12 @@
 {
   "updated_at": "2026-12-13",
-  "updated_at_iso": "2026-12-13 15:00 UTC",
+  "updated_at_iso": "2026-12-13 16:33 UTC",
   "overture_release": "2026-11-18.0",
   "default_metric": "sqrt",
   "min_population": 10000,
   "min_streets": 20,
-  "total_countries": 124,
-  "total_cities": 20192,
+  "total_countries": 125,
+  "total_cities": 20526,
   "countries": [
     {
       "code": "IT",
@@ -31832,16 +31832,280 @@
       "founded_coverage_pct": 66.7,
       "median_founded_year": 1894,
       "spearman_founded_rarity": null
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "color": "#ea580c",
+      "center": [
+        22.0,
+        79.0
+      ],
+      "zoom": 4,
+      "bbox": [
+        68.0,
+        6.7,
+        97.5,
+        37.1
+      ],
+      "languages": [
+        "en",
+        "en_in"
+      ],
+      "cities_count": 334,
+      "total_city_streets": 75138,
+      "unique_norm_streets": 63608,
+      "pure_exclusive_streets": 58472,
+      "searchable_shared_streets": 5136,
+      "raw_valid_rows": 86791,
+      "mean_rarity_sqrt": 86.3,
+      "median_rarity_sqrt": 86.8,
+      "median_rarity_len_sqrt": 87.2,
+      "median_cliche_gap": 0.0,
+      "pct_longer_more_generic": 49.7,
+      "mean_rarity_idf": 92.2,
+      "median_rarity_idf": 92.6,
+      "mean_rarity_log": 85.0,
+      "median_rarity_log": 85.4,
+      "mean_exclusive_pct": 73.0,
+      "mean_numbered_pct": 4.61,
+      "median_built_area_km2": 13.8,
+      "median_muni_area_km2": 3898.0,
+      "median_built_share_pct": 0.4,
+      "median_pop_density": 15964.9,
+      "median_street_km_per_km2": 14.93,
+      "median_pop_per_street": 2782.5,
+      "median_pop_per_street_km": 1017.2,
+      "median_street_m": 873.0,
+      "mean_street_m": 2676.4,
+      "spearman_built_area_rarity": 0.218,
+      "spearman_muni_area_rarity": 0.016,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 0.886,
+          "r": 0.914
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.286,
+          "r": 0.262
+        },
+        "streets_vs_muni_area": {
+          "exponent": -0.17,
+          "r": -0.111
+        },
+        "streets_vs_pop": {
+          "exponent": 0.324,
+          "r": 0.364
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.907,
+          "r": 0.959
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 58472,
+          "median_m": 549.5,
+          "mean_m": 1870.8
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 11364,
+          "median_m": 673.2,
+          "mean_m": 3320.8
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 3418,
+          "median_m": 560.2,
+          "mean_m": 1537.8
+        },
+        {
+          "tier": "Common (21-100)",
+          "count": 1884,
+          "median_m": 809.0,
+          "mean_m": 2284.2
+        }
+      ],
+      "most_unique_city": {
+        "name": "Nabarangapur",
+        "score_sqrt": 100.0,
+        "streets": 22
+      },
+      "most_generic_city": {
+        "name": "Chitradurga",
+        "score_sqrt": 61.0,
+        "streets": 24
+      },
+      "top_shared": [
+        {
+          "key": "station",
+          "name": "Station Road",
+          "n_cities": 91,
+          "pct_cities": 27.2,
+          "weight_sqrt": 0.105,
+          "weight_idf": 0.224,
+          "weight_log": 0.153
+        },
+        {
+          "key": "main",
+          "name": "Main Road",
+          "n_cities": 86,
+          "pct_cities": 25.7,
+          "weight_sqrt": 0.108,
+          "weight_idf": 0.233,
+          "weight_log": 0.155
+        },
+        {
+          "key": "railway station",
+          "name": "Railway Station Road",
+          "n_cities": 77,
+          "pct_cities": 23.1,
+          "weight_sqrt": 0.114,
+          "weight_idf": 0.253,
+          "weight_log": 0.159
+        },
+        {
+          "key": "service",
+          "name": "Service Road",
+          "n_cities": 72,
+          "pct_cities": 21.6,
+          "weight_sqrt": 0.118,
+          "weight_idf": 0.264,
+          "weight_log": 0.162
+        },
+        {
+          "key": "hospital",
+          "name": "Hospital Road",
+          "n_cities": 64,
+          "pct_cities": 19.2,
+          "weight_sqrt": 0.125,
+          "weight_idf": 0.284,
+          "weight_log": 0.166
+        },
+        {
+          "key": "church",
+          "name": "Church Road",
+          "n_cities": 64,
+          "pct_cities": 19.2,
+          "weight_sqrt": 0.125,
+          "weight_idf": 0.284,
+          "weight_log": 0.166
+        },
+        {
+          "key": "temple",
+          "name": "Temple Road",
+          "n_cities": 57,
+          "pct_cities": 17.1,
+          "weight_sqrt": 0.132,
+          "weight_idf": 0.304,
+          "weight_log": 0.171
+        },
+        {
+          "key": "market",
+          "name": "Market Road",
+          "n_cities": 55,
+          "pct_cities": 16.5,
+          "weight_sqrt": 0.135,
+          "weight_idf": 0.31,
+          "weight_log": 0.172
+        },
+        {
+          "key": "college",
+          "name": "College Road",
+          "n_cities": 55,
+          "pct_cities": 16.5,
+          "weight_sqrt": 0.135,
+          "weight_idf": 0.31,
+          "weight_log": 0.172
+        },
+        {
+          "key": "school",
+          "name": "School Road",
+          "n_cities": 54,
+          "pct_cities": 16.2,
+          "weight_sqrt": 0.136,
+          "weight_idf": 0.314,
+          "weight_log": 0.173
+        },
+        {
+          "key": "mahatma gandhi",
+          "name": "Mahatma Gandhi Road",
+          "n_cities": 50,
+          "pct_cities": 15.0,
+          "weight_sqrt": 0.141,
+          "weight_idf": 0.327,
+          "weight_log": 0.176
+        },
+        {
+          "key": "park",
+          "name": "Park Road",
+          "n_cities": 46,
+          "pct_cities": 13.8,
+          "weight_sqrt": 0.147,
+          "weight_idf": 0.341,
+          "weight_log": 0.18
+        },
+        {
+          "key": "canal",
+          "name": "Canal Road",
+          "n_cities": 42,
+          "pct_cities": 12.6,
+          "weight_sqrt": 0.154,
+          "weight_idf": 0.357,
+          "weight_log": 0.184
+        },
+        {
+          "key": "court",
+          "name": "Court Road",
+          "n_cities": 41,
+          "pct_cities": 12.3,
+          "weight_sqrt": 0.156,
+          "weight_idf": 0.361,
+          "weight_log": 0.185
+        },
+        {
+          "key": "post office",
+          "name": "Post Office Road",
+          "n_cities": 41,
+          "pct_cities": 12.3,
+          "weight_sqrt": 0.156,
+          "weight_idf": 0.361,
+          "weight_log": 0.185
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 11.25,
+      "mean_width_m": 11.28,
+      "median_p25_width_m": 9.05,
+      "median_p90_width_m": 14.71,
+      "median_wide_road_pct": 12.1,
+      "spearman_len_width": -0.181,
+      "spearman_width_rarity": 0.087,
+      "widest_city": {
+        "name": "Margao",
+        "mean_width_m": 13.22,
+        "median_street_m": 808.2
+      },
+      "narrowest_city": {
+        "name": "Deeg",
+        "mean_width_m": 9.74,
+        "median_street_m": 666.3
+      },
+      "founded_coverage_pct": 25.7,
+      "median_founded_year": 1832,
+      "spearman_founded_rarity": -0.233
     }
   ],
   "cross_country_shared": [
     {
       "key": "central",
-      "name": "Central Avenue",
-      "countries_count": 31,
-      "total_cities": 2350,
+      "name": "Central Road",
+      "countries_count": 32,
+      "total_cities": 2378,
       "by_country": {
-        "ZA": 17,
+        "IN": 28,
         "ES": 48,
         "CH": 8,
         "NY": 74,
@@ -31871,53 +32135,17 @@
         "DO": 32,
         "PR": 10,
         "JM": 3,
-        "TT": 4
-      }
-    },
-    {
-      "key": "iris",
-      "name": "İris Sokağı",
-      "countries_count": 27,
-      "total_cities": 1426,
-      "by_country": {
-        "TR": 6,
-        "MU": 4,
-        "RE": 12,
-        "ZA": 29,
-        "IT": 42,
-        "FR": 232,
-        "DE": 86,
-        "ES": 27,
-        "CH": 7,
-        "NY": 28,
-        "GB": 31,
-        "NL": 67,
-        "BE": 28,
-        "AT": 3,
-        "DK": 47,
-        "SE": 23,
-        "NO": 4,
-        "RO": 5,
-        "BR": 87,
-        "CL": 4,
-        "EC": 3,
-        "US": 525,
-        "CA": 53,
-        "MX": 62,
-        "PR": 5,
-        "GP": 3,
-        "MQ": 3
+        "TT": 4,
+        "ZA": 17
       }
     },
     {
       "key": "victoria",
-      "name": "Victoria Lane",
-      "countries_count": 26,
-      "total_cities": 1720,
+      "name": "Victoria Road",
+      "countries_count": 27,
+      "total_cities": 1727,
       "by_country": {
-        "UG": 4,
-        "MU": 5,
-        "ZA": 29,
+        "IN": 7,
         "FR": 20,
         "DE": 6,
         "ES": 83,
@@ -31940,17 +32168,53 @@
         "CU": 8,
         "DO": 5,
         "PR": 10,
-        "TT": 4
+        "TT": 4,
+        "UG": 4,
+        "MU": 5,
+        "ZA": 29
+      }
+    },
+    {
+      "key": "iris",
+      "name": "Via degli Iris",
+      "countries_count": 27,
+      "total_cities": 1426,
+      "by_country": {
+        "IT": 42,
+        "FR": 232,
+        "DE": 86,
+        "ES": 27,
+        "CH": 7,
+        "NY": 28,
+        "GB": 31,
+        "NL": 67,
+        "BE": 28,
+        "AT": 3,
+        "DK": 47,
+        "SE": 23,
+        "NO": 4,
+        "RO": 5,
+        "BR": 87,
+        "CL": 4,
+        "EC": 3,
+        "US": 525,
+        "CA": 53,
+        "MX": 62,
+        "PR": 5,
+        "GP": 3,
+        "MQ": 3,
+        "TR": 6,
+        "MU": 4,
+        "RE": 12,
+        "ZA": 29
       }
     },
     {
       "key": "madrid",
-      "name": "Rue Madrid",
+      "name": "Via Madrid",
       "countries_count": 26,
       "total_cities": 885,
       "by_country": {
-        "MA": 4,
-        "ZA": 5,
         "IT": 53,
         "FR": 66,
         "ES": 268,
@@ -31974,16 +32238,17 @@
         "SV": 4,
         "CR": 3,
         "DO": 6,
-        "PR": 11
+        "PR": 11,
+        "MA": 4,
+        "ZA": 5
       }
     },
     {
       "key": "union",
-      "name": "Union Street / Unie Street",
+      "name": "Rue de l'Union",
       "countries_count": 24,
       "total_cities": 1902,
       "by_country": {
-        "ZA": 26,
         "FR": 95,
         "DE": 10,
         "ES": 97,
@@ -32006,17 +32271,16 @@
         "HT": 9,
         "PR": 8,
         "MQ": 4,
-        "JM": 3
+        "JM": 3,
+        "ZA": 26
       }
     },
     {
       "key": "jupiter",
-      "name": "Jupiter Avenue",
+      "name": "Rue Jupiter",
       "countries_count": 24,
       "total_cities": 828,
       "by_country": {
-        "MU": 3,
-        "ZA": 19,
         "FR": 19,
         "DE": 56,
         "ES": 95,
@@ -32038,17 +32302,17 @@
         "CA": 9,
         "MX": 136,
         "DO": 4,
-        "PR": 12
+        "PR": 12,
+        "MU": 3,
+        "ZA": 19
       }
     },
     {
       "key": "venus",
-      "name": "Venüs Sokak",
+      "name": "Rue de Vénus",
       "countries_count": 24,
       "total_cities": 812,
       "by_country": {
-        "TR": 10,
-        "ZA": 17,
         "FR": 19,
         "DE": 37,
         "ES": 101,
@@ -32070,7 +32334,9 @@
         "CA": 15,
         "MX": 142,
         "DO": 4,
-        "PR": 13
+        "PR": 13,
+        "TR": 10,
+        "ZA": 17
       }
     },
     {
@@ -32106,11 +32372,10 @@
     },
     {
       "key": "aurora",
-      "name": "Aurora Street",
+      "name": "Via Aurora",
       "countries_count": 23,
       "total_cities": 849,
       "by_country": {
-        "ZA": 16,
         "IT": 44,
         "DE": 7,
         "ES": 66,
@@ -32132,16 +32397,16 @@
         "CA": 31,
         "MX": 95,
         "DO": 5,
-        "PR": 8
+        "PR": 8,
+        "ZA": 16
       }
     },
     {
       "key": "orion",
-      "name": "Orion Road",
+      "name": "Rue d'Orion",
       "countries_count": 23,
       "total_cities": 621,
       "by_country": {
-        "ZA": 12,
         "FR": 18,
         "DE": 17,
         "ES": 50,
@@ -32163,16 +32428,46 @@
         "CA": 20,
         "MX": 87,
         "DO": 3,
-        "PR": 6
+        "PR": 6,
+        "ZA": 12
+      }
+    },
+    {
+      "key": "kennedy",
+      "name": "Kennedy Road",
+      "countries_count": 22,
+      "total_cities": 1034,
+      "by_country": {
+        "IN": 4,
+        "IT": 72,
+        "FR": 23,
+        "DE": 10,
+        "ES": 3,
+        "NY": 44,
+        "GB": 70,
+        "IE": 4,
+        "NL": 27,
+        "BE": 6,
+        "BR": 40,
+        "AR": 11,
+        "PE": 9,
+        "CL": 5,
+        "EC": 5,
+        "BO": 6,
+        "US": 592,
+        "CA": 79,
+        "MX": 14,
+        "PR": 3,
+        "MA": 3,
+        "ZA": 4
       }
     },
     {
       "key": "canada",
-      "name": "Canada Street",
+      "name": "Via Canada",
       "countries_count": 22,
       "total_cities": 854,
       "by_country": {
-        "ZA": 4,
         "IT": 30,
         "FR": 39,
         "ES": 74,
@@ -32193,16 +32488,16 @@
         "MX": 113,
         "CR": 3,
         "DO": 7,
-        "PR": 3
+        "PR": 3,
+        "ZA": 4
       }
     },
     {
       "key": "florida",
-      "name": "Florida Street",
+      "name": "Via Florida",
       "countries_count": 22,
       "total_cities": 826,
       "by_country": {
-        "ZA": 11,
         "IT": 5,
         "FR": 5,
         "ES": 74,
@@ -32223,7 +32518,67 @@
         "US": 346,
         "CA": 5,
         "MX": 88,
-        "PR": 5
+        "PR": 5,
+        "ZA": 11
+      }
+    },
+    {
+      "key": "hospital",
+      "name": "Hospital Road",
+      "countries_count": 22,
+      "total_cities": 743,
+      "by_country": {
+        "IN": 64,
+        "DE": 97,
+        "ES": 120,
+        "NY": 5,
+        "GB": 69,
+        "PT": 14,
+        "BR": 58,
+        "PE": 8,
+        "VE": 4,
+        "CL": 5,
+        "US": 183,
+        "CA": 17,
+        "MX": 26,
+        "CU": 5,
+        "DO": 10,
+        "PR": 3,
+        "GH": 7,
+        "NG": 5,
+        "KE": 6,
+        "ZW": 5,
+        "MU": 3,
+        "ZA": 29
+      }
+    },
+    {
+      "key": "park",
+      "name": "Park Road",
+      "countries_count": 21,
+      "total_cities": 4266,
+      "by_country": {
+        "IN": 46,
+        "DE": 587,
+        "CH": 48,
+        "NY": 180,
+        "GB": 187,
+        "IE": 20,
+        "NL": 140,
+        "BE": 99,
+        "AT": 17,
+        "HU": 17,
+        "DK": 53,
+        "SE": 115,
+        "NO": 48,
+        "US": 2335,
+        "CA": 239,
+        "BZ": 3,
+        "TT": 4,
+        "TR": 83,
+        "ZW": 3,
+        "NA": 5,
+        "ZA": 37
       }
     },
     {
@@ -32257,11 +32612,10 @@
     },
     {
       "key": "san juan",
-      "name": "San Juan Avenue",
+      "name": "Calle San Juan / Carrer de Sant Joan",
       "countries_count": 21,
       "total_cities": 1276,
       "by_country": {
-        "ZA": 4,
         "ES": 311,
         "NY": 3,
         "BR": 6,
@@ -32281,36 +32635,8 @@
         "CR": 13,
         "CU": 7,
         "DO": 16,
-        "PR": 11
-      }
-    },
-    {
-      "key": "kennedy",
-      "name": "Rue Kennedy",
-      "countries_count": 21,
-      "total_cities": 1030,
-      "by_country": {
-        "MA": 3,
-        "ZA": 4,
-        "IT": 72,
-        "FR": 23,
-        "DE": 10,
-        "ES": 3,
-        "NY": 44,
-        "GB": 70,
-        "IE": 4,
-        "NL": 27,
-        "BE": 6,
-        "BR": 40,
-        "AR": 11,
-        "PE": 9,
-        "CL": 5,
-        "EC": 5,
-        "BO": 6,
-        "US": 592,
-        "CA": 79,
-        "MX": 14,
-        "PR": 3
+        "PR": 11,
+        "ZA": 4
       }
     },
     {
@@ -32319,9 +32645,6 @@
       "countries_count": 21,
       "total_cities": 924,
       "by_country": {
-        "MA": 7,
-        "RE": 5,
-        "ZA": 7,
         "FR": 235,
         "DE": 3,
         "ES": 115,
@@ -32339,45 +32662,18 @@
         "CA": 21,
         "MX": 66,
         "DO": 3,
-        "PR": 5
-      }
-    },
-    {
-      "key": "hospital",
-      "name": "Hospital Road",
-      "countries_count": 21,
-      "total_cities": 679,
-      "by_country": {
-        "GH": 7,
-        "NG": 5,
-        "KE": 6,
-        "ZW": 5,
-        "MU": 3,
-        "ZA": 29,
-        "DE": 97,
-        "ES": 120,
-        "NY": 5,
-        "GB": 69,
-        "PT": 14,
-        "BR": 58,
-        "PE": 8,
-        "VE": 4,
-        "CL": 5,
-        "US": 183,
-        "CA": 17,
-        "MX": 26,
-        "CU": 5,
-        "DO": 10,
-        "PR": 3
+        "PR": 5,
+        "MA": 7,
+        "RE": 5,
+        "ZA": 7
       }
     },
     {
       "key": "lima",
-      "name": "Lima Street",
+      "name": "Via Lima",
       "countries_count": 21,
       "total_cities": 678,
       "by_country": {
-        "ZA": 6,
         "IT": 10,
         "FR": 3,
         "ES": 50,
@@ -32397,17 +32693,16 @@
         "US": 53,
         "CA": 7,
         "MX": 131,
-        "PR": 7
+        "PR": 7,
+        "ZA": 6
       }
     },
     {
       "key": "marina",
-      "name": "Marina Sokak",
+      "name": "Via Marina",
       "countries_count": 21,
       "total_cities": 616,
       "by_country": {
-        "TR": 8,
-        "ZA": 10,
         "IT": 71,
         "DE": 3,
         "ES": 105,
@@ -32426,44 +32721,17 @@
         "CU": 3,
         "DO": 3,
         "PR": 7,
-        "GP": 3
-      }
-    },
-    {
-      "key": "park",
-      "name": "Park Sokak",
-      "countries_count": 20,
-      "total_cities": 4220,
-      "by_country": {
-        "TR": 83,
-        "ZW": 3,
-        "NA": 5,
-        "ZA": 37,
-        "DE": 587,
-        "CH": 48,
-        "NY": 180,
-        "GB": 187,
-        "IE": 20,
-        "NL": 140,
-        "BE": 99,
-        "AT": 17,
-        "HU": 17,
-        "DK": 53,
-        "SE": 115,
-        "NO": 48,
-        "US": 2335,
-        "CA": 239,
-        "BZ": 3,
-        "TT": 4
+        "GP": 3,
+        "TR": 8,
+        "ZA": 10
       }
     },
     {
       "key": "washington",
-      "name": "Washington Road",
+      "name": "Viale Washington",
       "countries_count": 20,
       "total_cities": 2282,
       "by_country": {
-        "ZA": 8,
         "IT": 6,
         "FR": 18,
         "DE": 6,
@@ -32482,16 +32750,16 @@
         "US": 1879,
         "CA": 30,
         "MX": 28,
-        "PR": 5
+        "PR": 5,
+        "ZA": 8
       }
     },
     {
       "key": "roma",
-      "name": "Roma Street",
+      "name": "Via Roma",
       "countries_count": 20,
       "total_cities": 1764,
       "by_country": {
-        "ZA": 6,
         "IT": 1015,
         "ES": 135,
         "NY": 8,
@@ -32510,16 +32778,16 @@
         "US": 125,
         "CA": 4,
         "MX": 112,
-        "PR": 4
+        "PR": 4,
+        "ZA": 6
       }
     },
     {
       "key": "europa",
-      "name": "Europa Street",
+      "name": "Viale Europa",
       "countries_count": 20,
       "total_cities": 1265,
       "by_country": {
-        "ZA": 3,
         "IT": 527,
         "DE": 99,
         "ES": 225,
@@ -32538,20 +32806,16 @@
         "CL": 3,
         "BO": 5,
         "US": 20,
-        "MX": 36
+        "MX": 36,
+        "ZA": 3
       }
     },
     {
       "key": "acacia",
-      "name": "Acacia Drive",
+      "name": "Via dell'Acacia",
       "countries_count": 20,
       "total_cities": 1122,
       "by_country": {
-        "KE": 3,
-        "UG": 3,
-        "ZM": 3,
-        "ZW": 8,
-        "ZA": 36,
         "IT": 10,
         "FR": 9,
         "ES": 75,
@@ -32566,7 +32830,12 @@
         "CA": 22,
         "MX": 118,
         "DO": 3,
-        "PR": 15
+        "PR": 15,
+        "KE": 3,
+        "UG": 3,
+        "ZM": 3,
+        "ZW": 8,
+        "ZA": 36
       }
     },
     {
@@ -32598,7 +32867,7 @@
       }
     }
   ],
-  "total_with_founded_year": 8765,
-  "total_with_road_width": 20141,
+  "total_with_founded_year": 8851,
+  "total_with_road_width": 20475,
   "ms_road_detections_drop": "2025.04.28"
 }

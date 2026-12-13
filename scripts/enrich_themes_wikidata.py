@@ -71,7 +71,7 @@ ENTITY_LANGS = {
     "he", "ar", "sr", "hr", "bs", "mk", "ru", "uk", "be", "cs", "sk", "hu",
     "sl", "da", "sv", "nb", "nn", "no", "fi", "is", "et", "lv", "lt", "ro",
     "bg", "el", "mt", "sq", "cy", "ga", "lb",
-    "tr", "af", "sw", "mg", "so", "am",
+    "tr", "af", "sw", "mg", "so", "am", "hi",
 }
 SITELINK_WIKIS = {f"{lg}wiki" for lg in ENTITY_LANGS if lg != "mul"} | {"simplewiki"}
 
@@ -151,6 +151,7 @@ BLOCKED_P31 = {
 }
 BLOCKED_QIDS = {"Q6458", "Q79007", "Q34442", "Q83620", "Q35355"}
 
+HUMAN_P31 = {"Q5", "Q20643955"}
 FEMALE_GENDERS = {"Q6581072", "Q1052281"}
 MALE_GENDERS = {"Q6581097", "Q2449503"}
 
@@ -173,8 +174,8 @@ P31_CIVIC = {
 }
 P31_RELIGION = {
     "Q16970", "Q2977", "Q108325", "Q44613", "Q160742", "Q32815",
-    "Q34627", "Q43249", "Q9174", "Q178885", "Q43115", "Q22989102",
-    "Q205985", "Q1310239", "Q39614",
+    "Q34627", "Q43249", "Q9174", "Q178885", "Q13002315", "Q21070568",
+    "Q43115", "Q22989102", "Q205985", "Q1310239", "Q39614",
 }
 P31_IDEALS = {
     "Q454", "Q2979", "Q37055", "Q50000", "Q7270", "Q7755", "Q1312",
@@ -207,6 +208,7 @@ EXTRA_HIST_QIDS: dict[str, set[str]] = {
     "GR": {"Q11772", "Q12544"},
     "CY": {"Q11772", "Q12544"},
     "TR": {"Q12560"},
+    "IN": {"Q129286", "Q1775277", "Q33296", "Q83618"},
 }
 
 COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
@@ -294,6 +296,7 @@ COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
     "ZA": ("south african",),
     "LS": ("basotho", "lesotho"),
     "SZ": ("swazi", "emaswati"),
+    "IN": ("indian",),
 }
 
 SINGLE_WORD_BLOCKED_PERSON_DESC = (
@@ -302,7 +305,15 @@ SINGLE_WORD_BLOCKED_PERSON_DESC = (
     "comedian", "television", "tennis player", "baseball player", "cricketer",
     "ice hockey", "golfer", "boxer", "swimmer", "cyclist", "record producer",
     "film producer", "fashion model", "screenwriter",
+    "business executive", "ceo", "figure skater", "skater", "soprano",
+    "handball", "goalkeeper", "beauty pageant", "socialite", "wife of",
+    "from 201", "from 202", "since 201",
 )
+_NON_HUMAN_FILLER_TOKENS = {
+    "of", "the", "de", "la", "le", "del", "da", "do", "du", "des", "di",
+    "in", "on", "at", "and", "et", "y", "e", "van", "von", "der", "den",
+    "a", "an", "to",
+}
 HISTORICAL_ROLE_KEEP = (
     "poet", "composer", "playwright", "dramatist", "novelist", "philosopher",
     "statesman", "president", "king", "queen", "emperor", "saint", "general",
@@ -633,6 +644,9 @@ def build_concept_stem_index(
                         if len(variant) < 2:
                             continue
                         if is_person:
+                            v_toks = variant.split()
+                            if all(len(t) == 1 for t in v_toks) and len(v_toks) < 3 and variant not in explicit_set:
+                                continue
                             if len(variant) >= 3 and (
                                 " " in variant or any(variant == s or variant.startswith(s) for s in explicit_set)
                             ):
@@ -1226,7 +1240,7 @@ def _classify_linked_entity(ent: dict[str, Any], qid: str | None = None) -> tupl
     all_types = p31 | p279 | ({qid} if qid else set())
     desc = (ent.get("desc_en") or "").lower()
 
-    if "Q5" in p31:
+    if p31 & HUMAN_P31:
         gender = _gender_of(ent)
         p106 = set(ent.get("p106") or [])
         p411 = ent.get("p411") or []
@@ -1238,7 +1252,7 @@ def _classify_linked_entity(ent: dict[str, Any], qid: str | None = None) -> tupl
             "military", "partisan", "independence", "mayor",
         )):
             return "leaders", gender
-        if p411 or any(k in desc for k in ("saint", "apostle", "pope", "bishop", "rabbi", "theologian", "prophet", "archbishop")):
+        if p411 or any(k in desc for k in ("saint", "apostle", "pope", "bishop", "rabbi", "theologian", "prophet", "archbishop", "biblical", "judge of israel")):
             return "religion", gender
         if any(k in desc for k in ("physicist", "chemist", "mathematician", "astronomer", "cosmonaut", "astronaut", "biologist", "physician", "doctor", "inventor", "engineer", "scientist", "botanist", "nobel", "philosopher")):
             return "science", gender
@@ -1352,7 +1366,7 @@ def pick_best_entity_for_street(
             continue
 
         sl = int(ent.get("sitelink_count") or 0)
-        is_human = "Q5" in p31
+        is_human = bool(p31 & HUMAN_P31)
         country_links = set(ent.get("p27") or []) | set(ent.get("p17") or [])
         desc_l = (ent.get("desc_en") or "").lower()
         in_country = bool(country_links & target_qids) or any(dem in desc_l for dem in demonyms)
@@ -1381,9 +1395,13 @@ def pick_best_entity_for_street(
 
         # Collect language-scoped, acronym- & comma-filtered labels, aliases, sitelinks for fidelity check
         ent_forms: set[str] = set()
+        label_forms: set[str] = set()
         for lg, val in (ent.get("labels") or {}).items():
             if lg in allowed_langs:
-                ent_forms.add(fold_for_key(_strip_parens(val)))
+                fv = fold_for_key(_strip_parens(val))
+                if fv:
+                    ent_forms.add(fv)
+                    label_forms.add(fv)
         for lg, vals in (ent.get("aliases") or {}).items():
             if lg not in allowed_langs:
                 continue
@@ -1393,32 +1411,55 @@ def pick_best_entity_for_street(
                 stripped = _strip_parens(val)
                 if len(stripped) <= 4 and sum(ch.isupper() for ch in stripped) >= 2 and not has_upper_acronym:
                     continue
-                ent_forms.add(fold_for_key(stripped))
+                fv = fold_for_key(stripped)
+                if fv:
+                    ent_forms.add(fv)
         sl_by_lang = ent.get("sl_by_lang")
         if sl_by_lang:
             for lg, t in sl_by_lang.items():
                 if lg in allowed_langs:
-                    ent_forms.add(fold_for_key(t))
+                    fv = fold_for_key(t)
+                    if fv:
+                        ent_forms.add(fv)
+                        label_forms.add(fv)
         else:
             for t in (ent.get("sl_titles") or [])[:10]:
-                ent_forms.add(fold_for_key(t))
-        ent_forms.discard("")
+                fv = fold_for_key(t)
+                if fv:
+                    ent_forms.add(fv)
+                    label_forms.add(fv)
+
+        canon_label = fold_for_key(
+            _strip_parens((ent.get("labels") or {}).get("en") or (ent.get("labels") or {}).get("mul") or "")
+        )
+        canon_toks = canon_label.split()
 
         matched = False
         exact_hit = False
         primary_hit = False
         for fq in folded_queries:
+            fq_toks = fq.split()
+            # Prevent single-token given names (e.g. "Indira") from matching reversed/partial full-person aliases
+            if (
+                is_human
+                and len(fq_toks) == 1
+                and len(canon_toks) >= 2
+                and fq_toks[0] == canon_toks[0]
+                and fq_toks[0] != canon_toks[-1]
+            ):
+                continue
             if fq in ent_forms:
                 matched = True
                 exact_hit = True
                 if fq == q0_folded:
                     primary_hit = True
                 break
-            fq_toks = fq.split()
-            for ef in ent_forms:
-                ef_toks = ef.split()
-                if is_human and len(fq_toks) == 1 and len(fq_toks[0]) >= 5 and ef_toks:
-                    w = fq_toks[0]
+            if is_human and len(fq_toks) == 1 and len(fq_toks[0]) >= 5:
+                w = fq_toks[0]
+                for ef in label_forms:
+                    ef_toks = ef.split()
+                    if not ef_toks:
+                        continue
                     last = ef_toks[-1]
                     if last in EPITHET_TOKENS:
                         continue
@@ -1430,14 +1471,23 @@ def pick_best_entity_for_street(
                         if fq == q0_folded:
                             primary_hit = True
                         break
-                if len(fq_toks) >= 2 and all(
-                    t in ef_toks or (is_human and len(t) >= 5 and any(et.startswith(t[:5]) for et in ef_toks))
-                    for t in fq_toks
-                ):
-                    matched = True
-                    if fq == q0_folded:
-                        primary_hit = True
-                    break
+            elif len(fq_toks) >= 2:
+                for ef in ent_forms:
+                    ef_toks = ef.split()
+                    if is_human:
+                        hit = all(
+                            t in ef_toks or (len(t) >= 5 and any(et.startswith(t[:5]) for et in ef_toks))
+                            for t in fq_toks
+                        )
+                    else:
+                        hit = all(t in ef_toks for t in fq_toks) and all(
+                            (et in fq_toks or et in _NON_HUMAN_FILLER_TOKENS) for et in ef_toks
+                        )
+                    if hit:
+                        matched = True
+                        if fq == q0_folded:
+                            primary_hit = True
+                        break
             if matched:
                 break
 
@@ -1473,7 +1523,7 @@ def pick_best_entity_for_street(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build Wikidata universal concepts, themes & gender layer")
-    parser.add_argument("--top-n", type=int, default=120, help="Top recurring streets per country for Stage 2 linking")
+    parser.add_argument("--top-n", type=int, default=250, help="Top recurring unified streets/entities per country for Stage 2 linking")
     parser.add_argument("--workers", type=int, default=4, help="Concurrent entity batch workers")
     parser.add_argument("--all-stage2b", action="store_true", help="Run Stage 2B search across all 77 countries instead of inflected/low-coverage focus")
     args = parser.parse_args()
@@ -1497,21 +1547,28 @@ def main() -> None:
         concept_qids, CONCEPT_ENTITIES_CACHE, client, workers=args.workers, require_sl_by_lang=True
     )
     global_stems, stem_by_lang, concept_meta = build_concept_stem_index(concepts, concept_entities)
+    qid_to_s1_cid: dict[str, str] = {}
+    for cid, cinfo in concept_meta.items():
+        for q in cinfo["qids"]:
+            qid_to_s1_cid.setdefault(q, cid)
     print(
         f"Stage 1 ready: {len(concepts)} curated concepts -> "
         f"{len(global_stems):,} global + {sum(len(m) for m in stem_by_lang.values()):,} lang-scoped stems.",
         flush=True,
     )
 
-    # Load all 44 search indices once
+    # Load all search indices once
     search_by_cc: dict[str, dict[str, Any]] = {}
     for cs in summary["countries"]:
         cc = cs["code"]
         search_by_cc[cc] = json.loads((SEARCH_DIR / f"{cc}.json").read_text(encoding="utf-8"))
 
-    # Match concepts across all 44 countries with deduplicated union of city_idxs
+    # Match concepts across all countries with deduplicated union of city_idxs
     concept_country_matches: dict[str, dict[str, tuple[str, str, int]]] = defaultdict(dict)
     street_stage1_map: dict[tuple[str, str], str] = {}
+    stage1_city_unions: dict[tuple[str, str], set[int]] = {}
+    stage1_best_repr: dict[tuple[str, str], tuple[str, str]] = {}
+    matched_cids_by_cc: dict[str, set[str]] = defaultdict(set)
 
     for cc, idx in search_by_cc.items():
         cc_langs = set(cfg_by_cc[cc]["languages"]) | set(countries_meta[cc]["search_langs"])
@@ -1553,6 +1610,9 @@ def main() -> None:
         for cid, cset in city_unions.items():
             _, best_disp, best_key = best_repr[cid]
             concept_country_matches[cid][cc] = (best_disp, best_key, len(cset))
+            stage1_city_unions[(cc, cid)] = set(cset)
+            stage1_best_repr[(cc, cid)] = (best_disp, best_key)
+            matched_cids_by_cc[cc].add(cid)
 
     # Build universal_concepts sorted by (n_countries DESC, total_cities DESC)
     universal_concepts: list[dict[str, Any]] = []
@@ -1585,7 +1645,7 @@ def main() -> None:
         search_cache = json.loads(STREET_SEARCH_CACHE.read_text(encoding="utf-8"))
     before_cache_size = len(search_cache)
 
-    top_items_by_cc: dict[str, list[tuple[str, str, int, list[str], str | None]]] = {}
+    top_items_by_cc: dict[str, list[tuple[str, str, set[int], list[str], str | None]]] = {}
     search_jobs: list[tuple[str, str, list[str], list[str]]] = []
 
     for cs in summary["countries"]:
@@ -1595,19 +1655,26 @@ def main() -> None:
         langs = cfg_by_cc[cc]["languages"]
         s_langs = countries_meta[cc]["search_langs"]
 
-        ranked = sorted(
-            ((k, v[0], v[1]) for k, v in idx["streets"].items() if v[1] >= min_occ),
-            key=lambda x: (-x[2], x[0]),
-        )[: args.top_n]
+        # Unify Stage-1 variants by concept before slicing [: args.top_n]
+        cands: list[tuple[int, str, str, set[int], str | None]] = []
+        for cid in sorted(matched_cids_by_cc.get(cc, ())):
+            cset = stage1_city_unions[(cc, cid)]
+            if len(cset) >= min_occ:
+                bdisp, bkey = stage1_best_repr[(cc, cid)]
+                cands.append((len(cset), bkey, bdisp, set(cset), cid))
+        for k, v in idx["streets"].items():
+            if (cc, k) not in street_stage1_map and v[1] >= min_occ:
+                cands.append((v[1], k, v[0], set(v[2]), None))
+        cands.sort(key=lambda x: (-x[0], x[1]))
+        cands = cands[: args.top_n]
 
-        items_list: list[tuple[str, str, int, list[str], str | None]] = []
-        for k, disp, n_cit in ranked:
-            s1_cid = street_stage1_map.get((cc, k))
-            if s1_cid:
-                items_list.append((k, disp, n_cit, [], s1_cid))
+        items_list: list[tuple[str, str, set[int], list[str], str | None]] = []
+        for _n_cit, k, disp, city_set, s1_cid in cands:
+            if s1_cid is not None:
+                items_list.append((k, disp, city_set, [], s1_cid))
             else:
                 queries = _extract_clean_street_queries(disp, k, langs, rules)
-                items_list.append((k, disp, n_cit, queries, None))
+                items_list.append((k, disp, city_set, queries, None))
                 search_jobs.append((cc, k, queries, s_langs))
         top_items_by_cc[cc] = items_list
 
@@ -1696,6 +1763,11 @@ def main() -> None:
                 for orig_q in batch:
                     search_cache[f"wp|{lg}|{orig_q}"] = [found_for_orig[orig_q]] if orig_q in found_for_orig else []
                 cache_updated = True
+        if cache_updated:
+            STREET_SEARCH_CACHE.write_text(
+                json.dumps(search_cache, ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8",
+            )
 
     def _collect_cands(queries: list[str], s_langs: list[str], linked_map: dict[str, dict[str, Any]]) -> list[str]:
         ws_langs = list(dict.fromkeys([*_stage2a_langs(s_langs, queries), *s_langs[:2], "en"]))[:4]
@@ -1741,7 +1813,7 @@ def main() -> None:
     prov_cls_by_cc: dict[str, int] = defaultdict(int)
     unresolved_jobs: list[tuple[str, str, list[str], list[str]]] = []
     for cc, items in top_items_by_cc.items():
-        for k, disp, n_cit, queries, s1_cid in items:
+        for k, disp, _city_set, queries, s1_cid in items:
             if s1_cid is not None:
                 prov_cls_by_cc[cc] += 1
             else:
@@ -1930,15 +2002,18 @@ def main() -> None:
         theme_counts: dict[str, int] = {tid: 0 for tid in theme_ids}
         top_by_theme: dict[str, list[list[Any]]] = {tid: [] for tid in theme_ids}
 
+        merged_entities: dict[str, dict[str, Any]] = {}
         seen_humans_qid: dict[str, dict[str, Any]] = {}
         n_cls = 0
 
-        for k, disp, n_cit, queries, s1_cid in items:
+        for k, disp, city_set, queries, s1_cid in items:
             resolved_theme: str | None = None
             resolved_qid: str | None = None
             resolved_label: str | None = None
             resolved_gender: str | None = None
             is_human = False
+            from_s1 = False
+            item_cities = set(city_set)
 
             if s1_cid is not None:
                 cinfo = concept_meta[s1_cid]
@@ -1947,6 +2022,7 @@ def main() -> None:
                 resolved_label = cinfo["label"]
                 is_human = cinfo["is_person"]
                 resolved_gender = cinfo["gender"]
+                from_s1 = True
             else:
                 cands = street_cands.get((cc, k), [])
                 picked = pick_best_entity_for_street(queries, k, cands, linked_entities, cmeta, disp=disp, cc=cc)
@@ -1954,45 +2030,102 @@ def main() -> None:
                     resolved_qid, ent, resolved_theme, resolved_gender = picked
                     lbs = ent.get("labels") or {}
                     resolved_label = lbs.get("en") or lbs.get("mul") or (next(iter(lbs.values()), disp))
-                    is_human = "Q5" in (ent.get("p31") or [])
+                    is_human = bool(HUMAN_P31 & set(ent.get("p31") or []))
+                    mapped_cid = qid_to_s1_cid.get(resolved_qid)
+                    if mapped_cid is not None:
+                        cinfo = concept_meta[mapped_cid]
+                        resolved_theme = cinfo["theme"]
+                        resolved_qid = cinfo["qid"]
+                        resolved_label = cinfo["label"]
+                        is_human = cinfo["is_person"]
+                        resolved_gender = cinfo["gender"]
+                        from_s1 = True
+                        item_cities |= stage1_city_unions.get((cc, mapped_cid), set())
 
             if resolved_theme is None:
                 continue
 
             n_cls += 1
-            theme_weights[resolved_theme] += n_cit
-            theme_counts[resolved_theme] += 1
-            if len(top_by_theme[resolved_theme]) < 5:
-                top_by_theme[resolved_theme].append([disp, k, n_cit, resolved_label, resolved_qid])
+            merge_key = resolved_qid or f"_key:{k}"
+            cand_best_n = len(city_set)
+            prev_e = merged_entities.get(merge_key)
+            if prev_e is None:
+                merged_entities[merge_key] = {
+                    "qid": resolved_qid,
+                    "theme": resolved_theme,
+                    "label": resolved_label,
+                    "is_human": is_human,
+                    "gender": resolved_gender,
+                    "cities": set(item_cities),
+                    "disp": disp,
+                    "key": k,
+                    "best_n": cand_best_n,
+                    "from_s1": from_s1,
+                }
+            else:
+                prev_e["cities"].update(item_cities)
+                if from_s1 and not prev_e["from_s1"]:
+                    prev_e["qid"] = resolved_qid
+                    prev_e["theme"] = resolved_theme
+                    prev_e["label"] = resolved_label
+                    prev_e["is_human"] = is_human
+                    prev_e["gender"] = resolved_gender
+                    prev_e["disp"] = disp
+                    prev_e["key"] = k
+                    prev_e["best_n"] = cand_best_n
+                    prev_e["from_s1"] = True
+                elif (from_s1 == prev_e["from_s1"]) and cand_best_n > prev_e["best_n"]:
+                    prev_e["disp"] = disp
+                    prev_e["key"] = k
+                    prev_e["best_n"] = cand_best_n
 
-            if is_human and resolved_qid:
-                prev_h = seen_humans_qid.get(resolved_qid)
-                if prev_h is None or n_cit > prev_h["n"]:
-                    seen_humans_qid[resolved_qid] = {
-                        "name": disp,
-                        "key": k,
-                        "label": resolved_label or disp,
-                        "qid": resolved_qid,
-                        "gender": resolved_gender,
-                        "theme": resolved_theme,
-                        "n": max(n_cit, prev_h["n"] if prev_h else 0),
-                    }
+        for e in sorted(merged_entities.values(), key=lambda x: (-len(x["cities"]), x["key"])):
+            n_merged = len(e["cities"])
+            r_theme = e["theme"]
+            r_qid = e["qid"]
+            r_label = e["label"]
+            theme_weights[r_theme] += n_merged
+            theme_counts[r_theme] += 1
+            if len(top_by_theme[r_theme]) < 5:
+                top_by_theme[r_theme].append([e["disp"], e["key"], n_merged, r_label, r_qid])
+
+            if e["is_human"] and r_qid:
+                seen_humans_qid[r_qid] = {
+                    "name": e["disp"],
+                    "key": e["key"],
+                    "label": r_label or e["disp"],
+                    "qid": r_qid,
+                    "gender": e["gender"],
+                    "theme": r_theme,
+                    "n": n_merged,
+                }
 
                 p_entry = people_agg.setdefault(
-                    resolved_qid,
+                    r_qid,
                     {
-                        "qid": resolved_qid,
-                        "label": resolved_label or disp,
-                        "theme": resolved_theme,
-                        "gender": resolved_gender,
+                        "qid": r_qid,
+                        "label": r_label or e["disp"],
+                        "theme": r_theme,
+                        "gender": e["gender"],
                         "by_country": {},
                     },
                 )
                 prev_pc = p_entry["by_country"].get(cc)
-                if prev_pc is None or n_cit > prev_pc[2]:
-                    p_entry["by_country"][cc] = [disp, k, n_cit]
+                if prev_pc is None:
+                    p_entry["by_country"][cc] = {
+                        "cities": set(e["cities"]),
+                        "disp": e["disp"],
+                        "key": e["key"],
+                        "best_n": n_merged,
+                    }
+                else:
+                    prev_pc["cities"].update(e["cities"])
+                    if n_merged > prev_pc["best_n"]:
+                        prev_pc["disp"] = e["disp"]
+                        prev_pc["key"] = e["key"]
+                        prev_pc["best_n"] = n_merged
 
-        # Also check Stage 1 people matching BEYOND top_n in each country so global_people has full 44-country reach!
+        # Also check Stage 1 people matching BEYOND top_n in each country so global_people has full reach!
         for u in universal_concepts:
             if u.get("gender") is None and not concept_meta[u["id"]]["is_person"]:
                 continue
@@ -2000,6 +2133,7 @@ def main() -> None:
             if not by_cc_entry:
                 continue
             pqid = u["qid"]
+            s1_cset = stage1_city_unions.get((cc, u["id"]), set())
             p_entry = people_agg.setdefault(
                 pqid,
                 {
@@ -2011,8 +2145,19 @@ def main() -> None:
                 },
             )
             prev_pc = p_entry["by_country"].get(cc)
-            if prev_pc is None or by_cc_entry[2] > prev_pc[2]:
-                p_entry["by_country"][cc] = [by_cc_entry[0], by_cc_entry[1], by_cc_entry[2]]
+            if prev_pc is None:
+                p_entry["by_country"][cc] = {
+                    "cities": set(s1_cset),
+                    "disp": by_cc_entry[0],
+                    "key": by_cc_entry[1],
+                    "best_n": by_cc_entry[2],
+                }
+            else:
+                prev_pc["cities"].update(s1_cset)
+                if by_cc_entry[2] > prev_pc["best_n"]:
+                    prev_pc["disp"] = by_cc_entry[0]
+                    prev_pc["key"] = by_cc_entry[1]
+                    prev_pc["best_n"] = by_cc_entry[2]
 
         total_eval += len(items)
         total_cls += n_cls
@@ -2066,15 +2211,15 @@ def main() -> None:
     for pqid, info in people_agg.items():
         if len(info["by_country"]) < 2:
             continue
-        sorted_c = sorted(info["by_country"].items(), key=lambda kv: (-kv[1][2], kv[0]))
+        sorted_c = sorted(info["by_country"].items(), key=lambda kv: (-len(kv[1]["cities"]), kv[0]))
         global_people.append({
             "qid": pqid,
             "label": info["label"],
             "theme": info["theme"],
             "gender": info["gender"],
             "n_countries": len(sorted_c),
-            "total_cities": sum(v[2] for _, v in sorted_c),
-            "top_countries": [[cc, d, k, n] for cc, (d, k, n) in sorted_c[:10]],
+            "total_cities": sum(len(v["cities"]) for _, v in sorted_c),
+            "top_countries": [[cc, v["disp"], v["key"], len(v["cities"])] for cc, v in sorted_c[:10]],
         })
     global_people.sort(key=lambda x: (-x["n_countries"], -x["total_cities"], x["label"]))
     global_people = global_people[:60]

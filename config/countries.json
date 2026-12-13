@@ -1311,6 +1311,24 @@
       "center": [-26.5, 31.5],
       "zoom": 8,
       "color": "#a855f7"
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "languages": ["en", "en_in"],
+      "area_mode": "county_spatial",
+      "exclude_names": ["Chennai Metropolitan Area"],
+      "unify_regions": [
+        {
+          "overture_region": "IN-DL",
+          "name": "Delhi",
+          "local_name": "Delhi"
+        }
+      ],
+      "bbox": [68.0, 6.7, 97.5, 37.1],
+      "center": [22.0, 79.0],
+      "zoom": 4,
+      "color": "#ea580c"
     }
   ]
 }

@@ -6,7 +6,8 @@ const CMP_PRESETS = [
   { id: 'planned', label: 'Planned vs Historic', picks: ['BR:Brasília', 'NY:Manhattan', 'IT:Naples', 'PL:Krakow'] },
   { id: 'israel', label: 'Israel Cities', picks: ['IL:Tel-Aviv', 'IL:Haifa', 'IL:Ashdod', 'IL:Rishon LeZion'] },
   { id: 'mega', label: 'Megacities', picks: ['BR:São Paulo', 'RU:Moscow', 'FR:Paris', 'NY:Brooklyn'] },
-  { id: 'af_tr', label: 'Africa & Turkey', picks: ['EG:Cairo', 'ZA:Cape Town', 'MA:Casablanca', 'TR:Fatih'] }
+  { id: 'af_tr', label: 'Africa & Turkey', picks: ['EG:Cairo', 'ZA:Cape Town', 'MA:Casablanca', 'TR:Fatih'] },
+  { id: 'india', label: 'India Metros', picks: ['IN:Delhi', 'IN:Bengaluru', 'IN:Chennai', 'IN:Kolkata'] }
 ];
 
 function applyComparePreset(presetId) {

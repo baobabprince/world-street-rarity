@@ -1341,6 +1341,19 @@
       "search_langs": [
         "en"
       ]
+    },
+    "IN": {
+      "qid": "Q668",
+      "hist_qids": [
+        "Q129286",
+        "Q1775277",
+        "Q33296",
+        "Q83618"
+      ],
+      "search_langs": [
+        "en",
+        "hi"
+      ]
     }
   },
   "concepts": [
@@ -2321,7 +2334,13 @@
         "הגנים",
         "sadova",
         "sodu"
-      ]
+      ],
+      "lang_stems": {
+        "en_in": [
+          "bagh",
+          "udyan"
+        ]
+      }
     },
     {
       "id": "orchard",
@@ -3237,6 +3256,8 @@
         "torg",
         "torget",
         "bazar",
+        "bazaar",
+        "mandi",
         "השוק"
       ]
     },
@@ -5332,7 +5353,7 @@
       "label": "Naomi Shemer",
       "theme": "arts",
       "qids": [
-        "Q465850"
+        "Q238719"
       ],
       "is_person": true,
       "match_surnames": [
@@ -6414,8 +6435,16 @@
       "match_surnames": [
         "gandhi",
         "mahatma gandhi",
+        "महात्मा गांधी",
+        "गांधी",
         "גנדי"
-      ]
+      ],
+      "lang_stems": {
+        "en_in": [
+          "mg",
+          "m g"
+        ]
+      }
     },
     {
       "id": "martin_luther_king",
@@ -7154,7 +7183,7 @@
       "label": "HaShomer",
       "theme": "leaders",
       "qids": [
-        "Q1477293"
+        "Q607080"
       ],
       "extra_stems": [
         "השומר"
@@ -7182,7 +7211,9 @@
         "جامع",
         "المسجد",
         "مسجد",
-        "msikiti"
+        "msikiti",
+        "masjid",
+        "jama masjid"
       ]
     },
     {
@@ -7190,7 +7221,7 @@
       "label": "Patrice Lumumba",
       "theme": "leaders",
       "qids": [
-        "Q42834"
+        "Q161672"
       ],
       "is_person": true,
       "match_surnames": [
@@ -7205,7 +7236,7 @@
       "label": "Kwame Nkrumah",
       "theme": "leaders",
       "qids": [
-        "Q171072"
+        "Q8620"
       ],
       "is_person": true,
       "match_surnames": [
@@ -7220,7 +7251,7 @@
       "label": "Julius Nyerere",
       "theme": "leaders",
       "qids": [
-        "Q172181"
+        "Q186525"
       ],
       "is_person": true,
       "match_surnames": [
@@ -7252,7 +7283,7 @@
       "label": "Habib Bourguiba",
       "theme": "leaders",
       "qids": [
-        "Q191982"
+        "Q643348"
       ],
       "is_person": true,
       "match_surnames": [
@@ -7267,7 +7298,7 @@
       "label": "Haile Selassie",
       "theme": "leaders",
       "qids": [
-        "Q154471"
+        "Q41178"
       ],
       "is_person": true,
       "match_surnames": [
@@ -7275,6 +7306,178 @@
         "selassie",
         "هيلا سيلاسي",
         "ኃይለ ሥላሴ"
+      ]
+    },
+    {
+      "id": "temple",
+      "label": "Temple",
+      "theme": "religion",
+      "qids": [
+        "Q44539"
+      ],
+      "extra_stems": [
+        "temple",
+        "tempel",
+        "templo",
+        "tempio",
+        "mandir",
+        "kovil",
+        "koil",
+        "मंदिर"
+      ]
+    },
+    {
+      "id": "nehru",
+      "label": "Jawaharlal Nehru",
+      "theme": "leaders",
+      "qids": [
+        "Q1047"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "jawaharlal nehru",
+        "nehru",
+        "pandit nehru",
+        "जवाहरलाल नेहरू"
+      ]
+    },
+    {
+      "id": "ambedkar",
+      "label": "B. R. Ambedkar",
+      "theme": "leaders",
+      "qids": [
+        "Q231690"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ambedkar",
+        "b r ambedkar",
+        "br ambedkar",
+        "babasaheb ambedkar",
+        "bhimrao ambedkar",
+        "dr ambedkar"
+      ]
+    },
+    {
+      "id": "subhas_chandra_bose",
+      "label": "Subhas Chandra Bose",
+      "theme": "leaders",
+      "qids": [
+        "Q2153"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "subhas chandra bose",
+        "subhash chandra bose",
+        "netaji subhash",
+        "netaji subhas",
+        "netaji"
+      ]
+    },
+    {
+      "id": "indira_gandhi",
+      "label": "Indira Gandhi",
+      "theme": "leaders",
+      "qids": [
+        "Q1149"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "indira gandhi"
+      ]
+    },
+    {
+      "id": "rajiv_gandhi",
+      "label": "Rajiv Gandhi",
+      "theme": "leaders",
+      "qids": [
+        "Q4593"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "rajiv gandhi"
+      ]
+    },
+    {
+      "id": "vallabhbhai_patel",
+      "label": "Vallabhbhai Patel",
+      "theme": "leaders",
+      "qids": [
+        "Q9455"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "vallabhbhai patel",
+        "sardar patel",
+        "sardar vallabhbhai patel"
+      ]
+    },
+    {
+      "id": "shivaji",
+      "label": "Shivaji",
+      "theme": "leaders",
+      "qids": [
+        "Q239505"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "shivaji",
+        "shivaji maharaj",
+        "chhatrapati shivaji",
+        "chhatrapati shivaji maharaj"
+      ]
+    },
+    {
+      "id": "tagore",
+      "label": "Rabindranath Tagore",
+      "theme": "arts",
+      "qids": [
+        "Q7241"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "tagore",
+        "rabindranath tagore",
+        "rabindra"
+      ]
+    },
+    {
+      "id": "vivekananda",
+      "label": "Swami Vivekananda",
+      "theme": "religion",
+      "qids": [
+        "Q47478"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "vivekananda",
+        "swami vivekananda"
+      ]
+    },
+    {
+      "id": "bhagat_singh",
+      "label": "Bhagat Singh",
+      "theme": "leaders",
+      "qids": [
+        "Q377808"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "bhagat singh",
+        "shaheed bhagat singh"
+      ]
+    },
+    {
+      "id": "lal_bahadur_shastri",
+      "label": "Lal Bahadur Shastri",
+      "theme": "leaders",
+      "qids": [
+        "Q244689"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "lal bahadur shastri",
+        "shastri"
       ]
     }
   ]

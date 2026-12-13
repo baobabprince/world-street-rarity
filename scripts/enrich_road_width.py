@@ -168,6 +168,7 @@ ISO2_TO_MS_CODES: dict[str, list[str]] = {
     "ZA": ["ZAF"],
     "LS": ["LSO"],
     "SZ": ["SWZ"],
+    "IN": ["IND", "PAK"],
 }
 
 WIDTH_FIELDS = (

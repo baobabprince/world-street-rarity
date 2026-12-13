@@ -146,6 +146,40 @@ _ET_GRID_RE = re.compile(r"^[a-z]{2,12}\s+\d{2}\s+\d{2,4}$", re.IGNORECASE)
 # Lusophone African (Mozambique) numbered sector-grid codes (e.g. "Rua 5.045")
 _PT_AFRICA_GRID_RE = re.compile(r"^\d{1,2}\s+\d{3}[a-z]?$", re.IGNORECASE)
 
+# Indian highway codes, placeholder names, numbered cross/main grids, and sub-lane suffixes
+_IN_HIGHWAY_RE = re.compile(
+    r"^(?:(?:old\s+)?(?:nh|sh|mdr|odr|ah|ne)\s*[-/]?\s*\d+[a-z]?|"
+    r"(?:national\s+highway|state\s+highway|major\s+district\s+road|national\s+expressway)\s*(?:no\s*)?\d+[a-z]?)$",
+    re.IGNORECASE,
+)
+_IN_NOISE_RE = re.compile(
+    r"^(?:unnamed|unknown|no name|not named|unamed|untitled|"
+    r"road|street|avenue|lane|marg|flyover|flyover ramp|underpass|"
+    r"residential|internal|approach|sub|junction|junciton)$",
+    re.IGNORECASE,
+)
+_IN_NUMERIC_RE = re.compile(
+    r"^(?:"
+    r"\d+(?:st|nd|rd|th)?(?:\s+[a-z])?\s+(?:main|cross|stage|phase|block|sector|street|st|road|rd|avenue|ave|lane|ln|gali|galli|gully|bylane)(?:\s+(?:road|rd|street|st|lane|ln|cross|main))?(?:\s+[a-z0-9]{1,3})?"
+    r"|(?:gali|galli|gully|road|rd|street|st|lane|ln|main|cross|sector|sec|block|phase|stage|bylane|by\s*lane|bye\s*lane)\s+(?:no\s+|number\s+)?\d+[a-z]?(?:\s+[a-z])?"
+    r"|(?:no|number)\s+\d+[a-z]?"
+    r"|\d+(?:st|nd|rd|th)?\s+[a-z]"
+    r"|v\d+"
+    r")$",
+    re.IGNORECASE,
+)
+_IN_SUBLANE_RE = re.compile(
+    r"\s+(?:gali|galli|gully|lane|ln|street|st|road|rd|phase|sector|sec|block|stage|bylane)\s+(?:no\s+|number\s+)?\d+[a-z]?$",
+    re.IGNORECASE,
+)
+_IN_ORDINAL_SUB_RE = re.compile(r"\s+\d+(?:st|nd|rd|th)(?:\s+[a-z])?$", re.IGNORECASE)
+
+# Devanagari digit normalization
+_INDIC_DIGIT_TRANSLIT = str.maketrans({
+    "०": "0", "१": "1", "२": "2", "३": "3", "४": "4",
+    "५": "5", "६": "6", "७": "7", "८": "8", "९": "9",
+})
+
 # Arabic orthographic & Eastern Arabic digit normalization
 _AR_NORM_TRANSLIT = str.maketrans({
     "أ": "ا",
@@ -384,10 +418,15 @@ def fold_for_key(text: str) -> str:
     s = _HE_NIQQUD_RE.sub("", s)
     s = _AR_DIACRITICS_RE.sub("", s)
     s = s.translate(_AR_NORM_TRANSLIT)
+    s = s.translate(_INDIC_DIGIT_TRANSLIT)
     s = s.translate(_LATIN_TRANSLIT).lower()
-    # Strip combining marks (accents) from Latin scripts while preserving Hebrew/Arabic letters
+    # Strip combining marks (accents) from Latin scripts while preserving Hebrew/Arabic/Indic letters & matras
     nfkd = unicodedata.normalize("NFKD", s)
-    s = "".join(ch for ch in nfkd if unicodedata.category(ch) != "Mn")
+    s = "".join(
+        ch for ch in nfkd
+        if unicodedata.category(ch) != "Mn" or (0x0900 <= ord(ch) <= 0x0DFF)
+    )
+    s = unicodedata.normalize("NFC", s)
     for ch in ("'", "`", "’", "‘", "´", "׳"):
         s = s.replace(ch, "'")
     for ch in ('"', "”", "“", "״"):
@@ -530,6 +569,8 @@ def _scripts_of(text: str) -> set[str]:
             scripts.add("cyrl")
         elif 0x0370 <= code <= 0x03FF:
             scripts.add("grek")
+        elif 0x0900 <= code <= 0x0DFF:
+            scripts.add("indic")
         elif ("a" <= ch.lower() <= "z") or (0x00C0 <= code <= 0x024F):
             scripts.add("latn")
     return scripts
@@ -716,7 +757,17 @@ def _resolve_bilingual(
 
         rank_l = languages.index(lang_l) if lang_l in languages else 999
         rank_r = languages.index(lang_r) if lang_r in languages else 999
-        primary, fallback = (right, left) if rank_r < rank_l else (left, right)
+        if (
+            rank_r == rank_l
+            and diff_script
+            and "indic" in sc_l
+            and "latn" in sc_r
+            and languages
+            and languages[0] not in _NON_LATIN_LANGS
+        ):
+            primary, fallback = right, left
+        else:
+            primary, fallback = (right, left) if rank_r < rank_l else (left, right)
 
         primary_fold = fold_for_key(primary)
         if not primary_fold or _HIGHWAY_CODE_RE.match(primary_fold):
@@ -766,10 +817,16 @@ def normalize_street(
     is_latam_es = "es_latam" in languages
     is_us = "en_us" in languages
     is_tr = "tr" in languages
+    is_in = "en_in" in languages
     if is_us and _US_HIGHWAY_RE.match(key):
         return "", "", False
     if is_tr and (_TR_HIGHWAY_RE.match(key) or _TR_NOISE_RE.match(key)):
         return "", "", False
+    if is_in:
+        if _IN_HIGHWAY_RE.match(key) or _IN_NOISE_RE.match(key):
+            return "", "", False
+        if _IN_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
     if is_br:
         if _BR_HIGHWAY_RE.match(key) or _BR_NOISE_RE.match(key):
             return "", "", False
@@ -826,6 +883,21 @@ def normalize_street(
         if _TR_HIGHWAY_RE.match(key) or _TR_NOISE_RE.match(key):
             return "", "", False
         if _TR_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_in:
+        if _IN_HIGHWAY_RE.match(key) or _IN_NOISE_RE.match(key):
+            return "", "", False
+        if _IN_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+        cand_sub = _IN_SUBLANE_RE.sub("", key).strip()
+        if cand_sub != key and len(cand_sub) >= 3 and any(ch.isalpha() for ch in cand_sub):
+            key = cand_sub
+        cand_ord = _IN_ORDINAL_SUB_RE.sub("", key).strip()
+        if cand_ord != key and len(cand_ord) >= 3 and any(ch.isalpha() for ch in cand_ord):
+            key = cand_ord
+        if _IN_HIGHWAY_RE.match(key) or _IN_NOISE_RE.match(key):
+            return "", "", False
+        if _IN_NUMERIC_RE.match(key):
             return "", clean_display(chosen), True
     if "fr" in languages and (_FR_ORDINAL_STREET_RE.match(key) or _FR_AFRICA_GRID_RE.match(key)):
         return "", clean_display(chosen), True
