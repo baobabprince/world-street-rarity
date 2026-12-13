@@ -8,9 +8,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from enrich_road_width import ISO2_TO_MS_CODES  # noqa: E402
+from enrich_road_width import ISO2_TO_MS_CODES, audit_rural_wide_outliers  # noqa: E402
+from enrich_themes_wikidata import (  # noqa: E402
+    _classify_linked_entity,
+    _extract_clean_street_queries,
+    pick_best_entity_for_street,
+)
+from enrich_wikidata import (  # noqa: E402
+    ADMIN_REFORM_P31,
+    _clean_city_name_candidates,
+    _is_merger_entity,
+    _parse_wikidata_year,
+    _resolve_best_founded_year,
+)
 from normalize import (  # noqa: E402
     build_multilingual_equiv_map,
+    load_lang_rules,
     normalize_street,
     normalize_street_with_tags,
     resolve_country_lang_tags,
@@ -792,6 +805,299 @@ def test_anomalies_json_integrity():
         if not row["is_control"]:
             assert row["after_mean_w"] < row["before_mean_w"]
             assert row["after_mean_w"] < 12.0
+
+    rural_audit = data.get("rural_wide_road_audit", [])
+    assert isinstance(rural_audit, list) and len(rural_audit) >= 1
+    for row in rural_audit:
+        assert row["wide_road_pct"] >= 80.0
+        assert row["cause"] in ("z17_low_lat_unpaved", "rural_polygon_sprawl", "extreme_wide_outlier")
+
+    gaps_audit = data.get("ms_coverage_gaps_audit", [])
+    assert isinstance(gaps_audit, list) and len(gaps_audit) == 4
+    assert {g["code"]: g["missing_count"] for g in gaps_audit} == {
+        "CH": 27,
+        "RU": 19,
+        "UA": 4,
+        "MD": 1,
+    }
+
+
+def test_wikidata_founding_helpers():
+    # BCE & out-of-range parsing (Athens cliff -7000 BCE supported; year 0 & >2026 rejected)
+    assert _parse_wikidata_year([{"mainsnak": {"datavalue": {"type": "time", "value": {"time": "-7000-01-01T00:00:00Z"}}}}]) == -7000
+    assert _parse_wikidata_year([{"mainsnak": {"datavalue": {"type": "time", "value": {"time": "-0575-00-00T00:00:00Z"}}}}]) == -575
+    assert _parse_wikidata_year([{"mainsnak": {"datavalue": {"type": "time", "value": {"time": "+0000-01-01T00:00:00Z"}}}}]) is None
+    assert _parse_wikidata_year([{"mainsnak": {"datavalue": {"type": "time", "value": {"time": "+2050-01-01T00:00:00Z"}}}}]) is None
+    assert _parse_wikidata_year([{"mainsnak": {"datavalue": {"type": "time", "value": {"time": "-15000-01-01T00:00:00Z"}}}}]) is None
+
+    # Administrative wrapper stripping
+    assert "Cascais" in _clean_city_name_candidates("Cascais e Estoril", cc="PT")
+    assert _clean_city_name_candidates("Comune di Napoli", cc="IT")[0] == "Napoli"
+    assert _clean_city_name_candidates("City of London", cc="GB")[0] == "London"
+    assert _clean_city_name_candidates("Grad Beograd", cc="RS")[0] == "Beograd"
+
+    # Merger detection & historical predecessor resolution
+    reform_p31 = next(iter(ADMIN_REFORM_P31))
+    assert _is_merger_entity({"y_inc": 2007, "p1365": ["Q_OLD"], "p31": []}, 2007) is True
+    assert _is_merger_entity({"y_inc": 2011, "p1365": [], "p31": [reform_p31]}, 2011) is True
+    assert _is_merger_entity({"y_inc": 1978, "p1365": [], "p31": ["Q515"]}, 1978) is False
+    assert _is_merger_entity({"y_inc": 1920, "p1365": ["Q_OLD"], "p31": []}, 1920) is False
+
+    ent_map = {
+        "Q_MUNI": {"y_inc": 2007, "y_rec": None, "p36": ["Q_CAP"], "p1365": ["Q_OLD"], "p131": [], "p31": [reform_p31]},
+        "Q_OLD": {"y_inc": 1970, "y_rec": None, "p36": [], "p1365": [], "p131": [], "p31": [reform_p31]},
+        "Q_CAP": {"y_inc": 1001, "y_rec": None, "p36": [], "p1365": [], "p131": [], "p31": ["Q515"]},
+        "Q_BARE_MERGER": {"y_inc": 2013, "y_rec": None, "p36": [], "p1365": [], "p131": [], "p31": [reform_p31]},
+        "Q_MODERN_TOWN": {"y_inc": 1978, "y_rec": None, "p36": [], "p1365": [], "p131": [], "p31": ["Q515"]},
+    }
+    assert _resolve_best_founded_year("Q_MUNI", [], ent_map, ["Aarhus"]) == (1001, "founded")
+    assert _resolve_best_founded_year("Q_BARE_MERGER", [], ent_map, ["Merged Muni"]) == (None, None)
+    assert _resolve_best_founded_year("Q_MODERN_TOWN", [], ent_map, ["New Town"]) == (1978, "founded")
+
+
+def test_road_width_border_partitions_and_audit():
+    assert {"CHE", "FRA", "DEU", "ITA", "AUT"}.issubset(set(ISO2_TO_MS_CODES["CH"]))
+    assert {"MDA", "ROU", "UKR"}.issubset(set(ISO2_TO_MS_CODES["MD"]))
+    assert {"UKR", "POL", "ROU", "SVK", "HUN", "BLR", "MDA"}.issubset(set(ISO2_TO_MS_CODES["UA"]))
+    assert {"RUS", "BLR", "UKR", "KAZ", "FIN", "EST", "LVA", "LTU", "POL"}.issubset(set(ISO2_TO_MS_CODES["RU"]))
+
+    sample = {
+        "BR": [
+            {
+                "id": "c1",
+                "name": "Rural Amazon Town",
+                "lat": -11.1,
+                "lon": -62.3,
+                "streets": 50,
+                "population": 10000,
+                "built_share_pct": 0.5,
+                "ms_road_segs": 300,
+                "mean_width_m": 15.6,
+                "median_width_m": 15.2,
+                "wide_road_pct": 92.0,
+            },
+            {
+                "id": "c2",
+                "name": "Normal Town",
+                "lat": -23.5,
+                "lon": -46.6,
+                "streets": 500,
+                "population": 100000,
+                "built_share_pct": 40.0,
+                "ms_road_segs": 4000,
+                "mean_width_m": 9.8,
+                "median_width_m": 9.5,
+                "wide_road_pct": 18.0,
+            },
+        ],
+        "DE": [
+            {
+                "id": "c3",
+                "name": "Sprawl Commune",
+                "lat": 51.0,
+                "lon": 10.0,
+                "streets": 40,
+                "population": 4000,
+                "built_share_pct": 2.0,
+                "ms_road_segs": 120,
+                "mean_width_m": 22.0,
+                "median_width_m": 21.0,
+                "wide_road_pct": 85.0,
+            },
+        ],
+    }
+    audited = audit_rural_wide_outliers(sample, wide_threshold=80.0)
+    assert len(audited) == 2
+    by_id = {r["id"]: r for r in audited}
+    assert by_id["c1"]["cause"] == "z17_low_lat_unpaved"
+    assert by_id["c3"]["cause"] == "rural_polygon_sprawl"
+    assert "c2" not in by_id
+
+
+def test_themes_morphological_lemmas_and_precision():
+    rules = load_lang_rules()
+
+    # Inflected South / East / West Slavic, Baltic, and Greek lemma extraction
+    assert "meša selimović" in _extract_clean_street_queries("Ulica Meše Selimovića", "mese selimovica", ["bs", "hr", "sr"], rules)
+    assert "ivo andrić" in _extract_clean_street_queries("Ive Andrića", "ive andrica", ["hr", "sr"], rules)
+    assert "njegoš" in _extract_clean_street_queries("Njegoševa", "njegoseva", ["sr"], rules)
+    assert "cankar" in _extract_clean_street_queries("Cankarjeva ulica", "cankarjeva", ["sl"], rules)
+    assert "prešeren" in _extract_clean_street_queries("Prešernova ulica", "presernova", ["sl"], rules)
+    assert "aškerc" in _extract_clean_street_queries("Aškerčeva ulica", "askerceva", ["sl"], rules)
+
+    assert "леся українка" in _extract_clean_street_queries("вулиця Лесі Українки", "lesi ukrayinky", ["uk"], rules)
+    assert "богдан хмельницький" in _extract_clean_street_queries("вулиця Богдана Хмельницького", "bohdana khmelnytskoho", ["uk"], rules)
+    assert "незалежність" in _extract_clean_street_queries("вулиця Незалежності", "nezalezhnosti", ["uk"], rules)
+
+    assert "božena němcová" in _extract_clean_street_queries("Boženy Němcové", "bozeny nemcove", ["cs"], rules)
+    assert "štúr" in _extract_clean_street_queries("Štúrova", "sturova", ["sk"], rules)
+    assert "havlíček" in _extract_clean_street_queries("Havlíčkova", "havlickova", ["cs"], rules)
+
+    assert "brīvība" in _extract_clean_street_queries("Brīvības iela", "brivibas", ["lv"], rules)
+    assert "zvaigzne" in _extract_clean_street_queries("Zvaigžņu iela", "zvaigznu", ["lv"], rules)
+    assert "vytautas" in _extract_clean_street_queries("Vytauto g.", "vytauto", ["lt"], rules)
+    assert "žemaitė" in _extract_clean_street_queries("Žemaitės g.", "zemaites", ["lt"], rules)
+    assert "kudirka" in _extract_clean_street_queries("V. Kudirkos g.", "v kudirkos", ["lt"], rules)
+
+    assert "ελευθεριος βενιζελος" in _extract_clean_street_queries("Ελευθερίου Βενιζέλου", "eleytherioy venizeloy", ["el"], rules)
+    assert "περικλής" in _extract_clean_street_queries("Περικλέους", "perikleoys", ["el"], rules)
+    therm_qs = _extract_clean_street_queries("Θερμοπυλών", "thermopylon", ["el"], rules)
+    assert "θερμοπυλες" in therm_qs or "θερμοπύλες" in therm_qs
+    assert "παύλος μελάς" in _extract_clean_street_queries("Pavlou Mela / Παύλου Μελά", "pavlou mela", ["el"], rules)
+
+    # Direct QID classification
+    empty_ent = {"p31": [], "p279": [], "desc_en": ""}
+    assert _classify_linked_entity(empty_ent, "Q4421") == ("flora", None)
+    assert _classify_linked_entity(empty_ent, "Q491") == ("ideals", None)
+    assert _classify_linked_entity(empty_ent, "Q4022") == ("nature", None)
+
+    # Precision guardrails: reject foreign low-sitelink human, acronym collision, comma-inverted alias, and adjective human match
+    ents = {
+        "Q16233540": {
+            "labels": {"en": "Kriti Sanon"},
+            "aliases": {},
+            "desc_en": "Indian actress",
+            "sitelink_count": 57,
+            "sl_by_lang": {"en": "Kriti Sanon"},
+            "p31": ["Q5"],
+            "p279": [],
+            "p21": ["Q6581072"],
+            "p106": ["Q33999"],
+            "p27": ["Q668"],
+            "p17": [],
+            "p411": [],
+        },
+        "Q309331": {
+            "labels": {"en": "Ohio State University", "lv": "Ohaio Štata universitāte"},
+            "aliases": {"en": ["OSU", "tOSU"]},
+            "desc_en": "public university in Ohio",
+            "sitelink_count": 56,
+            "sl_by_lang": {"en": "Ohio State University"},
+            "p31": ["Q3918"],
+            "p279": [],
+            "p21": [],
+            "p106": [],
+            "p27": [],
+            "p17": ["Q30"],
+            "p411": [],
+        },
+        "Q42188": {
+            "labels": {"en": "Abel Tasman", "lv": "Ābels Tasmans"},
+            "aliases": {"ru": ["Тасман, Абель"], "lv": ["Ābels Tasmāns"]},
+            "desc_en": "Dutch explorer",
+            "sitelink_count": 103,
+            "sl_by_lang": {"en": "Abel Tasman", "lv": "Ābels Tasmans"},
+            "p31": ["Q5"],
+            "p279": [],
+            "p21": ["Q6581097"],
+            "p106": [],
+            "p27": ["Q170072"],
+            "p17": [],
+            "p411": [],
+        },
+        "Q66828998": {
+            "labels": {"en": "Yuliya Sokolovska", "cs": "Julija Sokolovská"},
+            "aliases": {},
+            "desc_en": "Ukrainian politician",
+            "sitelink_count": 15,
+            "sl_by_lang": {"en": "Yuliya Sokolovska"},
+            "p31": ["Q5"],
+            "p279": [],
+            "p21": ["Q6581072"],
+            "p106": ["Q82955"],
+            "p27": ["Q212"],
+            "p17": [],
+            "p411": [],
+        },
+        "Q36159": {
+            "labels": {"en": "LeBron James"},
+            "aliases": {},
+            "desc_en": "american basketball player (born 1984)",
+            "sitelink_count": 115,
+            "sl_by_lang": {"en": "LeBron James"},
+            "p31": ["Q5"],
+            "p279": [],
+            "p21": ["Q6581097"],
+            "p106": [],
+            "p27": ["Q30"],
+            "p17": [],
+            "p411": [],
+        },
+        "Q481832": {
+            "labels": {"en": "Amy Adams"},
+            "aliases": {},
+            "desc_en": "american actress (born 1974)",
+            "sitelink_count": 98,
+            "sl_by_lang": {"en": "Amy Adams"},
+            "p31": ["Q5"],
+            "p279": [],
+            "p21": ["Q6581072"],
+            "p106": [],
+            "p27": ["Q30"],
+            "p17": [],
+            "p411": [],
+        },
+        "Q8409": {
+            "labels": {"en": "Alexander the Great", "nl": "Alexander de Grote"},
+            "aliases": {},
+            "desc_en": "king of macedonia",
+            "sitelink_count": 267,
+            "sl_by_lang": {"en": "Alexander the Great", "nl": "Alexander de Grote"},
+            "p31": ["Q5"],
+            "p279": [],
+            "p21": ["Q6581097"],
+            "p106": [],
+            "p27": ["Q83958"],
+            "p17": [],
+            "p411": [],
+        },
+        "Q513521": {
+            "labels": {"en": "Groen", "nl": "Groen"},
+            "aliases": {},
+            "desc_en": "Flemish green political party",
+            "sitelink_count": 29,
+            "sl_by_lang": {"nl": "Groen"},
+            "p31": ["Q7278"],
+            "p279": [],
+            "p21": [],
+            "p106": [],
+            "p27": [],
+            "p17": ["Q31"],
+            "p411": [],
+        },
+        "Q1216": {
+            "labels": {"en": "Piedmont", "it": "Piemonte"},
+            "aliases": {},
+            "desc_en": "region in Italy",
+            "sitelink_count": 156,
+            "sl_by_lang": {"it": "Piemonte", "en": "Piedmont"},
+            "p31": ["Q16110"],
+            "p279": [],
+            "p21": [],
+            "p106": [],
+            "p27": [],
+            "p17": ["Q38"],
+            "p411": [],
+        },
+    }
+    cy_meta = {"qid": "Q229", "hist_qids": ["Q41"], "search_langs": ["el", "en"]}
+    lv_meta = {"qid": "Q211", "hist_qids": ["Q15180", "Q34266"], "search_langs": ["lv", "en"]}
+    cz_meta = {"qid": "Q213", "hist_qids": ["Q33946", "Q28513"], "search_langs": ["cs", "en"]}
+    us_meta = {"qid": "Q30", "hist_qids": [], "search_langs": ["en"]}
+    be_meta = {"qid": "Q31", "hist_qids": [], "search_langs": ["nl", "fr", "de", "en"]}
+    it_meta = {"qid": "Q38", "hist_qids": [], "search_langs": ["it", "de", "en"]}
+
+    assert pick_best_entity_for_street(["kriti", "kritis"], "kritis", ["Q16233540"], ents, cy_meta, disp="Kritis", cc="CY") is None
+    assert pick_best_entity_for_street(["ošu"], "osu", ["Q309331"], ents, lv_meta, disp="Ošu iela", cc="LV") is None
+    assert pick_best_entity_for_street(["ābeļs", "ābeļa"], "abelu", ["Q42188"], ents, lv_meta, disp="Ābeļu iela", cc="LV") is None
+    assert pick_best_entity_for_street(["sokolovská"], "sokolovska", ["Q66828998"], ents, cz_meta, disp="Sokolovská", cc="CZ") is None
+    assert pick_best_entity_for_street(["james"], "james", ["Q36159"], ents, us_meta, disp="James Street", cc="US") is None
+    assert pick_best_entity_for_street(["adams"], "adams", ["Q481832"], ents, us_meta, disp="Adams Street", cc="US") is None
+    assert pick_best_entity_for_street(["grote"], "grote", ["Q8409"], ents, be_meta, disp="Grote", cc="BE") is None
+    assert pick_best_entity_for_street(["groen"], "groen", ["Q513521"], ents, be_meta, disp="Groenstraat", cc="BE") is None
+    assert _classify_linked_entity(ents["Q1216"], "Q1216") == ("geography", None)
+    picked_it = pick_best_entity_for_street(["piemonte"], "piemonte", ["Q1216"], ents, it_meta, disp="Via Piemonte", cc="IT")
+    assert picked_it is not None and picked_it[0] == "Q1216" and picked_it[2] == "geography"
 
 
 def test_themes_json_integrity():

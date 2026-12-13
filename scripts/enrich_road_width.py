@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
+import math
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -47,7 +48,7 @@ ISO2_TO_MS_CODES: dict[str, list[str]] = {
     "FR": ["FRA"],
     "DE": ["DEU"],
     "ES": ["ESP"],
-    "CH": ["CHE"],
+    "CH": ["CHE", "FRA", "DEU", "ITA", "AUT"],
     "PL": ["POL"],
     "IL": ["ISR", "XXW", "XXH"],
     "RS": ["SRB"],
@@ -82,10 +83,10 @@ ISO2_TO_MS_CODES: dict[str, list[str]] = {
     "MT": ["MLT"],
     "AL": ["ALB"],
     "XK": ["XKS"],
-    "UA": ["UKR"],
+    "UA": ["UKR", "POL", "ROU", "SVK", "HUN", "BLR", "MDA"],
     "BY": ["BLR"],
-    "MD": ["MDA"],
-    "RU": ["RUS"],
+    "MD": ["MDA", "ROU", "UKR"],
+    "RU": ["RUS", "BLR", "UKR", "KAZ", "FIN", "EST", "LVA", "LTU", "POL"],
     "BR": ["BRA"],
     "AR": ["ARG"],
     "CO": ["COL"],
@@ -394,6 +395,7 @@ def extract_country_widths(
                         FROM read_parquet({url_list})
                         WHERE width_meters IS NOT NULL
                           AND width_meters > 0
+                          AND width_meters <= 45.0
                           AND bbox.xmin <= {c_xmax} AND bbox.xmax >= {c_xmin}
                           AND bbox.ymin <= {c_ymax} AND bbox.ymax >= {c_ymin}
                     ),
@@ -423,6 +425,7 @@ def extract_country_widths(
                     ),
                     tagged AS (
                         SELECT j.city_id, j.width_meters, j.seg_len_m,
+                               (d.cell_segs >= 4) AS is_core_urban,
                                (d.cell_m >= 300.0 OR d.cell_segs >= 4) AS is_urban,
                                (
                                    (d.cell_segs >= 15 AND d.cell_med_w >= 20.0 AND d.cell_med_len <= 25.0)
@@ -438,6 +441,7 @@ def extract_country_widths(
                     ),
                     city_urban_counts AS (
                         SELECT city_id,
+                               COUNT(*) FILTER (WHERE is_core_urban AND NOT is_cnn_artifact) AS core_clean_n,
                                COUNT(*) FILTER (WHERE is_urban AND NOT is_cnn_artifact) AS urb_clean_n,
                                COUNT(*) FILTER (WHERE NOT is_cnn_artifact) AS clean_n
                         FROM tagged
@@ -448,6 +452,7 @@ def extract_country_widths(
                         FROM tagged t
                         JOIN city_urban_counts u USING (city_id)
                         WHERE CASE
+                            WHEN u.core_clean_n >= 10 THEN t.is_core_urban AND NOT t.is_cnn_artifact
                             WHEN u.urb_clean_n >= 10 THEN t.is_urban AND NOT t.is_cnn_artifact
                             WHEN u.clean_n >= 10 THEN NOT t.is_cnn_artifact
                             ELSE true
@@ -493,6 +498,54 @@ def extract_country_widths(
                 )
                 time.sleep(wait_s)
     raise RuntimeError(f"[{code}] Failed extracting Microsoft road widths after 3 attempts: {last_err}")
+
+
+def audit_rural_wide_outliers(
+    cities_by_cc: dict[str, list[dict[str, Any]]],
+    wide_threshold: float = 80.0,
+) -> list[dict[str, Any]]:
+    """Audit cities with extreme wide-road share (>=80% segments >=14m) and classify root cause."""
+    outliers: list[dict[str, Any]] = []
+    for cc, clist in cities_by_cc.items():
+        for c in clist:
+            wide_pct = c.get("wide_road_pct")
+            mean_w = c.get("mean_width_m")
+            med_w = c.get("median_width_m")
+            lat = c.get("lat")
+            if wide_pct is None or mean_w is None or med_w is None or lat is None:
+                continue
+            if float(wide_pct) < wide_threshold:
+                continue
+            z17_px_m = round(1.1943285 * math.cos(math.radians(float(lat))), 3)
+            med_z17_px = round(float(med_w) / z17_px_m, 1) if z17_px_m > 0 else 0.0
+            built_share = c.get("built_share_pct")
+            if abs(float(lat)) <= 28.0 and med_z17_px <= 14.0 and float(mean_w) <= 16.5:
+                cause = "z17_low_lat_unpaved"
+            elif built_share is not None and float(built_share) < 5.0:
+                cause = "rural_polygon_sprawl"
+            else:
+                cause = "extreme_wide_outlier"
+
+            outliers.append({
+                "country": cc,
+                "name": c["name"],
+                "id": c["id"],
+                "lat": round(float(lat), 4),
+                "lon": round(float(c["lon"]), 4) if c.get("lon") is not None else None,
+                "streets": int(c.get("streets") or 0),
+                "population": c.get("population"),
+                "built_share_pct": float(built_share) if built_share is not None else None,
+                "ms_road_segs": int(c.get("ms_road_segs") or 0),
+                "mean_width_m": float(mean_w),
+                "median_width_m": float(med_w),
+                "wide_road_pct": float(wide_pct),
+                "z17_px_m": z17_px_m,
+                "med_z17_px": med_z17_px,
+                "cause": cause,
+            })
+
+    outliers.sort(key=lambda r: (-r["wide_road_pct"], r["country"], r["name"]))
+    return outliers
 
 
 def compute_country_width_summary(clist: list[dict[str, Any]], cs: dict[str, Any]) -> int:
@@ -673,6 +726,15 @@ def main() -> None:
         f"\nDONE: {total_with_width:,}/{total_cities:,} cities "
         f"({total_with_width / max(1, total_cities) * 100.0:.1f}%) enriched with Microsoft ML road widths!"
     )
+    outliers = audit_rural_wide_outliers(cities_by_cc, wide_threshold=80.0)
+    print(f"\n=== RURAL WIDE-ROAD OUTLIER AUDIT (wide_road_pct >= 80.0%: {len(outliers)} cities) ===")
+    for o in outliers:
+        print(
+            f"  {o['country']:3s} {o['name']:24s} wide={o['wide_road_pct']:5.1f}% "
+            f"meanW={o['mean_width_m']:5.2f}m medW={o['median_width_m']:5.2f}m "
+            f"({o['med_z17_px']:.1f}px @ {o['z17_px_m']:.2f}m/px) segs={o['ms_road_segs']:4d} "
+            f"built={o['built_share_pct']}% -> {o['cause']}"
+        )
 
 
 if __name__ == "__main__":

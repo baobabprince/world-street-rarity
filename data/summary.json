@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-11",
-  "updated_at_iso": "2026-12-11 14:58 UTC",
+  "updated_at": "2026-12-13",
+  "updated_at_iso": "2026-12-13 07:47 UTC",
   "overture_release": "2026-11-18.0",
   "default_metric": "sqrt",
   "min_population": 10000,
@@ -256,9 +256,9 @@
           "weight_log": 0.106
         }
       ],
-      "founded_coverage_pct": 5.2,
-      "median_founded_year": 1522,
-      "spearman_founded_rarity": -0.48,
+      "founded_coverage_pct": 5.6,
+      "median_founded_year": 1214,
+      "spearman_founded_rarity": -0.494,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 10.87,
       "mean_width_m": 10.91,
@@ -525,9 +525,9 @@
           "weight_log": 0.116
         }
       ],
-      "founded_coverage_pct": 12.7,
-      "median_founded_year": 1904,
-      "spearman_founded_rarity": -0.066,
+      "founded_coverage_pct": 8.7,
+      "median_founded_year": 1592,
+      "spearman_founded_rarity": -0.476,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 10.56,
       "mean_width_m": 10.59,
@@ -794,9 +794,9 @@
           "weight_log": 0.102
         }
       ],
-      "founded_coverage_pct": 14.4,
-      "median_founded_year": 1300,
-      "spearman_founded_rarity": -0.028,
+      "founded_coverage_pct": 14.9,
+      "median_founded_year": 1268,
+      "spearman_founded_rarity": -0.08,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 9.61,
       "mean_width_m": 9.64,
@@ -1066,9 +1066,9 @@
           "weight_log": 0.123
         }
       ],
-      "founded_coverage_pct": 12.9,
-      "median_founded_year": 1268,
-      "spearman_founded_rarity": 0.209,
+      "founded_coverage_pct": 17.4,
+      "median_founded_year": 1271,
+      "spearman_founded_rarity": 0.198,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 11.28,
       "mean_width_m": 11.3,
@@ -1339,24 +1339,24 @@
       ],
       "founded_coverage_pct": 13.0,
       "median_founded_year": 1080,
-      "spearman_founded_rarity": -0.309,
+      "spearman_founded_rarity": -0.274,
       "width_coverage_pct": 81.5,
-      "median_mean_width_m": 10.25,
-      "mean_width_m": 10.29,
-      "median_p25_width_m": 7.48,
-      "median_p90_width_m": 13.81,
-      "median_wide_road_pct": 7.8,
-      "spearman_len_width": -0.077,
-      "spearman_width_rarity": 0.275,
+      "median_mean_width_m": 10.36,
+      "mean_width_m": 10.39,
+      "median_p25_width_m": 8.09,
+      "median_p90_width_m": 13.82,
+      "median_wide_road_pct": 8.0,
+      "spearman_len_width": -0.033,
+      "spearman_width_rarity": 0.316,
       "widest_city": {
-        "name": "Wallisellen",
-        "mean_width_m": 11.66,
-        "median_street_m": 235.9
+        "name": "Le Grand-Saconnex",
+        "mean_width_m": 11.59,
+        "median_street_m": 340.8
       },
       "narrowest_city": {
-        "name": "Illnau-Effretikon",
-        "mean_width_m": 9.23,
-        "median_street_m": 336.7
+        "name": "Davos",
+        "mean_width_m": 9.58,
+        "median_street_m": 329.7
       }
     },
     {
@@ -1606,9 +1606,9 @@
           "weight_log": 0.109
         }
       ],
-      "founded_coverage_pct": 15.9,
-      "median_founded_year": 1296,
-      "spearman_founded_rarity": -0.103,
+      "founded_coverage_pct": 32.2,
+      "median_founded_year": 1293,
+      "spearman_founded_rarity": -0.004,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 9.65,
       "mean_width_m": 9.59,
@@ -2139,9 +2139,9 @@
           "weight_log": 0.155
         }
       ],
-      "founded_coverage_pct": 2.3,
-      "median_founded_year": 1957,
-      "spearman_founded_rarity": null,
+      "founded_coverage_pct": 17.2,
+      "median_founded_year": 1446,
+      "spearman_founded_rarity": -0.22,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 10.14,
       "mean_width_m": 10.15,
@@ -2402,9 +2402,9 @@
           "weight_log": 0.218
         }
       ],
-      "founded_coverage_pct": 26.3,
-      "median_founded_year": 977,
-      "spearman_founded_rarity": -0.624,
+      "founded_coverage_pct": 28.9,
+      "median_founded_year": 1094,
+      "spearman_founded_rarity": -0.627,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 10.89,
       "mean_width_m": 10.89,
@@ -2659,9 +2659,9 @@
           "weight_log": 0.301
         }
       ],
-      "founded_coverage_pct": 56.7,
-      "median_founded_year": 1991,
-      "spearman_founded_rarity": -0.015,
+      "founded_coverage_pct": 30.0,
+      "median_founded_year": 1452,
+      "spearman_founded_rarity": -0.217,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 10.28,
       "mean_width_m": 10.26,
@@ -3443,9 +3443,9 @@
           "weight_log": 0.146
         }
       ],
-      "founded_coverage_pct": 60.7,
-      "median_founded_year": 1798,
-      "spearman_founded_rarity": -0.053,
+      "founded_coverage_pct": 61.6,
+      "median_founded_year": 1796,
+      "spearman_founded_rarity": -0.056,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 11.92,
       "mean_width_m": 11.94,
@@ -3713,9 +3713,9 @@
           "weight_log": 0.135
         }
       ],
-      "founded_coverage_pct": 0.0,
-      "median_founded_year": null,
-      "spearman_founded_rarity": null,
+      "founded_coverage_pct": 39.8,
+      "median_founded_year": 1244,
+      "spearman_founded_rarity": 0.035,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 9.58,
       "mean_width_m": 9.54,
@@ -4246,9 +4246,9 @@
           "weight_log": 0.155
         }
       ],
-      "founded_coverage_pct": 53.1,
-      "median_founded_year": 2013,
-      "spearman_founded_rarity": -0.064,
+      "founded_coverage_pct": 21.7,
+      "median_founded_year": 1826,
+      "spearman_founded_rarity": -0.3,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 12.06,
       "mean_width_m": 12.02,
@@ -4515,9 +4515,9 @@
           "weight_log": 0.14
         }
       ],
-      "founded_coverage_pct": 8.8,
-      "median_founded_year": 1260,
-      "spearman_founded_rarity": 0.15,
+      "founded_coverage_pct": 15.5,
+      "median_founded_year": 1500,
+      "spearman_founded_rarity": -0.109,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 9.47,
       "mean_width_m": 9.53,
@@ -4786,9 +4786,9 @@
           "weight_log": 0.153
         }
       ],
-      "founded_coverage_pct": 13.8,
-      "median_founded_year": 1310,
-      "spearman_founded_rarity": -0.309,
+      "founded_coverage_pct": 14.3,
+      "median_founded_year": 1265,
+      "spearman_founded_rarity": -0.336,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 10.12,
       "mean_width_m": 10.16,
@@ -6102,9 +6102,9 @@
           "weight_log": 0.152
         }
       ],
-      "founded_coverage_pct": 20.1,
-      "median_founded_year": 1246,
-      "spearman_founded_rarity": -0.473,
+      "founded_coverage_pct": 20.9,
+      "median_founded_year": 1247,
+      "spearman_founded_rarity": -0.522,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 10.4,
       "mean_width_m": 10.38,
@@ -6360,9 +6360,9 @@
           "weight_log": 0.301
         }
       ],
-      "founded_coverage_pct": 0.0,
-      "median_founded_year": null,
-      "spearman_founded_rarity": null,
+      "founded_coverage_pct": 31.2,
+      "median_founded_year": 1270,
+      "spearman_founded_rarity": -0.7,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 10.45,
       "mean_width_m": 10.47,
@@ -6623,9 +6623,9 @@
           "weight_log": 0.171
         }
       ],
-      "founded_coverage_pct": 98.4,
-      "median_founded_year": 2007,
-      "spearman_founded_rarity": -0.113,
+      "founded_coverage_pct": 53.2,
+      "median_founded_year": 1842,
+      "spearman_founded_rarity": 0.007,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 9.0,
       "mean_width_m": 8.99,
@@ -6892,9 +6892,9 @@
           "weight_log": 0.151
         }
       ],
-      "founded_coverage_pct": 100.0,
-      "median_founded_year": 1971,
-      "spearman_founded_rarity": 0.115,
+      "founded_coverage_pct": 99.2,
+      "median_founded_year": 1863,
+      "spearman_founded_rarity": -0.306,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 8.52,
       "mean_width_m": 8.44,
@@ -7155,9 +7155,9 @@
           "weight_log": 0.191
         }
       ],
-      "founded_coverage_pct": 84.6,
+      "founded_coverage_pct": 86.2,
       "median_founded_year": 1838,
-      "spearman_founded_rarity": -0.069,
+      "spearman_founded_rarity": -0.169,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 8.31,
       "mean_width_m": 8.25,
@@ -7419,9 +7419,9 @@
           "weight_log": 0.164
         }
       ],
-      "founded_coverage_pct": 78.6,
+      "founded_coverage_pct": 77.4,
       "median_founded_year": 1865,
-      "spearman_founded_rarity": -0.395,
+      "spearman_founded_rarity": -0.476,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 7.47,
       "mean_width_m": 7.5,
@@ -8722,9 +8722,9 @@
           "weight_log": 0.151
         }
       ],
-      "founded_coverage_pct": 65.0,
-      "median_founded_year": 1406,
-      "spearman_founded_rarity": -0.191,
+      "founded_coverage_pct": 95.1,
+      "median_founded_year": 1409,
+      "spearman_founded_rarity": -0.098,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 10.57,
       "mean_width_m": 10.51,
@@ -8985,9 +8985,9 @@
           "weight_log": 0.172
         }
       ],
-      "founded_coverage_pct": 0.0,
-      "median_founded_year": null,
-      "spearman_founded_rarity": null,
+      "founded_coverage_pct": 15.6,
+      "median_founded_year": 1481,
+      "spearman_founded_rarity": -0.634,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 10.8,
       "mean_width_m": 10.84,
@@ -9248,9 +9248,9 @@
           "weight_log": 0.176
         }
       ],
-      "founded_coverage_pct": 11.0,
-      "median_founded_year": 2011,
-      "spearman_founded_rarity": -0.063,
+      "founded_coverage_pct": 16.4,
+      "median_founded_year": -900,
+      "spearman_founded_rarity": 0.042,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 10.83,
       "mean_width_m": 10.82,
@@ -9506,8 +9506,8 @@
           "weight_log": 0.301
         }
       ],
-      "founded_coverage_pct": 16.7,
-      "median_founded_year": 1986,
+      "founded_coverage_pct": 0.0,
+      "median_founded_year": null,
       "spearman_founded_rarity": null,
       "width_coverage_pct": 100.0,
       "median_mean_width_m": 13.29,
@@ -10548,26 +10548,26 @@
           "weight_log": 0.128
         }
       ],
-      "founded_coverage_pct": 83.3,
-      "median_founded_year": 1795,
-      "spearman_founded_rarity": -0.35,
+      "founded_coverage_pct": 85.1,
+      "median_founded_year": 1681,
+      "spearman_founded_rarity": -0.493,
       "width_coverage_pct": 99.1,
-      "median_mean_width_m": 9.78,
-      "mean_width_m": 9.78,
-      "median_p25_width_m": 8.2,
-      "median_p90_width_m": 12.39,
-      "median_wide_road_pct": 2.5,
-      "spearman_len_width": 0.071,
-      "spearman_width_rarity": -0.128,
+      "median_mean_width_m": 9.73,
+      "mean_width_m": 9.71,
+      "median_p25_width_m": 8.27,
+      "median_p90_width_m": 12.41,
+      "median_wide_road_pct": 2.6,
+      "spearman_len_width": -0.029,
+      "spearman_width_rarity": -0.01,
       "widest_city": {
-        "name": "Slobozhanske",
-        "mean_width_m": 11.04,
-        "median_street_m": 497.9
+        "name": "Буринська міська громада",
+        "mean_width_m": 16.63,
+        "median_street_m": 1005.9
       },
       "narrowest_city": {
-        "name": "Horodyshche",
-        "mean_width_m": 8.34,
-        "median_street_m": 588.6
+        "name": "Molochanska urban hromada",
+        "mean_width_m": 7.03,
+        "median_street_m": 797.3
       }
     },
     {
@@ -11076,25 +11076,25 @@
           "weight_log": 0.213
         }
       ],
-      "founded_coverage_pct": 97.6,
-      "median_founded_year": 1603,
-      "spearman_founded_rarity": 0.006,
+      "founded_coverage_pct": 100.0,
+      "median_founded_year": 1604,
+      "spearman_founded_rarity": -0.021,
       "width_coverage_pct": 97.6,
-      "median_mean_width_m": 10.21,
-      "mean_width_m": 10.2,
-      "median_p25_width_m": 8.88,
-      "median_p90_width_m": 12.83,
-      "median_wide_road_pct": 4.0,
-      "spearman_len_width": 0.096,
-      "spearman_width_rarity": 0.21,
+      "median_mean_width_m": 10.22,
+      "mean_width_m": 10.18,
+      "median_p25_width_m": 8.92,
+      "median_p90_width_m": 12.8,
+      "median_wide_road_pct": 3.2,
+      "spearman_len_width": 0.247,
+      "spearman_width_rarity": 0.143,
       "widest_city": {
-        "name": "Drochia",
-        "mean_width_m": 10.75,
-        "median_street_m": 488.4
+        "name": "Slobodzeya",
+        "mean_width_m": 10.9,
+        "median_street_m": 1222.5
       },
       "narrowest_city": {
         "name": "Singera",
-        "mean_width_m": 9.5,
+        "mean_width_m": 9.47,
         "median_street_m": 434.2
       }
     },
@@ -11345,25 +11345,25 @@
           "weight_log": 0.106
         }
       ],
-      "founded_coverage_pct": 88.0,
-      "median_founded_year": 1781,
-      "spearman_founded_rarity": -0.202,
+      "founded_coverage_pct": 91.2,
+      "median_founded_year": 1777,
+      "spearman_founded_rarity": -0.21,
       "width_coverage_pct": 98.5,
-      "median_mean_width_m": 8.77,
-      "mean_width_m": 8.92,
-      "median_p25_width_m": 6.9,
-      "median_p90_width_m": 11.62,
-      "median_wide_road_pct": 1.9,
-      "spearman_len_width": 0.226,
-      "spearman_width_rarity": 0.018,
+      "median_mean_width_m": 8.69,
+      "mean_width_m": 8.84,
+      "median_p25_width_m": 6.91,
+      "median_p90_width_m": 11.61,
+      "median_wide_road_pct": 1.8,
+      "spearman_len_width": 0.228,
+      "spearman_width_rarity": 0.012,
       "widest_city": {
-        "name": "Sirius",
-        "mean_width_m": 12.14,
-        "median_street_m": 639.4
+        "name": "Dygulybgey",
+        "mean_width_m": 12.28,
+        "median_street_m": 1036.4
       },
       "narrowest_city": {
         "name": "Usinsk",
-        "mean_width_m": 4.2,
+        "mean_width_m": 3.84,
         "median_street_m": 959.7
       }
     },
@@ -11617,24 +11617,24 @@
       ],
       "founded_coverage_pct": 30.3,
       "median_founded_year": 1912,
-      "spearman_founded_rarity": -0.272,
+      "spearman_founded_rarity": -0.273,
       "width_coverage_pct": 100.0,
-      "median_mean_width_m": 12.98,
-      "mean_width_m": 13.01,
-      "median_p25_width_m": 11.09,
-      "median_p90_width_m": 15.76,
-      "median_wide_road_pct": 28.0,
-      "spearman_len_width": 0.057,
-      "spearman_width_rarity": -0.186,
+      "median_mean_width_m": 13.2,
+      "mean_width_m": 13.27,
+      "median_p25_width_m": 12.11,
+      "median_p90_width_m": 15.89,
+      "median_wide_road_pct": 25.8,
+      "spearman_len_width": 0.302,
+      "spearman_width_rarity": -0.319,
       "widest_city": {
-        "name": "Milagres",
-        "mean_width_m": 15.73,
-        "median_street_m": 422.9
+        "name": "Acrelândia",
+        "mean_width_m": 17.33,
+        "median_street_m": 1080.8
       },
       "narrowest_city": {
-        "name": "Itaqui",
-        "mean_width_m": 11.09,
-        "median_street_m": 382.8
+        "name": "Santa Leopoldina",
+        "mean_width_m": 10.7,
+        "median_street_m": 443.9
       }
     },
     {
@@ -11903,9 +11903,9 @@
         "mean_width_m": 9.74,
         "median_street_m": 286.7
       },
-      "founded_coverage_pct": 50.3,
-      "median_founded_year": 1886,
-      "spearman_founded_rarity": -0.098
+      "founded_coverage_pct": 50.8,
+      "median_founded_year": 1885,
+      "spearman_founded_rarity": -0.092
     },
     {
       "code": "CO",
@@ -12161,9 +12161,9 @@
         "mean_width_m": 10.99,
         "median_street_m": 41112.6
       },
-      "founded_coverage_pct": 0.0,
-      "median_founded_year": null,
-      "spearman_founded_rarity": null
+      "founded_coverage_pct": 89.5,
+      "median_founded_year": 1702,
+      "spearman_founded_rarity": -0.065
     },
     {
       "code": "PE",
@@ -12431,9 +12431,9 @@
         "mean_width_m": 10.92,
         "median_street_m": 303.6
       },
-      "founded_coverage_pct": 12.0,
-      "median_founded_year": 1942,
-      "spearman_founded_rarity": 0.019
+      "founded_coverage_pct": 20.1,
+      "median_founded_year": 1882,
+      "spearman_founded_rarity": -0.207
     },
     {
       "code": "VE",
@@ -12695,9 +12695,9 @@
         "mean_width_m": 12.02,
         "median_street_m": 1647.0
       },
-      "founded_coverage_pct": 30.4,
+      "founded_coverage_pct": 42.0,
       "median_founded_year": 1694,
-      "spearman_founded_rarity": -0.34
+      "spearman_founded_rarity": -0.249
     },
     {
       "code": "CL",
@@ -12965,9 +12965,9 @@
         "mean_width_m": 9.58,
         "median_street_m": 159.4
       },
-      "founded_coverage_pct": 74.2,
+      "founded_coverage_pct": 75.0,
       "median_founded_year": 1844,
-      "spearman_founded_rarity": -0.135
+      "spearman_founded_rarity": -0.13
     },
     {
       "code": "EC",
@@ -13229,9 +13229,9 @@
         "mean_width_m": 12.47,
         "median_street_m": 350.9
       },
-      "founded_coverage_pct": 97.4,
-      "median_founded_year": 1863,
-      "spearman_founded_rarity": -0.411
+      "founded_coverage_pct": 100.0,
+      "median_founded_year": 1628,
+      "spearman_founded_rarity": -0.364
     },
     {
       "code": "BO",
@@ -13493,9 +13493,9 @@
         "mean_width_m": 10.76,
         "median_street_m": 3219.5
       },
-      "founded_coverage_pct": 6.6,
-      "median_founded_year": 1854,
-      "spearman_founded_rarity": -0.321
+      "founded_coverage_pct": 18.9,
+      "median_founded_year": 1849,
+      "spearman_founded_rarity": -0.026
     },
     {
       "code": "PY",
@@ -13740,26 +13740,26 @@
         }
       ],
       "width_coverage_pct": 100.0,
-      "median_mean_width_m": 13.54,
-      "mean_width_m": 13.31,
-      "median_p25_width_m": 11.87,
-      "median_p90_width_m": 16.12,
-      "median_wide_road_pct": 34.2,
-      "spearman_len_width": -0.246,
-      "spearman_width_rarity": -0.001,
+      "median_mean_width_m": 13.86,
+      "mean_width_m": 13.83,
+      "median_p25_width_m": 12.93,
+      "median_p90_width_m": 16.16,
+      "median_wide_road_pct": 43.6,
+      "spearman_len_width": -0.081,
+      "spearman_width_rarity": -0.106,
       "widest_city": {
-        "name": "Piribebuy",
-        "mean_width_m": 14.93,
-        "median_street_m": 1123.7
+        "name": "Santa Rosa del Monday",
+        "mean_width_m": 15.69,
+        "median_street_m": 1113.8
       },
       "narrowest_city": {
-        "name": "Villa Hayes",
-        "mean_width_m": 11.48,
-        "median_street_m": 854.0
+        "name": "Santa Rosa de Lima",
+        "mean_width_m": 12.71,
+        "median_street_m": 1868.8
       },
-      "founded_coverage_pct": 80.5,
-      "median_founded_year": 1787,
-      "spearman_founded_rarity": 0.2
+      "founded_coverage_pct": 82.9,
+      "median_founded_year": 1786,
+      "spearman_founded_rarity": 0.097
     },
     {
       "code": "UY",
@@ -14021,9 +14021,9 @@
         "mean_width_m": 11.62,
         "median_street_m": 434.4
       },
-      "founded_coverage_pct": 77.6,
-      "median_founded_year": 1812,
-      "spearman_founded_rarity": -0.107
+      "founded_coverage_pct": 85.7,
+      "median_founded_year": 1818,
+      "spearman_founded_rarity": -0.153
     },
     {
       "code": "GY",
@@ -14493,8 +14493,8 @@
         "mean_width_m": 13.1,
         "median_street_m": 426.9
       },
-      "founded_coverage_pct": 0.0,
-      "median_founded_year": null,
+      "founded_coverage_pct": 33.3,
+      "median_founded_year": 1613,
       "spearman_founded_rarity": null
     },
     {
@@ -15020,9 +15020,9 @@
         "mean_width_m": 8.29,
         "median_street_m": 408.5
       },
-      "founded_coverage_pct": 72.5,
+      "founded_coverage_pct": 72.6,
       "median_founded_year": 1851,
-      "spearman_founded_rarity": 0.114
+      "spearman_founded_rarity": 0.11
     },
     {
       "code": "CA",
@@ -15290,9 +15290,9 @@
         "mean_width_m": 9.19,
         "median_street_m": 328.5
       },
-      "founded_coverage_pct": 77.7,
-      "median_founded_year": 1873,
-      "spearman_founded_rarity": 0.023
+      "founded_coverage_pct": 78.0,
+      "median_founded_year": 1870,
+      "spearman_founded_rarity": 0.008
     },
     {
       "code": "MX",
@@ -15560,9 +15560,9 @@
         "mean_width_m": 10.0,
         "median_street_m": 396.4
       },
-      "founded_coverage_pct": 33.4,
-      "median_founded_year": 1883,
-      "spearman_founded_rarity": 0.072
+      "founded_coverage_pct": 51.8,
+      "median_founded_year": 1655,
+      "spearman_founded_rarity": 0.08
     },
     {
       "code": "BZ",
@@ -16325,7 +16325,7 @@
       },
       "founded_coverage_pct": 87.5,
       "median_founded_year": 1536,
-      "spearman_founded_rarity": 0.18
+      "spearman_founded_rarity": -0.036
     },
     {
       "code": "SV",
@@ -16581,9 +16581,9 @@
         "mean_width_m": 12.42,
         "median_street_m": 209.2
       },
-      "founded_coverage_pct": 0.0,
-      "median_founded_year": null,
-      "spearman_founded_rarity": null
+      "founded_coverage_pct": 75.0,
+      "median_founded_year": 1561,
+      "spearman_founded_rarity": -0.257
     },
     {
       "code": "NI",
@@ -17086,21 +17086,21 @@
         }
       ],
       "width_coverage_pct": 100.0,
-      "median_mean_width_m": 14.42,
-      "mean_width_m": 14.41,
+      "median_mean_width_m": 14.4,
+      "mean_width_m": 14.35,
       "median_p25_width_m": 12.92,
-      "median_p90_width_m": 16.48,
-      "median_wide_road_pct": 62.6,
-      "spearman_len_width": -0.377,
-      "spearman_width_rarity": -0.151,
+      "median_p90_width_m": 16.45,
+      "median_wide_road_pct": 63.8,
+      "spearman_len_width": -0.157,
+      "spearman_width_rarity": 0.062,
       "widest_city": {
-        "name": "Río Segundo",
-        "mean_width_m": 15.9,
-        "median_street_m": 281.2
+        "name": "Bagaces",
+        "mean_width_m": 15.34,
+        "median_street_m": 1646.8
       },
       "narrowest_city": {
         "name": "Los Chiles",
-        "mean_width_m": 12.39,
+        "mean_width_m": 11.21,
         "median_street_m": 1380.9
       },
       "founded_coverage_pct": 34.2,
@@ -17625,9 +17625,9 @@
         "mean_width_m": 12.06,
         "median_street_m": 946.3
       },
-      "founded_coverage_pct": 56.2,
+      "founded_coverage_pct": 58.8,
       "median_founded_year": 1819,
-      "spearman_founded_rarity": -0.446
+      "spearman_founded_rarity": -0.439
     },
     {
       "code": "DO",
@@ -17889,9 +17889,9 @@
         "mean_width_m": 10.74,
         "median_street_m": 387.4
       },
-      "founded_coverage_pct": 12.7,
-      "median_founded_year": 1631,
-      "spearman_founded_rarity": -0.405
+      "founded_coverage_pct": 15.5,
+      "median_founded_year": 1606,
+      "spearman_founded_rarity": -0.429
     },
     {
       "code": "HT",
@@ -18152,9 +18152,9 @@
         "mean_width_m": 11.19,
         "median_street_m": 241.8
       },
-      "founded_coverage_pct": 2.8,
-      "median_founded_year": 1756,
-      "spearman_founded_rarity": null
+      "founded_coverage_pct": 30.6,
+      "median_founded_year": 1716,
+      "spearman_founded_rarity": 0.382
     },
     {
       "code": "PR",
@@ -19166,8 +19166,8 @@
         "mean_width_m": 13.39,
         "median_street_m": 240.8
       },
-      "founded_coverage_pct": 0.0,
-      "median_founded_year": null,
+      "founded_coverage_pct": 100.0,
+      "median_founded_year": 1960,
       "spearman_founded_rarity": null
     },
     {
@@ -19423,7 +19423,7 @@
         "mean_width_m": 13.69,
         "median_street_m": 354.7
       },
-      "founded_coverage_pct": 33.3,
+      "founded_coverage_pct": 66.7,
       "median_founded_year": 1790,
       "spearman_founded_rarity": null
     },
@@ -19659,8 +19659,8 @@
         "mean_width_m": 13.32,
         "median_street_m": 452.2
       },
-      "founded_coverage_pct": 50.0,
-      "median_founded_year": 1955,
+      "founded_coverage_pct": 100.0,
+      "median_founded_year": 1825,
       "spearman_founded_rarity": null
     },
     {
@@ -19895,8 +19895,8 @@
         "mean_width_m": 14.11,
         "median_street_m": 402.8
       },
-      "founded_coverage_pct": 0.0,
-      "median_founded_year": null,
+      "founded_coverage_pct": 66.7,
+      "median_founded_year": 1700,
       "spearman_founded_rarity": null
     },
     {
@@ -20866,7 +20866,7 @@
       }
     }
   ],
-  "total_with_founded_year": 7934,
+  "total_with_founded_year": 8494,
   "total_with_road_width": 19037,
   "ms_road_detections_drop": "2025.04.28"
 }

@@ -145,6 +145,8 @@ BLOCKED_P31 = {
     "Q28640",     # profession
     "Q12737077",  # occupation
     "Q4164871",   # position / office
+    "Q7278",      # political party
+    "Q22808320",  # human name disambiguation page
 }
 BLOCKED_QIDS = {"Q6458", "Q79007", "Q34442", "Q83620", "Q35355"}
 
@@ -154,11 +156,12 @@ MALE_GENDERS = {"Q6581097", "Q2449503"}
 P31_FLORA = {
     "Q16521", "Q756", "Q10884", "Q506", "Q34740", "Q7432", "Q36732",
     "Q22715", "Q4421", "Q236371", "Q1107656", "Q22698", "Q188869",
+    "Q336989",
 }
 P31_NATURE = {
     "Q8502", "Q54050", "Q39816", "Q4022", "Q23397", "Q165", "Q40080",
     "Q525", "Q523", "Q405", "Q634", "Q3504248", "Q124714", "Q55983715",
-    "Q355304", "Q23442", "Q34763", "Q1620908",
+    "Q355304", "Q23442", "Q34763", "Q1620908", "Q468756", "Q34679",
 }
 P31_CIVIC = {
     "Q55488", "Q1339195", "Q3914", "Q44494", "Q38720", "Q185187",
@@ -176,16 +179,89 @@ P31_IDEALS = {
     "Q454", "Q2979", "Q37055", "Q50000", "Q7270", "Q7755", "Q1312",
     "Q190007", "Q10931", "Q47499", "Q7174", "Q815726", "Q13416790",
     "Q1197685", "Q132241", "Q47028", "Q7870", "Q491", "Q190507",
+    "Q14795564",  # point in time / calendar date (e.g. national holiday dates)
 }
 P31_GEOGRAPHY = {
     "Q515", "Q1549591", "Q6256", "Q3624078", "Q5119", "Q10864048",
     "Q35657", "Q15284", "Q203300", "Q82794", "Q46831", "Q1620908",
     "Q532", "Q486972", "Q10742", "Q123705", "Q5107", "Q7275",
-    "Q3957", "Q512187", "Q484170",
+    "Q3957", "Q512187", "Q484170", "Q51929311", "Q12131624", "Q3024240",
+    "Q16110", "Q36784", "Q1221156", "Q23058",
 }
 P31_LEADERS_EVENTS = {
     "Q178561", "Q198", "Q131569", "Q2401485", "Q176799", "Q1261152",
-    "Q159719", "Q192909", "Q132241", "Q1190554",
+    "Q159719", "Q192909", "Q132241", "Q1190554", "Q22988604", "Q212948",
+    "Q80895", "Q124734",
+}
+
+EXTRA_HIST_QIDS: dict[str, set[str]] = {
+    "SI": {"Q533534", "Q131964", "Q153136", "Q15102440", "Q191077", "Q699923"},
+    "CZ": {"Q131964", "Q42585", "Q153136", "Q533534"},
+    "SK": {"Q131964", "Q171150", "Q153136"},
+    "LT": {"Q49683", "Q172107"},
+    "ME": {"Q3324486", "Q779011", "Q209876", "Q191077"},
+    "RS": {"Q684030", "Q1061727", "Q191077", "Q3324486"},
+    "HR": {"Q131964", "Q171150", "Q153136", "Q15102440", "Q191077"},
+    "BA": {"Q131964", "Q191077", "Q3324486"},
+    "GR": {"Q11772", "Q12544"},
+    "CY": {"Q11772", "Q12544"},
+}
+
+COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
+    "SI": ("slovenian", "slovene"),
+    "SK": ("slovak",),
+    "CZ": ("czech", "bohemian"),
+    "RS": ("serbian", "serb"),
+    "ME": ("montenegrin", "serbian"),
+    "BA": ("bosnian", "serbian", "croatian", "yugoslav"),
+    "HR": ("croatian", "croat"),
+    "LT": ("lithuanian",),
+    "LV": ("latvian",),
+    "EE": ("estonian",),
+    "GR": ("greek",),
+    "CY": ("cypriot", "greek"),
+    "UA": ("ukrainian",),
+    "PL": ("polish",),
+    "IS": ("icelandic",),
+    "BG": ("bulgarian",),
+    "MK": ("macedonian",),
+    "BY": ("belarusian",),
+    "RU": ("russian",),
+    "HU": ("hungarian",),
+    "IT": ("italian",),
+    "FR": ("french",),
+    "DE": ("german",),
+    "AT": ("austrian",),
+    "CH": ("swiss",),
+    "NL": ("dutch",),
+    "BE": ("belgian", "flemish"),
+    "GB": ("british", "english", "scottish", "welsh"),
+    "IE": ("irish",),
+    "US": ("american",),
+    "NY": ("american",),
+    "CA": ("canadian",),
+    "ES": ("spanish",),
+    "PT": ("portuguese",),
+    "BR": ("brazilian",),
+    "AR": ("argentine", "argentinian"),
+    "IL": ("israeli", "jewish", "hebrew"),
+}
+
+SINGLE_WORD_BLOCKED_PERSON_DESC = (
+    "actor", "actress", "footballer", "football player", "basketball player",
+    "snooker player", "racing driver", "singer", "rapper", "youtuber",
+    "comedian", "television", "tennis player", "baseball player", "cricketer",
+    "ice hockey", "golfer", "boxer", "swimmer", "cyclist", "record producer",
+    "film producer", "fashion model", "screenwriter",
+)
+HISTORICAL_ROLE_KEEP = (
+    "poet", "composer", "playwright", "dramatist", "novelist", "philosopher",
+    "statesman", "president", "king", "queen", "emperor", "saint", "general",
+    "physicist", "scientist",
+)
+EPITHET_TOKENS = {
+    "great", "grote", "grosse", "grand", "grande", "short", "young", "elder",
+    "older", "minor", "major", "ii", "iii", "iv", "v", "vi", "vii", "viii",
 }
 
 SCI_OCC = {
@@ -228,13 +304,16 @@ def _claims_ids(claims: dict[str, Any], prop: str) -> list[str]:
 
 
 class PoliteWikidataClient:
-    """Thread-safe Wikidata Action API client with pacing & exponential retry on 429."""
+    """Thread-safe API client with pacing & exponential retry on 429/5xx."""
 
-    def __init__(self, min_interval: float = 0.09) -> None:
+    def __init__(self, min_interval: float = 0.09, base_url: str = WIKIDATA_API) -> None:
         self.min_interval = min_interval
+        self.base_url = base_url
         self._lock = threading.Lock()
         self._last_req = 0.0
         self._local = threading.local()
+        self.consecutive_429 = 0
+        self.max_consecutive_429 = 0
 
     def _session(self) -> requests.Session:
         sess = getattr(self._local, "sess", None)
@@ -244,7 +323,8 @@ class PoliteWikidataClient:
             self._local.sess = sess
         return sess
 
-    def get_json(self, params: dict[str, Any]) -> dict[str, Any]:
+    def get_json(self, params: dict[str, Any], url: str | None = None) -> dict[str, Any]:
+        target_url = url or self.base_url
         for attempt in range(6):
             with self._lock:
                 now = time.monotonic()
@@ -253,15 +333,26 @@ class PoliteWikidataClient:
                     time.sleep(wait)
                 self._last_req = time.monotonic()
             try:
-                resp = self._session().get(WIKIDATA_API, params=params, timeout=25)
+                resp = self._session().get(target_url, params=params, timeout=25)
                 if resp.status_code == 429:
                     ra = float(resp.headers.get("Retry-After", 2.0 + attempt * 2.0))
-                    time.sleep(min(20.0, ra + random.uniform(0.2, 0.8)))
+                    sleep_s = min(30.0, ra + random.uniform(0.5, 1.5))
+                    with self._lock:
+                        self._last_req = max(self._last_req, time.monotonic() + sleep_s)
+                        self.consecutive_429 += 1
+                        self.max_consecutive_429 = max(self.max_consecutive_429, self.consecutive_429)
+                        c429 = self.consecutive_429
+                    print(f"  [HTTP 429 #{c429}] {target_url} pausing {sleep_s:.1f}s...", flush=True)
+                    time.sleep(sleep_s)
                     continue
                 if resp.status_code >= 500:
                     time.sleep(1.2 * (attempt + 1))
                     continue
+                if resp.status_code == 404:
+                    return {}
                 resp.raise_for_status()
+                with self._lock:
+                    self.consecutive_429 = 0
                 return resp.json()
             except (requests.RequestException, ValueError):
                 time.sleep(1.2 * (attempt + 1) + random.uniform(0.0, 0.5))
@@ -515,26 +606,99 @@ _NATIVE_CYR_EL_PREF = (
     "улица", "вулиця", "вуліца", "вулица", "проспект", "праспект", "бульвар", "булевар",
     "переулок", "провулок", "завулак", "площадь", "площа", "плоштад", "шоссе", "шосе",
     "набережная", "набережна", "аллея", "алея", "проезд", "тупик", "узвіз", "майдан",
-    "трг", "пут", "кеј", "оδός", "οδος", "οδός", "λεωφόρος", "πλατεία", "ulice", "trida",
+    "трг", "пут", "кеј", "οδός", "οδος", "λεωφόρος", "πλατεία", "ulice", "trida",
     "namesti", "náměstí", "třída",
 )
 
+_RULE_LANG_FALLBACK = {"hr": "sr", "bs": "sr", "sk": "cs", "be": "uk", "nb": "no", "nn": "no"}
+_IS_FUSED_SUFFIXES = ("stígur", "stigur", "braut", "torg", "vegur", "gata", "hlíð", "hlid", "stræti", "garður")
+_NON_LATIN_PRIMARY_LANGS = {"el", "ru", "uk", "bg", "mk", "he", "ar", "be"}
+_EL_TONOS_MAP = str.maketrans("άέήίόύώΐΰΆΈΉΊΌΎΏ", "αεηιουωιυΑΕΗΙΟΥΩ")
 
-def _extract_clean_street_queries(disp: str, norm_key: str, langs: list[str], rules: dict[str, Any]) -> list[str]:
-    """Preserve native diacritics & scripts while stripping street prefixes/suffixes + genitive fallback."""
-    raw = unicodedata.normalize("NFC", disp.strip())
-    if " / " in raw:
-        raw = raw.split(" / ", 1)[0].strip()
-    elif " - " in raw:
-        raw = raw.split(" - ", 1)[0].strip()
-    raw = re.sub(r"\s*\([^)]*\)\s*$", "", raw).strip()
+_SOUTH_SLAVIC_SPECIAL = {
+    "beogradska": ["beograd"],
+    "sarajevska": ["sarajevo"],
+    "zagrebacka": ["zagreb"],
+    "zagrebačka": ["zagreb"],
+    "ljubljanska": ["ljubljana"],
+    "kosovska": ["kosovo"],
+    "istarska": ["istra"],
+    "vukovarska": ["vukovar"],
+    "durmitorska": ["durmitor"],
+    "lovcenska": ["lovćen"],
+    "lovćenska": ["lovćen"],
+    "mojkovacka": ["mojkovac"],
+    "mojkovačka": ["mojkovac"],
+    "zeljeznicka": ["željeznica"],
+    "željeznička": ["željeznica"],
+    "zeleznicka": ["železnica"],
+    "železnička": ["železnica"],
+    "solska": ["šola"],
+    "šolska": ["šola"],
+    "radnicka": ["radnik"],
+    "radnička": ["radnik"],
+    "omladinska": ["omladina"],
+    "partizanska": ["partizan"],
+    "prvomajska": ["prvi maj"],
+    "slobode": ["sloboda"],
+    "vidovdanska": ["vidovdan"],
+    "svetog save": ["sveti sava"],
+    "београдска": ["београд"],
+    "косовска": ["косово"],
+    "карађорђева": ["карађорђе"],
+    "радничка": ["радник"],
+    "омладинска": ["омладина"],
+    "железничка": ["железница"],
+    "првомајска": ["први мај"],
+    "светог саве": ["свети сава"],
+}
 
+_EAST_SLAVIC_SPECIAL = {
+    "садова": ["сад"],
+    "садовая": ["сад"],
+    "вишнева": ["вишня"],
+    "вишнёвая": ["вишня"],
+    "шкільна": ["школа"],
+    "школьная": ["школа"],
+    "польова": ["поле"],
+    "полевая": ["поле"],
+    "сонячна": ["сонце"],
+    "солнечная": ["солнце"],
+    "залізнична": ["залізниця"],
+    "молодіжна": ["молодь"],
+    "козацька": ["козак"],
+    "лісова": ["ліс"],
+    "лесная": ["лес"],
+    "центральна": ["центр"],
+    "незалежності": ["незалежність"],
+    "перемоги": ["перемога"],
+    "победы": ["победа"],
+    "дружби": ["дружба"],
+    "миру": ["мир"],
+    "мира": ["мир"],
+}
+
+
+def _strip_el_tonos(s: str) -> str:
+    return unicodedata.normalize("NFC", s).translate(_EL_TONOS_MAP)
+
+
+def _strip_street_wrappers(raw: str, langs: list[str], rules: dict[str, Any]) -> str:
+    """Strip road-type prefixes, suffixes, connectors, and titles while preserving native script."""
     pref_list: list[str] = list(_NATIVE_CYR_EL_PREF)
     suf_list: list[str] = list(_NATIVE_CYR_EL_PREF) + ["g.", "pr.", "al."]
-    fused_list: list[str] = []
+    fused_list: list[str] = list(_IS_FUSED_SUFFIXES) if "is" in langs else []
     conn_list: list[str] = ["имени", "ім.", "им.", "кнеза", "краља", "цара", "κνέζα"]
     title_list: list[str] = ["генерала", "маршала", "академика", "академіка", "професора", "св.", "святого"]
+
+    eff_langs: list[str] = []
     for lg in langs:
+        eff_langs.append(lg)
+        fb = _RULE_LANG_FALLBACK.get(lg)
+        if fb and fb not in eff_langs:
+            eff_langs.append(fb)
+
+    for lg in eff_langs:
         lr = rules.get(lg, {})
         pref_list.extend(lr.get("prefixes", []))
         suf_list.extend(lr.get("suffixes", []))
@@ -594,61 +758,366 @@ def _extract_clean_street_queries(disp: str, norm_key: str, langs: list[str], ru
                     break
 
     cur = re.sub(r"[-_/]+", " ", cur).strip()
-    cur = re.sub(r"\s+", " ", cur).strip()
-    if len(cur) < 2:
-        cur = norm_key
+    return re.sub(r"\s+", " ", cur).strip()
 
-    queries: list[str] = [cur]
-    primary = langs[0] if langs else ""
+
+def _uninflect_south_slavic_token(tok: str, is_first: bool) -> list[str]:
+    out: list[str] = []
+    if tok.endswith(("ića", "iće", "ића", "иће")) and len(tok) >= 5:
+        out.append(tok[:-1])
+    elif tok.endswith(("a", "а")) and len(tok) >= 4:
+        stem = tok[:-1]
+        out.extend([stem, stem + ("о" if tok.endswith("а") else "o")])
+    elif tok.endswith(("e", "е")) and len(tok) >= 3:
+        stem = tok[:-1]
+        c_o = stem + ("о" if tok.endswith("е") else "o")
+        c_a = stem + ("а" if tok.endswith("е") else "a")
+        if is_first:
+            out.extend([c_o, c_a] if len(tok) == 3 else [c_a, c_o])
+        else:
+            out.append(c_a)
+    elif tok.endswith(("og", "ог")) and len(tok) >= 5:
+        out.append(tok[:-2] + ("и" if tok.endswith("ог") else "i"))
+    return out
+
+
+def _uninflect_east_slavic_token(tok: str, is_first: bool) -> list[str]:
+    out: list[str] = []
+    if tok.endswith(("ського", "цького", "ского", "цкого")) and len(tok) >= 7:
+        out.append(tok[:-3] + "ий")
+    elif tok.endswith(("ого", "его")) and len(tok) >= 5:
+        out.append(tok[:-3] + "ий")
+    elif tok.endswith(("енка",)) and len(tok) >= 6:
+        out.append(tok[:-1] + "о")
+    elif tok.endswith(("ова", "ева", "ина", "ына", "іва", "іна")) and len(tok) >= 5:
+        out.append(tok[:-1])
+    elif tok.endswith("і") and len(tok) >= 4:
+        out.extend([tok[:-1] + "я", tok[:-1] + "а"])
+    elif tok.endswith(("и", "ы")) and len(tok) >= 4:
+        out.append(tok[:-1] + "а")
+    elif tok.endswith("ка") and len(tok) >= 5 and not is_first:
+        out.extend([tok[:-1] + "о", tok[:-1]])
+    elif tok.endswith(("а", "я")) and len(tok) >= 4:
+        out.extend([tok[:-1], tok[:-1] + "ь"] if tok.endswith("я") else [tok[:-1]])
+    elif tok.endswith(("у", "ю")) and len(tok) >= 4:
+        out.append(tok[:-1])
+    return out
+
+
+def _uninflect_west_slavic_token(tok: str, is_first: bool) -> list[str]:
+    out: list[str] = []
+    if tok.endswith(("skiego", "ckiego")) and len(tok) >= 7:
+        out.append(tok[:-4] + "ki")
+    elif tok.endswith("iego") and len(tok) >= 6:
+        out.append(tok[:-4] + "i")
+    elif tok.endswith(("skiej", "ckiej", "owej")) and len(tok) >= 5:
+        out.append(tok[:-2] + "a")
+    elif tok.endswith("ého") and len(tok) >= 6:
+        out.append(tok[:-3] + "ý")
+    elif tok.endswith("ové") and len(tok) >= 5:
+        out.append(tok[:-1] + "á")
+    elif tok.endswith("é") and len(tok) >= 4:
+        out.append(tok[:-1] + "á")
+    elif tok.endswith("y") and len(tok) >= 4 and is_first:
+        out.append(tok[:-1] + "a")
+    elif tok.endswith("a") and len(tok) >= 4:
+        out.append(tok[:-1])
+    return out
+
+
+def _uninflect_greek_token(tok: str) -> list[str]:
+    out: list[str] = []
+    if tok.isascii():
+        if tok.endswith(("onos", "oros")) and len(tok) >= 6:
+            out.append(tok[:-2])
+        elif tok.endswith("ous") and len(tok) >= 6:
+            out.extend([tok[:-3] + "is", tok[:-3] + "es"])
+        elif tok.endswith("ou") and len(tok) >= 4:
+            out.append(tok[:-2] + "os")
+        elif tok.endswith("eos") and len(tok) >= 5:
+            out.extend([tok[:-3] + "i", tok[:-3] + "is"])
+        elif tok.endswith("as") and len(tok) >= 4:
+            out.append(tok[:-1])
+        elif tok.endswith("is") and len(tok) >= 4:
+            out.append(tok[:-1])
+        elif tok.endswith("on") and len(tok) >= 5:
+            out.extend([tok[:-2] + "es", tok[:-2] + "oi", tok[:-2] + "a"])
+        elif tok.endswith("a") and len(tok) >= 4:
+            out.append(tok + "s")
+        return out
+
+    if tok.endswith("κλέους") and len(tok) >= 7:
+        out.append(tok[:-6] + "κλής")
+    elif tok.endswith(("ωνος", "ονος", "ορος")) and len(tok) >= 6:
+        out.append(tok[:-2])
+    elif tok.endswith("ους") and len(tok) >= 5:
+        out.append(tok[:-3] + "ης")
+    elif tok.endswith("εως") and len(tok) >= 5:
+        out.append(tok[:-3] + "η")
+    elif tok.endswith("ου") and len(tok) >= 4:
+        if tok == "μεγάλου":
+            out.extend(["μέγας", "μεγάλος"])
+        else:
+            out.append(tok[:-2] + "ος")
+    elif tok.endswith(("ας", "άς")) and len(tok) >= 4:
+        out.append(tok[:-1])
+    elif tok.endswith(("ης", "ής")) and len(tok) >= 4:
+        out.append(tok[:-1])
+    elif tok.endswith(("α", "ά")) and len(tok) >= 4:
+        out.append(tok + "ς")
+    elif tok.endswith(("η", "ή")) and len(tok) >= 4:
+        out.append(tok + "ς")
+    elif tok.endswith(("ων", "ών")) and len(tok) >= 5:
+        out.extend([tok[:-2] + "ες", tok[:-2] + "οι", tok[:-2] + "α"])
+    return out
+
+
+def _generate_morphological_lemmas(cur: str, primary: str, langs: list[str]) -> list[str]:
+    """Generate nominative/uninflected candidate lemmas for inflected Slavic/Baltic/Greek/etc. streets."""
+    lemmas: list[str] = []
+
+    def _add(val: str) -> None:
+        v = re.sub(r"\s+", " ", val).strip()
+        if v and len(v) >= 2 and v not in lemmas:
+            lemmas.append(v)
+
+    parts = cur.split()
+    has_cyr = bool(re.search(r"[\u0400-\u04ff]", cur))
+    lang_set = set(langs)
+
+    # Hebrew leading definite article
     if primary == "he" and re.match(r"^ה[\u05d0-\u05ea]{2,}", cur):
-        queries.append(cur[1:])
+        _add(cur[1:])
 
-    if re.search(r"[\u0400-\u04ff]", cur):
-        parts = cur.split()
-        last = parts[-1]
-        if last.endswith(("ского", "цкого", "ського", "цького")) and len(last) >= 7:
-            queries.append((" ".join(parts[:-1]) + " " + last[:-3] + "ий").strip())
-        elif last.endswith(("ова", "ева", "ина", "ына", "іва")) and len(last) >= 5 and len(parts) <= 2:
-            queries.append((" ".join(parts[:-1]) + " " + last[:-1]).strip())
-        elif last.endswith("ого") and len(last) >= 5 and len(parts) <= 2:
-            queries.append((" ".join(parts[:-1]) + " " + last[:-3] + "ий").strip())
-        elif last.endswith("енка") and len(last) >= 6:
-            queries.append((" ".join(parts[:-1]) + " " + last[:-1] + "о").strip())
-        elif last.endswith("ская") and len(last) >= 7:
-            queries.append(last[:-4])
-        elif last.endswith(("ая", "ое", "ий")) and len(last) >= 6:
-            queries.append(last[:-2])
-        elif last.endswith(("а", "я")) and len(last) >= 4 and len(parts) <= 2:
-            queries.append((" ".join(parts[:-1]) + " " + last[:-1]).strip())
+    # Strip leading single-letter initial (e.g. "v. kudirkos" -> "kudirkos", "j. basanavičiaus" -> "basanavičiaus")
+    if len(parts) >= 2 and re.match(r"^[a-z\u00c0-\u024f\u0400-\u04ff]\.?$", parts[0]):
+        no_init = " ".join(parts[1:])
+        for sub in _generate_morphological_lemmas(no_init, primary, langs):
+            _add(sub)
+        _add(no_init)
 
+    # Greek holiday date pattern (e.g. "25ης μαρτίου" -> "25 μαρτίου", "25η μαρτίου")
     if primary == "el":
-        parts = cur.split()
-        last = parts[-1]
-        if last.endswith("ου") and len(last) >= 5:
-            queries.append((" ".join(parts[:-1]) + " " + last[:-2] + "ος").strip())
-        elif last.endswith("η") and len(last) >= 5:
-            queries.append((" ".join(parts[:-1]) + " " + last + "ς").strip())
+        m_date = re.match(r"^(\d{1,2})ης\s+(.+)$", cur)
+        if m_date:
+            _add(f"{m_date.group(1)} {m_date.group(2)}")
+            _add(f"{m_date.group(1)}η {m_date.group(2)}")
 
-    if primary in ("pl", "cs", "sk", "sr"):
-        parts = cur.split()
-        last = parts[-1]
-        if last.endswith(("skiej", "ckiej")) and len(last) >= 6:
-            queries.append((" ".join(parts[:-1]) + " " + last[:-2] + "a").strip())
-        elif last.endswith("owej") and len(last) >= 5:
-            queries.append((" ".join(parts[:-1]) + " " + last[:-2] + "a").strip())
-        elif last.endswith("ého") and len(last) >= 6:
-            queries.append((" ".join(parts[:-1]) + " " + last[:-3] + "ý").strip())
-        elif last.endswith("ova") and len(last) >= 5 and len(parts) == 1:
-            queries.append(last[:-3])
-        elif last.endswith("iego") and len(last) >= 6:
-            queries.append((" ".join(parts[:-1]) + " " + last[:-4] + "i").strip())
-        elif last.endswith("a") and len(last) >= 5 and len(parts) <= 2:
-            queries.append((" ".join(parts[:-1]) + " " + last[:-1]).strip())
+    # South Slavic (sr, hr, bs, sl, mk, bg)
+    if primary in ("sr", "hr", "bs", "sl", "mk", "bg") or (lang_set & {"sr", "hr", "bs", "sl", "mk", "bg"}):
+        if cur in _SOUTH_SLAVIC_SPECIAL:
+            for sp in _SOUTH_SLAVIC_SPECIAL[cur]:
+                _add(sp)
+        if len(parts) == 1:
+            w = parts[0]
+            if w.endswith("jeva") and len(w) >= 6:
+                _add(w[:-4])
+            elif w.endswith(("ova", "eva", "ова", "ева")) and len(w) >= 6:
+                stem = w[:-3]
+                if stem.endswith("rn"):
+                    _add(stem[:-2] + "ren")
+                if stem.endswith("č"):
+                    _add(stem[:-1] + "c")
+                _add(stem)
+                _add(stem + ("а" if has_cyr else "a"))
+                _add(stem + ("о" if has_cyr else "o"))
+            elif w.endswith(("ina", "ина")) and len(w) >= 5:
+                _add(w[:-3] + ("а" if has_cyr else "a"))
+            elif w.endswith(("ovska", "evska", "овска", "евска")) and len(w) >= 7:
+                _add(w[:-3] + ("о" if has_cyr else "o"))
+                _add(w[:-3])
+            elif w.endswith(("ska", "ška", "čka", "cka", "ска", "чка")) and len(w) >= 6:
+                _add(w[:-3] + ("а" if has_cyr else "a"))
+                _add(w[:-3])
+            for c in _uninflect_south_slavic_token(w, False):
+                _add(c)
+        elif len(parts) >= 2:
+            per_tok = [_uninflect_south_slavic_token(p, i == 0) or [p] for i, p in enumerate(parts)]
+            _add(" ".join(cands[0] for cands in per_tok))
+            if len(parts) == 2 and len(per_tok[0]) > 1:
+                _add(f"{per_tok[0][1]} {per_tok[1][0]}")
 
+    # East Slavic (uk, ru, be or Cyrillic)
+    if primary in ("uk", "ru", "be") or has_cyr:
+        if cur in _EAST_SLAVIC_SPECIAL:
+            for sp in _EAST_SLAVIC_SPECIAL[cur]:
+                _add(sp)
+        if len(parts) == 1:
+            w = parts[0]
+            if w.endswith(("ская", "цька", "ська")) and len(w) >= 7:
+                _add(w[:-4])
+            elif w.endswith(("ова", "ева", "на", "ая", "ое", "ий")) and len(w) >= 5:
+                for c in _uninflect_east_slavic_token(w, False):
+                    _add(c)
+                _add(w[:-2])
+            else:
+                for c in _uninflect_east_slavic_token(w, False):
+                    _add(c)
+        elif len(parts) >= 2:
+            per_tok = [_uninflect_east_slavic_token(p, i == 0) or [p] for i, p in enumerate(parts)]
+            _add(" ".join(cands[0] for cands in per_tok))
+            if len(parts) == 2 and len(per_tok[0]) > 1:
+                _add(f"{per_tok[0][1]} {per_tok[1][0]}")
+
+    # West Slavic (pl, cs, sk)
+    if primary in ("pl", "cs", "sk") or (lang_set & {"pl", "cs", "sk"}):
+        if len(parts) == 1:
+            w = parts[0]
+            if w.endswith(("čkova", "skova")) and len(w) >= 7:
+                _add(w[:-4] + "ek")
+                _add(w[:-3])
+            elif w.endswith(("ova", "ová")) and len(w) >= 5:
+                _add(w[:-3])
+                _add(w[:-3] + "a")
+            elif w.endswith("ého") and len(w) >= 6:
+                _add(w[:-3] + "ý")
+            elif w.endswith(("ná", "ní")) and len(w) >= 5:
+                _add(w[:-2] + "a")
+                _add(w[:-2])
+            else:
+                for c in _uninflect_west_slavic_token(w, False):
+                    _add(c)
+        elif len(parts) >= 2:
+            per_tok = [_uninflect_west_slavic_token(p, i == 0) or [p] for i, p in enumerate(parts)]
+            _add(" ".join(cands[0] for cands in per_tok))
+            if len(parts) == 2 and len(per_tok[1]) > 1:
+                _add(f"{per_tok[0][0]} {per_tok[1][1]}")
+
+    # Latvian (lv)
+    if primary == "lv":
+        w = parts[-1]
+        stem_pref = (" ".join(parts[:-1]) + " ") if len(parts) > 1 else ""
+        if w.endswith("žņu") and len(w) >= 5:
+            _add(stem_pref + w[:-3] + "zne")
+        elif w.endswith("žu") and len(w) >= 4:
+            _add(stem_pref + w[:-2] + "ze")
+            _add(stem_pref + w[:-2] + "de")
+            _add(stem_pref + w[:-2] + "zes")
+            _add(stem_pref + w[:-2] + "des")
+        elif w.endswith("šu") and len(w) >= 4:
+            _add(stem_pref + w[:-2] + "tis")
+            _add(stem_pref + w[:-2] + "sis")
+            _add(stem_pref + w[:-2] + "ši")
+        elif w.endswith("ņu") and len(w) >= 4:
+            _add(stem_pref + w[:-2] + "ņš")
+            _add(stem_pref + w[:-2] + "nis")
+            _add(stem_pref + w[:-2] + "ne")
+            _add(stem_pref + w[:-2] + "ņi")
+        elif w.endswith("as") and len(w) >= 4:
+            _add(stem_pref + w[:-1])
+        elif w.endswith("es") and len(w) >= 4:
+            _add(stem_pref + w[:-1])
+        elif w.endswith("a") and len(w) >= 4:
+            _add(stem_pref + w[:-1] + "s")
+        elif w.endswith("u") and len(w) >= 4:
+            _add(stem_pref + w[:-1] + "s")
+            _add(stem_pref + w[:-1] + "a")
+            _add(stem_pref + w[:-1] + "as")
+
+    # Lithuanian (lt)
+    if primary == "lt":
+        w = parts[-1]
+        stem_pref = (" ".join(parts[:-1]) + " ") if len(parts) > 1 else ""
+        if w.endswith("čio") and len(w) >= 5:
+            _add(stem_pref + w[:-3] + "tis")
+        elif w.endswith("džio") and len(w) >= 6:
+            _add(stem_pref + w[:-4] + "dis")
+        elif w.endswith("iaus") and len(w) >= 6:
+            _add(stem_pref + w[:-4] + "ius")
+        elif w.endswith("io") and len(w) >= 4:
+            _add(stem_pref + w[:-2] + "is")
+        elif w.endswith("ės") and len(w) >= 4:
+            _add(stem_pref + w[:-2] + "ė")
+        elif w.endswith("os") and len(w) >= 4:
+            _add(stem_pref + w[:-2] + "a")
+        elif w.endswith("o") and len(w) >= 4:
+            _add(stem_pref + w[:-1] + "as")
+        elif w.endswith("ių") and len(w) >= 4:
+            _add(stem_pref + w[:-2] + "ė")
+            _add(stem_pref + w[:-2] + "ia")
+        elif w.endswith("ų") and len(w) >= 4:
+            _add(stem_pref + w[:-1] + "a")
+            _add(stem_pref + w[:-1] + "as")
+
+    # Greek (el) — both Greek script & ASCII romanized
+    if primary == "el":
+        if len(parts) == 1:
+            for c in _uninflect_greek_token(parts[0]):
+                _add(c)
+                if not c.isascii():
+                    _add(_strip_el_tonos(c))
+        else:
+            per_tok = [_uninflect_greek_token(p) or [p] for p in parts]
+            cand1 = " ".join(cands[0] for cands in per_tok)
+            _add(cand1)
+            if not cand1.isascii():
+                _add(_strip_el_tonos(cand1))
+            if len(per_tok[0]) > 1:
+                cand2 = " ".join([per_tok[0][1], *(c[0] for c in per_tok[1:])])
+                _add(cand2)
+
+    # Finnish (fi)
     if primary == "fi" and len(cur) >= 6 and cur.endswith("n"):
-        queries.append(cur[:-1])
+        _add(cur[:-1])
 
-    if norm_key and fold_for_key(cur) != norm_key and norm_key not in queries:
+    # Estonian (et)
+    if primary == "et" and len(parts) == 1 and len(cur) >= 4:
+        if cur.endswith(("i", "a", "u")):
+            _add(cur[:-1])
+        elif cur.endswith("e"):
+            _add(cur[:-1])
+            _add(cur[:-1] + "k")
+
+    # Icelandic (is)
+    if primary == "is" and len(parts) == 1 and len(cur) >= 4:
+        if cur.endswith("jar"):
+            _add(cur[:-3] + "ur")
+        elif cur.endswith("ar"):
+            _add(cur[:-2])
+        elif cur.endswith("u"):
+            _add(cur[:-1] + "a")
+        elif cur.endswith("a"):
+            _add(cur[:-1] + "i")
+        elif cur.endswith("s") and not cur.endswith("ss"):
+            _add(cur[:-1])
+
+    return lemmas
+
+
+def _extract_clean_street_queries(disp: str, norm_key: str, langs: list[str], rules: dict[str, Any]) -> list[str]:
+    """Preserve native diacritics & scripts while stripping street prefixes/suffixes + genitive lemmas first."""
+    raw = unicodedata.normalize("NFC", disp.strip())
+    raw = re.sub(r"\s*\([^)]*\)\s*$", "", raw).strip()
+    primary = langs[0] if langs else ""
+
+    segments: list[str] = []
+    if " / " in raw:
+        halves = [h.strip() for h in raw.split(" / ") if h.strip()]
+        if len(halves) >= 2 and primary in _NON_LATIN_PRIMARY_LANGS and halves[0].isascii() and not halves[1].isascii():
+            segments = [halves[1], halves[0]]
+        else:
+            segments = [halves[0]]
+    elif " - " in raw:
+        segments = [raw.split(" - ", 1)[0].strip()]
+    else:
+        segments = [raw]
+
+    queries: list[str] = []
+    cur_main = ""
+    for idx, seg in enumerate(segments):
+        seg_clean = re.sub(r"\s*\([^)]*\)\s*$", "", seg).strip()
+        cur = _strip_street_wrappers(seg_clean, langs, rules)
+        if len(cur) < 2:
+            cur = norm_key
+        if idx == 0:
+            cur_main = cur
+        for lem in _generate_morphological_lemmas(cur, primary, langs):
+            if lem and lem not in queries:
+                queries.append(lem)
+        if cur and cur not in queries:
+            queries.append(cur)
+
+    if norm_key and fold_for_key(cur_main) != norm_key and norm_key not in queries:
         queries.append(norm_key)
 
     dedup: list[str] = []
@@ -656,7 +1125,7 @@ def _extract_clean_street_queries(disp: str, norm_key: str, langs: list[str], ru
         q = q.strip()
         if q and q not in dedup:
             dedup.append(q)
-    return dedup[:3]
+    return dedup[:5]
 
 
 def search_street_candidates(
@@ -695,11 +1164,11 @@ def search_street_candidates(
     return found_qids[:8]
 
 
-def _classify_linked_entity(ent: dict[str, Any]) -> tuple[str | None, str | None]:
+def _classify_linked_entity(ent: dict[str, Any], qid: str | None = None) -> tuple[str | None, str | None]:
     """Classify a verified Wikidata entity into (theme_id, gender)."""
     p31 = set(ent.get("p31") or [])
     p279 = set(ent.get("p279") or [])
-    all_types = p31 | p279
+    all_types = p31 | p279 | ({qid} if qid else set())
     desc = (ent.get("desc_en") or "").lower()
 
     if "Q5" in p31:
@@ -753,7 +1222,7 @@ def _classify_linked_entity(ent: dict[str, Any]) -> tuple[str | None, str | None
         return "religion", None
     if any(k in desc for k in ("genus of plants", "species of plant", "flowering plant", "botanical garden", "forest", "meadow", "orchard", "vineyard")):
         return "flora", None
-    if any(k in desc for k in ("city in ", "town in ", "capital of ", "municipality of ", "commune in ", "country in ", "province of ", "cardinal direction", "mountain range")):
+    if any(k in desc for k in ("city in ", "town in ", "capital of ", "largest city of ", "capital and ", "region in ", "region of ", "municipality of ", "commune in ", "country in ", "province of ", "cardinal direction", "mountain range")):
         return "geography", None
     if any(k in desc for k in ("railway station", "school building", "educational institution", "university", "hospital", "bridge", "castle", "fortress", "windmill", "market", "factory", "harbor", "library", "museum", "theater", "theatre", "tower", "city hall", "town square", "stadium", "post office")):
         return "civic", None
@@ -772,14 +1241,49 @@ def pick_best_entity_for_street(
     candidate_qids: list[str],
     entities: dict[str, dict[str, Any]],
     country_meta: dict[str, Any],
+    disp: str = "",
+    cc: str | None = None,
 ) -> tuple[str, dict[str, Any], str, str | None] | None:
     """Apply strict disambiguation guardrails to select the best Wikidata entity for a street."""
-    target_qids = {country_meta["qid"], *(country_meta.get("hist_qids") or [])}
-    folded_queries = {fold_for_key(q) for q in queries if q}
-    if norm_key:
-        folded_queries.add(norm_key)
-    folded_queries = {fq for fq in folded_queries if len(fq) >= 3}
+    target_qids = {
+        country_meta["qid"],
+        *(country_meta.get("hist_qids") or []),
+        *(EXTRA_HIST_QIDS.get(cc or "", set())),
+    }
+    folded_queries: list[str] = []
+    for q in queries:
+        fq = fold_for_key(q)
+        if fq and len(fq) >= 3 and fq not in folded_queries:
+            folded_queries.append(fq)
+    if norm_key and len(norm_key) >= 3 and norm_key not in folded_queries:
+        folded_queries.append(norm_key)
 
+    q0_folded = fold_for_key(queries[0]) if queries else norm_key
+    is_single_word_street = bool(folded_queries) and all(len(fq.split()) == 1 for fq in folded_queries)
+    raw_tail = (queries[-1] if queries else norm_key).strip().lower()
+    non_person_adj = (
+        " " not in raw_tail
+        and (
+            raw_tail.endswith(("ská", "ska", "ška", "čka", "cka", "ская", "ська", "цька", "ая", "яя", "ná", "ní"))
+            or raw_tail in {"lange", "grote", "korte", "nieuwe", "oude", "groen", "alte", "neue", "breite", "hohe", "kurze"}
+            or (cc == "PL" and raw_tail.endswith("owa"))
+            or (cc in ("CZ", "SK") and raw_tail.endswith(("á", "ká", "chá")) and not raw_tail.endswith("ová"))
+        )
+    )
+
+    allowed_langs = set(country_meta.get("search_langs") or []) | {"en", "mul"}
+    if "sr" in allowed_langs or "hr" in allowed_langs or "bs" in allowed_langs:
+        allowed_langs |= {"sr", "hr", "bs"}
+    if "sk" in allowed_langs or "cs" in allowed_langs:
+        allowed_langs |= {"cs", "sk"}
+    if "uk" in allowed_langs or "be" in allowed_langs:
+        allowed_langs.add("ru")
+
+    acr_src = disp or (queries[0] if queries else "")
+    has_upper_acronym = any(t.isupper() and 2 <= len(t) <= 5 for t in re.findall(r"[A-Za-z]+", acr_src))
+
+    demonyms = COUNTRY_DEMONYMS.get(cc or "", ())
+    settlement_p31 = {"Q515", "Q1549591", "Q484170", "Q532", "Q486972"}
     best: tuple[float, str, dict[str, Any], str, str | None] | None = None
 
     for rank_idx, qid in enumerate(candidate_qids):
@@ -795,9 +1299,24 @@ def pick_best_entity_for_street(
         sl = int(ent.get("sitelink_count") or 0)
         is_human = "Q5" in p31
         country_links = set(ent.get("p27") or []) | set(ent.get("p17") or [])
-        in_country = bool(country_links & target_qids)
+        desc_l = (ent.get("desc_en") or "").lower()
+        in_country = bool(country_links & target_qids) or any(dem in desc_l for dem in demonyms)
 
-        min_sl = 5 if (is_human and in_country) else (9 if is_human else 11)
+        if is_human and is_single_word_street:
+            if non_person_adj:
+                continue
+            is_living_modern = bool(re.search(r"\bborn\s+(19[4-9]\d|20\d\d)\b", desc_l)) or any(
+                k in desc_l for k in ("prince of wales", "heir apparent", "eldest child of", "since 202")
+            )
+            if is_living_modern:
+                continue
+            if any(k in desc_l for k in SINGLE_WORD_BLOCKED_PERSON_DESC) and not any(
+                k in desc_l for k in HISTORICAL_ROLE_KEEP
+            ):
+                continue
+            min_sl = 15 if in_country else 130
+        else:
+            min_sl = 5 if (is_human and in_country) else (9 if is_human else 11)
         if sl < min_sl:
             continue
 
@@ -805,23 +1324,40 @@ def pick_best_entity_for_street(
         if ("Q532" in p31 or "Q486972" in p31) and sl < 22:
             continue
 
-        # Collect folded labels, aliases, sitelinks for fidelity check
+        # Collect language-scoped, acronym- & comma-filtered labels, aliases, sitelinks for fidelity check
         ent_forms: set[str] = set()
-        for val in (ent.get("labels") or {}).values():
-            ent_forms.add(fold_for_key(_strip_parens(val)))
-        for vals in (ent.get("aliases") or {}).values():
-            for val in vals:
+        for lg, val in (ent.get("labels") or {}).items():
+            if lg in allowed_langs:
                 ent_forms.add(fold_for_key(_strip_parens(val)))
-        for t in (ent.get("sl_titles") or [])[:25]:
-            ent_forms.add(fold_for_key(t))
+        for lg, vals in (ent.get("aliases") or {}).items():
+            if lg not in allowed_langs:
+                continue
+            for val in vals:
+                if "," in val:
+                    continue
+                stripped = _strip_parens(val)
+                if len(stripped) <= 4 and sum(ch.isupper() for ch in stripped) >= 2 and not has_upper_acronym:
+                    continue
+                ent_forms.add(fold_for_key(stripped))
+        sl_by_lang = ent.get("sl_by_lang")
+        if sl_by_lang:
+            for lg, t in sl_by_lang.items():
+                if lg in allowed_langs:
+                    ent_forms.add(fold_for_key(t))
+        else:
+            for t in (ent.get("sl_titles") or [])[:10]:
+                ent_forms.add(fold_for_key(t))
         ent_forms.discard("")
 
         matched = False
         exact_hit = False
+        primary_hit = False
         for fq in folded_queries:
             if fq in ent_forms:
                 matched = True
                 exact_hit = True
+                if fq == q0_folded:
+                    primary_hit = True
                 break
             fq_toks = fq.split()
             for ef in ent_forms:
@@ -829,14 +1365,23 @@ def pick_best_entity_for_street(
                 if is_human and len(fq_toks) == 1 and len(fq_toks[0]) >= 5 and ef_toks:
                     w = fq_toks[0]
                     last = ef_toks[-1]
-                    if last == w or (len(w) >= 6 and (last == w[:-1] or last == w[:-2] or w.rstrip("aoyei") == last.rstrip("aoyei") and len(last.rstrip("aoyei")) >= 5)):
+                    if last in EPITHET_TOKENS:
+                        continue
+                    if (
+                        last == w
+                        or (in_country and sl >= 15 and len(w) >= 6 and last == w[:-1])
+                    ):
                         matched = True
+                        if fq == q0_folded:
+                            primary_hit = True
                         break
                 if len(fq_toks) >= 2 and all(
                     t in ef_toks or (is_human and len(t) >= 5 and any(et.startswith(t[:5]) for et in ef_toks))
                     for t in fq_toks
                 ):
                     matched = True
+                    if fq == q0_folded:
+                        primary_hit = True
                     break
             if matched:
                 break
@@ -844,13 +1389,19 @@ def pick_best_entity_for_street(
         if not matched:
             continue
 
-        theme, gender = _classify_linked_entity(ent)
+        # Reject foreign settlements that only match non-primary inflected forms (e.g. EE Lille -> Lille city)
+        if not in_country and not primary_hit and (p31 & settlement_p31):
+            continue
+
+        theme, gender = _classify_linked_entity(ent, qid)
         if not theme:
             continue
 
-        score = float(sl) * (1.0 / (1.0 + 0.08 * rank_idx))
+        score = float(sl) * (1.0 / (1.0 + 0.15 * rank_idx))
         if in_country:
-            score *= 2.8
+            score *= 4.0
+        if primary_hit:
+            score *= 2.0
         if exact_hit:
             score *= 1.6
         if is_human:
@@ -867,8 +1418,9 @@ def pick_best_entity_for_street(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build Wikidata universal concepts, themes & gender layer")
-    parser.add_argument("--top-n", type=int, default=80, help="Top recurring streets per country for Stage 2 linking")
+    parser.add_argument("--top-n", type=int, default=120, help="Top recurring streets per country for Stage 2 linking")
     parser.add_argument("--workers", type=int, default=4, help="Concurrent entity batch workers")
+    parser.add_argument("--all-stage2b", action="store_true", help="Run Stage 2B search across all 77 countries instead of inflected/low-coverage focus")
     args = parser.parse_args()
 
     t0 = time.time()
@@ -927,6 +1479,9 @@ def main() -> None:
             for ck in cand_keys:
                 if cc == "FI" and ck == "back":
                     continue
+                if cc in ("LV", "LT") and ck in ("saule", "saules"):
+                    chosen = ("sun", 999)
+                    break
                 for sd in stem_dicts:
                     hit = sd.get(ck)
                     if hit and (chosen is None or hit[1] > chosen[1]):
@@ -1001,128 +1556,258 @@ def main() -> None:
                 search_jobs.append((cc, k, queries, s_langs))
         top_items_by_cc[cc] = items_list
 
-    # Fast Stage 2A: resolve exact native Wikipedia article titles in batches of 50 (with redirects)
+    # Fast Stage 2A: resolve exact native Wikipedia article titles in batches of 25 (with redirects)
+    cache_updated = False
+
+    def _stage2a_langs(s_langs: list[str], queries: list[str]) -> list[str]:
+        lg0 = s_langs[0] if s_langs else "en"
+        out = [lg0]
+        if lg0 == "bs":
+            for alt in ("hr", "sr"):
+                if alt in s_langs and alt not in out:
+                    out.append(alt)
+        if lg0 == "sr" and any(not re.search(r"[\u0400-\u04ff]", q) for q in queries):
+            for alt in ("hr", "bs"):
+                if alt not in out:
+                    out.append(alt)
+        if lg0 == "el" and any(q.isascii() for q in queries) and "en" not in out:
+            out.append("en")
+        return out
+
     wp_by_lang: dict[str, set[str]] = defaultdict(set)
     for cc, k, queries, s_langs in search_jobs:
-        lg0 = s_langs[0] if s_langs else "en"
-        for q in queries[:2]:
-            if f"wp|{lg0}|{q}" not in search_cache and f"{lg0}|{q}" not in search_cache:
-                wp_by_lang[lg0].add(q)
+        for lg in _stage2a_langs(s_langs, queries):
+            for q in queries[:4]:
+                if lg == "en" and not q.isascii():
+                    continue
+                if f"wp|{lg}|{q}" not in search_cache:
+                    wp_by_lang[lg].add(q)
 
+    wp_client = PoliteWikidataClient(min_interval=0.06)
     if wp_by_lang:
         print(f"Stage 2A resolving exact native Wikipedia titles in batches across {len(wp_by_lang)} languages...", flush=True)
-        sess_wp = requests.Session()
-        sess_wp.headers.update({"User-Agent": USER_AGENT})
         for lg, titles_set in sorted(wp_by_lang.items()):
             titles_list = sorted(titles_set)
-            for i in range(0, len(titles_list), 50):
-                batch = titles_list[i : i + 50]
-                api_lg = "no" if lg == "nb" else lg
-                wp_url = f"https://{api_lg}.wikipedia.org/w/api.php"
-                # Format titlecase variants as well so e.g. 'benjamin zeev herzl' matches Wikipedia articles
-                t_map = {t.title() if t.isascii() else t: t for t in batch}
-                try:
-                    resp = sess_wp.get(
-                        wp_url,
-                        params={
-                            "action": "query",
-                            "prop": "pageprops",
-                            "ppprop": "wikibase_item",
-                            "redirects": 1,
-                            "titles": "|".join(t_map.keys()),
-                            "format": "json",
-                        },
-                        timeout=20,
-                    )
-                    if resp.status_code != 200:
+            api_lg = "no" if lg in ("nb", "nn") else lg
+            wp_url = f"https://{api_lg}.wikipedia.org/w/api.php"
+            for i in range(0, len(titles_list), 25):
+                batch = titles_list[i : i + 25]
+                t_map: dict[str, str] = {}
+                for t in batch:
+                    tt = t.title()
+                    t_map[tt] = t
+                    # Also handle lowercase particles like "Charles de Gaulle", "Leonardo da Vinci"
+                    if " " in t:
+                        smart = " ".join(
+                            w if (idx > 0 and w in ("de", "da", "do", "dos", "das", "del", "della", "di", "du", "des", "van", "von", "der", "den", "la", "le", "el", "y", "e", "i", "v", "u", "na", "and", "of", "the")) else w.title()
+                            for idx, w in enumerate(t.split())
+                        )
+                        if smart != tt:
+                            t_map[smart] = t
+                data = wp_client.get_json(
+                    {
+                        "action": "query",
+                        "prop": "pageprops",
+                        "ppprop": "wikibase_item",
+                        "redirects": 1,
+                        "titles": "|".join(t_map.keys()),
+                        "format": "json",
+                    },
+                    url=wp_url,
+                )
+                if not data or data.get("error"):
+                    continue
+                qdata = data.get("query") or {}
+                norm_map = {n["from"]: n["to"] for n in (qdata.get("normalized") or [])}
+                redir_map = {r["from"]: r["to"] for r in (qdata.get("redirects") or [])}
+                title_to_qid: dict[str, str] = {}
+                for p in (qdata.get("pages") or {}).values():
+                    qid = (p.get("pageprops") or {}).get("wikibase_item")
+                    if qid and p.get("title"):
+                        title_to_qid[p["title"]] = qid
+                found_for_orig: dict[str, str] = {}
+                for req_t, orig_q in t_map.items():
+                    if orig_q in found_for_orig:
                         continue
-                    qdata = resp.json().get("query") or {}
-                    norm_map = {n["from"]: n["to"] for n in (qdata.get("normalized") or [])}
-                    redir_map = {r["from"]: r["to"] for r in (qdata.get("redirects") or [])}
-                    title_to_qid: dict[str, str] = {}
-                    for p in (qdata.get("pages") or {}).values():
-                        qid = (p.get("pageprops") or {}).get("wikibase_item")
-                        if qid and p.get("title"):
-                            title_to_qid[p["title"]] = qid
-                    for req_t, orig_q in t_map.items():
-                        cur_t = norm_map.get(req_t, req_t)
-                        for _ in range(3):
-                            if cur_t in redir_map:
-                                cur_t = redir_map[cur_t]
-                            else:
-                                break
-                        qid = title_to_qid.get(cur_t)
-                        if qid:
-                            search_cache[f"wp|{lg}|{orig_q}"] = [qid]
-                except (requests.RequestException, ValueError):
-                    pass
-                time.sleep(0.06)
+                    cur_t = norm_map.get(req_t, req_t)
+                    for _ in range(3):
+                        if cur_t in redir_map:
+                            cur_t = redir_map[cur_t]
+                        else:
+                            break
+                    qid = title_to_qid.get(cur_t)
+                    if qid:
+                        found_for_orig[orig_q] = qid
+                for orig_q in batch:
+                    search_cache[f"wp|{lg}|{orig_q}"] = [found_for_orig[orig_q]] if orig_q in found_for_orig else []
+                cache_updated = True
 
-    # Deduplicate remaining Stage 2B queries needing wbsearchentities
+    def _collect_cands(queries: list[str], s_langs: list[str], linked_map: dict[str, dict[str, Any]]) -> list[str]:
+        ws_langs = list(dict.fromkeys([*_stage2a_langs(s_langs, queries), *s_langs[:2], "en"]))[:4]
+        raw_cands: list[str] = []
+        for q in queries[:4]:
+            for lg in _stage2a_langs(s_langs, queries):
+                for qid in search_cache.get(f"wp|{lg}|{q}", []):
+                    if qid not in raw_cands:
+                        raw_cands.append(qid)
+            for lg in ws_langs:
+                for qid in search_cache.get(f"{lg}|{q}", []):
+                    if qid not in raw_cands:
+                        raw_cands.append(qid)
+                for qid in search_cache.get(f"wps|{lg}|{q}", []):
+                    if qid not in raw_cands:
+                        raw_cands.append(qid)
+
+        # Prioritize candidates that are NOT already known to be blocked (Q79007 streets, Q4167410 disambig, etc.)
+        good: list[str] = []
+        fallback: list[str] = []
+        for qid in raw_cands:
+            if qid in BLOCKED_QIDS:
+                continue
+            ent = linked_map.get(qid)
+            if ent and (set(ent.get("p31") or []) & BLOCKED_P31):
+                fallback.append(qid)
+            else:
+                good.append(qid)
+        return (good + fallback)[:12]
+
+    # Pre-fetch Stage 2A + already cached QIDs to avoid unnecessary Stage 2B searches on resolved streets
+    pre_qids: set[str] = set()
+    for cc, k, queries, s_langs in search_jobs:
+        pre_qids.update(_collect_cands(queries, s_langs, {}))
+    linked_entities = fetch_entities_cached(
+        sorted(pre_qids),
+        LINKED_ENTITIES_CACHE,
+        client,
+        workers=args.workers,
+    )
+
+    # Compute provisional per-country coverage to scope polite Stage 2B searches
+    prov_cls_by_cc: dict[str, int] = defaultdict(int)
+    unresolved_jobs: list[tuple[str, str, list[str], list[str]]] = []
+    for cc, items in top_items_by_cc.items():
+        for k, disp, n_cit, queries, s1_cid in items:
+            if s1_cid is not None:
+                prov_cls_by_cc[cc] += 1
+            else:
+                s_langs = countries_meta[cc]["search_langs"]
+                cands = _collect_cands(queries, s_langs, linked_entities)
+                if pick_best_entity_for_street(queries, k, cands, linked_entities, countries_meta[cc], disp=disp, cc=cc) is not None:
+                    prov_cls_by_cc[cc] += 1
+                else:
+                    unresolved_jobs.append((cc, k, queries, s_langs))
+
+    prov_pct_by_cc = {
+        cc: round(prov_cls_by_cc[cc] / max(1, len(items)) * 100.0, 1)
+        for cc, items in top_items_by_cc.items()
+    }
+    INFLECTED_STAGE2B_LANGS = {
+        "sr", "hr", "bs", "sl", "cs", "sk", "pl", "uk", "ru", "be",
+        "lv", "lt", "et", "el", "fi", "is", "bg", "mk",
+    }
+
+    # Deduplicate remaining Stage 2B jobs: 1 polite Wikipedia search call per unresolved query (+1 wbsearchentities fallback only if empty)
     cache_lock = threading.Lock()
-    uncached_map: dict[tuple[str, str], tuple[list[str], list[str]]] = {}
-    for _, _, queries, s_langs in search_jobs:
+    uncached_map: dict[tuple[str, str], tuple[str, str]] = {}
+    for cc, _, queries, s_langs in unresolved_jobs:
         lg0 = s_langs[0] if s_langs else "en"
+        prov_pct = prov_pct_by_cc.get(cc, 0.0)
+        eligible = (
+            args.all_stage2b
+            or (prov_pct < 55.0 and lg0 in INFLECTED_STAGE2B_LANGS)
+            or prov_pct < 38.0
+        )
+        if not eligible:
+            continue
         q0 = queries[0] if queries else ""
-        has_wp = any(f"wp|{lg0}|{q}" in search_cache for q in queries[:2])
-        has_ws = any(f"{lg0}|{q}" in search_cache for q in queries[:2])
-        if not has_wp and not has_ws and q0:
-            uncached_map[(lg0, q0)] = (queries, s_langs)
+        if not q0:
+            continue
+        if lg0 == "sr" and not re.search(r"[\u0400-\u04ff]", q0):
+            s_lg = "hr"
+        elif lg0 == "el" and q0.isascii():
+            s_lg = "en"
+        else:
+            s_lg = lg0
+        if f"wps|{s_lg}|{q0}" not in search_cache:
+            uncached_map[(s_lg, q0)] = (s_lg, q0)
 
     uncached_jobs = list(uncached_map.values())
     if uncached_jobs:
-        print(f"Stage 2B searching Wikidata API for {len(uncached_jobs):,} remaining national top streets...", flush=True)
+        print(
+            f"Stage 2B polite search for {len(uncached_jobs):,} remaining inflected/low-coverage streets...",
+            flush=True,
+        )
         t_s2 = time.time()
+        wp_s2b_client = PoliteWikidataClient(min_interval=0.22)
+        wd_s2b_client = PoliteWikidataClient(min_interval=0.22)
 
-        def _search_task(job: tuple[list[str], list[str]]) -> list[str]:
-            qs, sls = job
-            lg0 = sls[0] if sls else "en"
-            found: list[str] = []
-            # Query primary language cleanly and return as soon as any candidates exist
-            for q in qs[:2]:
-                ckey = f"{lg0}|{q}"
-                with cache_lock:
-                    cands = search_cache.get(ckey)
-                if cands is None:
-                    data = client.get_json({
-                        "action": "wbsearchentities",
-                        "search": q,
-                        "language": lg0,
-                        "uselang": "en",
-                        "type": "item",
-                        "limit": 6,
-                        "format": "json",
-                    })
-                    cands = [h["id"] for h in (data.get("search") or []) if h.get("id")]
-                    with cache_lock:
-                        search_cache[ckey] = cands
-                for qid in cands:
-                    if qid not in found:
-                        found.append(qid)
-                if found:
-                    return found
+        def _wp_search(lg: str, q: str) -> list[str]:
+            nonlocal cache_updated
+            ckey = f"wps|{lg}|{q}"
+            with cache_lock:
+                cands = search_cache.get(ckey)
+            if cands is not None:
+                return cands
+            api_lg = "no" if lg in ("nb", "nn") else lg
+            wp_url = f"https://{api_lg}.wikipedia.org/w/api.php"
+            data = wp_s2b_client.get_json(
+                {
+                    "action": "query",
+                    "generator": "search",
+                    "gsrsearch": q,
+                    "gsrlimit": 5,
+                    "prop": "pageprops",
+                    "ppprop": "wikibase_item",
+                    "redirects": 1,
+                    "format": "json",
+                },
+                url=wp_url,
+            )
+            if not data or data.get("error"):
+                return []
+            pages = sorted(
+                (data.get("query") or {}).get("pages", {}).values(),
+                key=lambda p: p.get("index", 999),
+            )
+            cands = []
+            for p in pages:
+                qid = (p.get("pageprops") or {}).get("wikibase_item")
+                if qid and qid not in cands:
+                    cands.append(qid)
+            with cache_lock:
+                search_cache[ckey] = cands
+                cache_updated = True
+            return cands
 
-            # English fallback only when primary language yielded 0 candidates on ASCII query
-            if lg0 != "en" and qs and qs[0].isascii():
-                ckey = f"en|{qs[0]}"
-                with cache_lock:
-                    cands = search_cache.get(ckey)
-                if cands is None:
-                    data = client.get_json({
-                        "action": "wbsearchentities",
-                        "search": qs[0],
-                        "language": "en",
-                        "uselang": "en",
-                        "type": "item",
-                        "limit": 6,
-                        "format": "json",
-                    })
-                    cands = [h["id"] for h in (data.get("search") or []) if h.get("id")]
-                    with cache_lock:
-                        search_cache[ckey] = cands
-                for qid in cands:
-                    if qid not in found:
-                        found.append(qid)
+        def _wd_search(lg: str, q: str) -> list[str]:
+            nonlocal cache_updated
+            ckey = f"{lg}|{q}"
+            with cache_lock:
+                cands = search_cache.get(ckey)
+            if cands is not None:
+                return cands
+            data = wd_s2b_client.get_json({
+                "action": "wbsearchentities",
+                "search": q,
+                "language": lg,
+                "uselang": "en",
+                "type": "item",
+                "limit": 6,
+                "format": "json",
+            })
+            if not data or data.get("error"):
+                return []
+            cands = [h["id"] for h in (data.get("search") or []) if h.get("id")]
+            with cache_lock:
+                search_cache[ckey] = cands
+                cache_updated = True
+            return cands
+
+        def _search_task(job: tuple[str, str]) -> list[str]:
+            s_lg, q0 = job
+            found = _wp_search(s_lg, q0)
+            if not found and f"{s_lg}|{q0}" not in search_cache:
+                found = _wd_search(s_lg, q0)
             return found
 
         with ThreadPoolExecutor(max_workers=2) as pool:
@@ -1131,36 +1816,33 @@ def main() -> None:
             for fut in as_completed(futs):
                 fut.result()
                 done += 1
-                if done % 200 == 0 or done == len(uncached_jobs):
+                if done % 100 == 0 or done == len(uncached_jobs):
                     print(f"  Searched {done}/{len(uncached_jobs)} streets ({time.time() - t_s2:.1f}s)...", flush=True)
                     with cache_lock:
                         STREET_SEARCH_CACHE.write_text(
                             json.dumps(search_cache, ensure_ascii=False, separators=(",", ":")),
                             encoding="utf-8",
                         )
+        if wp_s2b_client.max_consecutive_429 > 0 or wd_s2b_client.max_consecutive_429 > 0:
+            print(
+                f"Stage 2B 429 summary: wp_max_consec={wp_s2b_client.max_consecutive_429}, "
+                f"wd_max_consec={wd_s2b_client.max_consecutive_429}",
+                flush=True,
+            )
 
-    if len(search_cache) != before_cache_size:
+    if cache_updated or len(search_cache) != before_cache_size:
         STREET_SEARCH_CACHE.write_text(
             json.dumps(search_cache, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8",
         )
 
-    # Gather all candidate QIDs (Wikipedia batch + cached wbsearchentities) and batch-fetch wbgetentities
+    # Gather all candidate QIDs (Wikipedia batch + wbsearchentities + Wikipedia search) and batch-fetch wbgetentities
     cand_qids_needed: set[str] = set()
     street_cands: dict[tuple[str, str], list[str]] = {}
     for cc, k, queries, s_langs in search_jobs:
-        lg0 = s_langs[0] if s_langs else "en"
-        cands: list[str] = []
-        for q in queries[:2]:
-            for qid in search_cache.get(f"wp|{lg0}|{q}", []):
-                if qid not in cands:
-                    cands.append(qid)
-            for lg in list(dict.fromkeys([*s_langs[:2], "en"]))[:2]:
-                for qid in search_cache.get(f"{lg}|{q}", []):
-                    if qid not in cands:
-                        cands.append(qid)
-        street_cands[(cc, k)] = cands[:8]
-        cand_qids_needed.update(cands[:8])
+        cands = _collect_cands(queries, s_langs, linked_entities)
+        street_cands[(cc, k)] = cands
+        cand_qids_needed.update(cands)
 
     linked_entities = fetch_entities_cached(
         sorted(cand_qids_needed),
@@ -1168,6 +1850,9 @@ def main() -> None:
         client,
         workers=args.workers,
     )
+    # Recompute prioritized candidate list once new entities are loaded
+    for cc, k, queries, s_langs in search_jobs:
+        street_cands[(cc, k)] = _collect_cands(queries, s_langs, linked_entities)
 
     # ---- STAGE 3: Disambiguate, Classify, Aggregate Profiles, Gender & Global People ----
     theme_ids = [t["id"] for t in themes_meta]
@@ -1209,7 +1894,7 @@ def main() -> None:
                 resolved_gender = cinfo["gender"]
             else:
                 cands = street_cands.get((cc, k), [])
-                picked = pick_best_entity_for_street(queries, k, cands, linked_entities, cmeta)
+                picked = pick_best_entity_for_street(queries, k, cands, linked_entities, cmeta, disp=disp, cc=cc)
                 if picked is not None:
                     resolved_qid, ent, resolved_theme, resolved_gender = picked
                     lbs = ent.get("labels") or {}

@@ -31,7 +31,7 @@ ROOT = SCRIPT_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from enrich_road_width import ISO2_TO_MS_CODES, MS_BASE_URL  # noqa: E402
+from enrich_road_width import ISO2_TO_MS_CODES, MS_BASE_URL, audit_rural_wide_outliers  # noqa: E402
 from extract_overture import ONEWAY_EXPR, URBAN_ROAD_CLASSES  # noqa: E402
 from normalize import (  # noqa: E402
     load_lang_rules,
@@ -886,6 +886,44 @@ def build_ml_artifact_audit() -> list[dict[str, Any]]:
     return rows
 
 
+def build_rural_wide_road_audit() -> list[dict[str, Any]]:
+    """Audit cities where >=80% of detected road length is >=14m wide."""
+    cities_by_cc: dict[str, list[dict[str, Any]]] = {}
+    for p in sorted((DATA_DIR / "countries").glob("*.json")):
+        cities_by_cc[p.stem] = json.loads(p.read_text(encoding="utf-8"))
+    return audit_rural_wide_outliers(cities_by_cc, wide_threshold=80.0)
+
+
+def build_ms_coverage_gaps_audit() -> list[dict[str, Any]]:
+    """Summarize remaining cities without Microsoft ML road widths by country."""
+    summary = json.loads((DATA_DIR / "summary.json").read_text(encoding="utf-8"))
+    notes_by_cc = {
+        "CH": "NW Switzerland excluded from upstream Microsoft 2025.04.28 aerial imagery (microsoft/RoadDetections#21); 0 segments across CHE/FRA/DEU/ITA/AUT.",
+        "MD": "Edineț has only 7 segments in MDA.parquet (0 in ROU/UKR), below the >=10 segment quality threshold.",
+        "UA": "Interior Ukrainian municipalities missing upstream Microsoft 2025.04.28 detections across UKR and neighboring partitions.",
+        "RU": "Remote Urals/Siberian towns missing upstream Microsoft 2025.04.28 detections across RUS and neighboring partitions.",
+    }
+    rows: list[dict[str, Any]] = []
+    for cs in summary.get("countries", []):
+        cc = cs["code"]
+        cities = json.loads((DATA_DIR / "countries" / f"{cc}.json").read_text(encoding="utf-8"))
+        missing = [c["name"] for c in cities if c.get("mean_width_m") is None]
+        if not missing:
+            continue
+        n_tot = len(cities)
+        rows.append({
+            "code": cc,
+            "name": cs["name"],
+            "cities_count": n_tot,
+            "missing_count": len(missing),
+            "coverage_pct": round((n_tot - len(missing)) / max(1, n_tot) * 100.0, 1),
+            "sample_missing": missing[:10],
+            "note": notes_by_cc.get(cc, "Missing upstream Microsoft ML Road Detections segments."),
+        })
+    rows.sort(key=lambda r: (-r["missing_count"], r["code"]))
+    return rows
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build data/anomalies.json for World Street Rarity.")
     parser.add_argument("--fetch", action="store_true", help="Fetch & match street width parquets from Overture/MS if missing")
@@ -933,6 +971,8 @@ def main() -> None:
         "international_divide": international_divide,
         "cross_border_cliches": build_cross_border_cliches(),
         "ml_artifact_audit": build_ml_artifact_audit(),
+        "rural_wide_road_audit": build_rural_wide_road_audit(),
+        "ms_coverage_gaps_audit": build_ms_coverage_gaps_audit(),
     }
     text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     ANOMALIES_PATH.write_text(text, encoding="utf-8")
