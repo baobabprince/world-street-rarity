@@ -19,7 +19,9 @@ Steps:
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import io
 import json
 import math
 import time
@@ -29,6 +31,8 @@ from typing import Any
 
 import duckdb
 import pandas as pd
+import pyarrow.parquet as pq
+import requests
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parent
@@ -210,6 +214,80 @@ def _connect(threads: int = 2) -> duckdb.DuckDBPyConnection:
     return con
 
 
+class _HttpRangeFile(io.RawIOBase):
+    """Minimal seekable HTTP Range file adapter for targeted PyArrow Parquet row-group reads."""
+
+    def __init__(
+        self,
+        url: str,
+        session: requests.Session | None = None,
+        size: int | None = None,
+        timeout: int = 45,
+    ) -> None:
+        self.url = url
+        self.sess = session or requests.Session()
+        self.timeout = timeout
+        if size is None:
+            r = self.sess.head(url, timeout=timeout)
+            r.raise_for_status()
+            self.size = int(r.headers["Content-Length"])
+        else:
+            self.size = size
+        self.pos = 0
+
+    def readable(self) -> bool:
+        return True
+
+    def seekable(self) -> bool:
+        return True
+
+    def seek(self, offset: int, whence: int = io.SEEK_SET) -> int:
+        if whence == io.SEEK_SET:
+            self.pos = offset
+        elif whence == io.SEEK_CUR:
+            self.pos += offset
+        elif whence == io.SEEK_END:
+            self.pos = self.size + offset
+        return self.pos
+
+    def tell(self) -> int:
+        return self.pos
+
+    def readinto(self, b: bytearray | memoryview) -> int:
+        data = self.read(len(b))
+        n = len(data)
+        b[:n] = data
+        return n
+
+    def read(self, n: int = -1) -> bytes:
+        if n == 0 or self.pos >= self.size:
+            return b""
+        end = self.size - 1 if n < 0 else min(self.size - 1, self.pos + n - 1)
+        for attempt in range(4):
+            try:
+                r = self.sess.get(
+                    self.url,
+                    headers={"Range": f"bytes={self.pos}-{end}"},
+                    timeout=self.timeout,
+                )
+                r.raise_for_status()
+                data = r.content
+                self.pos += len(data)
+                return data
+            except Exception:
+                if attempt == 3:
+                    raise
+                time.sleep(1.5 * (attempt + 1))
+        return b""
+
+
+def _s3_to_https_overture(s3_url: str) -> str:
+    prefix = "s3://overturemaps-us-west-2/"
+    if s3_url.startswith(prefix):
+        return "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/" + s3_url[len(prefix):]
+    return s3_url
+
+
 def fetch_city_polygons(
     cfg: dict[str, Any],
     cities_by_cc: dict[str, list[dict[str, Any]]],
@@ -239,33 +317,38 @@ def fetch_city_polygons(
                 "allowed_subtype": subtype,
                 "allow_county": allow_county,
                 "allow_region": allow_region,
+                "lat": float(city["lat"]) if city.get("lat") is not None else None,
+                "lon": float(city["lon"]) if city.get("lon") is not None else None,
             })
+    total_wanted = len(wanted_rows)
 
-    existing_ccs: set[str] = set()
+    has_existing = False
     if polygons_pq.exists() and not force:
         con = duckdb.connect()
-        cached_cnt, existing_rows = (
-            con.execute(f"SELECT COUNT(*) FROM read_parquet('{polygons_pq.as_posix()}')").fetchone()[0],
-            con.execute(f"SELECT DISTINCT country_code FROM read_parquet('{polygons_pq.as_posix()}')").fetchall(),
+        existing_pairs = set(
+            con.execute(
+                f"SELECT country_code, city_id FROM read_parquet('{polygons_pq.as_posix()}')"
+            ).fetchall()
         )
         con.close()
-        existing_ccs = {r[0] for r in existing_rows}
-        wanted_ccs = {r["country_code"] for r in wanted_rows}
-        if not (wanted_ccs - existing_ccs) and cached_cnt >= int(len(wanted_rows) * 0.95):
+        missing_rows = [
+            r for r in wanted_rows if (r["country_code"], r["city_id"]) not in existing_pairs
+        ]
+        if not missing_rows:
             print(
-                f"Using cached city polygons ({cached_cnt:,}/{len(wanted_rows):,}): {polygons_pq.name}",
+                f"Using cached city polygons ({len(existing_pairs):,}/{len(wanted_rows):,}): {polygons_pq.name}",
                 flush=True,
             )
             return polygons_pq
-        if existing_ccs and (wanted_ccs - existing_ccs):
-            wanted_rows = [r for r in wanted_rows if r["country_code"] not in existing_ccs]
+        has_existing = bool(existing_pairs)
+        if has_existing:
+            wanted_rows = missing_rows
+            missing_ccs = sorted({r["country_code"] for r in missing_rows})
             print(
-                f"Incremental polygon fetch: keeping {len(existing_ccs)} cached countries, "
-                f"fetching {len(wanted_ccs - existing_ccs)} new countries ({len(wanted_rows):,} cities)...",
+                f"Incremental polygon fetch: keeping {len(existing_pairs):,} cached polygons, "
+                f"fetching {len(wanted_rows):,} missing cities across {len(missing_ccs)} countries...",
                 flush=True,
             )
-        else:
-            existing_ccs = set()
 
     wanted_df = pd.DataFrame(wanted_rows)
     ov_countries = sorted(wanted_df["overture_country"].unique().tolist())
@@ -277,6 +360,8 @@ def fetch_city_polygons(
     cfg_by_cc = {c["code"]: c for c in cfg["countries"]}
     subtypes_by_ov: dict[str, set[str]] = {}
     regions_by_ov: dict[str, set[str] | None] = {}
+    pts_by_ov: dict[str, list[tuple[float, float]]] = {}
+    missing_pts_ov: set[str] = set()
     for r in wanted_rows:
         oc = r["overture_country"]
         st_set = subtypes_by_ov.setdefault(oc, set())
@@ -285,6 +370,10 @@ def fetch_city_polygons(
             st_set.add("county")
         if r["allow_region"]:
             st_set.add("region")
+        if r["lat"] is not None and r["lon"] is not None:
+            pts_by_ov.setdefault(oc, []).append((r["lon"], r["lat"]))
+        else:
+            missing_pts_ov.add(oc)
         ov_reg = cfg_by_cc.get(r["country_code"], {}).get("overture_region")
         if ov_reg is None:
             regions_by_ov[oc] = None
@@ -295,28 +384,33 @@ def fetch_city_polygons(
     ov_subtype_clauses: list[str] = []
     for oc, sts in sorted(subtypes_by_ov.items()):
         st_sql = ", ".join(f"'{s}'" for s in sorted(sts))
+        extra = ""
+        if oc not in missing_pts_ov and pts_by_ov.get(oc):
+            xs = [p[0] for p in pts_by_ov[oc]]
+            ys = [p[1] for p in pts_by_ov[oc]]
+            extra += (
+                f" AND a.bbox.xmax >= {min(xs) - 5.0} AND a.bbox.xmin <= {max(xs) + 5.0}"
+                f" AND a.bbox.ymax >= {min(ys) - 5.0} AND a.bbox.ymin <= {max(ys) + 5.0}"
+            )
         regs = regions_by_ov.get(oc)
         if regs:
             reg_sql = ", ".join(f"'{rg}'" for rg in sorted(regs))
-            extra = f" AND a.region IN ({reg_sql})"
-        else:
-            extra = ""
+            extra += f" AND a.region IN ({reg_sql})"
         ov_subtype_clauses.append(f"(a.country = '{oc}' AND a.subtype IN ({st_sql}){extra})")
     ov_subtype_sql = " OR ".join(ov_subtype_clauses)
 
     print(
-        f"Fetching Overture ({release}) division_area polygons ONCE for {len(wanted_df):,} cities "
-        f"across {len(ov_countries)} Overture countries...",
+        f"Fetching Overture ({release}) division_area polygons via metadata + targeted row groups "
+        f"for {len(wanted_df):,} cities across {len(ov_countries)} Overture countries...",
         flush=True,
     )
     t0 = time.time()
     con = _connect(threads=4)
     con.register("wanted_cities", wanted_df)
-    con.execute(
+    hits = con.execute(
         f"""
-        CREATE TEMP TABLE matched_area_ids AS
-        SELECT w.country_code, a.id AS area_id
-        FROM read_parquet('{area_url}') a
+        SELECT w.country_code, a.division_id AS city_id, a.filename, a.file_row_number
+        FROM read_parquet('{area_url}', filename=true, file_row_number=true) a
         JOIN wanted_cities w
           ON a.division_id = w.city_id
          AND a.country = w.overture_country
@@ -325,35 +419,127 @@ def fetch_city_polygons(
              OR (w.allow_county AND a.subtype = 'county')
              OR (w.allow_region AND a.subtype = 'region')
          )
+         AND (
+             w.lat IS NULL OR w.lon IS NULL OR (
+                 a.bbox.xmax >= w.lon - 5.0 AND a.bbox.xmin <= w.lon + 5.0
+                 AND a.bbox.ymax >= w.lat - 5.0 AND a.bbox.ymin <= w.lat + 5.0
+             )
+         )
         WHERE a.country IN ({ov_sql})
           AND a.is_land = true
           AND ({ov_subtype_sql})
         """
+    ).fetchall()
+    meta_rows = con.execute(
+        f"""
+        SELECT file_name, row_group_id, MAX(row_group_num_rows) AS rg_rows
+        FROM parquet_metadata('{area_url}')
+        GROUP BY file_name, row_group_id
+        ORDER BY file_name, row_group_id
+        """
+    ).fetchall()
+    con.close()
+
+    rg_ranges: dict[str, list[tuple[int, int, int]]] = defaultdict(list)
+    cum_rows: dict[str, int] = defaultdict(int)
+    for fname, rg_id, rg_rows in meta_rows:
+        start = cum_rows[fname]
+        end = start + int(rg_rows)
+        rg_ranges[fname].append((int(rg_id), start, end))
+        cum_rows[fname] = end
+
+    by_rg: dict[tuple[str, int], list[tuple[int, str, str]]] = defaultdict(list)
+    for cc, cid, fname, rn in hits:
+        rn_i = int(rn)
+        https_url = _s3_to_https_overture(str(fname))
+        for rg_id, start, end in rg_ranges[str(fname)]:
+            if start <= rn_i < end:
+                by_rg[(https_url, rg_id)].append((rn_i - start, str(cc), str(cid)))
+                break
+
+    print(
+        f"  Metadata scan matched {len(hits):,} area rows across {len(by_rg):,} row groups "
+        f"in {time.time() - t0:.1f}s; downloading geometry row groups...",
+        flush=True,
     )
+
+    file_info: dict[str, tuple[int, Any]] = {}
+    with requests.Session() as sess:
+        for https_url in sorted({u for u, _ in by_rg}):
+            hrf = _HttpRangeFile(https_url, session=sess)
+            pf = pq.ParquetFile(hrf)
+            file_info[https_url] = (hrf.size, pf.metadata)
+
+    def _fetch_rg(item: tuple[tuple[str, int], list[tuple[int, str, str]]]) -> list[dict[str, Any]]:
+        (https_url, rg_id), targets = item
+        size, file_meta = file_info[https_url]
+        with requests.Session() as sess:
+            hrf = _HttpRangeFile(https_url, session=sess, size=size)
+            tbl = pq.ParquetFile(hrf, metadata=file_meta).read_row_group(
+                rg_id, columns=["division_id", "geometry", "bbox"]
+            )
+        div_ids = tbl["division_id"].to_pylist()
+        geoms = tbl["geometry"].to_pylist()
+        bboxes = tbl["bbox"].to_pylist()
+        rows_out: list[dict[str, Any]] = []
+        for rg_offset, cc, cid in targets:
+            assert str(div_ids[rg_offset]) == cid, f"Row-group offset mismatch for {cc}:{cid}"
+            bb = bboxes[rg_offset]
+            rows_out.append({
+                "country_code": cc,
+                "city_id": cid,
+                "geom_wkb": bytes(geoms[rg_offset]),
+                "xmin": float(bb["xmin"]),
+                "xmax": float(bb["xmax"]),
+                "ymin": float(bb["ymin"]),
+                "ymax": float(bb["ymax"]),
+            })
+        return rows_out
+
+    fetched_rows: list[dict[str, Any]] = []
+    rg_items = list(by_rg.items())
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futs = [pool.submit(_fetch_rg, item) for item in rg_items]
+        done = 0
+        for fut in as_completed(futs):
+            fetched_rows.extend(fut.result())
+            done += 1
+            if done % 10 == 0 or done == len(rg_items):
+                print(
+                    f"  Downloaded {done}/{len(rg_items)} geometry row groups ({time.time() - t0:.1f}s)...",
+                    flush=True,
+                )
+
     tmp_pq = polygons_pq.with_suffix(".tmp.parquet")
     union_existing_sql = (
         f"UNION ALL SELECT country_code, city_id, geom_wkb, xmin, xmax, ymin, ymax FROM read_parquet('{polygons_pq.as_posix()}')"
-        if existing_ccs
+        if has_existing
         else ""
     )
+    con = duckdb.connect()
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
+    if fetched_rows:
+        con.register("fetched_rows", pd.DataFrame(fetched_rows))
+        fetched_sql = """
+            SELECT country_code,
+                   city_id,
+                   ST_AsWKB(ST_Union_Agg(ST_GeomFromWKB(geom_wkb))) AS geom_wkb,
+                   MIN(xmin) AS xmin,
+                   MAX(xmax) AS xmax,
+                   MIN(ymin) AS ymin,
+                   MAX(ymax) AS ymax
+            FROM fetched_rows
+            GROUP BY country_code, city_id
+        """
+    else:
+        fetched_sql = (
+            "SELECT '' AS country_code, '' AS city_id, NULL::BLOB AS geom_wkb, "
+            "0.0 AS xmin, 0.0 AS xmax, 0.0 AS ymin, 0.0 AS ymax WHERE false"
+        )
     con.execute(
         f"""
         COPY (
-            SELECT m.country_code,
-                   a.division_id AS city_id,
-                   ST_AsWKB(ST_Union_Agg(a.geometry)) AS geom_wkb,
-                   MIN(a.bbox.xmin) AS xmin,
-                   MAX(a.bbox.xmax) AS xmax,
-                   MIN(a.bbox.ymin) AS ymin,
-                   MAX(a.bbox.ymax) AS ymax
-            FROM read_parquet('{area_url}') a
-            JOIN matched_area_ids m
-              ON a.id = m.area_id
-            WHERE a.country IN ({ov_sql})
-              AND a.is_land = true
-              AND ({ov_subtype_sql})
-              AND a.id IN (SELECT area_id FROM matched_area_ids)
-            GROUP BY m.country_code, a.division_id
+            {fetched_sql}
             {union_existing_sql}
         ) TO '{tmp_pq.as_posix()}' (FORMAT PARQUET)
         """
@@ -373,12 +559,12 @@ def fetch_city_polygons(
     matched_map = dict(stats)
     total_matched = sum(matched_map.values())
     print(
-        f"Cached {total_matched:,}/{len(wanted_df):,} city polygons "
-        f"({total_matched / max(1, len(wanted_df)) * 100.0:.1f}%) in {time.time() - t0:.1f}s",
+        f"Cached {total_matched:,}/{total_wanted:,} city polygons "
+        f"({total_matched / max(1, total_wanted) * 100.0:.1f}%) in {time.time() - t0:.1f}s",
         flush=True,
     )
     for code in sorted({r["country_code"] for r in wanted_rows}):
-        exp_n = sum(1 for r in wanted_rows if r["country_code"] == code)
+        exp_n = len(cities_by_cc.get(code, []))
         got_n = matched_map.get(code, 0)
         if got_n < exp_n:
             print(f"  [{code}] Polygon note: matched {got_n}/{exp_n} cities", flush=True)
@@ -389,14 +575,34 @@ def extract_country_widths(
     code: str,
     polygons_pq: Path,
     force: bool = False,
+    target_city_ids: set[str] | None = None,
 ) -> Path:
     """Compute and cache per-city road width aggregates for one country."""
     if code not in ISO2_TO_MS_CODES:
         raise KeyError(f"Country code {code!r} is missing from ISO2_TO_MS_CODES")
 
     out_pq = CACHE_DIR / f"{code}_ms_width_v1.parquet"
+    incremental_ids: set[str] | None = None
     if out_pq.exists() and not force:
-        return out_pq
+        if target_city_ids is None:
+            return out_pq
+        con_chk = duckdb.connect()
+        existing_ids = {
+            str(r[0])
+            for r in con_chk.execute(
+                f"SELECT city_id FROM read_parquet('{out_pq.as_posix()}')"
+            ).fetchall()
+        }
+        con_chk.close()
+        missing_ids = target_city_ids - existing_ids
+        if not missing_ids:
+            return out_pq
+        incremental_ids = missing_ids
+        print(
+            f"[{code}] Incremental width extraction for {len(incremental_ids):,} new cities "
+            f"(keeping {len(existing_ids):,} cached)...",
+            flush=True,
+        )
 
     ms_codes = ISO2_TO_MS_CODES[code]
     urls = [f"{MS_BASE_URL}/country={mc}/{mc}.parquet" for mc in ms_codes]
@@ -408,20 +614,35 @@ def extract_country_widths(
         try:
             t0 = time.time()
             con = _connect(threads=2)
+            city_filter_sql = ""
+            if incremental_ids is not None:
+                con.register("inc_city_ids", pd.DataFrame({"city_id": sorted(incremental_ids)}))
+                city_filter_sql = " AND city_id IN (SELECT city_id FROM inc_city_ids)"
+
             bbox_row = con.execute(
                 f"""
                 SELECT MIN(xmin), MIN(ymin), MAX(xmax), MAX(ymax), COUNT(*)
                 FROM read_parquet('{polygons_pq.as_posix()}')
-                WHERE country_code = '{code}'
+                WHERE country_code = '{code}'{city_filter_sql}
                 """
             ).fetchone()
             if not bbox_row or bbox_row[4] == 0:
+                if incremental_ids is not None:
+                    con.close()
+                    return out_pq
                 raise RuntimeError(f"[{code}] No polygons found in {polygons_pq}")
 
             c_xmin = float(bbox_row[0]) - 0.001
             c_ymin = float(bbox_row[1]) - 0.001
             c_xmax = float(bbox_row[2]) + 0.001
             c_ymax = float(bbox_row[3]) + 0.001
+
+            tmp_out = out_pq.with_suffix(".tmp.parquet")
+            union_old_sql = (
+                f"UNION ALL SELECT * FROM read_parquet('{out_pq.as_posix()}')"
+                if incremental_ids is not None
+                else ""
+            )
 
             con.execute(
                 f"""
@@ -431,7 +652,7 @@ def extract_country_widths(
                                ST_GeomFromWKB(geom_wkb) AS geom,
                                xmin, xmax, ymin, ymax
                         FROM read_parquet('{polygons_pq.as_posix()}')
-                        WHERE country_code = '{code}'
+                        WHERE country_code = '{code}'{city_filter_sql}
                     ),
                     ms AS (
                         SELECT width_meters,
@@ -517,9 +738,11 @@ def extract_country_widths(
                     FROM filtered
                     GROUP BY city_id
                     HAVING COUNT(*) >= 10
-                ) TO '{out_pq.as_posix()}' (FORMAT PARQUET)
+                    {union_old_sql}
+                ) TO '{tmp_out.as_posix()}' (FORMAT PARQUET)
                 """
             )
+            tmp_out.replace(out_pq)
             n_rows = con.execute(
                 f"SELECT COUNT(*) FROM read_parquet('{out_pq.as_posix()}')"
             ).fetchone()[0]
@@ -696,7 +919,13 @@ def main() -> None:
     if args.workers > 1 and len(target_codes) > 1:
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             futs = {
-                pool.submit(extract_country_widths, code, polygons_pq, args.force): code
+                pool.submit(
+                    extract_country_widths,
+                    code,
+                    polygons_pq,
+                    args.force,
+                    {c["id"] for c in cities_by_cc[code]},
+                ): code
                 for code in target_codes
             }
             for fut in as_completed(futs):
@@ -704,7 +933,12 @@ def main() -> None:
                 width_pqs[code] = fut.result()
     else:
         for code in target_codes:
-            width_pqs[code] = extract_country_widths(code, polygons_pq, force=args.force)
+            width_pqs[code] = extract_country_widths(
+                code,
+                polygons_pq,
+                force=args.force,
+                target_city_ids={c["id"] for c in cities_by_cc[code]},
+            )
 
     print("\n=== MICROSOFT ROAD WIDTH COVERAGE & LENGTH CORRELATION BY COUNTRY ===")
     print(
@@ -720,7 +954,9 @@ def main() -> None:
     for cs in summary["countries"]:
         code = cs["code"]
         clist = cities_by_cc[code]
-        total_cities += len(clist)
+        is_bench = bool(cs.get("is_benchmark"))
+        if not is_bench:
+            total_cities += len(clist)
 
         if code in target_set:
             wdf = pd.read_parquet(width_pqs[code])
@@ -757,9 +993,11 @@ def main() -> None:
                 f"{code:4} {cs['name'][:22]:22} {len(clist):6d} {n_w:6d} {cs['width_coverage_pct']:5.1f}% "
                 f"{med_len_s} {mw_s} {p25_s} {p90_s} {wide_s} {rho_s:>9}"
             )
-            total_with_width += n_w
+            if not is_bench:
+                total_with_width += n_w
         else:
-            total_with_width += sum(1 for c in clist if c.get("mean_width_m") is not None)
+            if not is_bench:
+                total_with_width += sum(1 for c in clist if c.get("mean_width_m") is not None)
 
     now_utc = datetime.now(timezone.utc)
     summary["updated_at"] = now_utc.strftime("%Y-%m-%d")

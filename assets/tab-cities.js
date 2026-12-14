@@ -421,7 +421,7 @@ function applyComparePreset(presetId) {
               <ol>
                 <li><strong>Active Built-Up Urban Area (<code>built_area_km2</code>):</strong> Urban roads are projected onto an equal-area <strong>250m × 250m grid</strong>; cells with ≥2 distinct named streets or ≥300m of roads form the built-up footprint.</li>
                 <li><strong>Dual-Carriageway Length Correction:</strong> Restricted to urban road classes (<code>primary</code>–<code>pedestrian</code>), weighting one-way arterials at <strong>0.5×</strong> so divided boulevards aren't double-counted.</li>
-                <li><strong>Standardized Inclusion:</strong> Localities with pop ≥10,000 and ≥20 normalized streets, removing nested overlapping sub-district polygons (≥88% containment).</li>
+                <li><strong>Standardized Inclusion:</strong> Localities with pop ≥10,000 and ≥20 total streets (≥5 named), removing nested overlapping sub-district polygons (≥88% containment).</li>
               </ol>
             </div>
             <div class="method-box">

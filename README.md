@@ -7,7 +7,7 @@ Built on **Overture Maps** (OpenStreetMap + open administrative divisions) queri
 ## Live Site (GitHub Pages)
 https://baobabprince.github.io/world-street-rarity/
 
-## Coverage (125 Countries & Regions · 20,526 Cities: 41 Europe + Turkey + 46 Africa + South Asia + 13 South America + 21 North/Central America & Caribbean + Benchmarks)
+## Coverage (124 Countries & Regions + NY Benchmark · 20,816 Cities: 41 Europe + Turkey + 46 Africa + South Asia + 13 South America + 21 North/Central America & Caribbean + Benchmarks)
 - **Western Europe:** United Kingdom (`GB`), Ireland (`IE`), France (`FR`), Netherlands (`NL`), Belgium (`BE`), Luxembourg (`LU`), Germany (`DE`), Switzerland (`CH`), Austria (`AT`)
 - **Southern Europe:** Spain (`ES`), Portugal (`PT`), Italy (`IT`), Greece (`GR`), Malta (`MT`), Cyprus (`CY`)
 - **Northern Europe (Nordics & Baltics):** Denmark (`DK`), Sweden (`SE`), Norway (`NO`), Finland (`FI`), Iceland (`IS`), Estonia (`EE`), Latvia (`LV`), Lithuania (`LT`)
@@ -28,7 +28,7 @@ https://baobabprince.github.io/world-street-rarity/
 *(Ten additional African sovereign states checked in Overture `2026-11-18.0` fell below the minimum ≥ 2 qualifying-city threshold (`MR`, `NE`, `TD`, `CF`, `ST`, `ER`, `RW`, `KM`, `SC` had 1 qualifying city; `GW` had 0); Western Sahara is included under `MA` in Overture Maps.)*
 
 ## Methodology
-- **Standardized City Inclusion:** Municipalities/localities with population ≥ 10,000 and ≥ 20 normalized streets (or ≥ 50 streets when population metadata is unavailable).
+- **Standardized City Inclusion:** Municipalities/localities with population ≥ 10,000 and ≥ 20 total streets with ≥ 5 named streets (or ≥ 50 streets when population metadata is unavailable).
 - **Multilingual Normalization (`config/languages.json`):** Strips road-type prefixes/suffixes across 45 languages (`Via`, `Rue de la`, `Calle de`, `ul.`, `רחוב`, `Cadde`/`Sokak`/`Bulvarı`, `شارع`, `ጎዳና`, `Barabara`/`Mtaa`, `Strada`/`Straat`, `Marg`/`Salai`/`Gali`, German fused compounds `Goethestraße` → `goethe`), folds accents/case/Turkish dotted-dotless `İ`/`ı`/Arabic orthographic & Arabic/Devanagari digit variants while keeping clean display names, unifies Maghreb space-separated Latin+Arabic & Indian dual-script labels, preserves historical dates (`Via 20 Settembre`, `100. Yıl`, `20 Mai`), filters highway route codes (`A1`, `SS16`, `O-4`, `D100`), and tracks numbered urban grid codes separately (`numbered_pct`, e.g., `1042/1. Sokak`, `Rue 5.940`, `Rue DF-08`, `Rua 5.045`, `Gulele_08_1745`).
 - **Intra-City & Nested-Locality Deduplication:** Each normalized street name is counted once per city, and overlapping sub-district/borough or duplicate polygons (≥88% exact street containment inside a larger nearby locality) are automatically removed so cities like Belgrade, Zagreb, Warsaw, and Be'er Sheva are never double-counted. For New York City, the aggregate city polygon is excluded so Manhattan, Brooklyn, Queens, The Bronx, and Staten Island appear cleanly as distinct non-overlapping boroughs.
 - **Metrics (Default: Square-Root `sqrt`):**

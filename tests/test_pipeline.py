@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from build_data import clean_city_display_name  # noqa: E402
 from enrich_road_width import ISO2_TO_MS_CODES, audit_rural_wide_outliers  # noqa: E402
 from enrich_themes_wikidata import (  # noqa: E402
     _classify_linked_entity,
@@ -492,6 +493,32 @@ def test_north_central_america_caribbean_normalization():
     assert normalize_street("Pedro Close", ["en"])[0] == "pedro"
     assert normalize_street("Route Nationale # 5", ["fr"]) == ("", "", False)
 
+    # Spanish feminine/masculine ordinals (Cuba/LatAm) & historical date guard
+    for ord_st in ("Calle 1ra", "Avenida 5ta", "2da Sur", "10ma Este", "Calle 8va", "Calle 1ra A", "9na Sur Este"):
+        k, _, is_num = normalize_street(ord_st, es_latam)
+        assert k == "" and is_num is True, ord_st
+    assert normalize_street("Calle 1ro de Mayo", es_latam) == ("1ro de mayo", "Calle 1ro de Mayo", False)
+
+    # Western Canada (Calgary) address-prefixed street names + English/Utah/India guards
+    assert normalize_street("100 Canova Place SW", ["en", "fr"])[0] == "canova"
+    assert normalize_street("200 Wood Valley Bay SW", ["en", "fr"])[0] == "wood valley bay"
+    assert normalize_street("1000 Country Hills Circle NW", ["en", "fr"])[0] == "country hills"
+    assert normalize_street("100 Martha's Manor NE", ["en", "fr"])[0] == "martha's manor"
+    assert normalize_street("200 West Creek Mews", ["en", "fr"])[0] == "west creek"
+    assert normalize_street("100 St. Moritz Place SW", ["en", "fr"])[0] == "moritz"
+    assert normalize_street("100 Canova Place SW", ["en"])[0] == "canova"
+    assert normalize_street("100 North Street", ["en", "fr"]) == ("", "100 North Street", True)
+    assert normalize_street("1450 South", ["en", "en_us"]) == ("", "1450 South", True)
+    assert normalize_street("100 St NW", ["en", "fr"]) == ("", "100 St NW", True)
+    assert normalize_street("100 Feet Road", ["en", "en_in"])[0] == "100 feet"
+    assert normalize_street("1000 Islands Parkway", ["en", "fr"])[0] == "1000 islands"
+    assert normalize_street("1000 Oaks Boulevard", ["en", "en_us"])[0] == "1000 oaks"
+
+    # Mexican & LatAm county display name cleanup
+    assert clean_city_display_name("Tijuana Municipality", {"code": "MX", "languages": ["es", "es_latam"]}) == "Tijuana"
+    assert clean_city_display_name("Managua Municipality", {"code": "NI", "languages": ["es", "es_latam"], "area_mode": "county_spatial"}) == "Managua"
+    assert clean_city_display_name("O.R. Tambo District Municipality", {"code": "ZA", "languages": ["en"], "area_mode": "county_spatial"}) == "O.R. Tambo District Municipality"
+
 
 def test_belgium_affixes_and_guards():
     langs = ["nl", "fr", "de"]
@@ -789,7 +816,11 @@ def test_generated_outputs_integrity():
         if c["cities_count"] >= 5:
             assert c.get("scaling", {}).get("streets_vs_built_area"), f"Missing built-area scaling in {code}"
         for city in cities:
-            assert city["streets"] >= 20, city["name"]
+            assert city["streets"] >= 5, city["name"]
+            if city["streets"] < 20:
+                assert city["numbered_pct"] > 0, city["name"]
+                if city["numbered_pct"] < 100.0:
+                    assert round(city["streets"] / (1.0 - city["numbered_pct"] / 100.0)) >= 20, city["name"]
             assert 0 <= city["pure_exclusive"] <= city["streets"], city["name"]
             assert city["rarity_sum_sqrt"] <= city["streets"] + 0.2, city["name"]
             assert 0.0 <= city["rarity_mean_sqrt"] <= 100.0, city["name"]
@@ -845,6 +876,28 @@ def test_generated_outputs_integrity():
             and "stazione" in bahnhof_entry[3]
         )
 
+    # Stage 1: NY benchmark exclusion & LatAm grid recovery checks
+    by_cc = {c["code"]: c for c in countries}
+    assert by_cc["NY"].get("is_benchmark") is True
+    non_bench = [c for c in countries if not c.get("is_benchmark")]
+    assert summary["total_countries"] == len(non_bench) == 124
+    assert summary["total_cities"] == sum(c["cities_count"] for c in non_bench)
+    assert summary["total_city_streets"] == sum(c["total_city_streets"] for c in non_bench)
+    assert summary["total_with_road_width"] <= summary["total_cities"]
+    assert summary["total_with_founded_year"] <= summary["total_cities"]
+    for cross in summary.get("cross_country_shared", []):
+        assert "NY" not in cross.get("by_country", {}), cross["key"]
+
+    assert by_cc["CO"]["cities_count"] >= 300
+    assert by_cc["GT"]["cities_count"] >= 35
+    assert by_cc["HN"]["cities_count"] >= 20
+    assert by_cc["NI"]["cities_count"] >= 40
+    assert by_cc["CU"]["cities_count"] >= 90
+    assert "1ra" not in {x["key"] for x in by_cc["CU"].get("top_shared", [])}
+
+    mx_cities = json.loads((ROOT / "data" / "countries" / "MX.json").read_text(encoding="utf-8"))
+    assert not any(c["name"].endswith(" Municipality") for c in mx_cities)
+
 
 def test_anomalies_json_integrity():
     anom_path = ROOT / "data" / "anomalies.json"
@@ -870,6 +923,8 @@ def test_anomalies_json_integrity():
     assert len(intl) >= 6
     cross = data.get("cross_border_cliches", [])
     assert len(cross) >= 15 and cross[0]["n_countries"] >= 15
+    for row in cross:
+        assert "NY" not in row.get("countries", []), row["key"]
     audit = data.get("ml_artifact_audit", [])
     assert len(audit) >= 4
     for row in audit:
@@ -1212,6 +1267,7 @@ def test_themes_json_integrity():
         assert "IN" not in kc["by_country"]
 
     for u in uni:
+        assert "NY" not in u["by_country"], u["id"]
         for cc, val in u["by_country"].items():
             assert 1 <= val[2] <= cities_by_cc[cc], f"{u['id']} {cc}: {val}"
 
@@ -1257,4 +1313,6 @@ def test_themes_json_integrity():
 
     people = data.get("global_people", [])
     assert len(people) >= 25
+    for p in people:
+        assert "NY" not in {tc[0] for tc in p.get("top_countries", [])}, p["label"]
 

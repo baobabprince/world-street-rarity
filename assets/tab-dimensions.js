@@ -212,7 +212,7 @@
   }
 
   function renderDimExploreSection() {
-    const countriesToShow = ACTIVE_COUNTRY === 'ALL' ? SUMMARY.countries : [COUNTRY_MAP[ACTIVE_COUNTRY]];
+    const countriesToShow = ACTIVE_COUNTRY === 'ALL' ? nonBenchmarkCountries() : [COUNTRY_MAP[ACTIVE_COUNTRY]];
     const cfg = {
       len_width: {
         xVal: d => d.median_street_m > 0 ? d.median_street_m : null,

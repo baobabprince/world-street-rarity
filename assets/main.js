@@ -45,6 +45,7 @@ async function main() {
     net_dens: []
   };
   for (const c of SUMMARY.countries) {
+    if (c.is_benchmark) continue;
     for (const city of (CITY_CACHE[c.code] || [])) {
       city._fold = foldQuery(`${city.name} ${city.local_name || ''} ${city.country}`);
       ALL_CITIES_FLAT.push(city);

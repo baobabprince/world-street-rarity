@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import math
 import random
+import re
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -41,6 +42,26 @@ from normalize import (  # noqa: E402
 ROOT = SCRIPT_DIR.parent
 CONFIG_PATH = ROOT / "config" / "countries.json"
 DATA_DIR = ROOT / "data"
+_LATAM_MUNI_SUFFIX_RE = re.compile(r"\s+Municipality$")
+
+
+def clean_city_display_name(name: str, country_cfg: dict[str, Any]) -> str:
+    """Strip English ' Municipality' suffix from Mexican and LatAm county-mode city names."""
+    s = str(name).strip()
+    if not s:
+        return s
+    is_latam_county = (
+        country_cfg.get("code") == "MX"
+        or (
+            "es_latam" in country_cfg.get("languages", [])
+            and country_cfg.get("area_mode") == "county_spatial"
+        )
+    )
+    if is_latam_county:
+        cleaned = _LATAM_MUNI_SUFFIX_RE.sub("", s).strip()
+        if cleaned:
+            return cleaned
+    return s
 
 
 def _power_law_fit(x: pd.Series, y: pd.Series) -> dict[str, float] | None:
@@ -203,6 +224,7 @@ def process_country(
     min_streets: int,
     lang_rules: dict[str, dict[str, list[str]]],
     force_extract: bool = False,
+    min_named_streets: int = 5,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any], dict[str, tuple[str, int]]]:
     """Process one country end-to-end and return (country_summary, cities_list, search_index, street_prevalence)."""
     code = country_cfg["code"]
@@ -216,6 +238,7 @@ def process_country(
     )
 
     cities_df = pd.read_parquet(cities_pq)
+    cities_df["name"] = cities_df["name"].map(lambda n: clean_city_display_name(str(n), country_cfg))
     streets_df = pd.read_parquet(streets_pq)
     streets_df["len_m"] = pd.to_numeric(streets_df.get("len_m", 0.0), errors="coerce").fillna(0.0).clip(lower=0.0)
 
@@ -303,9 +326,14 @@ def process_country(
         .agg(len_m=("len_m", "sum"), display=("display", "first"), orig_key=("orig_key", "first"))
     )
 
-    # Keep only cities with >= min_streets normalized streets
+    # Keep cities with >= min_streets total (named + numbered) and >= min_named_streets named streets
     city_counts = dedup.groupby("city_id")["norm_key"].count()
-    kept_ids = set(city_counts[city_counts >= min_streets].index)
+    kept_ids = {
+        cid
+        for cid, named_n in city_counts.items()
+        if int(named_n) >= min_named_streets
+        and (int(named_n) + int(numbered_per_city.get(cid, 0))) >= min_streets
+    }
     dedup = dedup[dedup["city_id"].isin(kept_ids)].copy()
     cities_df = cities_df[cities_df["city_id"].isin(kept_ids)].copy()
 
@@ -584,6 +612,8 @@ def process_country(
         "most_generic_city": {"name": cities_out[-1]["name"], "score_sqrt": cities_out[-1]["rarity_mean_sqrt"], "streets": cities_out[-1]["streets"]},
         "top_shared": top_shared,
     }
+    if country_cfg.get("is_benchmark"):
+        country_summary["is_benchmark"] = True
 
     street_prevalence = {str(k): (canon_display[str(k)], int(cnt)) for k, cnt in n_by_key.items() if int(cnt) >= 3}
     sa = scaling["streets_vs_built_area"]
@@ -609,6 +639,7 @@ def main() -> None:
     release = cfg["overture_release"]
     min_pop = cfg["defaults"]["min_population"]
     min_streets = cfg["defaults"]["min_streets"]
+    min_named_streets = int(cfg["defaults"].get("min_named_streets", 5))
     lang_rules = load_lang_rules()
 
     selected_codes = {c.strip().upper() for c in args.countries.split(",") if c.strip()}
@@ -660,15 +691,12 @@ def main() -> None:
             min_streets,
             lang_rules,
             force_extract=args.force_extract and not use_pool_extract,
+            min_named_streets=min_named_streets,
         )
         code = c_cfg["code"]
         cpath = DATA_DIR / "countries" / f"{code}.json"
-        founded_delta = _preserve_founded_metadata(cities_out, cs, cpath)
-        if old_total_founded is not None:
-            old_total_founded += founded_delta
-        width_delta = _preserve_width_metadata(cities_out, cs, cpath)
-        if old_total_width is not None:
-            old_total_width += width_delta
+        _preserve_founded_metadata(cities_out, cs, cpath)
+        _preserve_width_metadata(cities_out, cs, cpath)
         rebuilt_with_width += sum(1 for c in cities_out if c.get("mean_width_m") is not None)
         existing_summaries[code] = cs
         all_prevalence[code] = prev
@@ -684,6 +712,14 @@ def main() -> None:
 
     cfg_order = {c["code"]: i for i, c in enumerate(cfg["countries"])}
     ordered_summaries = sorted(existing_summaries.values(), key=lambda x: cfg_order.get(x["code"], 999))
+    bench_cfg_codes = {c["code"] for c in cfg["countries"] if c.get("is_benchmark")}
+    for cs in ordered_summaries:
+        if cs["code"] in bench_cfg_codes:
+            cs["is_benchmark"] = True
+        else:
+            cs.pop("is_benchmark", None)
+    benchmark_codes = {cs["code"] for cs in ordered_summaries if cs.get("is_benchmark")}
+    non_bench = [c for c in ordered_summaries if not c.get("is_benchmark")]
 
     for cs in ordered_summaries:
         cc = cs["code"]
@@ -700,6 +736,8 @@ def main() -> None:
     cross_hits: dict[str, dict[str, int]] = defaultdict(dict)
     cross_disp: dict[str, str] = {}
     for code, prev in all_prevalence.items():
+        if code in benchmark_codes:
+            continue
         for k, (disp, cnt) in prev.items():
             if len(k) >= 4:
                 cross_hits[k][code] = cnt
@@ -719,6 +757,25 @@ def main() -> None:
     ]
     cross_shared.sort(key=lambda x: (-x["countries_count"], -x["total_cities"], x["key"]))
 
+    total_founded_non_bench = 0
+    total_width_non_bench = 0
+    has_founded_any = False
+    has_width_any = False
+    for cs in non_bench:
+        cpath = DATA_DIR / "countries" / f"{cs['code']}.json"
+        if not cpath.exists():
+            continue
+        clist = json.loads(cpath.read_text(encoding="utf-8"))
+        for city in clist:
+            if "founded_year" in city:
+                has_founded_any = True
+                if city.get("founded_year") is not None:
+                    total_founded_non_bench += 1
+            if "mean_width_m" in city:
+                has_width_any = True
+                if city.get("mean_width_m") is not None:
+                    total_width_non_bench += 1
+
     now_utc = datetime.now(timezone.utc)
     summary = {
         "updated_at": now_utc.strftime("%Y-%m-%d"),
@@ -727,15 +784,17 @@ def main() -> None:
         "default_metric": "sqrt",
         "min_population": min_pop,
         "min_streets": min_streets,
-        "total_countries": len(ordered_summaries),
-        "total_cities": sum(c["cities_count"] for c in ordered_summaries),
+        "min_named_streets": min_named_streets,
+        "total_countries": len(non_bench),
+        "total_cities": sum(c["cities_count"] for c in non_bench),
+        "total_city_streets": sum(c.get("total_city_streets", 0) for c in non_bench),
         "countries": ordered_summaries,
         "cross_country_shared": cross_shared[:25] if cross_shared else existing_cross_shared,
     }
-    if old_total_founded is not None:
-        summary["total_with_founded_year"] = old_total_founded
-    if old_total_width is not None:
-        summary["total_with_road_width"] = old_total_width
+    if has_founded_any or old_total_founded is not None:
+        summary["total_with_founded_year"] = total_founded_non_bench
+    if has_width_any or old_total_width is not None:
+        summary["total_with_road_width"] = total_width_non_bench
         summary["ms_road_detections_drop"] = old_ms_drop or MS_ROAD_DETECTIONS_DROP
     elif not selected_codes and rebuilt_with_width > 0:
         summary["total_with_road_width"] = rebuilt_with_width

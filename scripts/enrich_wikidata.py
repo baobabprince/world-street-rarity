@@ -597,9 +597,7 @@ def fetch_locality_qids_in_polygons(
         )
         return cached
 
-    polygons_pq = CACHE_DIR / f"city_polygons_{release}_v1.parquet"
-    if not polygons_pq.exists():
-        polygons_pq = fetch_city_polygons(cfg, cities_by_cc, force=False)
+    polygons_pq = fetch_city_polygons(cfg, cities_by_cc, force=False)
 
     ov_by_cc = {c["code"]: c.get("overture_country", c["code"]) for c in cfg["countries"]}
     wanted_rows = [
@@ -1152,8 +1150,9 @@ def main() -> None:
         cs["founded_coverage_pct"] = cov_pct
         cs["median_founded_year"] = med_yr
         cs["spearman_founded_rarity"] = rho
-        total_with_year += len(yrs)
-        total_cities += len(clist)
+        if not cs.get("is_benchmark"):
+            total_with_year += len(yrs)
+            total_cities += len(clist)
 
         if changed:
             (DATA_DIR / "countries" / f"{code}.json").write_text(

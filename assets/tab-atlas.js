@@ -109,7 +109,7 @@ let ATLAS_SELECTED_CITY = null;
       uniform: 'Uniform markers'
     }[ATLAS_SIZE_MODE] || '';
     const map = {
-      country: `<span>Colored by country (${SUMMARY.countries.length} regions)</span>`,
+      country: `<span>Colored by country (${SUMMARY.total_countries} regions)</span>`,
       exclusive: `<span>0% exclusive <span class="grad-bar"></span> 80%+ exclusive</span>`,
       cliche_gap: `<span>Long = unique (−15%) <span class="grad-bar"></span> Long = generic (+15%)</span>`,
       numbered: `<span>High numbered % (40%+) <span class="grad-bar"></span> Few numbered · <span style="color:#64748b">●</span> 0%</span>`,
@@ -219,7 +219,7 @@ let ATLAS_SELECTED_CITY = null;
     if (!ATLAS_MAP || !ATLAS_LAYER) return;
     ATLAS_LAYER.clearLayers();
     const visible = filteredAtlasCities();
-    const totalPool = (ACTIVE_COUNTRY === 'ALL' ? SUMMARY.countries.flatMap(c => CITY_CACHE[c.code] || []) : (CITY_CACHE[ACTIVE_COUNTRY] || [])).length;
+    const totalPool = (ACTIVE_COUNTRY === 'ALL' ? nonBenchmarkCountries().flatMap(c => CITY_CACHE[c.code] || []) : (CITY_CACHE[ACTIVE_COUNTRY] || [])).length;
 
     const cntEl = document.getElementById('atlas-count');
     if (cntEl) cntEl.textContent = `Showing ${fmt(visible.length)} of ${fmt(totalPool)} cities`;
@@ -277,7 +277,7 @@ let ATLAS_SELECTED_CITY = null;
     }[ATLAS_GEO_METRIC];
 
     const buildScatter = (coordKey, canvasId, chartKey, xLabel) => {
-      const countriesToShow = ACTIVE_COUNTRY === 'ALL' ? SUMMARY.countries : [COUNTRY_MAP[ACTIVE_COUNTRY]];
+      const countriesToShow = ACTIVE_COUNTRY === 'ALL' ? nonBenchmarkCountries() : [COUNTRY_MAP[ACTIVE_COUNTRY]];
       const xs = [], ys = [];
       const datasets = countriesToShow.filter(Boolean).map(c => ({
         label: c.name,

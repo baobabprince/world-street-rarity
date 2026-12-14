@@ -32,7 +32,7 @@ _HIGHWAY_CODE_RE = re.compile(
 
 # Purely numeric / ordinal street names (excluding historical dates like "20 Settembre", "14 Juillet", "3 Maja")
 _PURE_NUMERIC_RE = re.compile(
-    r"^(?:\d+[a-z]?|\d+(?:st|nd|rd|th|e|er|eme|o|a|°|º|ª)?|\d+\s+(?:j|ja|e))$",
+    r"^(?:\d+[a-z]?|\d+(?:st|nd|rd|th|e|er|ere|eme|re|o|a|°|º|ª|ra|ro|da|do|ta|to|ma|mo|va|vo|na|no)?|\d+\s+(?:j|ja|e))$",
     re.IGNORECASE,
 )
 
@@ -99,13 +99,29 @@ _ES_LATAM_ORDINAL_PREFIX_RE = re.compile(
 )
 _ES_LATAM_GRID_NUM_RE = re.compile(
     r"^(?:"
-    r"\d+[a-z]?(?:\s+(?:bis|[a-z]{1,2}|norte|sur|este|oeste|occidente|oriente|poniente|n|s|e|o|no|ne|so|se|proyectad[ao]|metros|\d+)){1,4}"
+    r"\d+(?:ra|ro|da|do|ta|to|ma|mo|va|vo|na|no|[a-z])?(?:\s+(?:bis|[a-z]{1,2}|norte|sur|este|oeste|occidente|oriente|poniente|n|s|e|o|no|ne|so|se|proyectad[ao]|metros|\d+)){1,4}"
     r"|[a-z]\s+\d+[a-z]?"
     r"|\d+\s+[a-z]\s+\d+"
     r")$",
     re.IGNORECASE,
 )
 _ES_LATAM_TRAILING_QUAD_RE = re.compile(r"\s+(?:no|ne|so|se|n\s*o|n\s*e|s\s*o|s\s*e)$", re.IGNORECASE)
+
+# Leading 3-5 digit house-number / block ranges baked into Overture primary names (e.g. Western Canada "100 Canova Place SW")
+_EN_ADDR_PREFIX_RE = re.compile(
+    r"^(?:\d{3,5}(?:\s+\d{3,5})?)\s+(?:"
+    r"(?!(?:feet|ft|foot|adi|mile|miles|acre|acres|island|islands|yard|yards|oaks?|toll|km|meter|meters|metre|metres|"
+    r"sideroad|side|concession|line|blk|block|year|years|anniversary|st|nd|rd|th|"
+    r"street|avenue|ave|av|road|rd|boulevard|blvd|highway|hwy|route|rte|drive|dr|lane|ln|court|ct|place|pl|way|circle|cir|crescent|cres|close|cl|trail|trl|terrace|ter|parkway|pkwy|square|sq|alley|loop|mews|cove|cv|private|pvt|"
+    r"north|south|east|west|northeast|northwest|southeast|southwest|n|s|e|w|ne|nw|se|sw|nord|sud|est|ouest)\b)"
+    r"(?=[a-z][a-z']+\s+[a-z]{2,})"
+    r"|(?=(?:north|south|east|west|northeast|northwest|southeast|southwest)\s+"
+    r"(?!(?:street|st|avenue|ave|av|road|rd|boulevard|blvd|drive|dr|lane|ln|court|ct|place|pl|way|circle|cir|crescent|cres|close|cl|trail|trl|terrace|ter|parkway|pkwy|square|sq|alley|loop|mews|cove|cv|extension|ext|frontage|bypass)\b)"
+    r"[a-z][a-z']+\s+[a-z]{2,})"
+    r"|(?=st\s+(?!(?:north|south|east|west|northeast|northwest|southeast|southwest|n|s|e|w|ne|nw|se|sw|frontage|diversion|extension)\b)[a-z]{3,}\s+[a-z]{2,})"
+    r")",
+    re.IGNORECASE,
+)
 
 # French/Quebec ordinal numbered streets (e.g. "16e Rue", "9e Rue Sud", "1re Avenue") & Western Canadian Dominion grid roads
 _FR_ORDINAL_STREET_RE = re.compile(
@@ -839,6 +855,8 @@ def normalize_street(
         if _ES_LATAM_ORDINAL_STREET_RE.match(key):
             return "", clean_display(chosen), True
         key = _ES_LATAM_ORDINAL_PREFIX_RE.sub("", key).strip()
+    if "en" in languages and not is_in:
+        key = _EN_ADDR_PREFIX_RE.sub("", key, count=1).strip()
 
     prefixes, connectors, suffixes, directionals, fused_suffixes, titles, titles_multi = (
         _prepare_lang_affixes(languages, rules)

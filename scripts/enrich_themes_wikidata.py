@@ -1538,6 +1538,7 @@ def main() -> None:
     countries_meta = concepts_cfg["countries_meta"]
     concepts = concepts_cfg["concepts"]
     cfg_by_cc = {c["code"]: c for c in countries_cfg["countries"]}
+    benchmark_codes = {c["code"] for c in countries_cfg["countries"] if c.get("is_benchmark")}
 
     client = PoliteWikidataClient(min_interval=0.07)
 
@@ -1609,7 +1610,8 @@ def main() -> None:
 
         for cid, cset in city_unions.items():
             _, best_disp, best_key = best_repr[cid]
-            concept_country_matches[cid][cc] = (best_disp, best_key, len(cset))
+            if cc not in benchmark_codes:
+                concept_country_matches[cid][cc] = (best_disp, best_key, len(cset))
             stage1_city_unions[(cc, cid)] = set(cset)
             stage1_best_repr[(cc, cid)] = (best_disp, best_key)
             matched_cids_by_cc[cc].add(cid)
@@ -1995,6 +1997,7 @@ def main() -> None:
     for cs in summary["countries"]:
         cc = cs["code"]
         cname = cs["name"]
+        is_bench = bool(cs.get("is_benchmark") or cc in benchmark_codes)
         cmeta = countries_meta[cc]
         items = top_items_by_cc[cc]
 
@@ -2100,67 +2103,70 @@ def main() -> None:
                     "n": n_merged,
                 }
 
+                if not is_bench:
+                    p_entry = people_agg.setdefault(
+                        r_qid,
+                        {
+                            "qid": r_qid,
+                            "label": r_label or e["disp"],
+                            "theme": r_theme,
+                            "gender": e["gender"],
+                            "by_country": {},
+                        },
+                    )
+                    prev_pc = p_entry["by_country"].get(cc)
+                    if prev_pc is None:
+                        p_entry["by_country"][cc] = {
+                            "cities": set(e["cities"]),
+                            "disp": e["disp"],
+                            "key": e["key"],
+                            "best_n": n_merged,
+                        }
+                    else:
+                        prev_pc["cities"].update(e["cities"])
+                        if n_merged > prev_pc["best_n"]:
+                            prev_pc["disp"] = e["disp"]
+                            prev_pc["key"] = e["key"]
+                            prev_pc["best_n"] = n_merged
+
+        # Also check Stage 1 people matching BEYOND top_n in each country so global_people has full reach!
+        if not is_bench:
+            for u in universal_concepts:
+                if u.get("gender") is None and not concept_meta[u["id"]]["is_person"]:
+                    continue
+                by_cc_entry = u["by_country"].get(cc)
+                if not by_cc_entry:
+                    continue
+                pqid = u["qid"]
+                s1_cset = stage1_city_unions.get((cc, u["id"]), set())
                 p_entry = people_agg.setdefault(
-                    r_qid,
+                    pqid,
                     {
-                        "qid": r_qid,
-                        "label": r_label or e["disp"],
-                        "theme": r_theme,
-                        "gender": e["gender"],
+                        "qid": pqid,
+                        "label": u["label"],
+                        "theme": u["theme"],
+                        "gender": u["gender"],
                         "by_country": {},
                     },
                 )
                 prev_pc = p_entry["by_country"].get(cc)
                 if prev_pc is None:
                     p_entry["by_country"][cc] = {
-                        "cities": set(e["cities"]),
-                        "disp": e["disp"],
-                        "key": e["key"],
-                        "best_n": n_merged,
+                        "cities": set(s1_cset),
+                        "disp": by_cc_entry[0],
+                        "key": by_cc_entry[1],
+                        "best_n": by_cc_entry[2],
                     }
                 else:
-                    prev_pc["cities"].update(e["cities"])
-                    if n_merged > prev_pc["best_n"]:
-                        prev_pc["disp"] = e["disp"]
-                        prev_pc["key"] = e["key"]
-                        prev_pc["best_n"] = n_merged
+                    prev_pc["cities"].update(s1_cset)
+                    if by_cc_entry[2] > prev_pc["best_n"]:
+                        prev_pc["disp"] = by_cc_entry[0]
+                        prev_pc["key"] = by_cc_entry[1]
+                        prev_pc["best_n"] = by_cc_entry[2]
 
-        # Also check Stage 1 people matching BEYOND top_n in each country so global_people has full reach!
-        for u in universal_concepts:
-            if u.get("gender") is None and not concept_meta[u["id"]]["is_person"]:
-                continue
-            by_cc_entry = u["by_country"].get(cc)
-            if not by_cc_entry:
-                continue
-            pqid = u["qid"]
-            s1_cset = stage1_city_unions.get((cc, u["id"]), set())
-            p_entry = people_agg.setdefault(
-                pqid,
-                {
-                    "qid": pqid,
-                    "label": u["label"],
-                    "theme": u["theme"],
-                    "gender": u["gender"],
-                    "by_country": {},
-                },
-            )
-            prev_pc = p_entry["by_country"].get(cc)
-            if prev_pc is None:
-                p_entry["by_country"][cc] = {
-                    "cities": set(s1_cset),
-                    "disp": by_cc_entry[0],
-                    "key": by_cc_entry[1],
-                    "best_n": by_cc_entry[2],
-                }
-            else:
-                prev_pc["cities"].update(s1_cset)
-                if by_cc_entry[2] > prev_pc["best_n"]:
-                    prev_pc["disp"] = by_cc_entry[0]
-                    prev_pc["key"] = by_cc_entry[1]
-                    prev_pc["best_n"] = by_cc_entry[2]
-
-        total_eval += len(items)
-        total_cls += n_cls
+        if not is_bench:
+            total_eval += len(items)
+            total_cls += n_cls
 
         w_sum = sum(theme_weights.values())
         if w_sum > 0:

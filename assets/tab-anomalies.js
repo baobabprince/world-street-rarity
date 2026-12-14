@@ -448,7 +448,7 @@
         </div>`;
       targetEl.querySelectorAll('tr[data-city-id]').forEach(tr => {
         tr.onclick = () => {
-          const city = ALL_CITIES_FLAT.find(c => c.id === tr.dataset.cityId);
+          const city = ALL_CITIES_FLAT.find(c => c.id === tr.dataset.cityId) || (CITY_CACHE[ACTIVE_COUNTRY] || []).find(c => c.id === tr.dataset.cityId);
           if (city) openCityModal(city);
         };
       });
@@ -520,8 +520,8 @@
     const subEl = document.getElementById('anom-cross-sub');
     if (subEl) {
       subEl.textContent = useWiki
-        ? `Cross-language universal concepts unified via Wikidata QIDs & morphological stems across all ${SUMMARY.countries.length} countries.`
-        : `Top exact normalized street keys sharing identical orthography across countries (all ${SUMMARY.countries.length} search indices).`;
+        ? `Cross-language universal concepts unified via Wikidata QIDs & morphological stems across all ${SUMMARY.total_countries} countries.`
+        : `Top exact normalized street keys sharing identical orthography across countries (all ${SUMMARY.total_countries} search indices).`;
     }
 
     const cross = useWiki ? uni.slice(0, 16) : (ANOMALIES_DATA?.cross_border_cliches || []).slice(0, 16);
@@ -564,7 +564,7 @@
           }
         },
         scales: {
-          x: { beginAtZero: true, max: useWiki ? SUMMARY.countries.length : 20, ticks: { color: '#8fa1bc', stepSize: useWiki ? 5 : 2 }, grid: { color: '#243247' } },
+          x: { beginAtZero: true, max: useWiki ? SUMMARY.total_countries : 20, ticks: { color: '#8fa1bc', stepSize: useWiki ? 5 : 2 }, grid: { color: '#243247' } },
           y: { ticks: { color: '#e8eef6', font: { size: 11 } }, grid: { display: false } }
         }
       }
@@ -659,7 +659,7 @@
 
         <section id="anom-sec-structural">
           <h2>
-            <span>Global City &amp; Form Anomalies (${SUMMARY.countries.length} Countries · Filter-Responsive)</span>
+            <span>Global City &amp; Form Anomalies (${SUMMARY.total_countries} Countries · Filter-Responsive)</span>
             <div class="seg-btns" id="anom-struct-mode">
               <button type="button" data-sm="boulevard" class="active">Boulevard Gap</button>
               <button type="button" data-sm="size_rarity">Size vs Rarity</button>
@@ -685,7 +685,7 @@
                 <button type="button" data-acm="raw">Raw Strings</button>
               </div>
             </h2>
-            <p class="muted" id="anom-cross-sub">Cross-language universal concepts unified via Wikidata QIDs across all ${SUMMARY.countries.length} search indices.</p>
+            <p class="muted" id="anom-cross-sub">Cross-language universal concepts unified via Wikidata QIDs across all ${SUMMARY.total_countries} search indices.</p>
             <div class="chart-wrap med" style="height:400px"><canvas id="cAnomCross"></canvas></div>
           </section>
 

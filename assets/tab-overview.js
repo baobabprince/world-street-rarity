@@ -36,18 +36,21 @@
   }
 
   function renderOvKpisAndInsight(dynCountries) {
+    const scopeCountries = ACTIVE_COUNTRY === 'ALL'
+      ? dynCountries.filter(c => !c.is_benchmark)
+      : dynCountries.filter(c => c.code === ACTIVE_COUNTRY);
     const pool = activeCities();
     const withW = pool.filter(d => d.mean_width_m != null);
     const lens = pool.map(d => d.median_street_m).filter(v => v > 0);
     const ws = withW.map(d => d.mean_width_m);
-    const totalNorm = dynCountries.reduce((s, c) => s + (c.unique_norm_streets || 0), 0);
+    const totalNorm = scopeCountries.reduce((s, c) => s + (c.unique_norm_streets || 0), 0);
     const meanR = pool.length ? avg(pool.map(meanOf)) : 0;
     const rhoLW = withW.length >= 5 ? spearmanCorr(withW.map(d => d.median_street_m), ws) : null;
 
     const kpi = document.getElementById('ov-kpi-cards');
     if (kpi) {
       kpi.innerHTML = `
-        <div class="card"><div class="num">${fmt(pool.length)}</div><div class="label">${ACTIVE_COUNTRY === 'ALL' ? `Cities across ${dynCountries.length} Countries` : `Cities in ${esc(COUNTRY_MAP[ACTIVE_COUNTRY]?.name || ACTIVE_COUNTRY)}`} (≥${fmt(MIN_STREETS)} sts)</div></div>
+        <div class="card"><div class="num">${fmt(pool.length)}</div><div class="label">${ACTIVE_COUNTRY === 'ALL' ? `Cities across ${scopeCountries.length} Countries` : `Cities in ${esc(COUNTRY_MAP[ACTIVE_COUNTRY]?.name || ACTIVE_COUNTRY)}`} (≥${fmt(MIN_STREETS)} sts)</div></div>
         <div class="card"><div class="num cyan">${fmt(totalNorm)}</div><div class="label">Normalized Street Names</div></div>
         <div class="card"><div class="num green">${meanR.toFixed(1)}%</div><div class="label">Mean City Rarity (${metricLabel()})</div></div>
         <div class="card"><div class="num">${lens.length ? Math.round(median(lens)) + ' m' : '—'}</div><div class="label">Median Street Length (Overture)</div></div>
@@ -57,15 +60,15 @@
 
     const ins = document.getElementById('ov-insight');
     if (ins) {
-      const sortedR = [...dynCountries].sort((a, b) => countryMeanOf(b) - countryMeanOf(a));
-      const sortedW = [...dynCountries].filter(c => c.median_mean_width_m != null).sort((a, b) => b.median_mean_width_m - a.median_mean_width_m);
-      const sortedL = [...dynCountries].filter(c => c.median_street_m != null).sort((a, b) => b.median_street_m - a.median_street_m);
+      const sortedR = [...scopeCountries].sort((a, b) => countryMeanOf(b) - countryMeanOf(a));
+      const sortedW = [...scopeCountries].filter(c => c.median_mean_width_m != null).sort((a, b) => b.median_mean_width_m - a.median_mean_width_m);
+      const sortedL = [...scopeCountries].filter(c => c.median_street_m != null).sort((a, b) => b.median_street_m - a.median_street_m);
       if (ACTIVE_COUNTRY === 'ALL' && sortedR.length >= 2) {
         const topR = sortedR[0], botR = sortedR[sortedR.length - 1];
         const topW = sortedW[0], botW = sortedW[sortedW.length - 1];
         const topL = sortedL[0], botL = sortedL[sortedL.length - 1];
         ins.innerHTML = `
-          <div><strong>Key Global Snapshot:</strong> Across <strong>${fmt(pool.length)}</strong> cities in <strong>${dynCountries.length}</strong> countries,
+          <div><strong>Key Global Snapshot:</strong> Across <strong>${fmt(pool.length)}</strong> cities in <strong>${scopeCountries.length}</strong> countries,
           <strong>${esc(topR.name)}</strong> (${countryMeanOf(topR).toFixed(1)}%) has the most locally original street names vs. <strong>${esc(botR.name)}</strong> (${countryMeanOf(botR).toFixed(1)}%).
           ${topW && botW ? `Microsoft ML road widths span from <strong>${esc(botW.name)}</strong> (${botW.median_mean_width_m.toFixed(2)}m) to <strong>${esc(topW.name)}</strong> (${topW.median_mean_width_m.toFixed(2)}m), ` : ''}
           ${topL && botL ? `while Overture median street lengths span from <strong>${esc(botL.name)}</strong> (${Math.round(botL.median_street_m)}m) to <strong>${esc(topL.name)}</strong> (${Math.round(topL.median_street_m)}m).` : ''}</div>
@@ -74,7 +77,7 @@
             <button type="button" class="btn sm subtle" onclick="switchTab('atlas')">Open Atlas →</button>
           </div>`;
       } else {
-        const c = dynCountries[0];
+        const c = scopeCountries[0];
         ins.innerHTML = c
           ? `<div><strong>${esc(c.name)} Deep-Dive:</strong> <strong>${fmt(c.cities_count)}</strong> cities · Mean ${metricLabel()} rarity <strong>${countryMeanOf(c).toFixed(1)}%</strong> (${c.mean_exclusive_pct.toFixed(1)}% exclusive) · Median street <strong>${c.median_street_m ? Math.round(c.median_street_m) + 'm' : '—'}</strong> · Mean road width <strong>${c.median_mean_width_m ? c.median_mean_width_m.toFixed(2) + 'm' : '—'}</strong>${c.most_unique_city ? ` · Most unique: <strong>${esc(c.most_unique_city.name)}</strong> (${c.most_unique_city.score_sqrt.toFixed(1)}%)` : ''}.</div>
              <button type="button" class="btn sm" onclick="selectGlobalCountry('ALL')">Reset to All Countries</button>`

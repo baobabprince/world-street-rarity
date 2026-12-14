@@ -24,11 +24,14 @@
   function renderNamesKpis(dynCountries) {
     const el = document.getElementById('names-kpi-cards');
     if (!el) return;
+    const scopeCountries = ACTIVE_COUNTRY === 'ALL'
+      ? dynCountries.filter(c => !c.is_benchmark)
+      : dynCountries.filter(c => c.code === ACTIVE_COUNTRY);
     const pool = activeCities();
-    const totalOcc = dynCountries.reduce((s, c) => s + (c.total_city_streets || 0), 0);
-    const totalUniq = dynCountries.reduce((s, c) => s + (c.unique_norm_streets || 0), 0);
-    const totalExcl = dynCountries.reduce((s, c) => s + (c.pure_exclusive_streets || 0), 0);
-    const totalShared = dynCountries.reduce((s, c) => s + (c.searchable_shared_streets || 0), 0);
+    const totalOcc = scopeCountries.reduce((s, c) => s + (c.total_city_streets || 0), 0);
+    const totalUniq = scopeCountries.reduce((s, c) => s + (c.unique_norm_streets || 0), 0);
+    const totalExcl = scopeCountries.reduce((s, c) => s + (c.pure_exclusive_streets || 0), 0);
+    const totalShared = scopeCountries.reduce((s, c) => s + (c.searchable_shared_streets || 0), 0);
     const avgNum = pool.length ? avg(pool.map(d => d.numbered_pct || 0)) : 0;
     const crossN = (SUMMARY.cross_country_shared || []).length;
     const uniList = THEMES_DATA?.universal_concepts || [];
@@ -120,7 +123,7 @@
       }
       const combined = [...pool, ...rawPool];
       if (!combined.length) {
-        out.innerHTML = `<p class="muted">No universal concept or top street matching "<strong>${esc(rawQ)}</strong>". Pick a specific country above or click <strong>Deep Search All ${SUMMARY.countries.length} Countries</strong> to scan all ${fmt(SUMMARY.countries.reduce((s, c) => s + c.searchable_shared_streets, 0))} shared names.</p>`;
+        out.innerHTML = `<p class="muted">No universal concept or top street matching "<strong>${esc(rawQ)}</strong>". Pick a specific country above or click <strong>Deep Search All ${SUMMARY.total_countries} Countries</strong> to scan all ${fmt(nonBenchmarkCountries().reduce((s, c) => s + c.searchable_shared_streets, 0))} shared names.</p>`;
         return [];
       }
       out.innerHTML = combined.slice(0, 18).map(item => {
@@ -917,7 +920,7 @@
 
           <section>
             <h2>
-              <span id="names-cross-title">Top Universal Street Concepts Across ${SUMMARY.countries.length} Countries (Wikidata)</span>
+              <span id="names-cross-title">Top Universal Street Concepts Across ${SUMMARY.total_countries} Countries (Wikidata)</span>
               <div class="seg-btns" id="names-cross-mode">
                 <button type="button" data-ncm="wikidata" class="active">Wikidata Concepts</button>
                 <button type="button" data-ncm="raw">Exact Cognates</button>
@@ -930,14 +933,14 @@
 
         <section id="names-sec-themes">
           <h2>
-            <span>Universal Themes, ${SUMMARY.countries.length}-Country Thematic DNA &amp; Wikidata Gender Balance</span>
+            <span>Universal Themes, ${SUMMARY.total_countries}-Country Thematic DNA &amp; Wikidata Gender Balance</span>
             <span class="muted" id="names-themes-stats"></span>
           </h2>
           <div class="insight" id="names-theme-focus" style="display:none"></div>
           <div class="grid-2" style="margin-top:.75rem;margin-bottom:1.1rem">
             <section style="background:var(--surface2)">
               <h2 style="font-size:1.02rem">
-                <span>${SUMMARY.countries.length}-Country Thematic DNA (Top-100 Classified Streets)</span>
+                <span>${SUMMARY.total_countries}-Country Thematic DNA (Top-100 Classified Streets)</span>
                 <select id="names-theme-sort" aria-label="Sort countries by theme" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:.24rem .5rem;font-size:.78rem"></select>
               </h2>
               <p class="muted">100% stacked share of classified top recurring streets by macro-theme (occurrence-weighted). Click any bar to focus that country.</p>
@@ -971,7 +974,7 @@
             </section>
 
             <section style="background:var(--surface2)">
-              <h2 style="font-size:1.02rem"><span>Most Globally Commemorated People (${SUMMARY.countries.length} Countries)</span></h2>
+              <h2 style="font-size:1.02rem"><span>Most Globally Commemorated People (${SUMMARY.total_countries} Countries)</span></h2>
               <p class="muted">International historical, scientific, cultural &amp; political icons linked to the highest number of countries (♀ marks women).</p>
               <div class="chart-wrap" style="height:460px"><canvas id="cNamesGlobalPeople"></canvas></div>
             </section>

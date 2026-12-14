@@ -838,11 +838,14 @@ def build_international_divide(
     return sorted(out, key=lambda r: -r["ratio_gap"])
 
 
-def build_cross_border_cliches() -> list[dict[str, Any]]:
+def build_cross_border_cliches(benchmark_codes: set[str] | None = None) -> list[dict[str, Any]]:
+    skip = benchmark_codes or set()
     by_key_ccs: dict[str, set[str]] = defaultdict(set)
     by_key_cities: dict[str, int] = defaultdict(int)
     for p in sorted((DATA_DIR / "search").glob("*.json")):
         cc = p.stem
+        if cc in skip:
+            continue
         sd = json.loads(p.read_text(encoding="utf-8"))
         for k, v in sd.get("streets", {}).items():
             by_key_ccs[k].add(cc)
@@ -886,16 +889,20 @@ def build_ml_artifact_audit() -> list[dict[str, Any]]:
     return rows
 
 
-def build_rural_wide_road_audit() -> list[dict[str, Any]]:
+def build_rural_wide_road_audit(benchmark_codes: set[str] | None = None) -> list[dict[str, Any]]:
     """Audit cities where >=80% of detected road length is >=14m wide."""
+    skip = benchmark_codes or set()
     cities_by_cc: dict[str, list[dict[str, Any]]] = {}
     for p in sorted((DATA_DIR / "countries").glob("*.json")):
+        if p.stem in skip:
+            continue
         cities_by_cc[p.stem] = json.loads(p.read_text(encoding="utf-8"))
     return audit_rural_wide_outliers(cities_by_cc, wide_threshold=80.0)
 
 
-def build_ms_coverage_gaps_audit() -> list[dict[str, Any]]:
+def build_ms_coverage_gaps_audit(benchmark_codes: set[str] | None = None) -> list[dict[str, Any]]:
     """Summarize remaining cities without Microsoft ML road widths by country."""
+    skip = benchmark_codes or set()
     summary = json.loads((DATA_DIR / "summary.json").read_text(encoding="utf-8"))
     notes_by_cc = {
         "CH": "NW Switzerland excluded from upstream Microsoft 2025.04.28 aerial imagery (microsoft/RoadDetections#21); 0 segments across CHE/FRA/DEU/ITA/AUT.",
@@ -906,6 +913,8 @@ def build_ms_coverage_gaps_audit() -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for cs in summary.get("countries", []):
         cc = cs["code"]
+        if cc in skip or cs.get("is_benchmark"):
+            continue
         cities = json.loads((DATA_DIR / "countries" / f"{cc}.json").read_text(encoding="utf-8"))
         missing = [c["name"] for c in cities if c.get("mean_width_m") is None]
         if not missing:
@@ -962,6 +971,7 @@ def main() -> None:
         il_category_summary = existing.get("il_category_summary", [])
         international_divide = existing.get("international_divide", [])
 
+    benchmark_codes = {c["code"] for c in raw_cfg["countries"] if c.get("is_benchmark")}
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "overture_release": summary.get("overture_release", raw_cfg["overture_release"]),
@@ -969,10 +979,10 @@ def main() -> None:
         "prestige_countries": prestige_countries,
         "il_category_summary": il_category_summary,
         "international_divide": international_divide,
-        "cross_border_cliches": build_cross_border_cliches(),
+        "cross_border_cliches": build_cross_border_cliches(benchmark_codes),
         "ml_artifact_audit": build_ml_artifact_audit(),
-        "rural_wide_road_audit": build_rural_wide_road_audit(),
-        "ms_coverage_gaps_audit": build_ms_coverage_gaps_audit(),
+        "rural_wide_road_audit": build_rural_wide_road_audit(benchmark_codes),
+        "ms_coverage_gaps_audit": build_ms_coverage_gaps_audit(benchmark_codes),
     }
     text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     ANOMALIES_PATH.write_text(text, encoding="utf-8")

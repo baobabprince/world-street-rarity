@@ -3,6 +3,7 @@
   "defaults": {
     "min_population": 10000,
     "min_streets": 20,
+    "min_named_streets": 5,
     "fallback_min_streets_no_pop": 50
   },
   "countries": [
@@ -121,6 +122,7 @@
     {
       "code": "NY",
       "name": "New York (US)",
+      "is_benchmark": true,
       "overture_country": "US",
       "overture_region": "US-NY",
       "exclude_names": ["New York"],

@@ -106,7 +106,7 @@
   }
 
   function renderScalingSection(dynCountries) {
-    const countriesToShow = ACTIVE_COUNTRY === 'ALL' ? SUMMARY.countries : [COUNTRY_MAP[ACTIVE_COUNTRY]];
+    const countriesToShow = ACTIVE_COUNTRY === 'ALL' ? nonBenchmarkCountries() : [COUNTRY_MAP[ACTIVE_COUNTRY]];
     const modeCfg = {
       area_streets: { xKey: 'built_area_km2', yKey: 'streets', xLabel: 'Active Built-Up Area (km², log)', yLabel: 'Normalized Streets (log)', xLog: true, yLog: true, desc: 'streets ~ BuiltArea^α (vs ideal 2D square-root grid α = 0.50)' },
       km_built: { xKey: 'built_area_km2', yKey: 'total_street_km', xLabel: 'Active Built-Up Area (km², log)', yLabel: 'Total Urban Street Length (km, log)', xLog: true, yLog: true, desc: 'street_km ~ BuiltArea^κ (close to 1.0 confirms uniform urban road density)' },

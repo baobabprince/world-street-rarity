@@ -1,1 +1,1 @@
-{"country":"TG","cities_count":2,"cities":["Lome Commune","Kozah"],"streets":{"hopital":["Rue de l'Hôpital",2,[0,1]]}}
+{"country":"TG","cities_count":3,"cities":["Lome Commune","Kozah","Kloto"],"streets":{"13 janvier":["Rue du 13 Janvier",2,[1,2]],"24 janvier":["Rue du 24 Janvier",2,[0,2]],"cocotiers":["Rue des Cocotiers",2,[0,2]],"commerce":["Rue du Commerce",2,[0,2]],"grand marche":["Rue du Grand Marché",2,[0,2]],"missahoe":["Rue Missahoé",2,[0,2]],"hopital":["Rue de l'Hôpital",2,[0,1]]}}

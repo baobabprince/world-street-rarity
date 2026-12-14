@@ -299,12 +299,15 @@ async function ensureSearchLoaded(code) {
   return SEARCH_CACHE[code];
 }
 
+function nonBenchmarkCountries() {
+  return (SUMMARY?.countries || []).filter(c => !c.is_benchmark);
+}
 function filteredCitiesFor(code) {
   const list = CITY_CACHE[code] || [];
   return MIN_STREETS <= 20 ? list : list.filter(d => (d.streets || 0) >= MIN_STREETS);
 }
 function activeCities() {
-  if (ACTIVE_COUNTRY === 'ALL') return SUMMARY.countries.flatMap(c => filteredCitiesFor(c.code));
+  if (ACTIVE_COUNTRY === 'ALL') return nonBenchmarkCountries().flatMap(c => filteredCitiesFor(c.code));
   return filteredCitiesFor(ACTIVE_COUNTRY);
 }
 

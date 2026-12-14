@@ -115,7 +115,7 @@
   }
 
   function renderTimelineAndCountries(dynCountries) {
-    const countriesToShow = ACTIVE_COUNTRY === 'ALL' ? SUMMARY.countries : [COUNTRY_MAP[ACTIVE_COUNTRY]];
+    const countriesToShow = ACTIVE_COUNTRY === 'ALL' ? nonBenchmarkCountries() : [COUNTRY_MAP[ACTIVE_COUNTRY]];
     const yCfg = {
       rarity: { label: `Mean Rarity % (${metricLabel()})`, get: d => meanOf(d), yLog: false, unit: '%', min: 0, max: 100 },
       width: { label: 'Microsoft ML Mean Road Width (m)', get: d => d.mean_width_m, yLog: false, unit: 'm' },
