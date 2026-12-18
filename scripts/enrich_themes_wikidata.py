@@ -71,7 +71,7 @@ ENTITY_LANGS = {
     "he", "ar", "sr", "hr", "bs", "mk", "ru", "uk", "be", "cs", "sk", "hu",
     "sl", "da", "sv", "nb", "nn", "no", "fi", "is", "et", "lv", "lt", "ro",
     "bg", "el", "mt", "sq", "cy", "ga", "lb",
-    "tr", "af", "sw", "mg", "so", "am", "hi",
+    "tr", "af", "sw", "mg", "so", "am", "hi", "fa", "ku",
 }
 SITELINK_WIKIS = {f"{lg}wiki" for lg in ENTITY_LANGS if lg != "mul"} | {"simplewiki"}
 
@@ -209,6 +209,13 @@ EXTRA_HIST_QIDS: dict[str, set[str]] = {
     "CY": {"Q11772", "Q12544"},
     "TR": {"Q12560"},
     "IN": {"Q129286", "Q1775277", "Q33296", "Q83618"},
+    "SA": {"Q12560", "Q12536", "Q8575586", "Q12490507"},
+    "IQ": {"Q12560", "Q12536", "Q8575586", "Q149805"},
+    "SY": {"Q12560", "Q8575586", "Q12536"},
+    "JO": {"Q12560", "Q8575586"},
+    "LB": {"Q12560"},
+    "YE": {"Q12560", "Q267584", "Q199841"},
+    "IR": {"Q18234383", "Q63158027", "Q107258515", "Q161205", "Q207991", "Q389688", "Q83891"},
 }
 
 COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
@@ -297,6 +304,18 @@ COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
     "LS": ("basotho", "lesotho"),
     "SZ": ("swazi", "emaswati"),
     "IN": ("indian",),
+    "SA": ("saudi", "saudi arabian", "arab"),
+    "AE": ("emirati", "arab"),
+    "QA": ("qatari", "arab"),
+    "BH": ("bahraini", "arab"),
+    "KW": ("kuwaiti", "arab"),
+    "OM": ("omani", "arab"),
+    "YE": ("yemeni", "arab"),
+    "JO": ("jordanian", "arab"),
+    "LB": ("lebanese", "arab"),
+    "SY": ("syrian", "arab"),
+    "IQ": ("iraqi", "kurdish", "arab"),
+    "IR": ("iranian", "persian"),
 }
 
 SINGLE_WORD_BLOCKED_PERSON_DESC = (
@@ -681,7 +700,7 @@ _NATIVE_CYR_EL_PREF = (
 
 _RULE_LANG_FALLBACK = {"hr": "sr", "bs": "sr", "sk": "cs", "be": "uk", "nb": "no", "nn": "no"}
 _IS_FUSED_SUFFIXES = ("stígur", "stigur", "braut", "torg", "vegur", "gata", "hlíð", "hlid", "stræti", "garður")
-_NON_LATIN_PRIMARY_LANGS = {"el", "ru", "uk", "bg", "mk", "he", "ar", "be"}
+_NON_LATIN_PRIMARY_LANGS = {"el", "ru", "uk", "bg", "mk", "he", "ar", "be", "fa"}
 _EL_TONOS_MAP = str.maketrans("άέήίόύώΐΰΆΈΉΊΌΎΏ", "αεηιουωιυΑΕΗΙΟΥΩ")
 
 _SOUTH_SLAVIC_SPECIAL = {
@@ -1249,10 +1268,10 @@ def _classify_linked_entity(ent: dict[str, Any], qid: str | None = None) -> tupl
             "prime minister", "president", "king of", "queen of", "emperor", "empress",
             "monarch", "politician", "statesman", "marxist", "communist", "socialist",
             "revolutionary", "carabinieri", "general", "marshal", "commander",
-            "military", "partisan", "independence", "mayor",
+            "military", "partisan", "independence", "mayor", "caliph", "sultan", "emir", "shah",
         )):
             return "leaders", gender
-        if p411 or any(k in desc for k in ("saint", "apostle", "pope", "bishop", "rabbi", "theologian", "prophet", "archbishop", "biblical", "judge of israel")):
+        if p411 or any(k in desc for k in ("saint", "apostle", "pope", "bishop", "rabbi", "theologian", "prophet", "archbishop", "biblical", "judge of israel", "imam", "ayatollah")):
             return "religion", gender
         if any(k in desc for k in ("physicist", "chemist", "mathematician", "astronomer", "cosmonaut", "astronaut", "biologist", "physician", "doctor", "inventor", "engineer", "scientist", "botanist", "nobel", "philosopher")):
             return "science", gender

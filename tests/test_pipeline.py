@@ -613,6 +613,42 @@ def test_indian_normalization():
     assert normalize_street("Main Road", langs) == ("main", "Main Road", False)
 
 
+def test_middle_east_normalization():
+    ar_en = ["ar", "en"]
+    # Gulf numbered grids & post-suffix Arabic street types
+    for num_st in ("14b شارع", "سكة 1525", "شارع 22ج", "سيكا 37b", "شارع 4 جادة 3", "Way 2323", "Roundabout 15"):
+        assert normalize_street(num_st, ar_en) == ("", num_st, True), num_st
+    assert normalize_street_with_tags("سكة 2323", {"en": "Way 2323"}, ar_en) == ("", "", "سكة 2323", True)
+
+    # Iraqi Mahalla-Zukak & Kurdish Sorani/Bahdini
+    iq_langs = ["ar", "en", "ku"]
+    for num_st in ("612-22", "201-137"):
+        assert normalize_street(num_st, iq_langs) == ("", num_st, True), num_st
+    assert normalize_street("شەقامی هاشم عەبدوڵڵا ٢١٦-٤٧", iq_langs)[0] == "هاشم عەبدوڵڵا"
+    assert normalize_street("كولانا ملبورن", iq_langs)[0] == "ملبورن"
+
+    # Syrian bidi control stripping & Jordanian sub-alley stripping
+    assert normalize_street("\u202bابن بطوطة\u202c\u200e", ar_en) == ("ابن بطوطه", "ابن بطوطة", False)
+    assert normalize_street("شارع \u202bابن بطوطة\u202c\u200e", ar_en) == ("ابن بطوطه", "شارع ابن بطوطة", False)
+    assert normalize_street("فيصل فرحان الجربا ممر 1", ar_en) == ("فيصل فرحان الجربا", "فيصل فرحان الجربا ممر 1", False)
+
+    # Persian normalization, ZWNJ folding, width prefixes, ordinals, and historical dates
+    fa_en = ["fa", "en"]
+    assert normalize_street("خیابان ولی‌عصر", fa_en) == ("ولي عصر", "خیابان ولی\u200cعصر", False)
+    assert normalize_street("بلوار برادران اصغری", fa_en) == ("برادران اصغري", "بلوار برادران اصغری", False)
+    assert normalize_street("مختار سلیمانی شرقی", fa_en) == ("مختار سليماني", "مختار سلیمانی شرقی", False)
+    assert normalize_street("لادن ۵", fa_en) == ("لادن", "لادن ۵", False)
+    assert normalize_street("۸ متری طالقانی", fa_en) == ("طالقاني", "۸ متری طالقانی", False)
+    assert normalize_street("یازدهم", fa_en) == ("", "یازدهم", True)
+    assert normalize_street("۱۴ متری", fa_en) == ("", "۱۴ متری", True)
+    assert normalize_street("۱۵ خرداد", fa_en) == ("15 خرداد", "۱۵ خرداد", False)
+    assert normalize_street("بدون نام", fa_en) == ("", "", False)
+
+    # Oman Wilayat city display name cleanup
+    assert clean_city_display_name("WILAYAT SALALAH", {"code": "OM"}) == "Salalah"
+    assert clean_city_display_name("WILAYAT AS SEEB", {"code": "OM"}) == "As Seeb"
+
+
 def test_multilingual_tag_unification():
     langs = ["nl", "fr", "de"]
     tuples = [
@@ -792,6 +828,8 @@ def test_road_width_country_mapping():
     ):
         assert af_tr_code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[af_tr_code]
     assert ISO2_TO_MS_CODES["IN"] == ["IND", "PAK"]
+    for me_code in ("SA", "AE", "QA", "BH", "KW", "OM", "YE", "JO", "LB", "SY", "IQ", "IR"):
+        assert me_code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[me_code]
 
 
 def test_generated_outputs_integrity():
@@ -880,13 +918,26 @@ def test_generated_outputs_integrity():
     by_cc = {c["code"]: c for c in countries}
     assert by_cc["NY"].get("is_benchmark") is True
     non_bench = [c for c in countries if not c.get("is_benchmark")]
-    assert summary["total_countries"] == len(non_bench) == 124
+    assert summary["total_countries"] == len(non_bench) == 136
     assert summary["total_cities"] == sum(c["cities_count"] for c in non_bench)
     assert summary["total_city_streets"] == sum(c["total_city_streets"] for c in non_bench)
     assert summary["total_with_road_width"] <= summary["total_cities"]
     assert summary["total_with_founded_year"] <= summary["total_cities"]
     for cross in summary.get("cross_country_shared", []):
         assert "NY" not in cross.get("by_country", {}), cross["key"]
+
+    assert by_cc["IR"]["cities_count"] >= 400
+    assert by_cc["IQ"]["cities_count"] >= 40
+    assert by_cc["SA"]["cities_count"] >= 35
+    assert by_cc["SY"]["cities_count"] >= 20
+    assert by_cc["OM"]["cities_count"] >= 8
+    assert by_cc["YE"]["cities_count"] >= 8
+    assert by_cc["AE"]["cities_count"] >= 7
+    assert by_cc["JO"]["cities_count"] >= 6
+    assert by_cc["LB"]["cities_count"] >= 5
+    assert by_cc["BH"]["cities_count"] >= 4
+    assert by_cc["KW"]["cities_count"] >= 3
+    assert by_cc["QA"]["cities_count"] >= 2
 
     assert by_cc["CO"]["cities_count"] >= 300
     assert by_cc["GT"]["cities_count"] >= 35
@@ -1272,7 +1323,7 @@ def test_themes_json_integrity():
             assert 1 <= val[2] <= cities_by_cc[cc], f"{u['id']} {cc}: {val}"
 
     profiles = data.get("country_profiles", [])
-    assert len(profiles) == len(summary["countries"]) == 125
+    assert len(profiles) == len(summary["countries"]) == 137
     prof_by_cc = {p["code"]: p for p in profiles}
     for cc in ("US", "IN", "IL", "FR", "IT"):
         assert prof_by_cc[cc]["top_n_evaluated"] == 250

@@ -1354,6 +1354,134 @@
         "en",
         "hi"
       ]
+    },
+    "SA": {
+      "qid": "Q851",
+      "hist_qids": [
+        "Q12560",
+        "Q12536",
+        "Q8575586"
+      ],
+      "search_langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "AE": {
+      "qid": "Q878",
+      "hist_qids": [],
+      "search_langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "QA": {
+      "qid": "Q846",
+      "hist_qids": [],
+      "search_langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "BH": {
+      "qid": "Q398",
+      "hist_qids": [],
+      "search_langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "KW": {
+      "qid": "Q817",
+      "hist_qids": [],
+      "search_langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "OM": {
+      "qid": "Q842",
+      "hist_qids": [],
+      "search_langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "YE": {
+      "qid": "Q805",
+      "hist_qids": [
+        "Q12560",
+        "Q267584",
+        "Q199841"
+      ],
+      "search_langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "JO": {
+      "qid": "Q810",
+      "hist_qids": [
+        "Q12560",
+        "Q8575586"
+      ],
+      "search_langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "LB": {
+      "qid": "Q822",
+      "hist_qids": [
+        "Q12560"
+      ],
+      "search_langs": [
+        "ar",
+        "fr",
+        "en"
+      ]
+    },
+    "SY": {
+      "qid": "Q858",
+      "hist_qids": [
+        "Q12560",
+        "Q8575586",
+        "Q12536"
+      ],
+      "search_langs": [
+        "ar",
+        "en"
+      ]
+    },
+    "IQ": {
+      "qid": "Q796",
+      "hist_qids": [
+        "Q12560",
+        "Q12536",
+        "Q8575586",
+        "Q149805"
+      ],
+      "search_langs": [
+        "ar",
+        "en",
+        "ku"
+      ]
+    },
+    "IR": {
+      "qid": "Q794",
+      "hist_qids": [
+        "Q18234383",
+        "Q63158027",
+        "Q107258515",
+        "Q161205",
+        "Q207991",
+        "Q389688",
+        "Q83891"
+      ],
+      "search_langs": [
+        "fa",
+        "en"
+      ]
     }
   },
   "concepts": [
@@ -7478,6 +7606,357 @@
       "match_surnames": [
         "lal bahadur shastri",
         "shastri"
+      ]
+    },
+    {
+      "id": "saladin",
+      "label": "Saladin",
+      "theme": "leaders",
+      "qids": [
+        "Q8581"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "saladin",
+        "salah al din",
+        "salah ad din",
+        "صلاح الدين الايوبي",
+        "صلاح الدين"
+      ]
+    },
+    {
+      "id": "avicenna",
+      "label": "Avicenna",
+      "theme": "science",
+      "qids": [
+        "Q8011"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "avicenna",
+        "ibn sina",
+        "ابن سينا",
+        "ابو علي سينا",
+        "بوعلي سينا"
+      ]
+    },
+    {
+      "id": "al_khwarizmi",
+      "label": "Al-Khwarizmi",
+      "theme": "science",
+      "qids": [
+        "Q9038"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "al khwarizmi",
+        "khwarizmi",
+        "الخوارزمي",
+        "خوارزمي"
+      ]
+    },
+    {
+      "id": "al_farabi",
+      "label": "Al-Farabi",
+      "theme": "science",
+      "qids": [
+        "Q160460"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "al farabi",
+        "farabi",
+        "الفارابي",
+        "فارابي"
+      ]
+    },
+    {
+      "id": "ibn_khaldun",
+      "label": "Ibn Khaldun",
+      "theme": "science",
+      "qids": [
+        "Q9294"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ibn khaldun",
+        "ابن خلدون"
+      ]
+    },
+    {
+      "id": "ibn_battuta",
+      "label": "Ibn Battuta",
+      "theme": "leaders",
+      "qids": [
+        "Q7331"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ibn battuta",
+        "ابن بطوطه"
+      ]
+    },
+    {
+      "id": "al_mutanabbi",
+      "label": "Al-Mutanabbi",
+      "theme": "arts",
+      "qids": [
+        "Q284542"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "al mutanabbi",
+        "mutanabbi",
+        "المتنبي"
+      ]
+    },
+    {
+      "id": "khalid_ibn_al_walid",
+      "label": "Khalid ibn al-Walid",
+      "theme": "leaders",
+      "qids": [
+        "Q26918"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "khalid ibn al walid",
+        "خالد بن الوليد",
+        "خالد ابن الوليد"
+      ]
+    },
+    {
+      "id": "umar_ibn_al_khattab",
+      "label": "Umar ibn al-Khattab",
+      "theme": "leaders",
+      "qids": [
+        "Q8467"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "umar ibn al khattab",
+        "عمر بن الخطاب",
+        "عمر ابن الخطاب"
+      ]
+    },
+    {
+      "id": "ali_ibn_abi_talib",
+      "label": "Ali ibn Abi Talib",
+      "theme": "religion",
+      "qids": [
+        "Q39619"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ali ibn abi talib",
+        "علي بن ابي طالب",
+        "امام علي",
+        "علي ابن ابي طالب"
+      ]
+    },
+    {
+      "id": "ferdowsi",
+      "label": "Ferdowsi",
+      "theme": "arts",
+      "qids": [
+        "Q43459"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ferdowsi",
+        "فردوسي"
+      ]
+    },
+    {
+      "id": "hafez",
+      "label": "Hafez",
+      "theme": "arts",
+      "qids": [
+        "Q6240"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "hafez",
+        "حافظ",
+        "حافظ شيرازي"
+      ]
+    },
+    {
+      "id": "saadi",
+      "label": "Saadi Shirazi",
+      "theme": "arts",
+      "qids": [
+        "Q170302"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "saadi",
+        "saadi shirazi",
+        "سعدي",
+        "سعدي شيرازي"
+      ]
+    },
+    {
+      "id": "rumi",
+      "label": "Rumi",
+      "theme": "arts",
+      "qids": [
+        "Q43347"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "rumi",
+        "mevlana",
+        "molana",
+        "مولانا",
+        "مولوي"
+      ]
+    },
+    {
+      "id": "omar_khayyam",
+      "label": "Omar Khayyam",
+      "theme": "science",
+      "qids": [
+        "Q35900"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "omar khayyam",
+        "khayyam",
+        "خيام",
+        "عمر خيام"
+      ]
+    },
+    {
+      "id": "khomeini",
+      "label": "Ruhollah Khomeini",
+      "theme": "leaders",
+      "qids": [
+        "Q38823"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "khomeini",
+        "imam khomeini",
+        "امام خميني",
+        "خميني",
+        "ايت الله خميني"
+      ]
+    },
+    {
+      "id": "ibn_saud",
+      "label": "King Abdulaziz (Ibn Saud)",
+      "theme": "leaders",
+      "qids": [
+        "Q151509"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "king abdulaziz",
+        "ibn saud",
+        "الملك عبدالعزيز",
+        "الملك عبد العزيز"
+      ]
+    },
+    {
+      "id": "kahlil_gibran",
+      "label": "Kahlil Gibran",
+      "theme": "arts",
+      "qids": [
+        "Q47737"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "kahlil gibran",
+        "gibran khalil gibran",
+        "جبران خليل جبران"
+      ]
+    },
+    {
+      "id": "taha_hussein",
+      "label": "Taha Hussein",
+      "theme": "arts",
+      "qids": [
+        "Q328765"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "taha hussein",
+        "طه حسين"
+      ]
+    },
+    {
+      "id": "umm_kulthum",
+      "label": "Umm Kulthum",
+      "theme": "arts",
+      "qids": [
+        "Q1110560"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "umm kulthum",
+        "ام كلثوم"
+      ]
+    },
+    {
+      "id": "mecca",
+      "label": "Mecca",
+      "theme": "geography",
+      "qids": [
+        "Q5806"
+      ],
+      "match_surnames": [
+        "mecca",
+        "makkah",
+        "مكه",
+        "مكه المكرمه"
+      ]
+    },
+    {
+      "id": "medina",
+      "label": "Medina",
+      "theme": "geography",
+      "qids": [
+        "Q35484"
+      ],
+      "match_surnames": [
+        "medina",
+        "المدينه المنوره"
+      ]
+    },
+    {
+      "id": "baghdad",
+      "label": "Baghdad",
+      "theme": "geography",
+      "qids": [
+        "Q1530"
+      ],
+      "match_surnames": [
+        "baghdad",
+        "بغداد"
+      ]
+    },
+    {
+      "id": "damascus",
+      "label": "Damascus",
+      "theme": "geography",
+      "qids": [
+        "Q3766"
+      ],
+      "match_surnames": [
+        "damascus",
+        "دمشق"
+      ]
+    },
+    {
+      "id": "palestine",
+      "label": "Palestine",
+      "theme": "geography",
+      "qids": [
+        "Q219060"
+      ],
+      "match_surnames": [
+        "palestine",
+        "فلسطين"
       ]
     }
   ]

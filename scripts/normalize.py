@@ -18,6 +18,8 @@ LANG_CONFIG_PATH = CONFIG_DIR / "languages.json"
 _HE_NIQQUD_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]")
 # Arabic diacritics (tashkeel)
 _AR_DIACRITICS_RE = re.compile(r"[\u064B-\u065F\u0670]")
+# Unicode bidirectional formatting controls (e.g. LRM/RLM/LRE/RLE/PDF/FSI/LRI/RLI/PDI/ALM)
+_BIDI_CTRL_RE = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069\u061c]")
 
 # Highway / route reference codes (e.g. "A1", "SS16", "SP42", "D940", "E45", "AP-7", "DW102", "B12", "NY 17", "US 9", "I-95")
 _HIGHWAY_CODE_RE = re.compile(
@@ -196,14 +198,58 @@ _INDIC_DIGIT_TRANSLIT = str.maketrans({
     "५": "5", "६": "6", "७": "7", "८": "8", "९": "9",
 })
 
-# Arabic orthographic & Eastern Arabic digit normalization
+# Middle East Arabic, Kurdish, and Persian placeholder/grid/sub-alley normalization (post-fold_for_key)
+_ME_AR_NOISE_RE = re.compile(
+    r"^(?:بدون اسم|غير مسمي|غير مسما|بوليفارد|شارع|طريق|سكه|ممر|unnamed|unknown|no name)$",
+    re.IGNORECASE,
+)
+_ME_AR_GRID_RE = re.compile(
+    r"^(?:"
+    r"\d{1,4}\s+\d{1,4}[a-z\u0621-\u064a]?"
+    r"|\d{1,4}\s*[a-z\u0621-\u064a]"
+    r"|\d{1,4}\s+(?:جاده|فرعي|ممر|سكه|سيكا|lane|avenue|ave|street|st)\s+\d+[a-z\u0621-\u064a]?"
+    r"|(?:فرعي|ممر|سكه|سيكا|واي|شارع|طريق|زقاق|جاده|رقم|دوار|block|zone|sector|way|sikka|lane|junction|roundabout)\s+\d+[a-z\u0621-\u064a]?"
+    r")$",
+    re.IGNORECASE,
+)
+_ME_AR_SUB_ALLEY_RE = re.compile(
+    r"(?:\s+(?:ممر|فرعي|تفرع|زقاق)\s+\d+[a-z\u0621-\u064a]?|\s+\d{2,4}\s+\d{1,4})$",
+    re.IGNORECASE,
+)
+_FA_NOISE_RE = re.compile(
+    r"^(?:بدون نام|بي نام|نامشخص|فرعي|اصلي|كوچه|خيابان|بلوار|ميدان|بن بست|unnamed|unknown)$",
+    re.IGNORECASE,
+)
+_FA_ORDINAL_WORDS_RE = re.compile(
+    r"^(?:"
+    r"اول|يكم|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|"
+    r"يازدهم|دوازدهم|سيزدهم|چهاردهم|پانزدهم|شانزدهم|هفدهم|هجدهم|نوزدهم|بيستم"
+    r"|\d+\s+(?:شرقي|غربي|شمالي|جنوبي)"
+    r"|(?:فرعي|كوچه|خيابان|بلوك|فاز)\s+\d+"
+    r"|(?:\d+|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|دوازده|پانزده|بيست|سي|چهل)\s*متري(?:\s+(?:\d+|اول|يكم|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|يازدهم|دوازدهم|سيزدهم|چهاردهم|پانزدهم|شانزدهم|هفدهم|هجدهم|نوزدهم|بيستم|شرقي|غربي|شمالي|جنوبي))*"
+    r")$",
+    re.IGNORECASE,
+)
+_FA_METRI_PREF_RE = re.compile(
+    r"^(?:\d+|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|دوازده|پانزده|بيست|سي|چهل)\s*متري\s+",
+    re.IGNORECASE,
+)
+_FA_SUB_ALLEY_RE = re.compile(
+    r"\s+(?:\d+[a-z]?|يكم|اول|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|يازدهم|دوازدهم)$",
+    re.IGNORECASE,
+)
+
+# Arabic orthographic, Persian Kaf/Yeh/Heh, and Eastern Arabic / Persian digit normalization
 _AR_NORM_TRANSLIT = str.maketrans({
     "أ": "ا",
     "إ": "ا",
     "آ": "ا",
     "ٱ": "ا",
     "ى": "ي",
+    "ی": "ي",
+    "ک": "ك",
     "ة": "ه",
+    "ۀ": "ه",
     "ؤ": "و",
     "ئ": "ي",
     "\u0640": "",
@@ -217,6 +263,16 @@ _AR_NORM_TRANSLIT = str.maketrans({
     "٧": "7",
     "٨": "8",
     "٩": "9",
+    "۰": "0",
+    "۱": "1",
+    "۲": "2",
+    "۳": "3",
+    "۴": "4",
+    "۵": "5",
+    "۶": "6",
+    "۷": "7",
+    "۸": "8",
+    "۹": "9",
 })
 
 # Special Latin & South Slavic Cyrillic transliterations before NFKD stripping
@@ -427,7 +483,7 @@ _ASCII_FOLD_TABLE = str.maketrans({
 
 def fold_for_key(text: str) -> str:
     """Fold case, diacritics, and punctuation for language-agnostic canonical key matching."""
-    s = text.strip()
+    s = _BIDI_CTRL_RE.sub("", text).replace("\u200c", " ").strip()
     if s.isascii():
         return _WS_RE.sub(" ", s.lower().translate(_ASCII_FOLD_TABLE)).strip()
     s = unicodedata.normalize("NFC", s)
@@ -456,7 +512,7 @@ def fold_for_key(text: str) -> str:
 
 def clean_display(text: str) -> str:
     """Clean display text while preserving natural capitalization & diacritics."""
-    s = unicodedata.normalize("NFC", text.strip())
+    s = unicodedata.normalize("NFC", _BIDI_CTRL_RE.sub("", text).strip())
     s = _HE_NIQQUD_RE.sub("", s)
     s = re.sub(r"\s*\([^)]*\)\s*$", "", s).strip()
     return re.sub(r"\s+", " ", s).strip()
@@ -653,7 +709,7 @@ def _detect_side_matches(
     if "he" in scripts and "ar" not in scripts:
         script_lang = "he"
     elif "ar" in scripts and "he" not in scripts:
-        script_lang = "ar"
+        script_lang = "fa" if ("fa" in languages and "ar" not in languages) else "ar"
     elif "grek" in scripts:
         script_lang = "el"
     elif "cyrl" in scripts:
@@ -698,7 +754,7 @@ def _pick_side_lang(
 _LATIN_AR_SPACE_RE = re.compile(r"^([^\u0600-\u06FF]+?)\s+([\u0600-\u06FF].+)$")
 _AR_LATIN_SPACE_RE = re.compile(r"^([\u0600-\u06FF][^A-Za-z\u00C0-\u024F]+?)\s+([A-Za-z\u00C0-\u024F].+)$")
 _LATIN_LETTER_RE = re.compile(r"[A-Za-z\u00C0-\u024F]")
-_NON_LATIN_LANGS = {"ar", "he", "el", "ru", "uk", "be", "bg", "mk", "am"}
+_NON_LATIN_LANGS = {"ar", "fa", "ku", "he", "el", "ru", "uk", "be", "bg", "mk", "am"}
 
 
 def _resolve_bilingual(
@@ -719,16 +775,26 @@ def _resolve_bilingual(
                 m_al = _AR_LATIN_SPACE_RE.match(raw_name)
                 if m_al and not re.search(r"[\u0600-\u06FF]", m_al.group(2)):
                     ar_part, lat_part = m_al.group(1).strip(), m_al.group(2).strip()
-            if lat_part and ar_part:
+            if (
+                lat_part
+                and ar_part
+                and re.search(r"[A-Za-z\u00C0-\u024F]{2,}", lat_part)
+            ):
                 lat_langs = [lg for lg in languages if lg not in _NON_LATIN_LANGS]
                 lat_lang = lat_langs[0] if lat_langs else None
                 rank_lat = languages.index(lat_lang) if lat_lang in languages else 999
-                rank_ar = languages.index("ar") if "ar" in languages else 999
+                ar_lang = next((lg for lg in languages if lg in ("ar", "fa", "ku")), None)
+                rank_ar = languages.index(ar_lang) if ar_lang else 999
                 primary, fallback = (ar_part, lat_part) if rank_ar < rank_lat else (lat_part, ar_part)
                 p_fold = fold_for_key(primary)
-                if not p_fold or _HIGHWAY_CODE_RE.match(p_fold):
+                f_fold = fold_for_key(fallback)
+                prefs_p, conns_p, sufs_p, dirs_p, fused_p, _, _ = _prepare_lang_affixes(languages, rules)
+                p_core = _strip_affixes(p_fold, prefs_p, conns_p, sufs_p, dirs_p, fused_p)
+                f_core = _strip_affixes(f_fold, prefs_p, conns_p, sufs_p, dirs_p, fused_p)
+                if p_core and f_core and not _HIGHWAY_CODE_RE.match(p_fold):
+                    return primary
+                if f_core and not p_core and not _HIGHWAY_CODE_RE.match(f_fold):
                     return fallback
-                return primary
         return raw_name
 
     cur = raw_name
@@ -834,10 +900,22 @@ def normalize_street(
     is_us = "en_us" in languages
     is_tr = "tr" in languages
     is_in = "en_in" in languages
+    is_me_ar = "ar" in languages or "ku" in languages
+    is_fa = "fa" in languages
     if is_us and _US_HIGHWAY_RE.match(key):
         return "", "", False
     if is_tr and (_TR_HIGHWAY_RE.match(key) or _TR_NOISE_RE.match(key)):
         return "", "", False
+    if is_me_ar:
+        if _ME_AR_NOISE_RE.match(key):
+            return "", "", False
+        if _ME_AR_GRID_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_fa:
+        if _FA_NOISE_RE.match(key):
+            return "", "", False
+        if _FA_ORDINAL_WORDS_RE.match(key) or _ME_AR_GRID_RE.match(key):
+            return "", clean_display(chosen), True
     if is_in:
         if _IN_HIGHWAY_RE.match(key) or _IN_NOISE_RE.match(key):
             return "", "", False
@@ -923,6 +1001,35 @@ def normalize_street(
         return "", clean_display(chosen), True
     if "en" in languages and (_CA_GRID_RE.match(key) or _ET_GRID_RE.match(key)):
         return "", clean_display(chosen), True
+
+    if is_me_ar:
+        if _ME_AR_NOISE_RE.match(key):
+            return "", "", False
+        if _ME_AR_GRID_RE.match(key):
+            return "", clean_display(chosen), True
+        cand_sub = _ME_AR_SUB_ALLEY_RE.sub("", key).strip()
+        if cand_sub != key and len(cand_sub) >= 2 and any(ch.isalpha() for ch in cand_sub):
+            key = cand_sub
+        if _ME_AR_NOISE_RE.match(key):
+            return "", "", False
+        if _ME_AR_GRID_RE.match(key):
+            return "", clean_display(chosen), True
+
+    if is_fa:
+        if _FA_NOISE_RE.match(key):
+            return "", "", False
+        if _FA_ORDINAL_WORDS_RE.match(key) or _ME_AR_GRID_RE.match(key):
+            return "", clean_display(chosen), True
+        cand_m = _FA_METRI_PREF_RE.sub("", key, count=1).strip()
+        if cand_m != key and len(cand_m) >= 2 and any(ch.isalpha() for ch in cand_m):
+            key = cand_m
+        cand_fa = _FA_SUB_ALLEY_RE.sub("", key).strip()
+        if cand_fa != key and len(cand_fa) >= 2 and any(ch.isalpha() for ch in cand_fa):
+            key = cand_fa
+        if _FA_NOISE_RE.match(key):
+            return "", "", False
+        if _FA_ORDINAL_WORDS_RE.match(key) or _ME_AR_GRID_RE.match(key):
+            return "", clean_display(chosen), True
 
     # Check if purely numeric / ordinal street (e.g. "42", "1st", "10a")
     if _PURE_NUMERIC_RE.match(key):
@@ -1083,6 +1190,7 @@ def normalize_street_with_tags(
     numbered_disp = ""
 
     prim_cand: tuple[str, str, str] | None = None
+    is_num_p = False
     if not has_bi_sep:
         kp, dp, is_num_p = normalize_street(raw_primary, languages, rules)
         if kp:
@@ -1091,6 +1199,7 @@ def normalize_street_with_tags(
         elif is_num_p:
             numbered_disp = dp
 
+    raw_fold_p = fold_for_key(raw_primary) if (is_num_p and isinstance(raw_primary, str)) else ""
     if lang_names:
         tag_order = list(tag_rule_langs.keys()) if tag_rule_langs else languages
         first_val = lang_names.get(tag_order[0]) if tag_order else None
@@ -1100,6 +1209,8 @@ def normalize_street_with_tags(
         for lang in tag_order:
             val = lang_names.get(lang)
             if not (isinstance(val, str) and val.strip()):
+                continue
+            if is_num_p and (fold_for_key(val) == raw_fold_p or normalize_street(val, languages, rules)[2]):
                 continue
             rule_langs = tag_rule_langs.get(lang, [lang]) if tag_rule_langs else [lang]
             k, d, is_num = normalize_street(val, rule_langs, rules)

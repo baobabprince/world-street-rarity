@@ -43,13 +43,18 @@ ROOT = SCRIPT_DIR.parent
 CONFIG_PATH = ROOT / "config" / "countries.json"
 DATA_DIR = ROOT / "data"
 _LATAM_MUNI_SUFFIX_RE = re.compile(r"\s+Municipality$")
+_OM_WILAYAT_PREFIX_RE = re.compile(r"^WILAYAT\s+", re.IGNORECASE)
 
 
 def clean_city_display_name(name: str, country_cfg: dict[str, Any]) -> str:
-    """Strip English ' Municipality' suffix from Mexican and LatAm county-mode city names."""
+    """Strip English ' Municipality' suffix from Mexican and LatAm county-mode city names, and 'WILAYAT ' in Oman."""
     s = str(name).strip()
     if not s:
         return s
+    if country_cfg.get("code") == "OM":
+        cleaned = _OM_WILAYAT_PREFIX_RE.sub("", s).strip()
+        if cleaned:
+            return cleaned.title() if cleaned.isupper() else cleaned
     is_latam_county = (
         country_cfg.get("code") == "MX"
         or (

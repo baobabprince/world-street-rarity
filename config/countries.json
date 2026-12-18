@@ -1331,6 +1331,161 @@
       "center": [22.0, 79.0],
       "zoom": 4,
       "color": "#ea580c"
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "languages": ["ar", "en"],
+      "area_mode": "county_spatial",
+      "bbox": [34.45, 16.3, 55.7, 32.2],
+      "road_bboxes": [
+        [34.45, 16.3, 45.0, 32.2],
+        [45.0, 16.3, 55.7, 32.2]
+      ],
+      "center": [24.0, 45.0],
+      "zoom": 5,
+      "color": "#16a34a"
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "languages": ["ar", "en"],
+      "area_mode": "region_spatial",
+      "bbox": [51.45, 22.6, 56.45, 26.15],
+      "center": [24.3, 54.4],
+      "zoom": 7,
+      "color": "#10b981"
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "languages": ["ar", "en"],
+      "area_mode": "region_spatial",
+      "bbox": [50.7, 24.4, 52.45, 26.2],
+      "center": [25.3, 51.2],
+      "zoom": 8,
+      "color": "#be123c"
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "languages": ["ar", "en"],
+      "area_mode": "region_spatial",
+      "bbox": [50.3, 25.55, 50.85, 26.45],
+      "center": [26.05, 50.55],
+      "zoom": 10,
+      "color": "#dc2626"
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "languages": ["ar", "en"],
+      "area_mode": "region_spatial",
+      "bbox": [46.5, 28.5, 48.7, 30.15],
+      "center": [29.35, 47.65],
+      "zoom": 8,
+      "color": "#0284c7"
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "languages": ["ar", "en"],
+      "area_mode": "county_spatial",
+      "bbox": [51.95, 16.6, 59.9, 26.55],
+      "center": [21.5, 56.0],
+      "zoom": 6,
+      "color": "#ef4444"
+    },
+    {
+      "code": "YE",
+      "name": "Yemen",
+      "languages": ["ar", "en"],
+      "area_mode": "region_spatial",
+      "bbox": [41.55, 11.9, 54.8, 19.05],
+      "center": [15.5, 48.0],
+      "zoom": 6,
+      "color": "#f97316"
+    },
+    {
+      "code": "JO",
+      "name": "Jordan",
+      "languages": ["ar", "en"],
+      "area_mode": "county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "JO-AM",
+          "name": "Amman",
+          "local_name": "عمان"
+        }
+      ],
+      "bbox": [34.9, 29.15, 39.35, 33.4],
+      "center": [31.2, 36.5],
+      "zoom": 7,
+      "color": "#059669"
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "languages": ["ar", "fr", "en"],
+      "area_mode": "county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "LB-BA",
+          "name": "Beirut",
+          "local_name": "بيروت"
+        }
+      ],
+      "bbox": [35.05, 33.05, 36.65, 34.72],
+      "center": [33.85, 35.85],
+      "zoom": 8,
+      "color": "#e11d48"
+    },
+    {
+      "code": "SY",
+      "name": "Syria",
+      "languages": ["ar", "en"],
+      "area_mode": "county_spatial",
+      "bbox": [35.7, 32.3, 42.4, 37.35],
+      "center": [35.0, 38.5],
+      "zoom": 6,
+      "color": "#eab308"
+    },
+    {
+      "code": "IQ",
+      "name": "Iraq",
+      "languages": ["ar", "en", "ku"],
+      "lang_tags": {"ar": "ar", "en": "en", "ckb": "ku"},
+      "area_mode": "county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "IQ-BG",
+          "name": "Baghdad",
+          "local_name": "بغداد"
+        }
+      ],
+      "bbox": [38.75, 29.0, 48.65, 37.4],
+      "road_bboxes": [
+        [38.75, 29.0, 44.5, 37.4],
+        [44.5, 29.0, 48.65, 37.4]
+      ],
+      "center": [33.2, 43.7],
+      "zoom": 6,
+      "color": "#0ea5e9"
+    },
+    {
+      "code": "IR",
+      "name": "Iran",
+      "languages": ["fa", "en"],
+      "area_mode": "locality_or_county_spatial",
+      "bbox": [44.0, 24.8, 63.4, 39.8],
+      "road_bboxes": [
+        [44.0, 24.8, 50.0, 39.8],
+        [50.0, 24.8, 55.0, 39.8],
+        [55.0, 24.8, 63.4, 39.8]
+      ],
+      "center": [32.4, 53.7],
+      "zoom": 5,
+      "color": "#22c55e"
     }
   ]
 }

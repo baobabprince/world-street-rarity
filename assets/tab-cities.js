@@ -7,6 +7,7 @@ const CMP_PRESETS = [
   { id: 'israel', label: 'Israel Cities', picks: ['IL:Tel-Aviv', 'IL:Haifa', 'IL:Ashdod', 'IL:Rishon LeZion'] },
   { id: 'mega', label: 'Megacities', picks: ['BR:São Paulo', 'RU:Moscow', 'FR:Paris', 'NY:Brooklyn'] },
   { id: 'af_tr', label: 'Africa & Turkey', picks: ['EG:Cairo', 'ZA:Cape Town', 'MA:Casablanca', 'TR:Fatih'] },
+  { id: 'middleeast', label: 'Middle East', picks: ['IR:Tehran', 'SA:Riyadh governorate', 'AE:Dubai Emirate', 'IQ:Baghdad'] },
   { id: 'india', label: 'India Metros', picks: ['IN:Delhi', 'IN:Bengaluru', 'IN:Chennai', 'IN:Kolkata'] }
 ];
 

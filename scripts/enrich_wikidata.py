@@ -60,7 +60,7 @@ USER_AGENT = (
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 WIKIDATA_LANGS = (
     "en|pt|es|fr|de|it|nl|da|sv|nb|no|sl|bg|el|sr|hr|bs|pl|ro|cs|sk|hu|fi|et|lv|lt|uk|ru|he|sq|ca|gl|eu|is|ga|cy|mt|"
-    "tr|ar|af|sw|mg|so|am|hi"
+    "tr|ar|af|sw|mg|so|am|hi|fa"
 )
 
 # Countries whose Overture `locality` divisions are often administrative municipalities/parishes
@@ -79,6 +79,10 @@ ADMIN_REFORM_P31 = {
     "Q191093",    # district municipality of South Africa
     "Q1530824",   # metropolitan municipality of South Africa
     "Q1149652",   # district of India
+    "Q137535",    # county of Iran
+    "Q101057139", # county of Iran (Torqabeh and Shandiz)
+    "Q35174583",  # district of Jordan
+    "Q867606",    # governorate of Bahrain
 }
 
 _TIME_RE = re.compile(r"^([+-])(\d{1,5})-")
@@ -116,6 +120,19 @@ _ADMIN_PREFIXES = (
     "بلدية ",
     "ولاية ",
     "معتمدية ",
+    "governorate of ",
+    "emirate of ",
+    "wilayat ",
+    "province of ",
+    "county of ",
+    "محافظة ",
+    "قضاء ",
+    "لواء ",
+    "إمارة ",
+    "امارة ",
+    "ولاية ",
+    "شهرستان ",
+    "بخش ",
     "mesto ",
     "grad ",
     "opština ",
@@ -164,6 +181,16 @@ _ADMIN_SUFFIXES = (
     " municipal corporation",
     " tehsil",
     " taluka",
+    " emirate",
+    " qasabah district",
+    " qasabah",
+    " sub-district",
+    " subdistrict",
+    " central subdistrict",
+    " central district",
+    " province",
+    " section",
+    " central section",
 )
 
 _WIKI_LANG_MAP = {

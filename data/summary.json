@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-14",
-  "updated_at_iso": "2026-12-14 08:09 UTC",
+  "updated_at": "2026-12-18",
+  "updated_at_iso": "2026-12-18 05:15 UTC",
   "overture_release": "2026-11-18.0",
   "default_metric": "sqrt",
   "min_population": 10000,
   "min_streets": 20,
   "min_named_streets": 5,
-  "total_countries": 124,
-  "total_cities": 20816,
-  "total_city_streets": 8029000,
+  "total_countries": 136,
+  "total_cities": 21410,
+  "total_city_streets": 8273553,
   "countries": [
     {
       "code": "IT",
@@ -32117,6 +32117,3035 @@
         "mean_width_m": 9.74,
         "median_street_m": 666.3
       }
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "color": "#16a34a",
+      "center": [
+        24.0,
+        45.0
+      ],
+      "zoom": 5,
+      "bbox": [
+        34.45,
+        16.3,
+        55.7,
+        32.2
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "cities_count": 41,
+      "total_city_streets": 24287,
+      "unique_norm_streets": 20481,
+      "pure_exclusive_streets": 17638,
+      "searchable_shared_streets": 2843,
+      "raw_valid_rows": 27051,
+      "mean_rarity_sqrt": 78.8,
+      "median_rarity_sqrt": 77.5,
+      "median_rarity_len_sqrt": 76.6,
+      "median_cliche_gap": 1.8,
+      "pct_longer_more_generic": 53.7,
+      "mean_rarity_idf": 83.1,
+      "median_rarity_idf": 82.9,
+      "mean_rarity_log": 75.9,
+      "median_rarity_log": 74.1,
+      "mean_exclusive_pct": 53.0,
+      "mean_numbered_pct": 6.96,
+      "median_built_area_km2": 13.2,
+      "median_muni_area_km2": 6885.9,
+      "median_built_share_pct": 0.1,
+      "median_pop_density": 9512.9,
+      "median_street_km_per_km2": 19.15,
+      "median_pop_per_street": 1507.8,
+      "median_pop_per_street_km": 419.8,
+      "median_street_m": 586.4,
+      "mean_street_m": 2844.4,
+      "spearman_built_area_rarity": 0.342,
+      "spearman_muni_area_rarity": -0.149,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 1.154,
+          "r": 0.912
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.874,
+          "r": 0.67
+        },
+        "streets_vs_muni_area": {
+          "exponent": -0.066,
+          "r": -0.07
+        },
+        "streets_vs_pop": {
+          "exponent": 0.532,
+          "r": 0.548
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.779,
+          "r": 0.837
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 17638,
+          "median_m": 354.8,
+          "mean_m": 907.3
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 6190,
+          "median_m": 397.7,
+          "mean_m": 1378.7
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 368,
+          "median_m": 1938.9,
+          "mean_m": 4130.6
+        },
+        {
+          "tier": "Common (21-100)",
+          "count": 91,
+          "median_m": 3655.4,
+          "mean_m": 7065.2
+        }
+      ],
+      "most_unique_city": {
+        "name": "Alddayer",
+        "score_sqrt": 97.7,
+        "streets": 93
+      },
+      "most_generic_city": {
+        "name": "Al Kharj",
+        "score_sqrt": 58.1,
+        "streets": 36
+      },
+      "top_shared": [
+        {
+          "key": "الملك عبدالعزيز",
+          "name": "طريق الملك عبدالعزيز / King Abdulaziz Road",
+          "n_cities": 25,
+          "pct_cities": 61.0,
+          "weight_sqrt": 0.2,
+          "weight_idf": 0.133,
+          "weight_log": 0.213
+        },
+        {
+          "key": "الملك خالد",
+          "name": "طريق الملك خالد",
+          "n_cities": 23,
+          "pct_cities": 56.1,
+          "weight_sqrt": 0.209,
+          "weight_idf": 0.156,
+          "weight_log": 0.218
+        },
+        {
+          "key": "الملك فيصل",
+          "name": "طريق الملك فيصل / King Faisal Street",
+          "n_cities": 22,
+          "pct_cities": 53.7,
+          "weight_sqrt": 0.213,
+          "weight_idf": 0.168,
+          "weight_log": 0.221
+        },
+        {
+          "key": "الملك عبدالله",
+          "name": "طريق الملك عبدالله / King Abdullah Road",
+          "n_cities": 21,
+          "pct_cities": 51.2,
+          "weight_sqrt": 0.218,
+          "weight_idf": 0.18,
+          "weight_log": 0.224
+        },
+        {
+          "key": "الملك فهد",
+          "name": "طريق الملك فهد",
+          "n_cities": 19,
+          "pct_cities": 46.3,
+          "weight_sqrt": 0.229,
+          "weight_idf": 0.207,
+          "weight_log": 0.231
+        },
+        {
+          "key": "الملك سعود",
+          "name": "طريق الملك سعود",
+          "n_cities": 18,
+          "pct_cities": 43.9,
+          "weight_sqrt": 0.236,
+          "weight_idf": 0.222,
+          "weight_log": 0.235
+        },
+        {
+          "key": "خالد بن الوليد",
+          "name": "شارع خالد بن الوليد",
+          "n_cities": 14,
+          "pct_cities": 34.1,
+          "weight_sqrt": 0.267,
+          "weight_idf": 0.289,
+          "weight_log": 0.256
+        },
+        {
+          "key": "عمر بن الخطاب",
+          "name": "طريق عمر بن الخطاب",
+          "n_cities": 14,
+          "pct_cities": 34.1,
+          "weight_sqrt": 0.267,
+          "weight_idf": 0.289,
+          "weight_log": 0.256
+        },
+        {
+          "key": "علي بن ابي طالب",
+          "name": "طريق علي بن أبي طالب",
+          "n_cities": 12,
+          "pct_cities": 29.3,
+          "weight_sqrt": 0.289,
+          "weight_idf": 0.331,
+          "weight_log": 0.27
+        },
+        {
+          "key": "الملك سلمان",
+          "name": "طريق الملك سلمان / King Salman Road",
+          "n_cities": 11,
+          "pct_cities": 26.8,
+          "weight_sqrt": 0.302,
+          "weight_idf": 0.354,
+          "weight_log": 0.279
+        },
+        {
+          "key": "عثمان بن عفان",
+          "name": "شارع عثمان بن عفان",
+          "n_cities": 11,
+          "pct_cities": 26.8,
+          "weight_sqrt": 0.302,
+          "weight_idf": 0.354,
+          "weight_log": 0.279
+        },
+        {
+          "key": "بن عبدالعزيز",
+          "name": "شارع الأمير سلطان بن عبدالعزيز / Prince Sultan Bin Abdulaziz",
+          "n_cities": 11,
+          "pct_cities": 26.8,
+          "weight_sqrt": 0.302,
+          "weight_idf": 0.354,
+          "weight_log": 0.279
+        },
+        {
+          "key": "الرياض",
+          "name": "شارع الرياض / RIYADH ROAD",
+          "n_cities": 11,
+          "pct_cities": 26.8,
+          "weight_sqrt": 0.302,
+          "weight_idf": 0.354,
+          "weight_log": 0.279
+        },
+        {
+          "key": "نايف بن عبدالعزيز",
+          "name": "طريق الأمير نايف بن عبدالعزيز",
+          "n_cities": 10,
+          "pct_cities": 24.4,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.38,
+          "weight_log": 0.289
+        },
+        {
+          "key": "الامير سلطان",
+          "name": "طريق الأمير سلطان",
+          "n_cities": 10,
+          "pct_cities": 24.4,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.38,
+          "weight_log": 0.289
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 14.53,
+      "mean_width_m": 14.61,
+      "median_p25_width_m": 11.79,
+      "median_p90_width_m": 22.46,
+      "median_wide_road_pct": 39.0,
+      "spearman_len_width": 0.052,
+      "spearman_width_rarity": -0.025,
+      "widest_city": {
+        "name": "Al Lith",
+        "mean_width_m": 16.06,
+        "median_street_m": 7516.5
+      },
+      "narrowest_city": {
+        "name": "Alddayer",
+        "mean_width_m": 12.42,
+        "median_street_m": 856.1
+      },
+      "founded_coverage_pct": 22.0,
+      "median_founded_year": 1630,
+      "spearman_founded_rarity": 0.333
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "color": "#10b981",
+      "center": [
+        24.3,
+        54.4
+      ],
+      "zoom": 7,
+      "bbox": [
+        51.45,
+        22.6,
+        56.45,
+        26.15
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "cities_count": 7,
+      "total_city_streets": 13601,
+      "unique_norm_streets": 12826,
+      "pure_exclusive_streets": 12213,
+      "searchable_shared_streets": 613,
+      "raw_valid_rows": 14532,
+      "mean_rarity_sqrt": 86.7,
+      "median_rarity_sqrt": 91.0,
+      "median_rarity_len_sqrt": 84.7,
+      "median_cliche_gap": 1.0,
+      "pct_longer_more_generic": 85.7,
+      "mean_rarity_idf": 82.6,
+      "median_rarity_idf": 88.3,
+      "mean_rarity_log": 84.0,
+      "median_rarity_log": 89.1,
+      "mean_exclusive_pct": 63.8,
+      "mean_numbered_pct": 25.09,
+      "median_built_area_km2": 29.8,
+      "median_muni_area_km2": 2486.7,
+      "median_built_share_pct": 3.0,
+      "median_pop_density": 7987.9,
+      "median_street_km_per_km2": 10.29,
+      "median_pop_per_street": 1734.7,
+      "median_pop_per_street_km": 676.3,
+      "median_street_m": 610.2,
+      "mean_street_m": 1356.4,
+      "spearman_built_area_rarity": 0.679,
+      "spearman_muni_area_rarity": 1.0,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 1.036,
+          "r": 0.955
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.857,
+          "r": 0.768
+        },
+        "streets_vs_muni_area": {
+          "exponent": 0.847,
+          "r": 0.783
+        },
+        "streets_vs_pop": {
+          "exponent": 0.624,
+          "r": 0.643
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.942,
+          "r": 0.969
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 12213,
+          "median_m": 562.0,
+          "mean_m": 1243.1
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 1382,
+          "median_m": 719.4,
+          "mean_m": 1843.3
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 6,
+          "median_m": 1240.8,
+          "mean_m": 2258.2
+        }
+      ],
+      "most_unique_city": {
+        "name": "Abu Dhabi Emirate",
+        "score_sqrt": 98.3,
+        "streets": 10862
+      },
+      "most_generic_city": {
+        "name": "Ajman Emirate",
+        "score_sqrt": 76.2,
+        "streets": 102
+      },
+      "top_shared": [
+        {
+          "key": "النهضه",
+          "name": "شارع النهضة",
+          "n_cities": 6,
+          "pct_cities": 85.7,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.079,
+          "weight_log": 0.356
+        },
+        {
+          "key": "علي بن ابي طالب",
+          "name": "شارع علي بن أبي طالب",
+          "n_cities": 5,
+          "pct_cities": 71.4,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.173,
+          "weight_log": 0.387
+        },
+        {
+          "key": "الاتحاد",
+          "name": "شارع الإتحاد",
+          "n_cities": 5,
+          "pct_cities": 71.4,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.173,
+          "weight_log": 0.387
+        },
+        {
+          "key": "خالد بن الوليد",
+          "name": "شارع خالد بن الوليد",
+          "n_cities": 5,
+          "pct_cities": 71.4,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.173,
+          "weight_log": 0.387
+        },
+        {
+          "key": "الكورنيش",
+          "name": "شارع الكورنيش",
+          "n_cities": 5,
+          "pct_cities": 71.4,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.173,
+          "weight_log": 0.387
+        },
+        {
+          "key": "عمر بن الخطاب",
+          "name": "شارع عمر بن الخطاب",
+          "n_cities": 5,
+          "pct_cities": 71.4,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.173,
+          "weight_log": 0.387
+        },
+        {
+          "key": "المطار",
+          "name": "طريق المطار",
+          "n_cities": 5,
+          "pct_cities": 71.4,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.173,
+          "weight_log": 0.387
+        },
+        {
+          "key": "السلام",
+          "name": "شارع السلام",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "النور",
+          "name": "شارع النور",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "صلاح الدين الايوبي",
+          "name": "شارع صلاح الدين الأيوبي",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "عمرو بن العاص",
+          "name": "شارع عمرو بن العاص",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "الحصن",
+          "name": "شارع الحصن",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "الواحه",
+          "name": "شارع الواحة",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "الخليج",
+          "name": "شارع الخليج",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "الملك فيصل",
+          "name": "شارع الملك فيصل",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 14.03,
+      "mean_width_m": 14.11,
+      "median_p25_width_m": 11.79,
+      "median_p90_width_m": 20.64,
+      "median_wide_road_pct": 47.5,
+      "spearman_len_width": -0.786,
+      "spearman_width_rarity": 0.071,
+      "widest_city": {
+        "name": "Dubai Emirate",
+        "mean_width_m": 14.86,
+        "median_street_m": 486.6
+      },
+      "narrowest_city": {
+        "name": "Ras al-Khaimah Emirate",
+        "mean_width_m": 13.34,
+        "median_street_m": 1086.9
+      },
+      "founded_coverage_pct": 85.7,
+      "median_founded_year": 1851,
+      "spearman_founded_rarity": -0.543
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "color": "#be123c",
+      "center": [
+        25.3,
+        51.2
+      ],
+      "zoom": 8,
+      "bbox": [
+        50.7,
+        24.4,
+        52.45,
+        26.2
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "cities_count": 2,
+      "total_city_streets": 3566,
+      "unique_norm_streets": 3170,
+      "pure_exclusive_streets": 2774,
+      "searchable_shared_streets": 396,
+      "raw_valid_rows": 3826,
+      "mean_rarity_sqrt": 92.0,
+      "median_rarity_sqrt": 92.0,
+      "median_rarity_len_sqrt": 92.5,
+      "median_cliche_gap": -0.5,
+      "pct_longer_more_generic": 50.0,
+      "mean_rarity_idf": 72.4,
+      "median_rarity_idf": 72.4,
+      "mean_rarity_log": 89.8,
+      "median_rarity_log": 89.8,
+      "mean_exclusive_pct": 72.4,
+      "mean_numbered_pct": 25.55,
+      "median_built_area_km2": 106.9,
+      "median_muni_area_km2": 1379.6,
+      "median_built_share_pct": 30.6,
+      "median_pop_density": 5901.4,
+      "median_street_km_per_km2": 11.11,
+      "median_pop_per_street": 299.7,
+      "median_pop_per_street_km": 500.0,
+      "median_street_m": 318.4,
+      "mean_street_m": 759.3,
+      "spearman_built_area_rarity": null,
+      "spearman_muni_area_rarity": null,
+      "scaling": {
+        "streets_vs_built_area": null,
+        "pop_vs_built_area": null,
+        "streets_vs_muni_area": null,
+        "streets_vs_pop": null,
+        "street_km_vs_built_area": null
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 2774,
+          "median_m": 293.1,
+          "mean_m": 648.5
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 792,
+          "median_m": 412.6,
+          "mean_m": 758.8
+        }
+      ],
+      "most_unique_city": {
+        "name": "Doha",
+        "score_sqrt": 95.5,
+        "streets": 2568
+      },
+      "most_generic_city": {
+        "name": "Al Wakrah",
+        "score_sqrt": 88.4,
+        "streets": 998
+      },
+      "top_shared": [
+        {
+          "key": "حد الذيب",
+          "name": "حد الذيب",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "فويرط",
+          "name": "فويرط",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "العقيق",
+          "name": "العقيق",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "العقوريات",
+          "name": "العقوريات",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "العقده",
+          "name": "العقدة",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "فشت الديبل",
+          "name": "فشت الديبل",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "فحيحيل",
+          "name": "فحيحيل",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "ابن ادريس",
+          "name": "ابن ادريس",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "غشام",
+          "name": "غشام",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "حزم البمبره",
+          "name": "حزم البمبرة",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "العرين",
+          "name": "العرين",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "العريق",
+          "name": "العريق",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "العريش",
+          "name": "العريش",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "العروبه",
+          "name": "العروبة",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "العرفج",
+          "name": "العرفج",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 14.41,
+      "mean_width_m": 14.41,
+      "median_p25_width_m": 11.34,
+      "median_p90_width_m": 20.51,
+      "median_wide_road_pct": 51.6,
+      "spearman_len_width": null,
+      "spearman_width_rarity": null,
+      "widest_city": {
+        "name": "Al Wakrah",
+        "mean_width_m": 14.5,
+        "median_street_m": 332.9
+      },
+      "narrowest_city": {
+        "name": "Doha",
+        "mean_width_m": 14.32,
+        "median_street_m": 304.0
+      },
+      "founded_coverage_pct": 50.0,
+      "median_founded_year": 1850,
+      "spearman_founded_rarity": null
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "color": "#dc2626",
+      "center": [
+        26.05,
+        50.55
+      ],
+      "zoom": 10,
+      "bbox": [
+        50.3,
+        25.55,
+        50.85,
+        26.45
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "cities_count": 4,
+      "total_city_streets": 587,
+      "unique_norm_streets": 544,
+      "pure_exclusive_streets": 513,
+      "searchable_shared_streets": 31,
+      "raw_valid_rows": 597,
+      "mean_rarity_sqrt": 94.4,
+      "median_rarity_sqrt": 94.1,
+      "median_rarity_len_sqrt": 90.9,
+      "median_cliche_gap": 4.4,
+      "pct_longer_more_generic": 100.0,
+      "mean_rarity_idf": 89.8,
+      "median_rarity_idf": 89.2,
+      "mean_rarity_log": 93.2,
+      "median_rarity_log": 92.8,
+      "mean_exclusive_pct": 84.4,
+      "mean_numbered_pct": 91.05,
+      "median_built_area_km2": 62.2,
+      "median_muni_area_km2": 113.8,
+      "median_built_share_pct": 53.5,
+      "median_pop_density": 1909.3,
+      "median_street_km_per_km2": 2.82,
+      "median_pop_per_street": 1000.1,
+      "median_pop_per_street_km": 867.6,
+      "median_street_m": 428.6,
+      "mean_street_m": 1132.1,
+      "spearman_built_area_rarity": null,
+      "spearman_muni_area_rarity": null,
+      "scaling": {
+        "streets_vs_built_area": null,
+        "pop_vs_built_area": null,
+        "streets_vs_muni_area": null,
+        "streets_vs_pop": null,
+        "street_km_vs_built_area": null
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 513,
+          "median_m": 254.2,
+          "mean_m": 837.7
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 74,
+          "median_m": 1045.5,
+          "mean_m": 2084.0
+        }
+      ],
+      "most_unique_city": {
+        "name": "Muharraq Governorate",
+        "score_sqrt": 98.3,
+        "streets": 242
+      },
+      "most_generic_city": {
+        "name": "Northern Governorate",
+        "score_sqrt": 91.2,
+        "streets": 67
+      },
+      "top_shared": [
+        {
+          "key": "ولي العهد",
+          "name": "شارع ولي العهد",
+          "n_cities": 4,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.0,
+          "weight_log": 0.431
+        },
+        {
+          "key": "خليفه بن سلمان",
+          "name": "شارع الشيخ خليفة بن سلمان",
+          "n_cities": 4,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.0,
+          "weight_log": 0.431
+        },
+        {
+          "key": "الشيخ سلمان",
+          "name": "شارع الشيخ سلمان",
+          "n_cities": 4,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.0,
+          "weight_log": 0.431
+        },
+        {
+          "key": "الشيخ حمد",
+          "name": "شارع الشيخ حمد",
+          "n_cities": 4,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.0,
+          "weight_log": 0.431
+        },
+        {
+          "key": "عمان",
+          "name": "شارع عمان",
+          "n_cities": 3,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.208,
+          "weight_log": 0.5
+        },
+        {
+          "key": "النخيل",
+          "name": "شارع النخيل",
+          "n_cities": 3,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.208,
+          "weight_log": 0.5
+        },
+        {
+          "key": "الشيخ عيسي",
+          "name": "شارع الشيخ عيسى",
+          "n_cities": 3,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.208,
+          "weight_log": 0.5
+        },
+        {
+          "key": "16 ديسمبر",
+          "name": "شارع 16 ديسمبر",
+          "n_cities": 3,
+          "pct_cities": 75.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.208,
+          "weight_log": 0.5
+        },
+        {
+          "key": "nuwaidrat roundabout",
+          "name": "Nuwaidrat Roundabout",
+          "n_cities": 2,
+          "pct_cities": 50.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.5,
+          "weight_log": 0.631
+        },
+        {
+          "key": "اللولو",
+          "name": "شارع اللؤلؤ",
+          "n_cities": 2,
+          "pct_cities": 50.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.5,
+          "weight_log": 0.631
+        },
+        {
+          "key": "الاستقلال",
+          "name": "شارع الاستقلال",
+          "n_cities": 2,
+          "pct_cities": 50.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.5,
+          "weight_log": 0.631
+        },
+        {
+          "key": "الاستقلال السريع",
+          "name": "طريق الاستقلال السريع",
+          "n_cities": 2,
+          "pct_cities": 50.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.5,
+          "weight_log": 0.631
+        },
+        {
+          "key": "الشيخ محمد",
+          "name": "شارع الشيخ محمد",
+          "n_cities": 2,
+          "pct_cities": 50.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.5,
+          "weight_log": 0.631
+        },
+        {
+          "key": "ابو ظبي",
+          "name": "شارع أبو ظبي",
+          "n_cities": 2,
+          "pct_cities": 50.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.5,
+          "weight_log": 0.631
+        },
+        {
+          "key": "المحزوره",
+          "name": "شارع المحزوره",
+          "n_cities": 2,
+          "pct_cities": 50.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.5,
+          "weight_log": 0.631
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 13.75,
+      "mean_width_m": 13.76,
+      "median_p25_width_m": 11.77,
+      "median_p90_width_m": 17.12,
+      "median_wide_road_pct": 27.2,
+      "spearman_len_width": null,
+      "spearman_width_rarity": null,
+      "widest_city": {
+        "name": "Muharraq Governorate",
+        "mean_width_m": 13.92,
+        "median_street_m": 156.1
+      },
+      "narrowest_city": {
+        "name": "Southern Governorate",
+        "mean_width_m": 13.6,
+        "median_street_m": 678.6
+      },
+      "founded_coverage_pct": 50.0,
+      "median_founded_year": 1664,
+      "spearman_founded_rarity": null
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "color": "#0284c7",
+      "center": [
+        29.35,
+        47.65
+      ],
+      "zoom": 8,
+      "bbox": [
+        46.5,
+        28.5,
+        48.7,
+        30.15
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "cities_count": 3,
+      "total_city_streets": 534,
+      "unique_norm_streets": 526,
+      "pure_exclusive_streets": 519,
+      "searchable_shared_streets": 7,
+      "raw_valid_rows": 540,
+      "mean_rarity_sqrt": 98.5,
+      "median_rarity_sqrt": 99.4,
+      "median_rarity_len_sqrt": 95.7,
+      "median_cliche_gap": 3.9,
+      "pct_longer_more_generic": 100.0,
+      "mean_rarity_idf": 96.7,
+      "median_rarity_idf": 98.6,
+      "mean_rarity_log": 98.1,
+      "median_rarity_log": 99.2,
+      "mean_exclusive_pct": 95.2,
+      "mean_numbered_pct": 77.17,
+      "median_built_area_km2": 71.9,
+      "median_muni_area_km2": 3543.2,
+      "median_built_share_pct": 2.3,
+      "median_pop_density": 7153.3,
+      "median_street_km_per_km2": 4.27,
+      "median_pop_per_street": 2110.6,
+      "median_pop_per_street_km": 1092.1,
+      "median_street_m": 683.2,
+      "mean_street_m": 1721.0,
+      "spearman_built_area_rarity": null,
+      "spearman_muni_area_rarity": null,
+      "scaling": {
+        "streets_vs_built_area": null,
+        "pop_vs_built_area": null,
+        "streets_vs_muni_area": null,
+        "streets_vs_pop": null,
+        "street_km_vs_built_area": null
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 519,
+          "median_m": 725.0,
+          "mean_m": 1584.1
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 15,
+          "median_m": 3550.8,
+          "mean_m": 9077.6
+        }
+      ],
+      "most_unique_city": {
+        "name": "Ahmadi Governorate",
+        "score_sqrt": 99.6,
+        "streets": 169
+      },
+      "most_generic_city": {
+        "name": "Jahra Governorate",
+        "score_sqrt": 96.5,
+        "streets": 63
+      },
+      "top_shared": [
+        {
+          "key": "الصليبيه",
+          "name": "طريق الصليبية",
+          "n_cities": 3,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.0,
+          "weight_log": 0.5
+        },
+        {
+          "key": "خلف الاحمر",
+          "name": "شارع خلف الاحمر",
+          "n_cities": 2,
+          "pct_cities": 66.7,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.369,
+          "weight_log": 0.631
+        },
+        {
+          "key": "الجهراء",
+          "name": "دوار الجهراء",
+          "n_cities": 2,
+          "pct_cities": 66.7,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.369,
+          "weight_log": 0.631
+        },
+        {
+          "key": "مبارك عبد الرحمن ميال",
+          "name": "شارع مبارك عبد الرحمن ميال",
+          "n_cities": 2,
+          "pct_cities": 66.7,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.369,
+          "weight_log": 0.631
+        },
+        {
+          "key": "الجهراء السريع",
+          "name": "الجهراء السريع",
+          "n_cities": 2,
+          "pct_cities": 66.7,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.369,
+          "weight_log": 0.631
+        },
+        {
+          "key": "kuwait border road to saudi",
+          "name": "Kuwait Border Road to Saudi",
+          "n_cities": 2,
+          "pct_cities": 66.7,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.369,
+          "weight_log": 0.631
+        },
+        {
+          "key": "الدوحه",
+          "name": "شارع الدوحة",
+          "n_cities": 2,
+          "pct_cities": 66.7,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.369,
+          "weight_log": 0.631
+        },
+        {
+          "key": "عبد الحميد صانعي",
+          "name": "شارع عبد الحميد صانعي",
+          "n_cities": 1,
+          "pct_cities": 33.3,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "عبد الرحمن يوسف الرومي",
+          "name": "شارع عبد الرحمن يوسف الرومي",
+          "n_cities": 1,
+          "pct_cities": 33.3,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "عبد الرزاق احمد النجاري",
+          "name": "شارع عبد الرزاق أحمد النجاري",
+          "n_cities": 1,
+          "pct_cities": 33.3,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "عبد الرزاق الرزوقي",
+          "name": "شارع عبد الرزاق الرزوقي",
+          "n_cities": 1,
+          "pct_cities": 33.3,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "عبد الرزاق مشاري العدواني",
+          "name": "شارع عبد الرزاق مشاري العدواني",
+          "n_cities": 1,
+          "pct_cities": 33.3,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "عبد العزيز ابراهيم الفلاج",
+          "name": "شارع عبد العزيز إبراهيم الفلاج",
+          "n_cities": 1,
+          "pct_cities": 33.3,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "عبد العزيز ابراهيم المشعل",
+          "name": "شارع عبد العزيز إبراهيم المشعل",
+          "n_cities": 1,
+          "pct_cities": 33.3,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "عبد العزيز العتيبي",
+          "name": "شارع عبد العزيز العتيبي",
+          "n_cities": 1,
+          "pct_cities": 33.3,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 13.27,
+      "mean_width_m": 13.28,
+      "median_p25_width_m": 11.43,
+      "median_p90_width_m": 18.72,
+      "median_wide_road_pct": 25.8,
+      "spearman_len_width": null,
+      "spearman_width_rarity": null,
+      "widest_city": {
+        "name": "Ahmadi Governorate",
+        "mean_width_m": 13.51,
+        "median_street_m": 666.5
+      },
+      "narrowest_city": {
+        "name": "Jahra Governorate",
+        "mean_width_m": 13.06,
+        "median_street_m": 2143.6
+      },
+      "founded_coverage_pct": 33.3,
+      "median_founded_year": 1752,
+      "spearman_founded_rarity": null
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "color": "#ef4444",
+      "center": [
+        21.5,
+        56.0
+      ],
+      "zoom": 6,
+      "bbox": [
+        51.95,
+        16.6,
+        59.9,
+        26.55
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "cities_count": 10,
+      "total_city_streets": 650,
+      "unique_norm_streets": 590,
+      "pure_exclusive_streets": 543,
+      "searchable_shared_streets": 47,
+      "raw_valid_rows": 1016,
+      "mean_rarity_sqrt": 94.4,
+      "median_rarity_sqrt": 95.7,
+      "median_rarity_len_sqrt": 94.3,
+      "median_cliche_gap": 0.3,
+      "pct_longer_more_generic": 50.0,
+      "mean_rarity_idf": 94.0,
+      "median_rarity_idf": 95.4,
+      "mean_rarity_log": 93.2,
+      "median_rarity_log": 94.7,
+      "mean_exclusive_pct": 83.7,
+      "mean_numbered_pct": 43.07,
+      "median_built_area_km2": 14.0,
+      "median_muni_area_km2": 811.3,
+      "median_built_share_pct": 1.2,
+      "median_pop_density": 8858.5,
+      "median_street_km_per_km2": 12.72,
+      "median_pop_per_street": 2769.1,
+      "median_pop_per_street_km": 1046.0,
+      "median_street_m": 2561.2,
+      "mean_street_m": 3806.8,
+      "spearman_built_area_rarity": -0.382,
+      "spearman_muni_area_rarity": 0.103,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 0.598,
+          "r": 0.627
+        },
+        "pop_vs_built_area": {
+          "exponent": 1.02,
+          "r": 0.837
+        },
+        "streets_vs_muni_area": {
+          "exponent": -0.081,
+          "r": -0.166
+        },
+        "streets_vs_pop": {
+          "exponent": 0.44,
+          "r": 0.562
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.361,
+          "r": 0.441
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 543,
+          "median_m": 796.8,
+          "mean_m": 3845.7
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 107,
+          "median_m": 1884.6,
+          "mean_m": 3304.2
+        }
+      ],
+      "most_unique_city": {
+        "name": "As Suwayq",
+        "score_sqrt": 100.0,
+        "streets": 24
+      },
+      "most_generic_city": {
+        "name": "Sohar",
+        "score_sqrt": 85.3,
+        "streets": 39
+      },
+      "top_shared": [
+        {
+          "key": "النور",
+          "name": "شارع النور",
+          "n_cities": 4,
+          "pct_cities": 40.0,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.398,
+          "weight_log": 0.431
+        },
+        {
+          "key": "السوق",
+          "name": "شارع السوق",
+          "n_cities": 3,
+          "pct_cities": 30.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.523,
+          "weight_log": 0.5
+        },
+        {
+          "key": "الشاطي",
+          "name": "شارع الشاطئ",
+          "n_cities": 3,
+          "pct_cities": 30.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.523,
+          "weight_log": 0.5
+        },
+        {
+          "key": "السلام",
+          "name": "شارع السلام",
+          "n_cities": 3,
+          "pct_cities": 30.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.523,
+          "weight_log": 0.5
+        },
+        {
+          "key": "الطريق البحري",
+          "name": "الطريق البحري",
+          "n_cities": 3,
+          "pct_cities": 30.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.523,
+          "weight_log": 0.5
+        },
+        {
+          "key": "العطاء",
+          "name": "شارع العطاء",
+          "n_cities": 3,
+          "pct_cities": 30.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.523,
+          "weight_log": 0.5
+        },
+        {
+          "key": "النزهه",
+          "name": "شارع النزهة",
+          "n_cities": 3,
+          "pct_cities": 30.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.523,
+          "weight_log": 0.5
+        },
+        {
+          "key": "18 نوفمبر",
+          "name": "شارع 18 نوفمبر",
+          "n_cities": 3,
+          "pct_cities": 30.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.523,
+          "weight_log": 0.5
+        },
+        {
+          "key": "المستشفي",
+          "name": "دوار المستشفى",
+          "n_cities": 3,
+          "pct_cities": 30.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.523,
+          "weight_log": 0.5
+        },
+        {
+          "key": "الازدهار",
+          "name": "شارع الازدهار",
+          "n_cities": 3,
+          "pct_cities": 30.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.523,
+          "weight_log": 0.5
+        },
+        {
+          "key": "البساتين",
+          "name": "شارع البساتين",
+          "n_cities": 3,
+          "pct_cities": 30.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.523,
+          "weight_log": 0.5
+        },
+        {
+          "key": "airport",
+          "name": "شارع المطار",
+          "n_cities": 3,
+          "pct_cities": 30.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.523,
+          "weight_log": 0.5
+        },
+        {
+          "key": "عبري",
+          "name": "شارع عبري",
+          "n_cities": 2,
+          "pct_cities": 20.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.699,
+          "weight_log": 0.631
+        },
+        {
+          "key": "السعيديه",
+          "name": "شارع السعيدية",
+          "n_cities": 2,
+          "pct_cities": 20.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.699,
+          "weight_log": 0.631
+        },
+        {
+          "key": "حلبان",
+          "name": "شارع حلبان",
+          "n_cities": 2,
+          "pct_cities": 20.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.699,
+          "weight_log": 0.631
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 13.5,
+      "mean_width_m": 13.62,
+      "median_p25_width_m": 10.93,
+      "median_p90_width_m": 16.77,
+      "median_wide_road_pct": 46.4,
+      "spearman_len_width": -0.673,
+      "spearman_width_rarity": -0.406,
+      "widest_city": {
+        "name": "Mutrah",
+        "mean_width_m": 14.73,
+        "median_street_m": 225.3
+      },
+      "narrowest_city": {
+        "name": "Ibri",
+        "mean_width_m": 12.54,
+        "median_street_m": 7788.1
+      },
+      "founded_coverage_pct": 0.0,
+      "median_founded_year": null,
+      "spearman_founded_rarity": null
+    },
+    {
+      "code": "YE",
+      "name": "Yemen",
+      "color": "#f97316",
+      "center": [
+        15.5,
+        48.0
+      ],
+      "zoom": 6,
+      "bbox": [
+        41.55,
+        11.9,
+        54.8,
+        19.05
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "cities_count": 11,
+      "total_city_streets": 874,
+      "unique_norm_streets": 812,
+      "pure_exclusive_streets": 764,
+      "searchable_shared_streets": 48,
+      "raw_valid_rows": 1001,
+      "mean_rarity_sqrt": 95.3,
+      "median_rarity_sqrt": 95.0,
+      "median_rarity_len_sqrt": 91.3,
+      "median_cliche_gap": 2.1,
+      "pct_longer_more_generic": 81.8,
+      "mean_rarity_idf": 95.0,
+      "median_rarity_idf": 94.6,
+      "mean_rarity_log": 94.3,
+      "median_rarity_log": 94.1,
+      "mean_exclusive_pct": 86.3,
+      "mean_numbered_pct": 7.18,
+      "median_built_area_km2": 15.6,
+      "median_muni_area_km2": 10024.9,
+      "median_built_share_pct": 0.1,
+      "median_pop_density": 8489.0,
+      "median_street_km_per_km2": 22.81,
+      "median_pop_per_street": 1717.2,
+      "median_pop_per_street_km": 332.1,
+      "median_street_m": 1276.5,
+      "mean_street_m": 6396.1,
+      "spearman_built_area_rarity": 0.382,
+      "spearman_muni_area_rarity": 0.064,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 0.961,
+          "r": 0.748
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.887,
+          "r": 0.396
+        },
+        "streets_vs_muni_area": {
+          "exponent": -0.09,
+          "r": -0.231
+        },
+        "streets_vs_pop": {
+          "exponent": 0.354,
+          "r": 0.617
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.623,
+          "r": 0.477
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 764,
+          "median_m": 1039.9,
+          "mean_m": 4795.2
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 110,
+          "median_m": 1693.8,
+          "mean_m": 9325.9
+        }
+      ],
+      "most_unique_city": {
+        "name": "Dhamar Governorate",
+        "score_sqrt": 98.1,
+        "streets": 102
+      },
+      "most_generic_city": {
+        "name": "Al Hudaydah Governorate",
+        "score_sqrt": 90.4,
+        "streets": 38
+      },
+      "top_shared": [
+        {
+          "key": "المطار",
+          "name": "طريق المطار",
+          "n_cities": 5,
+          "pct_cities": 45.5,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.329,
+          "weight_log": 0.387
+        },
+        {
+          "key": "الشارع الرييسي",
+          "name": "الشارع الرئيسي",
+          "n_cities": 4,
+          "pct_cities": 36.4,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.422,
+          "weight_log": 0.431
+        },
+        {
+          "key": "التحرير",
+          "name": "شارع التحرير",
+          "n_cities": 4,
+          "pct_cities": 36.4,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.422,
+          "weight_log": 0.431
+        },
+        {
+          "key": "القصر",
+          "name": "شارع القصر",
+          "n_cities": 4,
+          "pct_cities": 36.4,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.422,
+          "weight_log": 0.431
+        },
+        {
+          "key": "new",
+          "name": "New",
+          "n_cities": 3,
+          "pct_cities": 27.3,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.542,
+          "weight_log": 0.5
+        },
+        {
+          "key": "العميري",
+          "name": "شارع العميري",
+          "n_cities": 3,
+          "pct_cities": 27.3,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.542,
+          "weight_log": 0.5
+        },
+        {
+          "key": "السلام",
+          "name": "شارع السلام",
+          "n_cities": 3,
+          "pct_cities": 27.3,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.542,
+          "weight_log": 0.5
+        },
+        {
+          "key": "صنعاء الحديده",
+          "name": "طريق صنعاء الحديدة",
+          "n_cities": 3,
+          "pct_cities": 27.3,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.542,
+          "weight_log": 0.5
+        },
+        {
+          "key": "عدن الحديده الساحلي",
+          "name": "طريق عدن الحديدة الساحلي",
+          "n_cities": 3,
+          "pct_cities": 27.3,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.542,
+          "weight_log": 0.5
+        },
+        {
+          "key": "البيضاء مارب",
+          "name": "شارع البيضاء - مأرب",
+          "n_cities": 2,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.711,
+          "weight_log": 0.631
+        },
+        {
+          "key": "القاهره",
+          "name": "شارع القاهرة",
+          "n_cities": 2,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.711,
+          "weight_log": 0.631
+        },
+        {
+          "key": "القدس",
+          "name": "شارع القدس",
+          "n_cities": 2,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.711,
+          "weight_log": 0.631
+        },
+        {
+          "key": "الامن",
+          "name": "شارع الامن",
+          "n_cities": 2,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.711,
+          "weight_log": 0.631
+        },
+        {
+          "key": "الاربعين",
+          "name": "شارع الاربعين",
+          "n_cities": 2,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.711,
+          "weight_log": 0.631
+        },
+        {
+          "key": "لحج البيضاء",
+          "name": "شارع لحج - البيضاء",
+          "n_cities": 2,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.711,
+          "weight_log": 0.631
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 12.52,
+      "mean_width_m": 12.41,
+      "median_p25_width_m": 10.35,
+      "median_p90_width_m": 16.17,
+      "median_wide_road_pct": 18.6,
+      "spearman_len_width": -0.178,
+      "spearman_width_rarity": -0.105,
+      "widest_city": {
+        "name": "Amanat Al Asimah",
+        "mean_width_m": 13.4,
+        "median_street_m": 908.0
+      },
+      "narrowest_city": {
+        "name": "Al Hudaydah Governorate",
+        "mean_width_m": 11.51,
+        "median_street_m": 1609.7
+      },
+      "founded_coverage_pct": 27.3,
+      "median_founded_year": 1400,
+      "spearman_founded_rarity": null
+    },
+    {
+      "code": "JO",
+      "name": "Jordan",
+      "color": "#059669",
+      "center": [
+        31.2,
+        36.5
+      ],
+      "zoom": 7,
+      "bbox": [
+        34.9,
+        29.15,
+        39.35,
+        33.4
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "cities_count": 7,
+      "total_city_streets": 6539,
+      "unique_norm_streets": 6236,
+      "pure_exclusive_streets": 5985,
+      "searchable_shared_streets": 251,
+      "raw_valid_rows": 6982,
+      "mean_rarity_sqrt": 89.2,
+      "median_rarity_sqrt": 90.3,
+      "median_rarity_len_sqrt": 86.8,
+      "median_cliche_gap": 2.4,
+      "pct_longer_more_generic": 85.7,
+      "mean_rarity_idf": 86.2,
+      "median_rarity_idf": 87.3,
+      "mean_rarity_log": 86.9,
+      "median_rarity_log": 88.3,
+      "mean_exclusive_pct": 68.8,
+      "mean_numbered_pct": 0.11,
+      "median_built_area_km2": 8.9,
+      "median_muni_area_km2": 643.4,
+      "median_built_share_pct": 0.9,
+      "median_pop_density": 13458.4,
+      "median_street_km_per_km2": 12.06,
+      "median_pop_per_street": 707.0,
+      "median_pop_per_street_km": 966.7,
+      "median_street_m": 458.2,
+      "mean_street_m": 575.4,
+      "spearman_built_area_rarity": -0.036,
+      "spearman_muni_area_rarity": 0.607,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 1.07,
+          "r": 0.945
+        },
+        "pop_vs_built_area": {
+          "exponent": 1.285,
+          "r": 0.951
+        },
+        "streets_vs_muni_area": {
+          "exponent": 0.593,
+          "r": 0.554
+        },
+        "streets_vs_pop": {
+          "exponent": 0.706,
+          "r": 0.842
+        },
+        "street_km_vs_built_area": {
+          "exponent": 1.01,
+          "r": 0.996
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 5985,
+          "median_m": 295.3,
+          "mean_m": 466.7
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 554,
+          "median_m": 519.3,
+          "mean_m": 949.4
+        }
+      ],
+      "most_unique_city": {
+        "name": "Amman",
+        "score_sqrt": 98.7,
+        "streets": 5658
+      },
+      "most_generic_city": {
+        "name": "Madaba Qasabah District",
+        "score_sqrt": 78.4,
+        "streets": 66
+      },
+      "top_shared": [
+        {
+          "key": "الهاشمي",
+          "name": "شارع الهاشمي",
+          "n_cities": 5,
+          "pct_cities": 71.4,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.173,
+          "weight_log": 0.387
+        },
+        {
+          "key": "القدس",
+          "name": "شارع القدس",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "دمشق",
+          "name": "شارع دمشق",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "التقوي",
+          "name": "شارع التقوى",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "بغداد",
+          "name": "شارع بغداد",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "الملك فيصل",
+          "name": "شارع الملك فيصل",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "الوادي",
+          "name": "الوادي",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "اليرموك",
+          "name": "شارع اليرموك",
+          "n_cities": 4,
+          "pct_cities": 57.1,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.288,
+          "weight_log": 0.431
+        },
+        {
+          "key": "شرحبيل بن حسنه",
+          "name": "شارع شرحبيل بن حسنة",
+          "n_cities": 3,
+          "pct_cities": 42.9,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.435,
+          "weight_log": 0.5
+        },
+        {
+          "key": "الرياض",
+          "name": "شارع الرياض",
+          "n_cities": 3,
+          "pct_cities": 42.9,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.435,
+          "weight_log": 0.5
+        },
+        {
+          "key": "المتنبي",
+          "name": "شارع المتنبي",
+          "n_cities": 3,
+          "pct_cities": 42.9,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.435,
+          "weight_log": 0.5
+        },
+        {
+          "key": "احمد شوقي",
+          "name": "أحمد شوقي",
+          "n_cities": 3,
+          "pct_cities": 42.9,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.435,
+          "weight_log": 0.5
+        },
+        {
+          "key": "al andalus",
+          "name": "Al Andalus Street",
+          "n_cities": 3,
+          "pct_cities": 42.9,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.435,
+          "weight_log": 0.5
+        },
+        {
+          "key": "وصفي التل",
+          "name": "شارع وصفي التل",
+          "n_cities": 3,
+          "pct_cities": 42.9,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.435,
+          "weight_log": 0.5
+        },
+        {
+          "key": "الفاروق",
+          "name": "شارع الفاروق",
+          "n_cities": 3,
+          "pct_cities": 42.9,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.435,
+          "weight_log": 0.5
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 12.26,
+      "mean_width_m": 12.45,
+      "median_p25_width_m": 11.11,
+      "median_p90_width_m": 15.17,
+      "median_wide_road_pct": 20.8,
+      "spearman_len_width": -0.036,
+      "spearman_width_rarity": 0.0,
+      "widest_city": {
+        "name": "Aqaba Qasabah District",
+        "mean_width_m": 14.02,
+        "median_street_m": 277.6
+      },
+      "narrowest_city": {
+        "name": "Qasabah Jerash",
+        "mean_width_m": 11.62,
+        "median_street_m": 196.6
+      },
+      "founded_coverage_pct": 71.4,
+      "median_founded_year": 1902,
+      "spearman_founded_rarity": 0.1
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "color": "#e11d48",
+      "center": [
+        33.85,
+        35.85
+      ],
+      "zoom": 8,
+      "bbox": [
+        35.05,
+        33.05,
+        36.65,
+        34.72
+      ],
+      "languages": [
+        "ar",
+        "fr",
+        "en"
+      ],
+      "cities_count": 6,
+      "total_city_streets": 1100,
+      "unique_norm_streets": 1088,
+      "pure_exclusive_streets": 1077,
+      "searchable_shared_streets": 11,
+      "raw_valid_rows": 1178,
+      "mean_rarity_sqrt": 97.8,
+      "median_rarity_sqrt": 98.6,
+      "median_rarity_len_sqrt": 99.6,
+      "median_cliche_gap": 0.1,
+      "pct_longer_more_generic": 50.0,
+      "mean_rarity_idf": 97.1,
+      "median_rarity_idf": 98.1,
+      "mean_rarity_log": 97.3,
+      "median_rarity_log": 98.2,
+      "mean_exclusive_pct": 93.5,
+      "mean_numbered_pct": 29.42,
+      "median_built_area_km2": 4.0,
+      "median_muni_area_km2": 341.5,
+      "median_built_share_pct": 1.8,
+      "median_pop_density": 51970.2,
+      "median_street_km_per_km2": 12.13,
+      "median_pop_per_street": 3475.2,
+      "median_pop_per_street_km": 3664.8,
+      "median_street_m": 418.2,
+      "mean_street_m": 1085.0,
+      "spearman_built_area_rarity": 0.319,
+      "spearman_muni_area_rarity": 0.261,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 1.038,
+          "r": 0.687
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.214,
+          "r": 0.14
+        },
+        "streets_vs_muni_area": {
+          "exponent": -0.842,
+          "r": -0.795
+        },
+        "streets_vs_pop": {
+          "exponent": 0.748,
+          "r": 0.756
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.908,
+          "r": 0.913
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 1077,
+          "median_m": 209.7,
+          "mean_m": 377.2
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 23,
+          "median_m": 319.8,
+          "mean_m": 1112.1
+        }
+      ],
+      "most_unique_city": {
+        "name": "Western Beqaa District",
+        "score_sqrt": 100.0,
+        "streets": 29
+      },
+      "most_generic_city": {
+        "name": "Tripoli District",
+        "score_sqrt": 94.6,
+        "streets": 51
+      },
+      "top_shared": [
+        {
+          "key": "البحر",
+          "name": "طريق البحر",
+          "n_cities": 3,
+          "pct_cities": 50.0,
+          "weight_sqrt": 0.577,
+          "weight_idf": 0.387,
+          "weight_log": 0.5
+        },
+        {
+          "key": "رشيد كرامه",
+          "name": "شارع رشيد كرامة",
+          "n_cities": 2,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.613,
+          "weight_log": 0.631
+        },
+        {
+          "key": "مار الياس",
+          "name": "شارع مار إلياس",
+          "n_cities": 2,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.613,
+          "weight_log": 0.631
+        },
+        {
+          "key": "عمر بن عبد العزيز",
+          "name": "شارع عمر بن عبد العزيز",
+          "n_cities": 2,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.613,
+          "weight_log": 0.631
+        },
+        {
+          "key": "السنغال",
+          "name": "شارع السنغال",
+          "n_cities": 2,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.613,
+          "weight_log": 0.631
+        },
+        {
+          "key": "رياض الصلح",
+          "name": "شارع رياض الصلح",
+          "n_cities": 2,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.613,
+          "weight_log": 0.631
+        },
+        {
+          "key": "عبرين",
+          "name": "عبرين",
+          "n_cities": 2,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.613,
+          "weight_log": 0.631
+        },
+        {
+          "key": "سوريا",
+          "name": "شارع سوريا",
+          "n_cities": 2,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.613,
+          "weight_log": 0.631
+        },
+        {
+          "key": "المطران",
+          "name": "شارع المطران",
+          "n_cities": 2,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.613,
+          "weight_log": 0.631
+        },
+        {
+          "key": "طرابلس",
+          "name": "شارع طرابلس",
+          "n_cities": 2,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.613,
+          "weight_log": 0.631
+        },
+        {
+          "key": "جبران خليل جبران",
+          "name": "شارع جبران خليل جبران",
+          "n_cities": 2,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.613,
+          "weight_log": 0.631
+        },
+        {
+          "key": "سوبره",
+          "name": "شارع سوبرة",
+          "n_cities": 1,
+          "pct_cities": 16.7,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "سوق ابو النصر",
+          "name": "شارع سوق أبو النصر",
+          "n_cities": 1,
+          "pct_cities": 16.7,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "سوق البدركان",
+          "name": "شارع سوق البدركان",
+          "n_cities": 1,
+          "pct_cities": 16.7,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "سيده صيدنايا",
+          "name": "شارع سيدة صيدنايا",
+          "n_cities": 1,
+          "pct_cities": 16.7,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 11.91,
+      "mean_width_m": 11.8,
+      "median_p25_width_m": 8.91,
+      "median_p90_width_m": 14.84,
+      "median_wide_road_pct": 12.6,
+      "spearman_len_width": 0.086,
+      "spearman_width_rarity": -0.493,
+      "widest_city": {
+        "name": "Tripoli District",
+        "mean_width_m": 12.19,
+        "median_street_m": 377.1
+      },
+      "narrowest_city": {
+        "name": "Tyre District",
+        "mean_width_m": 11.27,
+        "median_street_m": 324.1
+      },
+      "founded_coverage_pct": 33.3,
+      "median_founded_year": -2125,
+      "spearman_founded_rarity": null
+    },
+    {
+      "code": "SY",
+      "name": "Syria",
+      "color": "#eab308",
+      "center": [
+        35.0,
+        38.5
+      ],
+      "zoom": 6,
+      "bbox": [
+        35.7,
+        32.3,
+        42.4,
+        37.35
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "cities_count": 22,
+      "total_city_streets": 2242,
+      "unique_norm_streets": 1997,
+      "pure_exclusive_streets": 1839,
+      "searchable_shared_streets": 158,
+      "raw_valid_rows": 2599,
+      "mean_rarity_sqrt": 90.7,
+      "median_rarity_sqrt": 90.9,
+      "median_rarity_len_sqrt": 94.0,
+      "median_cliche_gap": -0.9,
+      "pct_longer_more_generic": 40.9,
+      "mean_rarity_idf": 92.1,
+      "median_rarity_idf": 92.4,
+      "mean_rarity_log": 89.0,
+      "median_rarity_log": 89.2,
+      "mean_exclusive_pct": 76.4,
+      "mean_numbered_pct": 1.75,
+      "median_built_area_km2": 5.2,
+      "median_muni_area_km2": 1467.1,
+      "median_built_share_pct": 0.6,
+      "median_pop_density": 23295.5,
+      "median_street_km_per_km2": 12.72,
+      "median_pop_per_street": 2813.6,
+      "median_pop_per_street_km": 1829.2,
+      "median_street_m": 617.8,
+      "mean_street_m": 1489.8,
+      "spearman_built_area_rarity": 0.288,
+      "spearman_muni_area_rarity": 0.017,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 1.111,
+          "r": 0.87
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.921,
+          "r": 0.532
+        },
+        "streets_vs_muni_area": {
+          "exponent": -0.039,
+          "r": -0.056
+        },
+        "streets_vs_pop": {
+          "exponent": 0.395,
+          "r": 0.535
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.992,
+          "r": 0.945
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 1839,
+          "median_m": 326.1,
+          "mean_m": 1076.4
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 390,
+          "median_m": 582.8,
+          "mean_m": 1032.2
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 13,
+          "median_m": 759.0,
+          "mean_m": 1324.9
+        }
+      ],
+      "most_unique_city": {
+        "name": "Afrin District",
+        "score_sqrt": 99.3,
+        "streets": 369
+      },
+      "most_generic_city": {
+        "name": "Darayya District",
+        "score_sqrt": 82.2,
+        "streets": 32
+      },
+      "top_shared": [
+        {
+          "key": "الجلاء",
+          "name": "شارع الجلاء",
+          "n_cities": 7,
+          "pct_cities": 31.8,
+          "weight_sqrt": 0.378,
+          "weight_idf": 0.37,
+          "weight_log": 0.333
+        },
+        {
+          "key": "حلب",
+          "name": "شارع حلب",
+          "n_cities": 6,
+          "pct_cities": 27.3,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.42,
+          "weight_log": 0.356
+        },
+        {
+          "key": "الحريه",
+          "name": "شارع الحرية",
+          "n_cities": 5,
+          "pct_cities": 22.7,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.479,
+          "weight_log": 0.387
+        },
+        {
+          "key": "الكورنيش",
+          "name": "شارع الكورنيش",
+          "n_cities": 5,
+          "pct_cities": 22.7,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.479,
+          "weight_log": 0.387
+        },
+        {
+          "key": "طارق بن زياد",
+          "name": "طارق بن زياد",
+          "n_cities": 5,
+          "pct_cities": 22.7,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.479,
+          "weight_log": 0.387
+        },
+        {
+          "key": "الشارع العام",
+          "name": "الشارع العام",
+          "n_cities": 5,
+          "pct_cities": 22.7,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.479,
+          "weight_log": 0.387
+        },
+        {
+          "key": "الشهداء",
+          "name": "شارع الشهداء",
+          "n_cities": 5,
+          "pct_cities": 22.7,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.479,
+          "weight_log": 0.387
+        },
+        {
+          "key": "الثوره",
+          "name": "شارع الثورة",
+          "n_cities": 5,
+          "pct_cities": 22.7,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.479,
+          "weight_log": 0.387
+        },
+        {
+          "key": "البلديه",
+          "name": "شارع البلدية",
+          "n_cities": 4,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.552,
+          "weight_log": 0.431
+        },
+        {
+          "key": "الكنيسه",
+          "name": "شارع الكنيسة",
+          "n_cities": 4,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.552,
+          "weight_log": 0.431
+        },
+        {
+          "key": "العروبه",
+          "name": "شارع العروبة",
+          "n_cities": 4,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.552,
+          "weight_log": 0.431
+        },
+        {
+          "key": "اليرموك",
+          "name": "شارع اليرموك",
+          "n_cities": 4,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.552,
+          "weight_log": 0.431
+        },
+        {
+          "key": "حطين",
+          "name": "شارع حطين",
+          "n_cities": 4,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.552,
+          "weight_log": 0.431
+        },
+        {
+          "key": "الثلاثين",
+          "name": "الثلاثين شارع",
+          "n_cities": 4,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.552,
+          "weight_log": 0.431
+        },
+        {
+          "key": "زكي الارسوزي",
+          "name": "شارع زكي الأرسوزي",
+          "n_cities": 4,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.552,
+          "weight_log": 0.431
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.91,
+      "mean_width_m": 10.88,
+      "median_p25_width_m": 8.82,
+      "median_p90_width_m": 14.48,
+      "median_wide_road_pct": 8.9,
+      "spearman_len_width": 0.186,
+      "spearman_width_rarity": -0.032,
+      "widest_city": {
+        "name": "Damascus District",
+        "mean_width_m": 12.54,
+        "median_street_m": 318.9
+      },
+      "narrowest_city": {
+        "name": "Afrin District",
+        "mean_width_m": 9.65,
+        "median_street_m": 145.6
+      },
+      "founded_coverage_pct": 27.3,
+      "median_founded_year": -878,
+      "spearman_founded_rarity": -0.609
+    },
+    {
+      "code": "IQ",
+      "name": "Iraq",
+      "color": "#0ea5e9",
+      "center": [
+        33.2,
+        43.7
+      ],
+      "zoom": 6,
+      "bbox": [
+        38.75,
+        29.0,
+        48.65,
+        37.4
+      ],
+      "languages": [
+        "ar",
+        "en",
+        "ku"
+      ],
+      "cities_count": 49,
+      "total_city_streets": 7054,
+      "unique_norm_streets": 6325,
+      "pure_exclusive_streets": 5888,
+      "searchable_shared_streets": 437,
+      "raw_valid_rows": 7680,
+      "mean_rarity_sqrt": 90.4,
+      "median_rarity_sqrt": 90.5,
+      "median_rarity_len_sqrt": 90.0,
+      "median_cliche_gap": 0.9,
+      "pct_longer_more_generic": 59.2,
+      "mean_rarity_idf": 93.2,
+      "median_rarity_idf": 93.4,
+      "mean_rarity_log": 88.8,
+      "median_rarity_log": 88.9,
+      "mean_exclusive_pct": 76.7,
+      "mean_numbered_pct": 11.22,
+      "median_built_area_km2": 7.6,
+      "median_muni_area_km2": 1414.8,
+      "median_built_share_pct": 0.5,
+      "median_pop_density": 21846.3,
+      "median_street_km_per_km2": 16.13,
+      "median_pop_per_street": 3035.3,
+      "median_pop_per_street_km": 1091.3,
+      "median_street_m": 733.1,
+      "mean_street_m": 2059.0,
+      "spearman_built_area_rarity": 0.104,
+      "spearman_muni_area_rarity": -0.19,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 0.887,
+          "r": 0.844
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.948,
+          "r": 0.612
+        },
+        "streets_vs_muni_area": {
+          "exponent": 0.143,
+          "r": 0.139
+        },
+        "streets_vs_pop": {
+          "exponent": 0.338,
+          "r": 0.498
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.69,
+          "r": 0.859
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 5888,
+          "median_m": 349.6,
+          "mean_m": 1389.3
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 1015,
+          "median_m": 798.2,
+          "mean_m": 2578.1
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 151,
+          "median_m": 740.5,
+          "mean_m": 1998.9
+        }
+      ],
+      "most_unique_city": {
+        "name": "Amadiya District",
+        "score_sqrt": 98.5,
+        "streets": 187
+      },
+      "most_generic_city": {
+        "name": "Al-Rifa'i District",
+        "score_sqrt": 77.6,
+        "streets": 35
+      },
+      "top_shared": [
+        {
+          "key": "الاطباء",
+          "name": "شارع الاطباء",
+          "n_cities": 16,
+          "pct_cities": 32.7,
+          "weight_sqrt": 0.25,
+          "weight_idf": 0.288,
+          "weight_log": 0.245
+        },
+        {
+          "key": "الجامعه",
+          "name": "شارع الجامعة / Zanko Road",
+          "n_cities": 12,
+          "pct_cities": 24.5,
+          "weight_sqrt": 0.289,
+          "weight_idf": 0.362,
+          "weight_log": 0.27
+        },
+        {
+          "key": "الكورنيش",
+          "name": "شارع الكورنيش",
+          "n_cities": 10,
+          "pct_cities": 20.4,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.408,
+          "weight_log": 0.289
+        },
+        {
+          "key": "المدارس",
+          "name": "شارع المدارس",
+          "n_cities": 10,
+          "pct_cities": 20.4,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.408,
+          "weight_log": 0.289
+        },
+        {
+          "key": "بغداد",
+          "name": "شارع بغداد / Baghdad Road",
+          "n_cities": 10,
+          "pct_cities": 20.4,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.408,
+          "weight_log": 0.289
+        },
+        {
+          "key": "الجمهوريه",
+          "name": "شارع الجمهورية",
+          "n_cities": 9,
+          "pct_cities": 18.4,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.435,
+          "weight_log": 0.301
+        },
+        {
+          "key": "المستشفي",
+          "name": "شارع المستشفى",
+          "n_cities": 8,
+          "pct_cities": 16.3,
+          "weight_sqrt": 0.354,
+          "weight_idf": 0.466,
+          "weight_log": 0.315
+        },
+        {
+          "key": "الاسكان",
+          "name": "شارع الاسكان",
+          "n_cities": 7,
+          "pct_cities": 14.3,
+          "weight_sqrt": 0.378,
+          "weight_idf": 0.5,
+          "weight_log": 0.333
+        },
+        {
+          "key": "الزهور",
+          "name": "شارع الزهور",
+          "n_cities": 7,
+          "pct_cities": 14.3,
+          "weight_sqrt": 0.378,
+          "weight_idf": 0.5,
+          "weight_log": 0.333
+        },
+        {
+          "key": "البلديه",
+          "name": "شارع البلدية",
+          "n_cities": 7,
+          "pct_cities": 14.3,
+          "weight_sqrt": 0.378,
+          "weight_idf": 0.5,
+          "weight_log": 0.333
+        },
+        {
+          "key": "المحكمه",
+          "name": "شارع المحكمة",
+          "n_cities": 7,
+          "pct_cities": 14.3,
+          "weight_sqrt": 0.378,
+          "weight_idf": 0.5,
+          "weight_log": 0.333
+        },
+        {
+          "key": "المطار",
+          "name": "شارع المطار",
+          "n_cities": 6,
+          "pct_cities": 12.2,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.54,
+          "weight_log": 0.356
+        },
+        {
+          "key": "التربيه",
+          "name": "شارع التربية",
+          "n_cities": 6,
+          "pct_cities": 12.2,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.54,
+          "weight_log": 0.356
+        },
+        {
+          "key": "عشرين",
+          "name": "شارع عشرين",
+          "n_cities": 6,
+          "pct_cities": 12.2,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.54,
+          "weight_log": 0.356
+        },
+        {
+          "key": "الزيتون",
+          "name": "شارع الزيتون",
+          "n_cities": 6,
+          "pct_cities": 12.2,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.54,
+          "weight_log": 0.356
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 11.56,
+      "mean_width_m": 11.52,
+      "median_p25_width_m": 9.98,
+      "median_p90_width_m": 14.4,
+      "median_wide_road_pct": 10.8,
+      "spearman_len_width": -0.167,
+      "spearman_width_rarity": -0.038,
+      "widest_city": {
+        "name": "Al-Basrah District",
+        "mean_width_m": 12.55,
+        "median_street_m": 739.6
+      },
+      "narrowest_city": {
+        "name": "Sinjar District",
+        "mean_width_m": 9.9,
+        "median_street_m": 664.3
+      },
+      "founded_coverage_pct": 26.5,
+      "median_founded_year": 1650,
+      "spearman_founded_rarity": -0.418
+    },
+    {
+      "code": "IR",
+      "name": "Iran",
+      "color": "#22c55e",
+      "center": [
+        32.4,
+        53.7
+      ],
+      "zoom": 5,
+      "bbox": [
+        44.0,
+        24.8,
+        63.4,
+        39.8
+      ],
+      "languages": [
+        "fa",
+        "en"
+      ],
+      "cities_count": 432,
+      "total_city_streets": 183519,
+      "unique_norm_streets": 91303,
+      "pure_exclusive_streets": 77645,
+      "searchable_shared_streets": 13658,
+      "raw_valid_rows": 342869,
+      "mean_rarity_sqrt": 47.0,
+      "median_rarity_sqrt": 45.8,
+      "median_rarity_len_sqrt": 38.3,
+      "median_cliche_gap": 7.5,
+      "pct_longer_more_generic": 72.0,
+      "mean_rarity_idf": 59.6,
+      "median_rarity_idf": 59.0,
+      "mean_rarity_log": 47.8,
+      "median_rarity_log": 46.2,
+      "mean_exclusive_pct": 30.4,
+      "mean_numbered_pct": 5.85,
+      "median_built_area_km2": 8.9,
+      "median_muni_area_km2": 24.4,
+      "median_built_share_pct": 52.8,
+      "median_pop_density": 5497.8,
+      "median_street_km_per_km2": 14.17,
+      "median_pop_per_street": 220.2,
+      "median_pop_per_street_km": 425.1,
+      "median_street_m": 246.8,
+      "mean_street_m": 566.3,
+      "spearman_built_area_rarity": 0.489,
+      "spearman_muni_area_rarity": 0.327,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 0.949,
+          "r": 0.865
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.886,
+          "r": 0.752
+        },
+        "streets_vs_muni_area": {
+          "exponent": 0.071,
+          "r": 0.166
+        },
+        "streets_vs_pop": {
+          "exponent": 0.735,
+          "r": 0.789
+        },
+        "street_km_vs_built_area": {
+          "exponent": 1.045,
+          "r": 0.954
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 77645,
+          "median_m": 161.1,
+          "mean_m": 454.1
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 27381,
+          "median_m": 168.4,
+          "mean_m": 451.3
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 23196,
+          "median_m": 208.6,
+          "mean_m": 454.8
+        },
+        {
+          "tier": "Common (21-100)",
+          "count": 32708,
+          "median_m": 294.4,
+          "mean_m": 657.8
+        },
+        {
+          "tier": "Iconic (>100)",
+          "count": 22589,
+          "median_m": 568.0,
+          "mean_m": 1211.2
+        }
+      ],
+      "most_unique_city": {
+        "name": "Shiraz",
+        "score_sqrt": 89.5,
+        "streets": 8196
+      },
+      "most_generic_city": {
+        "name": "Hamedanak",
+        "score_sqrt": 15.2,
+        "streets": 28
+      },
+      "top_shared": [
+        {
+          "key": "امام خميني",
+          "name": "امام خمینی",
+          "n_cities": 367,
+          "pct_cities": 85.0,
+          "weight_sqrt": 0.052,
+          "weight_idf": 0.027,
+          "weight_log": 0.117
+        },
+        {
+          "key": "معلم",
+          "name": "معلم",
+          "n_cities": 349,
+          "pct_cities": 80.8,
+          "weight_sqrt": 0.054,
+          "weight_idf": 0.035,
+          "weight_log": 0.118
+        },
+        {
+          "key": "شهدا",
+          "name": "شهدا",
+          "n_cities": 313,
+          "pct_cities": 72.5,
+          "weight_sqrt": 0.057,
+          "weight_idf": 0.053,
+          "weight_log": 0.121
+        },
+        {
+          "key": "حافظ",
+          "name": "حافظ",
+          "n_cities": 296,
+          "pct_cities": 68.5,
+          "weight_sqrt": 0.058,
+          "weight_idf": 0.062,
+          "weight_log": 0.122
+        },
+        {
+          "key": "گلستان",
+          "name": "گلستان",
+          "n_cities": 286,
+          "pct_cities": 66.2,
+          "weight_sqrt": 0.059,
+          "weight_idf": 0.068,
+          "weight_log": 0.122
+        },
+        {
+          "key": "فرهنگ",
+          "name": "فرهنگ",
+          "n_cities": 278,
+          "pct_cities": 64.4,
+          "weight_sqrt": 0.06,
+          "weight_idf": 0.073,
+          "weight_log": 0.123
+        },
+        {
+          "key": "بهار",
+          "name": "بهار",
+          "n_cities": 272,
+          "pct_cities": 63.0,
+          "weight_sqrt": 0.061,
+          "weight_idf": 0.076,
+          "weight_log": 0.124
+        },
+        {
+          "key": "وليعصر",
+          "name": "ولیعصر",
+          "n_cities": 270,
+          "pct_cities": 62.5,
+          "weight_sqrt": 0.061,
+          "weight_idf": 0.077,
+          "weight_log": 0.124
+        },
+        {
+          "key": "لاله",
+          "name": "لاله",
+          "n_cities": 269,
+          "pct_cities": 62.3,
+          "weight_sqrt": 0.061,
+          "weight_idf": 0.078,
+          "weight_log": 0.124
+        },
+        {
+          "key": "بسيج",
+          "name": "میدان بسیج",
+          "n_cities": 267,
+          "pct_cities": 61.8,
+          "weight_sqrt": 0.061,
+          "weight_idf": 0.079,
+          "weight_log": 0.124
+        },
+        {
+          "key": "طالقاني",
+          "name": "طالقانی",
+          "n_cities": 262,
+          "pct_cities": 60.6,
+          "weight_sqrt": 0.062,
+          "weight_idf": 0.082,
+          "weight_log": 0.124
+        },
+        {
+          "key": "دانش",
+          "name": "دانش",
+          "n_cities": 259,
+          "pct_cities": 60.0,
+          "weight_sqrt": 0.062,
+          "weight_idf": 0.084,
+          "weight_log": 0.125
+        },
+        {
+          "key": "ياس",
+          "name": "یاس",
+          "n_cities": 256,
+          "pct_cities": 59.3,
+          "weight_sqrt": 0.062,
+          "weight_idf": 0.086,
+          "weight_log": 0.125
+        },
+        {
+          "key": "سعدي",
+          "name": "سعدی",
+          "n_cities": 253,
+          "pct_cities": 58.6,
+          "weight_sqrt": 0.063,
+          "weight_idf": 0.088,
+          "weight_log": 0.125
+        },
+        {
+          "key": "بوستان",
+          "name": "بوستان",
+          "n_cities": 251,
+          "pct_cities": 58.1,
+          "weight_sqrt": 0.063,
+          "weight_idf": 0.089,
+          "weight_log": 0.125
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 12.26,
+      "mean_width_m": 12.28,
+      "median_p25_width_m": 10.35,
+      "median_p90_width_m": 17.2,
+      "median_wide_road_pct": 18.7,
+      "spearman_len_width": 0.117,
+      "spearman_width_rarity": -0.003,
+      "widest_city": {
+        "name": "Mirjaveh County",
+        "mean_width_m": 15.27,
+        "median_street_m": 740.9
+      },
+      "narrowest_city": {
+        "name": "Poldasht County",
+        "mean_width_m": 10.16,
+        "median_street_m": 289.3
+      },
+      "founded_coverage_pct": 3.5,
+      "median_founded_year": 1794,
+      "spearman_founded_rarity": -0.489
     }
   ],
   "cross_country_shared": [
@@ -32127,7 +35156,12 @@
       "total_cities": 2368,
       "by_country": {
         "ES": 48,
+        "CH": 8,
         "GB": 132,
+        "PT": 28,
+        "DK": 4,
+        "SE": 43,
+        "BR": 343,
         "AR": 12,
         "CO": 7,
         "PE": 49,
@@ -32148,26 +35182,26 @@
         "CU": 31,
         "DO": 34,
         "PR": 10,
-        "IN": 28,
-        "CH": 8,
-        "PT": 28,
-        "DK": 4,
-        "SE": 43,
-        "BR": 343,
         "JM": 3,
         "TT": 4,
-        "ZA": 17
+        "ZA": 17,
+        "IN": 28
       }
     },
     {
       "key": "victoria",
-      "name": "Calle Victoria",
+      "name": "Avenue Victoria",
       "countries_count": 26,
       "total_cities": 1684,
       "by_country": {
+        "FR": 20,
+        "DE": 6,
         "ES": 83,
         "GB": 187,
         "IE": 6,
+        "NL": 6,
+        "BE": 3,
+        "BR": 6,
         "AR": 31,
         "PE": 32,
         "VE": 9,
@@ -32181,37 +35215,25 @@
         "CU": 8,
         "DO": 5,
         "PR": 10,
-        "UG": 4,
-        "IN": 7,
-        "FR": 20,
-        "DE": 6,
-        "NL": 6,
-        "BE": 3,
-        "BR": 6,
         "TT": 4,
+        "UG": 4,
         "MU": 5,
-        "ZA": 29
+        "ZA": 29,
+        "IN": 7
       }
     },
     {
       "key": "iris",
-      "name": "Calle Iris",
+      "name": "Via degli Iris",
       "countries_count": 26,
       "total_cities": 1416,
       "by_country": {
-        "ES": 27,
-        "GB": 49,
-        "CL": 4,
-        "EC": 3,
-        "US": 525,
-        "CA": 53,
-        "MX": 62,
-        "PR": 5,
-        "TR": 6,
         "IT": 42,
         "FR": 232,
         "DE": 86,
+        "ES": 27,
         "CH": 7,
+        "GB": 49,
         "NL": 67,
         "BE": 28,
         "AT": 3,
@@ -32220,8 +35242,15 @@
         "NO": 4,
         "RO": 5,
         "BR": 87,
+        "CL": 4,
+        "EC": 3,
+        "US": 525,
+        "CA": 53,
+        "MX": 62,
+        "PR": 5,
         "GP": 3,
         "MQ": 3,
+        "TR": 6,
         "MU": 4,
         "RE": 12,
         "ZA": 29
@@ -32229,12 +35258,19 @@
     },
     {
       "key": "madrid",
-      "name": "Calle Madrid",
+      "name": "Via Madrid",
       "countries_count": 26,
       "total_cities": 885,
       "by_country": {
+        "IT": 53,
+        "FR": 66,
         "ES": 268,
         "GB": 4,
+        "PT": 4,
+        "NL": 10,
+        "BE": 3,
+        "RO": 9,
+        "BR": 56,
         "AR": 22,
         "PE": 25,
         "VE": 4,
@@ -32251,25 +35287,22 @@
         "DO": 6,
         "PR": 11,
         "MA": 4,
-        "IT": 53,
-        "FR": 66,
-        "PT": 4,
-        "NL": 10,
-        "BE": 3,
-        "RO": 9,
-        "BR": 56,
         "ZA": 5
       }
     },
     {
       "key": "union",
-      "name": "Calle de la Unión / Carrer de la Unió",
+      "name": "Rue de l'Union",
       "countries_count": 25,
       "total_cities": 1828,
       "by_country": {
+        "FR": 95,
+        "DE": 10,
         "ES": 97,
+        "CH": 4,
         "GB": 145,
         "IE": 3,
+        "BE": 8,
         "AR": 9,
         "CO": 3,
         "PE": 136,
@@ -32283,12 +35316,8 @@
         "MX": 170,
         "CU": 8,
         "DO": 4,
-        "PR": 8,
-        "FR": 95,
-        "DE": 10,
-        "CH": 4,
-        "BE": 8,
         "HT": 9,
+        "PR": 8,
         "MQ": 4,
         "JM": 3,
         "ZA": 26
@@ -32302,6 +35331,8 @@
       "by_country": {
         "ES": 62,
         "GB": 4,
+        "PT": 52,
+        "BR": 535,
         "CO": 9,
         "PE": 52,
         "VE": 29,
@@ -32320,30 +35351,20 @@
         "PA": 9,
         "CU": 6,
         "DO": 44,
-        "PR": 20,
-        "PT": 52,
-        "BR": 535
+        "PR": 20
       }
     },
     {
       "key": "jupiter",
-      "name": "Calle Júpiter",
+      "name": "Rue Jupiter",
       "countries_count": 23,
       "total_cities": 827,
       "by_country": {
-        "ES": 95,
-        "GB": 31,
-        "AR": 5,
-        "PE": 20,
-        "CL": 16,
-        "US": 121,
-        "CA": 9,
-        "MX": 136,
-        "DO": 4,
-        "PR": 12,
         "FR": 19,
         "DE": 56,
+        "ES": 95,
         "CH": 4,
+        "GB": 31,
         "NL": 70,
         "BE": 5,
         "HU": 5,
@@ -32352,18 +35373,35 @@
         "NO": 11,
         "RO": 22,
         "BR": 124,
+        "AR": 5,
+        "PE": 20,
+        "CL": 16,
+        "US": 121,
+        "CA": 9,
+        "MX": 136,
+        "DO": 4,
+        "PR": 12,
         "MU": 3,
         "ZA": 19
       }
     },
     {
       "key": "venus",
-      "name": "Calle Venus",
+      "name": "Rue de Vénus",
       "countries_count": 23,
       "total_cities": 811,
       "by_country": {
+        "FR": 19,
+        "DE": 37,
         "ES": 101,
         "GB": 15,
+        "NL": 49,
+        "BE": 7,
+        "DK": 17,
+        "SE": 14,
+        "NO": 8,
+        "RO": 26,
+        "BR": 124,
         "AR": 4,
         "PE": 21,
         "CL": 16,
@@ -32375,26 +35413,24 @@
         "DO": 4,
         "PR": 13,
         "TR": 10,
-        "FR": 19,
-        "DE": 37,
-        "NL": 49,
-        "BE": 7,
-        "DK": 17,
-        "SE": 14,
-        "NO": 8,
-        "RO": 26,
-        "BR": 124,
         "ZA": 17
       }
     },
     {
       "key": "canada",
-      "name": "Calle Cañada",
+      "name": "Via Canada",
       "countries_count": 22,
       "total_cities": 857,
       "by_country": {
+        "IT": 30,
+        "FR": 39,
         "ES": 74,
         "GB": 30,
+        "PT": 5,
+        "NL": 12,
+        "BE": 22,
+        "DK": 3,
+        "BR": 312,
         "AR": 53,
         "PE": 33,
         "CL": 18,
@@ -32407,24 +35443,26 @@
         "CR": 3,
         "DO": 7,
         "PR": 3,
-        "IT": 30,
-        "FR": 39,
-        "PT": 5,
-        "NL": 12,
-        "BE": 22,
-        "DK": 3,
-        "BR": 312,
         "ZA": 4
       }
     },
     {
       "key": "aurora",
-      "name": "Calle Aurora",
+      "name": "Via Aurora",
       "countries_count": 22,
       "total_cities": 842,
       "by_country": {
+        "IT": 44,
+        "DE": 7,
         "ES": 66,
+        "CH": 3,
         "GB": 7,
+        "NL": 10,
+        "HU": 3,
+        "DK": 3,
+        "SE": 6,
+        "RO": 23,
+        "BR": 185,
         "AR": 4,
         "PE": 9,
         "VE": 3,
@@ -32435,26 +35473,20 @@
         "MX": 95,
         "DO": 5,
         "PR": 8,
-        "IT": 44,
-        "DE": 7,
-        "CH": 3,
-        "NL": 10,
-        "HU": 3,
-        "DK": 3,
-        "SE": 6,
-        "RO": 23,
-        "BR": 185,
         "ZA": 16
       }
     },
     {
       "key": "hospital",
-      "name": "Calle Hospital",
+      "name": "Hospitalstraße",
       "countries_count": 22,
       "total_cities": 744,
       "by_country": {
+        "DE": 97,
         "ES": 120,
         "GB": 70,
+        "PT": 14,
+        "BR": 58,
         "CO": 3,
         "PE": 8,
         "VE": 5,
@@ -32469,22 +35501,29 @@
         "NG": 5,
         "KE": 6,
         "ZW": 5,
-        "IN": 64,
-        "DE": 97,
-        "PT": 14,
-        "BR": 58,
         "MU": 3,
-        "ZA": 29
+        "ZA": 29,
+        "IN": 64
       }
     },
     {
       "key": "orion",
-      "name": "Calle Orión / Carrer d'Orió",
+      "name": "Rue d'Orion",
       "countries_count": 22,
       "total_cities": 619,
       "by_country": {
+        "FR": 18,
+        "DE": 17,
         "ES": 50,
         "GB": 36,
+        "NL": 54,
+        "HU": 4,
+        "DK": 13,
+        "SE": 22,
+        "NO": 10,
+        "RO": 5,
+        "BG": 3,
+        "BR": 50,
         "AR": 3,
         "PE": 9,
         "CL": 14,
@@ -32494,26 +35533,20 @@
         "MX": 87,
         "DO": 3,
         "PR": 6,
-        "FR": 18,
-        "DE": 17,
-        "NL": 54,
-        "HU": 4,
-        "DK": 13,
-        "SE": 22,
-        "NO": 10,
-        "RO": 5,
-        "BG": 3,
-        "BR": 50,
         "ZA": 12
       }
     },
     {
       "key": "santa maria",
-      "name": "Calle Santa María",
+      "name": "Via Santa Maria",
       "countries_count": 21,
       "total_cities": 1405,
       "by_country": {
+        "IT": 181,
+        "FR": 4,
         "ES": 160,
+        "PT": 33,
+        "BR": 483,
         "AR": 31,
         "PE": 61,
         "VE": 5,
@@ -32529,22 +35562,24 @@
         "SV": 3,
         "CU": 3,
         "DO": 5,
-        "PR": 9,
-        "IT": 181,
-        "FR": 4,
-        "PT": 33,
-        "BR": 483
+        "PR": 9
       }
     },
     {
       "key": "kennedy",
-      "name": "Calle Kennedy",
+      "name": "Via Kennedy",
       "countries_count": 21,
       "total_cities": 1007,
       "by_country": {
+        "IT": 72,
+        "FR": 23,
+        "DE": 10,
         "ES": 3,
         "GB": 86,
         "IE": 5,
+        "NL": 27,
+        "BE": 6,
+        "BR": 40,
         "AR": 11,
         "PE": 9,
         "CL": 5,
@@ -32555,24 +35590,23 @@
         "MX": 14,
         "PR": 3,
         "MA": 3,
-        "IN": 4,
-        "IT": 72,
-        "FR": 23,
-        "DE": 10,
-        "NL": 27,
-        "BE": 6,
-        "BR": 40,
-        "ZA": 4
+        "ZA": 4,
+        "IN": 4
       }
     },
     {
       "key": "paris",
-      "name": "Calle París",
+      "name": "Rue de Paris",
       "countries_count": 21,
       "total_cities": 921,
       "by_country": {
+        "FR": 235,
+        "DE": 3,
         "ES": 115,
         "GB": 15,
+        "PT": 8,
+        "RO": 14,
+        "BR": 177,
         "AR": 15,
         "PE": 20,
         "CL": 16,
@@ -32585,23 +35619,24 @@
         "DO": 3,
         "PR": 5,
         "MA": 7,
-        "FR": 235,
-        "DE": 3,
-        "PT": 8,
-        "RO": 14,
-        "BR": 177,
         "RE": 5,
         "ZA": 7
       }
     },
     {
       "key": "florida",
-      "name": "Calle Florida",
+      "name": "Via Florida",
       "countries_count": 21,
       "total_cities": 810,
       "by_country": {
+        "IT": 5,
+        "FR": 5,
         "ES": 74,
         "GB": 23,
+        "PT": 3,
+        "NL": 5,
+        "BE": 3,
+        "BR": 94,
         "AR": 64,
         "PE": 17,
         "VE": 4,
@@ -32614,23 +35649,23 @@
         "CA": 5,
         "MX": 88,
         "PR": 5,
-        "IT": 5,
-        "FR": 5,
-        "PT": 3,
-        "NL": 5,
-        "BE": 3,
-        "BR": 94,
         "ZA": 11
       }
     },
     {
       "key": "lima",
-      "name": "Calle Lima",
+      "name": "Via Lima",
       "countries_count": 21,
       "total_cities": 678,
       "by_country": {
+        "IT": 10,
+        "FR": 3,
         "ES": 50,
         "GB": 3,
+        "PT": 3,
+        "NL": 4,
+        "SE": 4,
+        "BR": 116,
         "AR": 48,
         "PE": 193,
         "VE": 3,
@@ -32643,31 +35678,19 @@
         "CA": 7,
         "MX": 131,
         "PR": 7,
-        "IT": 10,
-        "FR": 3,
-        "PT": 3,
-        "NL": 4,
-        "SE": 4,
-        "BR": 116,
         "ZA": 6
       }
     },
     {
       "key": "park",
-      "name": "Park Road",
+      "name": "Parkstraße",
       "countries_count": 20,
       "total_cities": 4088,
       "by_country": {
-        "GB": 187,
-        "IE": 20,
-        "US": 2337,
-        "CA": 239,
-        "BZ": 3,
-        "TR": 83,
-        "ZW": 3,
-        "IN": 46,
         "DE": 587,
         "CH": 48,
+        "GB": 187,
+        "IE": 20,
         "NL": 140,
         "BE": 99,
         "AT": 17,
@@ -32675,9 +35698,15 @@
         "DK": 53,
         "SE": 115,
         "NO": 48,
+        "US": 2337,
+        "CA": 239,
+        "BZ": 3,
         "TT": 4,
+        "TR": 83,
+        "ZW": 3,
         "NA": 5,
-        "ZA": 37
+        "ZA": 37,
+        "IN": 46
       }
     },
     {
@@ -32687,6 +35716,7 @@
       "total_cities": 1275,
       "by_country": {
         "ES": 311,
+        "BR": 6,
         "AR": 192,
         "CO": 3,
         "PE": 123,
@@ -32704,27 +35734,20 @@
         "CU": 7,
         "DO": 16,
         "PR": 11,
-        "BR": 6,
         "ZA": 4
       }
     },
     {
       "key": "europa",
-      "name": "Avenida de Europa",
+      "name": "Viale Europa",
       "countries_count": 20,
       "total_cities": 1267,
       "by_country": {
-        "ES": 225,
-        "GB": 20,
-        "AR": 14,
-        "PE": 3,
-        "CL": 4,
-        "BO": 5,
-        "US": 20,
-        "MX": 36,
         "IT": 527,
         "DE": 99,
+        "ES": 225,
         "CH": 4,
+        "GB": 20,
         "PT": 14,
         "NL": 85,
         "BE": 79,
@@ -32733,6 +35756,12 @@
         "DK": 10,
         "NO": 3,
         "BR": 103,
+        "AR": 14,
+        "PE": 3,
+        "CL": 4,
+        "BO": 5,
+        "US": 20,
+        "MX": 36,
         "ZA": 3
       }
     },
@@ -32743,6 +35772,7 @@
       "total_cities": 1188,
       "by_country": {
         "ES": 351,
+        "BR": 6,
         "AR": 70,
         "CO": 4,
         "PE": 131,
@@ -32760,17 +35790,46 @@
         "CU": 9,
         "DO": 26,
         "PR": 16,
-        "BR": 6,
         "ZA": 3
       }
     },
     {
+      "key": "acacia",
+      "name": "Via dell'Acacia",
+      "countries_count": 20,
+      "total_cities": 1125,
+      "by_country": {
+        "IT": 10,
+        "FR": 9,
+        "ES": 75,
+        "GB": 108,
+        "NL": 129,
+        "BE": 89,
+        "BR": 129,
+        "AR": 4,
+        "PY": 3,
+        "US": 355,
+        "CA": 22,
+        "MX": 118,
+        "DO": 3,
+        "PR": 15,
+        "KE": 3,
+        "UG": 3,
+        "ZM": 3,
+        "ZW": 8,
+        "ZA": 36,
+        "SA": 3
+      }
+    },
+    {
       "key": "san antonio",
-      "name": "Calle San Antonio / Carrer de Sant Antoni",
+      "name": "Via San Antonio",
       "countries_count": 20,
       "total_cities": 1040,
       "by_country": {
+        "IT": 10,
         "ES": 332,
+        "BR": 3,
         "AR": 46,
         "CO": 9,
         "PE": 81,
@@ -32787,9 +35846,7 @@
         "CR": 12,
         "CU": 4,
         "DO": 25,
-        "PR": 12,
-        "IT": 10,
-        "BR": 3
+        "PR": 12
       }
     },
     {
@@ -32799,6 +35856,7 @@
       "total_cities": 862,
       "by_country": {
         "ES": 281,
+        "BR": 6,
         "AR": 37,
         "CO": 6,
         "PE": 101,
@@ -32816,19 +35874,23 @@
         "CR": 10,
         "CU": 4,
         "DO": 9,
-        "PR": 7,
-        "BR": 6
+        "PR": 7
       }
     },
     {
       "key": "marina",
-      "name": "Carrer de la Marina",
+      "name": "Via Marina",
       "countries_count": 20,
       "total_cities": 612,
       "by_country": {
+        "IT": 71,
+        "DE": 3,
         "ES": 105,
+        "RS": 3,
         "GB": 64,
         "IE": 3,
+        "SE": 4,
+        "BR": 26,
         "PE": 13,
         "VE": 5,
         "CL": 5,
@@ -32838,45 +35900,13 @@
         "CU": 3,
         "DO": 3,
         "PR": 7,
-        "TR": 8,
-        "IT": 71,
-        "DE": 3,
-        "RS": 3,
-        "SE": 4,
-        "BR": 26,
         "GP": 3,
+        "TR": 8,
         "ZA": 10
-      }
-    },
-    {
-      "key": "washington",
-      "name": "Calle Washington",
-      "countries_count": 19,
-      "total_cities": 2153,
-      "by_country": {
-        "ES": 5,
-        "GB": 69,
-        "AR": 21,
-        "PE": 17,
-        "VE": 3,
-        "CL": 4,
-        "EC": 5,
-        "PY": 4,
-        "UY": 9,
-        "US": 1879,
-        "CA": 30,
-        "MX": 28,
-        "PR": 5,
-        "IT": 6,
-        "FR": 18,
-        "DE": 6,
-        "NL": 4,
-        "BR": 32,
-        "ZA": 8
       }
     }
   ],
-  "total_with_founded_year": 9011,
-  "total_with_road_width": 20765,
+  "total_with_founded_year": 9074,
+  "total_with_road_width": 21359,
   "ms_road_detections_drop": "2025.04.28"
 }
