@@ -88,7 +88,7 @@ const MACRO_REGIONS = [
   { id: 'east', name: 'Central & Eastern Europe', color: '#f59e0b', codes: ['PL', 'CZ', 'SK', 'HU', 'RO', 'BG', 'UA', 'BY', 'MD', 'RU'] },
   { id: 'balkans', name: 'Balkans', color: '#f97316', codes: ['SI', 'HR', 'RS', 'BA', 'ME', 'MK', 'AL', 'XK'] },
   { id: 'tr', name: 'Turkey', color: '#e11d48', codes: ['TR'] },
-  { id: 'middleeast', name: 'Middle East', color: '#ec4899', codes: ['SA', 'AE', 'QA', 'BH', 'KW', 'OM', 'YE', 'JO', 'LB', 'SY', 'IQ', 'IR'] },
+  { id: 'middleeast', name: 'Middle East', color: '#ec4899', codes: ['SA', 'AE', 'QA', 'BH', 'KW', 'OM', 'YE', 'JO', 'LB', 'SY', 'IQ', 'IR', 'PS'] },
   { id: 'northaf', name: 'North Africa', color: '#d97706', codes: ['MA', 'DZ', 'TN', 'LY', 'EG', 'SD'] },
   { id: 'westaf', name: 'West Africa', color: '#eab308', codes: ['ML', 'SN', 'GM', 'GN', 'SL', 'LR', 'CI', 'BF', 'GH', 'TG', 'BJ', 'NG', 'CV'] },
   { id: 'centaf', name: 'Central Africa', color: '#14b8a6', codes: ['CM', 'GQ', 'GA', 'CG', 'CD', 'AO'] },
@@ -273,6 +273,13 @@ function countryBadge(code) {
   const c = COUNTRY_MAP[code];
   if (!c) return `<span class="badge other">${esc(code)}</span>`;
   return `<span class="badge" style="background:${c.color}28;color:${c.color}">${esc(c.name)}</span>`;
+}
+
+function settlementGroupMeta(grp) {
+  if (grp === 'jewish') return { label: 'Hebrew-script majority (Jewish)', short: 'Jewish (He-script)', cls: 'cyan' };
+  if (grp === 'arab') return { label: 'Arabic-script majority (Arab)', short: 'Arab (Ar-script)', cls: 'green' };
+  if (grp === 'mixed') return { label: 'Mixed / Disputed', short: 'Mixed / Disputed', cls: 'amber' };
+  return null;
 }
 
 function destroyChart(key) {
@@ -539,8 +546,10 @@ function openCityModal(d) {
   const rk = rankInCountry(d);
   document.getElementById('modal-title').textContent = d.name + (d.local_name && d.local_name !== d.name ? ` (${d.local_name})` : '');
   const mr = macroRegionOf(d.country);
+  const sg = d.settlement_group ? settlementGroupMeta(d.settlement_group) : null;
   document.getElementById('modal-badges').innerHTML = `
     ${countryBadge(d.country)}
+    ${sg ? `<span class="badge ${sg.cls}" title="Source: ${esc(d.settlement_group_source || '')}">${esc(sg.label)}${d.he_script_pct != null ? ` · He ${d.he_script_pct}% / Ar ${d.ar_script_pct}%` : ''}</span>` : ''}
     ${mr ? `<span class="badge other">${esc(mr.name)}</span>` : ''}
     ${d.region ? `<span class="badge other">${esc(d.region)}</span>` : ''}
     <span class="badge other">Rank #${rk.rank} of ${fmt(rk.total)} in ${esc(COUNTRY_MAP[d.country]?.name || d.country)}</span>`;
@@ -563,6 +572,8 @@ function openCityModal(d) {
       <div class="modal-stat"><div class="v">${ratio != null ? ratio.toFixed(1) + '×' : (d.total_street_km != null ? fmt(d.total_street_km) + ' km' : '—')}</div><div class="k">${ratio != null ? `L/W Ratio · ${fmt(d.total_street_km)} km net` : 'Total Street Network'}</div></div>
       <div class="modal-stat"><div class="v">${d.street_km_per_km2 != null ? d.street_km_per_km2.toFixed(2) + ' km/km²' : '—'}</div><div class="k">Network Density · ${d.pop_per_street != null ? Math.round(d.pop_per_street) + ' pop/st' : '—'}</div></div>
       <div class="modal-stat"><div class="v">${d.rarity_len_sqrt != null ? d.rarity_len_sqrt.toFixed(1) + '%' : '—'} (${gapStr})</div><div class="k">Length-Wtd Rarity (Boulevard Gap)</div></div>
+      ${d.il_overlap_pct != null ? `<div class="modal-stat"><div class="v">${d.il_overlap_pct.toFixed(1)}%</div><div class="k">IL Shared-Street Overlap · IL-Pool Rarity ${d.il_pool_rarity_sqrt != null ? d.il_pool_rarity_sqrt.toFixed(1) + '%' : '—'}</div></div>` : ''}
+      ${d.within_group_rarity_sqrt != null ? `<div class="modal-stat"><div class="v">${d.within_group_rarity_sqrt.toFixed(1)}%</div><div class="k">Within-Group Rarity (${esc(sg?.short || d.settlement_group)} · ${d.within_group_exclusive_pct?.toFixed(1) ?? '—'}% excl)</div></div>` : ''}
       ${d.founded_year != null ? `<div class="modal-stat"><div class="v">${esc(fmtYear(d.founded_year))}</div><div class="k">${d.founded_type === 'earliest_record' ? 'Earliest Record (Wikidata)' : 'Founded (Wikidata)'}</div></div>` : ''}
     </div>
     <div class="modal-block">

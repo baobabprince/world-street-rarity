@@ -20,6 +20,7 @@ let ATLAS_SELECTED_CITY = null;
     { id: 'nordics', label: 'Nordics', center: [62.0, 16.0], zoom: 5 },
     { id: 'tr', label: 'Turkey', center: [39.0, 35.2], zoom: 6 },
     { id: 'il', label: 'Israel', center: [31.65, 34.95], zoom: 8 },
+    { id: 'ps', label: 'Palestine', center: [31.9, 35.1], zoom: 8 },
     { id: 'middleeast', label: 'Middle East', center: [28.0, 46.0], zoom: 4 },
     { id: 'africa', label: 'Africa', center: [2.0, 20.0], zoom: 3 },
     { id: 'northaf', label: 'North Africa', center: [28.0, 10.0], zoom: 4 },

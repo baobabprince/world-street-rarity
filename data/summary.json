@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-19",
-  "updated_at_iso": "2026-12-19 23:53 UTC",
+  "updated_at": "2026-12-20",
+  "updated_at_iso": "2026-12-20 10:28 UTC",
   "overture_release": "2026-11-18.0",
   "default_metric": "sqrt",
   "min_population": 10000,
   "min_streets": 20,
   "min_named_streets": 5,
-  "total_countries": 162,
-  "total_cities": 23041,
-  "total_city_streets": 8994165,
+  "total_countries": 163,
+  "total_cities": 23059,
+  "total_city_streets": 8996663,
   "countries": [
     {
       "code": "IT",
@@ -35148,6 +35148,265 @@
       "spearman_founded_rarity": -0.489
     },
     {
+      "code": "PS",
+      "name": "Palestine",
+      "color": "#16a34a",
+      "center": [
+        31.9,
+        35.1
+      ],
+      "zoom": 8,
+      "bbox": [
+        34.2,
+        31.2,
+        35.6,
+        32.6
+      ],
+      "languages": [
+        "ar",
+        "he",
+        "en"
+      ],
+      "cities_count": 18,
+      "total_city_streets": 2498,
+      "unique_norm_streets": 2209,
+      "pure_exclusive_streets": 2022,
+      "searchable_shared_streets": 187,
+      "raw_valid_rows": 4042,
+      "mean_rarity_sqrt": 90.3,
+      "median_rarity_sqrt": 91.5,
+      "median_rarity_len_sqrt": 88.3,
+      "median_cliche_gap": 2.4,
+      "pct_longer_more_generic": 77.8,
+      "mean_rarity_idf": 91.2,
+      "median_rarity_idf": 92.1,
+      "mean_rarity_log": 88.5,
+      "median_rarity_log": 89.9,
+      "mean_exclusive_pct": 75.1,
+      "mean_numbered_pct": 0.46,
+      "median_built_area_km2": 3.9,
+      "median_muni_area_km2": 12.5,
+      "median_built_share_pct": 38.0,
+      "median_pop_density": 14481.2,
+      "median_street_km_per_km2": 11.09,
+      "median_pop_per_street": 861.5,
+      "median_pop_per_street_km": 1408.1,
+      "median_street_m": 363.5,
+      "mean_street_m": 514.7,
+      "spearman_built_area_rarity": 0.195,
+      "spearman_muni_area_rarity": -0.04,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 0.887,
+          "r": 0.906
+        },
+        "pop_vs_built_area": {
+          "exponent": 1.151,
+          "r": 0.754
+        },
+        "streets_vs_muni_area": {
+          "exponent": 0.615,
+          "r": 0.666
+        },
+        "streets_vs_pop": {
+          "exponent": 0.419,
+          "r": 0.616
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.965,
+          "r": 0.99
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 2022,
+          "median_m": 321.2,
+          "mean_m": 506.9
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 443,
+          "median_m": 464.0,
+          "mean_m": 746.9
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 33,
+          "median_m": 587.8,
+          "mean_m": 1397.7
+        }
+      ],
+      "most_unique_city": {
+        "name": "Jerusalem",
+        "score_sqrt": 96.9,
+        "streets": 855
+      },
+      "most_generic_city": {
+        "name": "Jericho",
+        "score_sqrt": 80.5,
+        "streets": 50
+      },
+      "top_shared": [
+        {
+          "key": "صلاح الدين",
+          "name": "صلاح الدين",
+          "n_cities": 8,
+          "pct_cities": 44.4,
+          "weight_sqrt": 0.354,
+          "weight_idf": 0.281,
+          "weight_log": 0.315
+        },
+        {
+          "key": "يافا",
+          "name": "شارع يافا",
+          "n_cities": 7,
+          "pct_cities": 38.9,
+          "weight_sqrt": 0.378,
+          "weight_idf": 0.327,
+          "weight_log": 0.333
+        },
+        {
+          "key": "جمال عبد الناصر",
+          "name": "شارع جمال عبد الناصر",
+          "n_cities": 6,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.38,
+          "weight_log": 0.356
+        },
+        {
+          "key": "المدارس",
+          "name": "شارع المدارس",
+          "n_cities": 6,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.38,
+          "weight_log": 0.356
+        },
+        {
+          "key": "القدس",
+          "name": "شارع القدس",
+          "n_cities": 6,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.38,
+          "weight_log": 0.356
+        },
+        {
+          "key": "الشهداء",
+          "name": "شارع الشهداء",
+          "n_cities": 5,
+          "pct_cities": 27.8,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.443,
+          "weight_log": 0.387
+        },
+        {
+          "key": "العوده",
+          "name": "شارع العودة",
+          "n_cities": 5,
+          "pct_cities": 27.8,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.443,
+          "weight_log": 0.387
+        },
+        {
+          "key": "الجامعه",
+          "name": "شارع الجامعة",
+          "n_cities": 5,
+          "pct_cities": 27.8,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.443,
+          "weight_log": 0.387
+        },
+        {
+          "key": "خالد بن الوليد",
+          "name": "شارع خالد بن الوليد",
+          "n_cities": 5,
+          "pct_cities": 27.8,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.443,
+          "weight_log": 0.387
+        },
+        {
+          "key": "حيفا",
+          "name": "شارع حيفا",
+          "n_cities": 5,
+          "pct_cities": 27.8,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.443,
+          "weight_log": 0.387
+        },
+        {
+          "key": "ابن خلدون",
+          "name": "ابن خلدون",
+          "n_cities": 5,
+          "pct_cities": 27.8,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.443,
+          "weight_log": 0.387
+        },
+        {
+          "key": "فلسطين",
+          "name": "شارع فلسطين",
+          "n_cities": 4,
+          "pct_cities": 22.2,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.52,
+          "weight_log": 0.431
+        },
+        {
+          "key": "اليرموك",
+          "name": "شارع اليرموك",
+          "n_cities": 4,
+          "pct_cities": 22.2,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.52,
+          "weight_log": 0.431
+        },
+        {
+          "key": "ابو بكر",
+          "name": "شارع أبو بكر",
+          "n_cities": 4,
+          "pct_cities": 22.2,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.52,
+          "weight_log": 0.431
+        },
+        {
+          "key": "اريحا",
+          "name": "اريحا",
+          "n_cities": 4,
+          "pct_cities": 22.2,
+          "weight_sqrt": 0.5,
+          "weight_idf": 0.52,
+          "weight_log": 0.431
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 12.81,
+      "mean_width_m": 12.87,
+      "median_p25_width_m": 11.12,
+      "median_p90_width_m": 16.21,
+      "median_wide_road_pct": 30.6,
+      "spearman_len_width": -0.401,
+      "spearman_width_rarity": 0.691,
+      "widest_city": {
+        "name": "Modi'in Illit",
+        "mean_width_m": 14.62,
+        "median_street_m": 410.9
+      },
+      "narrowest_city": {
+        "name": "Jericho",
+        "mean_width_m": 11.7,
+        "median_street_m": 845.5
+      },
+      "founded_coverage_pct": 72.2,
+      "median_founded_year": 1933,
+      "spearman_founded_rarity": 0.319
+    },
+    {
       "code": "KZ",
       "name": "Kazakhstan",
       "color": "#06b6d4",
@@ -42058,13 +42317,10 @@
   "cross_country_shared": [
     {
       "key": "central",
-      "name": "Jalan Central",
+      "name": "Calle Central",
       "countries_count": 35,
       "total_cities": 2420,
       "by_country": {
-        "MY": 3,
-        "AU": 27,
-        "NZ": 11,
         "ES": 48,
         "CH": 8,
         "GB": 132,
@@ -42096,18 +42352,18 @@
         "TT": 4,
         "ZA": 17,
         "IN": 28,
-        "PH": 11
+        "PH": 11,
+        "MY": 3,
+        "AU": 27,
+        "NZ": 11
       }
     },
     {
       "key": "victoria",
-      "name": "Jalan Victoria",
+      "name": "Avenue Victoria",
       "countries_count": 30,
       "total_cities": 1820,
       "by_country": {
-        "ID": 5,
-        "AU": 66,
-        "NZ": 32,
         "FR": 20,
         "DE": 6,
         "ES": 83,
@@ -42134,18 +42390,18 @@
         "MU": 5,
         "ZA": 29,
         "IN": 7,
-        "PH": 33
+        "ID": 5,
+        "PH": 33,
+        "AU": 66,
+        "NZ": 32
       }
     },
     {
       "key": "union",
-      "name": "Jalan Union",
+      "name": "Rue de l'Union",
       "countries_count": 29,
       "total_cities": 1881,
       "by_country": {
-        "MY": 5,
-        "AU": 23,
-        "NZ": 13,
         "FR": 95,
         "DE": 10,
         "ES": 97,
@@ -42171,17 +42427,18 @@
         "MQ": 4,
         "JM": 3,
         "ZA": 26,
-        "PH": 12
+        "PH": 12,
+        "MY": 5,
+        "AU": 23,
+        "NZ": 13
       }
     },
     {
       "key": "iris",
-      "name": "Iris Court",
+      "name": "Via degli Iris",
       "countries_count": 29,
       "total_cities": 1471,
       "by_country": {
-        "AU": 17,
-        "NZ": 6,
         "IT": 42,
         "FR": 232,
         "DE": 86,
@@ -42208,16 +42465,17 @@
         "MU": 4,
         "RE": 12,
         "ZA": 29,
-        "PH": 32
+        "PH": 32,
+        "AU": 17,
+        "NZ": 6
       }
     },
     {
       "key": "madrid",
-      "name": "Madrid Court",
+      "name": "Via Madrid",
       "countries_count": 28,
       "total_cities": 935,
       "by_country": {
-        "AU": 6,
         "IT": 53,
         "FR": 66,
         "ES": 268,
@@ -42244,18 +42502,16 @@
         "PR": 11,
         "MA": 4,
         "ZA": 5,
-        "PH": 44
+        "PH": 44,
+        "AU": 6
       }
     },
     {
       "key": "jupiter",
-      "name": "Jalan Jupiter",
+      "name": "Rue Jupiter",
       "countries_count": 27,
       "total_cities": 902,
       "by_country": {
-        "ID": 11,
-        "AU": 13,
-        "NZ": 3,
         "FR": 19,
         "DE": 56,
         "ES": 95,
@@ -42279,18 +42535,18 @@
         "PR": 12,
         "MU": 3,
         "ZA": 19,
-        "PH": 48
+        "ID": 11,
+        "PH": 48,
+        "AU": 13,
+        "NZ": 3
       }
     },
     {
       "key": "venus",
-      "name": "Jalan Venus",
+      "name": "Rue de Vénus",
       "countries_count": 27,
       "total_cities": 883,
       "by_country": {
-        "ID": 12,
-        "AU": 6,
-        "NZ": 4,
         "FR": 19,
         "DE": 37,
         "ES": 101,
@@ -42314,18 +42570,18 @@
         "PR": 13,
         "TR": 10,
         "ZA": 17,
-        "PH": 50
+        "ID": 12,
+        "PH": 50,
+        "AU": 6,
+        "NZ": 4
       }
     },
     {
       "key": "hospital",
-      "name": "Jalan Hospital",
+      "name": "Hospitalstraße",
       "countries_count": 26,
       "total_cities": 795,
       "by_country": {
-        "MY": 25,
-        "AU": 14,
-        "NZ": 7,
         "DE": 97,
         "ES": 120,
         "GB": 70,
@@ -42348,18 +42604,18 @@
         "MU": 3,
         "ZA": 29,
         "IN": 64,
-        "PH": 5
+        "PH": 5,
+        "MY": 25,
+        "AU": 14,
+        "NZ": 7
       }
     },
     {
       "key": "orion",
-      "name": "Jalan Orion",
+      "name": "Rue d'Orion",
       "countries_count": 26,
       "total_cities": 661,
       "by_country": {
-        "ID": 3,
-        "AU": 18,
-        "NZ": 7,
         "FR": 18,
         "DE": 17,
         "ES": 50,
@@ -42382,17 +42638,18 @@
         "DO": 3,
         "PR": 6,
         "ZA": 12,
-        "PH": 14
+        "ID": 3,
+        "PH": 14,
+        "AU": 18,
+        "NZ": 7
       }
     },
     {
       "key": "aurora",
-      "name": "Aurora Place",
+      "name": "Via Aurora",
       "countries_count": 25,
       "total_cities": 896,
       "by_country": {
-        "AU": 21,
-        "NZ": 9,
         "IT": 44,
         "DE": 7,
         "ES": 66,
@@ -42415,17 +42672,17 @@
         "DO": 5,
         "PR": 8,
         "ZA": 16,
-        "PH": 24
+        "PH": 24,
+        "AU": 21,
+        "NZ": 9
       }
     },
     {
       "key": "canada",
-      "name": "Canada Close",
+      "name": "Via Canada",
       "countries_count": 25,
       "total_cities": 890,
       "by_country": {
-        "AU": 4,
-        "NZ": 4,
         "IT": 30,
         "FR": 39,
         "ES": 74,
@@ -42448,18 +42705,17 @@
         "DO": 7,
         "PR": 3,
         "ZA": 4,
-        "PH": 25
+        "PH": 25,
+        "AU": 4,
+        "NZ": 4
       }
     },
     {
       "key": "lima",
-      "name": "Gang Lima",
+      "name": "Via Lima",
       "countries_count": 25,
       "total_cities": 710,
       "by_country": {
-        "ID": 3,
-        "MY": 14,
-        "AU": 5,
         "IT": 10,
         "FR": 3,
         "ES": 50,
@@ -42481,18 +42737,18 @@
         "MX": 131,
         "PR": 7,
         "ZA": 6,
-        "PH": 10
+        "ID": 3,
+        "PH": 10,
+        "MY": 14,
+        "AU": 5
       }
     },
     {
       "key": "park",
-      "name": "Jalan Park",
+      "name": "Parkstraße",
       "countries_count": 24,
       "total_cities": 4234,
       "by_country": {
-        "MY": 3,
-        "AU": 81,
-        "NZ": 37,
         "DE": 587,
         "CH": 48,
         "GB": 187,
@@ -42513,17 +42769,18 @@
         "NA": 5,
         "ZA": 37,
         "IN": 46,
-        "PH": 25
+        "PH": 25,
+        "MY": 3,
+        "AU": 81,
+        "NZ": 37
       }
     },
     {
       "key": "kennedy",
-      "name": "Kennedy Street",
+      "name": "Via Kennedy",
       "countries_count": 24,
       "total_cities": 1068,
       "by_country": {
-        "AU": 39,
-        "NZ": 14,
         "IT": 72,
         "FR": 23,
         "DE": 10,
@@ -42545,17 +42802,17 @@
         "MA": 3,
         "ZA": 4,
         "IN": 4,
-        "PH": 8
+        "PH": 8,
+        "AU": 39,
+        "NZ": 14
       }
     },
     {
       "key": "paris",
-      "name": "Jalan Paris",
+      "name": "Rue de Paris",
       "countries_count": 24,
       "total_cities": 962,
       "by_country": {
-        "ID": 4,
-        "AU": 11,
         "FR": 235,
         "DE": 3,
         "ES": 115,
@@ -42577,17 +42834,17 @@
         "MA": 7,
         "RE": 5,
         "ZA": 7,
-        "PH": 26
+        "ID": 4,
+        "PH": 26,
+        "AU": 11
       }
     },
     {
       "key": "florida",
-      "name": "Florida Court",
+      "name": "Via Florida",
       "countries_count": 24,
       "total_cities": 851,
       "by_country": {
-        "AU": 12,
-        "NZ": 3,
         "IT": 5,
         "FR": 5,
         "ES": 74,
@@ -42609,18 +42866,17 @@
         "MX": 88,
         "PR": 5,
         "ZA": 11,
-        "PH": 26
+        "PH": 26,
+        "AU": 12,
+        "NZ": 3
       }
     },
     {
       "key": "marina",
-      "name": "Marina",
+      "name": "Via Marina",
       "countries_count": 24,
       "total_cities": 648,
       "by_country": {
-        "ID": 4,
-        "AU": 19,
-        "NZ": 4,
         "IT": 71,
         "DE": 3,
         "ES": 105,
@@ -42641,17 +42897,18 @@
         "GP": 3,
         "TR": 8,
         "ZA": 10,
-        "PH": 9
+        "ID": 4,
+        "PH": 9,
+        "AU": 19,
+        "NZ": 4
       }
     },
     {
       "key": "acacia",
-      "name": "Acacia Street",
+      "name": "Via dell'Acacia",
       "countries_count": 23,
       "total_cities": 1297,
       "by_country": {
-        "AU": 59,
-        "NZ": 15,
         "IT": 10,
         "FR": 9,
         "ES": 75,
@@ -42672,7 +42929,9 @@
         "ZW": 8,
         "ZA": 36,
         "SA": 3,
-        "PH": 98
+        "PH": 98,
+        "AU": 59,
+        "NZ": 15
       }
     },
     {
@@ -42708,14 +42967,10 @@
     },
     {
       "key": "flora",
-      "name": "Flora",
+      "name": "Via Flora",
       "countries_count": 23,
       "total_cities": 663,
       "by_country": {
-        "ID": 3,
-        "MY": 7,
-        "AU": 17,
-        "NZ": 3,
         "IT": 21,
         "FR": 6,
         "DE": 69,
@@ -42734,18 +42989,19 @@
         "CA": 17,
         "MX": 15,
         "ZA": 10,
-        "PH": 6
+        "ID": 3,
+        "PH": 6,
+        "MY": 7,
+        "AU": 17,
+        "NZ": 3
       }
     },
     {
       "key": "panorama",
-      "name": "Jalan Panorama",
+      "name": "Rue du Panorama",
       "countries_count": 23,
       "total_cities": 647,
       "by_country": {
-        "ID": 10,
-        "AU": 36,
-        "NZ": 12,
         "FR": 37,
         "DE": 154,
         "ES": 5,
@@ -42765,17 +43021,18 @@
         "PR": 3,
         "MQ": 3,
         "ZA": 16,
-        "PH": 4
+        "ID": 10,
+        "PH": 4,
+        "AU": 36,
+        "NZ": 12
       }
     },
     {
       "key": "washington",
-      "name": "Washington Street",
+      "name": "Viale Washington",
       "countries_count": 22,
       "total_cities": 2222,
       "by_country": {
-        "AU": 16,
-        "NZ": 8,
         "IT": 6,
         "FR": 18,
         "DE": 6,
@@ -42795,17 +43052,17 @@
         "MX": 28,
         "PR": 5,
         "ZA": 8,
-        "PH": 45
+        "PH": 45,
+        "AU": 16,
+        "NZ": 8
       }
     },
     {
       "key": "roma",
-      "name": "Roma Street",
+      "name": "Via Roma",
       "countries_count": 22,
       "total_cities": 1783,
       "by_country": {
-        "AU": 14,
-        "NZ": 3,
         "IT": 1015,
         "ES": 135,
         "GB": 5,
@@ -42825,17 +43082,17 @@
         "MX": 112,
         "PR": 4,
         "ZA": 6,
-        "PH": 9
+        "PH": 9,
+        "AU": 14,
+        "NZ": 3
       }
     },
     {
       "key": "flores",
-      "name": "Jalan Flores",
+      "name": "Calle de las Flores / Carrer de les Flors",
       "countries_count": 22,
       "total_cities": 1462,
       "by_country": {
-        "ID": 25,
-        "AU": 4,
         "ES": 131,
         "PT": 95,
         "NL": 19,
@@ -42855,7 +43112,9 @@
         "DO": 4,
         "PR": 6,
         "AO": 3,
-        "PH": 17
+        "ID": 25,
+        "PH": 17,
+        "AU": 4
       }
     },
     {
@@ -42889,7 +43148,7 @@
       }
     }
   ],
-  "total_with_founded_year": 9743,
-  "total_with_road_width": 22979,
+  "total_with_founded_year": 9756,
+  "total_with_road_width": 22997,
   "ms_road_detections_drop": "2025.04.28"
 }

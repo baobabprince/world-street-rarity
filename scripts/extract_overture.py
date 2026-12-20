@@ -171,6 +171,15 @@ def _build_pairs_sql(
         """
 
 
+def _overture_country_sql(col: str, overture_country: str | list[str]) -> str:
+    """Build SQL equality or IN predicate for one or multiple Overture country codes."""
+    if isinstance(overture_country, list):
+        quoted = ", ".join("'" + str(c).replace("'", "''") + "'" for c in overture_country)
+        return f"{col} IN ({quoted})"
+    esc = str(overture_country).replace("'", "''")
+    return f"{col} = '{esc}'"
+
+
 def _build_cities_sql(
     country_cfg: dict[str, Any],
     release: str,
@@ -192,6 +201,11 @@ def _build_cities_sql(
     if exclude_names:
         quoted = ", ".join("'" + n.replace("'", "''") + "'" for n in exclude_names)
         exclude_filter_d = f"AND d.names.primary NOT IN ({quoted})"
+    pop_filter_d = (
+        f"(d.population >= {min_population} OR d.population IS NULL)"
+        if country_cfg.get("include_null_pop")
+        else f"d.population >= {min_population}"
+    )
 
     unify_exclude_d = ""
     unify_exclude_a = ""
@@ -273,7 +287,7 @@ def _build_cities_sql(
                     (
                         SELECT MAX(l2.population)
                         FROM read_parquet('{div_url}') l2
-                        WHERE l2.country = '{overture_country}'
+                        WHERE {_overture_country_sql('l2.country', overture_country)}
                           AND l2.region = '{rc_esc}'
                           AND l2.subtype = 'locality'
                           AND l2.population >= {min_population}
@@ -298,12 +312,12 @@ def _build_cities_sql(
             FROM read_parquet('{div_url}') d
             JOIN read_parquet('{area_url}') a
               ON a.division_id = d.id
-             AND a.country = '{overture_country}'
+             AND {_overture_country_sql('a.country', overture_country)}
              {a_match}
              AND a.subtype = 'region'
              AND a.is_land = true
              {area_bbox_filter}
-            WHERE d.country = '{overture_country}'
+            WHERE {_overture_country_sql('d.country', overture_country)}
               {d_match}
               AND d.subtype = 'region'
             GROUP BY d.id
@@ -332,17 +346,17 @@ def _build_cities_sql(
                        ST_Y(d.geometry) AS pt_lat,
                        ST_X(d.geometry) AS pt_lon
                 FROM read_parquet('{div_url}') d
-                WHERE d.country = '{overture_country}'
+                WHERE {_overture_country_sql('d.country', overture_country)}
                   {region_filter_d}
                   {exclude_filter_d}
                   {unify_exclude_d}
                   AND d.subtype = 'locality'
-                  AND d.population >= {min_population}
+                  AND {pop_filter_d}
             ),
             loc_areas AS (
                 SELECT a.division_id, a.geometry, a.bbox
                 FROM read_parquet('{area_url}') a
-                WHERE a.country = '{overture_country}'
+                WHERE {_overture_country_sql('a.country', overture_country)}
                   {region_filter_a}
                   {unify_exclude_a}
                   AND a.subtype = 'locality'
@@ -375,7 +389,7 @@ def _build_cities_sql(
                 SELECT a.division_id, a.names.primary AS area_name, a.names.common['en'] AS area_en,
                        a.region, a.geometry, a.bbox
                 FROM read_parquet('{area_url}') a
-                WHERE a.country = '{overture_country}'
+                WHERE {_overture_country_sql('a.country', overture_country)}
                   {region_filter_a}
                   {unify_exclude_a}
                   AND a.is_land = true
@@ -444,19 +458,18 @@ def _build_cities_sql(
                 SELECT d.id, d.names.primary AS loc_name, d.names.common['en'] AS en_name,
                        d.population, d.geometry, d.bbox,
                        {region_expr} AS region_name
-                FROM read_parquet('{div_url}') d
-                WHERE d.country = '{overture_country}'
+                WHERE {_overture_country_sql('d.country', overture_country)}
                   {region_filter_d}
                   {exclude_filter_d}
                   {unify_exclude_d}
                   AND d.subtype = 'locality'
-                  AND d.population >= {min_population}
+                  AND {pop_filter_d}
             ),
             areas AS (
                 SELECT a.division_id, a.names.primary AS area_name, a.names.common['en'] AS area_en,
                        a.region, a.geometry, a.bbox
                 FROM read_parquet('{area_url}') a
-                WHERE a.country = '{overture_country}'
+                WHERE {_overture_country_sql('a.country', overture_country)}
                   {region_filter_a}
                   {unify_exclude_a}
                   AND a.is_land = true
@@ -493,12 +506,12 @@ def _build_cities_sql(
                        ST_Y(d.geometry) AS pt_lat,
                        ST_X(d.geometry) AS pt_lon
                 FROM read_parquet('{div_url}') d
-                WHERE d.country = '{overture_country}'
+                WHERE {_overture_country_sql('d.country', overture_country)}
                   {region_filter_d}
                   {exclude_filter_d}
                   {unify_exclude_d}
                   AND d.subtype = 'locality'
-                  AND d.population >= {min_population}
+                  AND {pop_filter_d}
             )
             SELECT
                 l.id AS city_id,
@@ -514,7 +527,7 @@ def _build_cities_sql(
             FROM locs l
             JOIN read_parquet('{area_url}') a
               ON a.division_id = l.id
-             AND a.country = '{overture_country}'
+             AND {_overture_country_sql('a.country', overture_country)}
              {region_filter_a}
              AND a.subtype = 'locality'
              AND a.is_land = true

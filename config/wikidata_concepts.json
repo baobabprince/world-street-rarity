@@ -1755,6 +1755,15 @@
         "en",
         "fr"
       ]
+    },
+    "PS": {
+      "qid": "Q219060",
+      "hist_qids": [],
+      "search_langs": [
+        "ar",
+        "he",
+        "en"
+      ]
     }
   },
   "concepts": [

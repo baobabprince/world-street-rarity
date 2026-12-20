@@ -656,10 +656,12 @@ def fetch_locality_qids_in_polygons(
     polygons_pq = fetch_city_polygons(cfg, cities_by_cc, force=False)
 
     ov_by_cc = {c["code"]: c.get("overture_country", c["code"]) for c in cfg["countries"]}
-    wanted_rows = [
-        {"city_id": c["id"], "cc": cc, "overture_country": ov_by_cc.get(cc, cc)}
-        for cc, c in missing_items
-    ]
+    wanted_rows = []
+    for cc, c in missing_items:
+        ov_val = ov_by_cc.get(cc, cc)
+        ov_list = ov_val if isinstance(ov_val, list) else [ov_val]
+        for oc in ov_list:
+            wanted_rows.append({"city_id": c["id"], "cc": cc, "overture_country": oc})
     wanted_df = pd.DataFrame(wanted_rows)
     ov_countries = sorted(wanted_df["overture_country"].unique().tolist())
     ov_sql = ", ".join(f"'{c}'" for c in ov_countries)
@@ -1087,7 +1089,10 @@ def main() -> None:
             yr = c.get("founded_year")
             if args.force or ("founded_year" not in c) or yr is None or yr >= 1965 or is_admin_country:
                 target_cities.append((code, c))
-                target_ov_countries.add(ov_cc)
+                if isinstance(ov_cc, list):
+                    target_ov_countries.update(ov_cc)
+                else:
+                    target_ov_countries.add(ov_cc)
 
     target_ids = {c["id"] for _, c in target_cities}
     client = _PoliteHttpClient(min_interval=0.06)

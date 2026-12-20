@@ -837,6 +837,7 @@ def test_road_width_country_mapping():
     ):
         assert new_code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[new_code]
     assert "TL" not in ISO2_TO_MS_CODES
+    assert ISO2_TO_MS_CODES["PS"] == ["XXW", "XXG", "ISR", "JOR", "EGY"]
 
 
 def test_generated_outputs_integrity():
@@ -928,7 +929,7 @@ def test_generated_outputs_integrity():
     assert by_cc["SG"].get("is_benchmark") is True
     assert by_cc["SG"]["cities_count"] == 1
     non_bench = [c for c in countries if not c.get("is_benchmark")]
-    assert summary["total_countries"] == len(non_bench) == 162
+    assert summary["total_countries"] == len(non_bench) == 163
     assert summary["total_cities"] == sum(c["cities_count"] for c in non_bench)
     assert summary["total_city_streets"] == sum(c["total_city_streets"] for c in non_bench)
     assert summary["total_with_road_width"] <= summary["total_cities"]
@@ -943,9 +944,29 @@ def test_generated_outputs_integrity():
         "GE": 25, "AM": 25, "AZ": 65,
         "ID": 230, "TH": 90, "VN": 130, "PH": 370, "MY": 95, "MM": 35, "KH": 5, "LA": 4, "BN": 7,
         "AU": 135, "NZ": 55, "PG": 14, "FJ": 5, "NC": 9, "PF": 3, "VU": 2,
+        "PS": 15,
     }
     for cc, floor in new_floors.items():
         assert by_cc[cc]["cities_count"] >= floor, f"{cc}: {by_cc[cc]['cities_count']} < {floor}"
+
+    # Palestine (PS) settlement-group classification & IL comparison integrity
+    ps_cities = json.loads((ROOT / "data" / "countries" / "PS.json").read_text(encoding="utf-8"))
+    ps_names = {c["name"] for c in ps_cities}
+    for bad in ("Mateh Binyamin Regional Council", "Gush Etzion Regional Council", "Har Hevron Regional Council", "Shomron Regional Council"):
+        assert bad not in ps_names, f"Regional council leaked into PS: {bad}"
+    for c in ps_cities:
+        assert c["settlement_group"] in ("jewish", "arab", "mixed"), c["name"]
+        assert c["settlement_group_source"] in ("overture_street_script_majority", "disputed_status_override")
+        assert 0.0 <= c["he_script_pct"] <= 100.0
+        assert 0.0 <= c["ar_script_pct"] <= 100.0
+        assert c["il_overlap_pct"] is not None and 0.0 <= c["il_overlap_pct"] <= 100.0
+        assert c["il_pool_rarity_sqrt"] is not None and 0.0 <= c["il_pool_rarity_sqrt"] <= 100.0
+    jer = next(c for c in ps_cities if c["name"] == "Jerusalem")
+    assert jer["settlement_group"] == "mixed" and jer["settlement_group_source"] == "disputed_status_override"
+    ps_jewish = [c for c in ps_cities if c["settlement_group"] == "jewish"]
+    ps_arab = [c for c in ps_cities if c["settlement_group"] == "arab"]
+    assert len(ps_jewish) >= 5 and all(c["within_group_rarity_sqrt"] is not None for c in ps_jewish)
+    assert len(ps_arab) >= 8 and all(c["within_group_rarity_sqrt"] is not None for c in ps_arab)
 
     assert by_cc["IR"]["cities_count"] >= 400
     assert by_cc["IQ"]["cities_count"] >= 40
@@ -1347,7 +1368,7 @@ def test_themes_json_integrity():
             assert 1 <= val[2] <= cities_by_cc[cc], f"{u['id']} {cc}: {val}"
 
     profiles = data.get("country_profiles", [])
-    assert len(profiles) == len(summary["countries"]) == 164
+    assert len(profiles) == len(summary["countries"]) == 165
     prof_by_cc = {p["code"]: p for p in profiles}
     for cc in ("US", "IN", "IL", "FR", "IT"):
         assert prof_by_cc[cc]["top_n_evaluated"] == 250
@@ -1429,4 +1450,24 @@ def test_asia_oceania_multilingual_normalization():
     assert normalize_street("Te Ara o Taranaki", ["en", "en_au", "mi"])[0] == "taranaki"
     assert normalize_street("Route Territoriale 1", ["fr"]) == ("", "", False)
     assert normalize_street("Servitude Bambridge", ["fr"])[0] == "bambridge"
+
+
+def test_ps_settlement_script_classification_and_overture_filter():
+    from build_data import classify_settlement_group
+    from extract_overture import _overture_country_sql
+
+    assert _overture_country_sql("d.country", "IL") == "d.country = 'IL'"
+    assert _overture_country_sql("d.country", ["XW", "XG"]) == "d.country IN ('XW', 'XG')"
+
+    grp, src, he_p, ar_p = classify_settlement_group("c1", ["רחוב הרצל", "שדרות בן גוריון", "רחוב ז'בוטינסקי", "Main St"])
+    assert (grp, src) == ("jewish", "overture_street_script_majority") and he_p == 75.0 and ar_p == 0.0
+
+    grp, src, he_p, ar_p = classify_settlement_group("c2", ["شارع فلسطين", "شارع صلاح الدين", "Main St"])
+    assert (grp, src) == ("arab", "overture_street_script_majority") and ar_p == 66.7 and he_p == 0.0
+
+    grp, src, _, _ = classify_settlement_group("c3", ["רחוב א", "شارع أ", "Main St", "Park Rd"])
+    assert (grp, src) == ("mixed", "overture_street_script_majority")
+
+    grp, src, _, _ = classify_settlement_group("j1", ["רחוב יפו", "רחוב המלך דוד"], disputed_mixed_ids={"j1"})
+    assert (grp, src) == ("mixed", "disputed_status_override")
 

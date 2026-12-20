@@ -1488,6 +1488,26 @@
       "color": "#22c55e"
     },
     {
+      "code": "PS",
+      "name": "Palestine",
+      "overture_country": ["XW", "XG"],
+      "include_null_pop": true,
+      "classify_street_script": true,
+      "disputed_mixed_ids": ["28028b9d-b794-4dab-96b5-cc1618387174"],
+      "exclude_names": [
+        "מועצה אזורית מטה בנימין",
+        "מועצה אזורית גוש עציון",
+        "מועצה אזורית הר חברון",
+        "מועצה אזורית שומרון",
+        "מזרח ירושלים"
+      ],
+      "languages": ["ar", "he", "en"],
+      "bbox": [34.2, 31.2, 35.6, 32.6],
+      "center": [31.9, 35.1],
+      "zoom": 8,
+      "color": "#16a34a"
+    },
+    {
       "code": "KZ",
       "name": "Kazakhstan",
       "languages": ["kk", "ru"],

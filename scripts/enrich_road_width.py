@@ -185,6 +185,7 @@ ISO2_TO_MS_CODES: dict[str, list[str]] = {
     "SY": ["SYR"],
     "IQ": ["IRQ"],
     "IR": ["IRN"],
+    "PS": ["XXW", "XXG", "ISR", "JOR", "EGY"],
     "ID": ["IDN"],
     "TH": ["THA"],
     "VN": ["VNM"],
@@ -338,28 +339,32 @@ def fetch_city_polygons(
     polygons_pq = CACHE_DIR / f"city_polygons_{release}_v1.parquet"
 
     wanted_rows: list[dict[str, Any]] = []
+    wanted_pairs: set[tuple[str, str]] = set()
     for c_cfg in cfg["countries"]:
         code = c_cfg["code"]
         clist = cities_by_cc.get(code, [])
         if not clist:
             continue
         overture_country = c_cfg.get("overture_country", code)
+        ov_list = overture_country if isinstance(overture_country, list) else [overture_country]
         area_mode = c_cfg.get("area_mode", "locality")
         subtype = _AREA_MODE_TO_SUBTYPE.get(area_mode, "locality")
         allow_county = area_mode == "locality_or_county_spatial"
         allow_region = bool(c_cfg.get("unify_regions"))
         for city in clist:
-            wanted_rows.append({
-                "country_code": code,
-                "overture_country": overture_country,
-                "city_id": city["id"],
-                "allowed_subtype": subtype,
-                "allow_county": allow_county,
-                "allow_region": allow_region,
-                "lat": float(city["lat"]) if city.get("lat") is not None else None,
-                "lon": float(city["lon"]) if city.get("lon") is not None else None,
-            })
-    total_wanted = len(wanted_rows)
+            wanted_pairs.add((code, city["id"]))
+            for oc in ov_list:
+                wanted_rows.append({
+                    "country_code": code,
+                    "overture_country": oc,
+                    "city_id": city["id"],
+                    "allowed_subtype": subtype,
+                    "allow_county": allow_county,
+                    "allow_region": allow_region,
+                    "lat": float(city["lat"]) if city.get("lat") is not None else None,
+                    "lon": float(city["lon"]) if city.get("lon") is not None else None,
+                })
+    total_wanted = len(wanted_pairs)
 
     has_existing = False
     if polygons_pq.exists() and not force:
@@ -375,7 +380,7 @@ def fetch_city_polygons(
         ]
         if not missing_rows:
             print(
-                f"Using cached city polygons ({len(existing_pairs):,}/{len(wanted_rows):,}): {polygons_pq.name}",
+                f"Using cached city polygons ({len(existing_pairs):,}/{total_wanted:,}): {polygons_pq.name}",
                 flush=True,
             )
             return polygons_pq
@@ -383,9 +388,10 @@ def fetch_city_polygons(
         if has_existing:
             wanted_rows = missing_rows
             missing_ccs = sorted({r["country_code"] for r in missing_rows})
+            missing_city_cnt = len({(r["country_code"], r["city_id"]) for r in missing_rows})
             print(
                 f"Incremental polygon fetch: keeping {len(existing_pairs):,} cached polygons, "
-                f"fetching {len(wanted_rows):,} missing cities across {len(missing_ccs)} countries...",
+                f"fetching {missing_city_cnt:,} missing cities across {len(missing_ccs)} countries...",
                 flush=True,
             )
 

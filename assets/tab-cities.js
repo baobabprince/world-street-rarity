@@ -8,6 +8,7 @@ const CMP_PRESETS = [
   { id: 'mega', label: 'Megacities', picks: ['BR:São Paulo', 'RU:Moscow', 'FR:Paris', 'NY:Brooklyn'] },
   { id: 'af_tr', label: 'Africa & Turkey', picks: ['EG:Cairo', 'ZA:Cape Town', 'MA:Casablanca', 'TR:Fatih'] },
   { id: 'middleeast', label: 'Middle East', picks: ['IR:Tehran', 'SA:Riyadh governorate', 'AE:Dubai Emirate', 'IQ:Baghdad'] },
+  { id: 'ps_il', label: 'PS & IL', picks: ['PS:Ramallah', 'PS:Gaza', 'PS:Ariel', 'IL:Tel-Aviv'] },
   { id: 'india', label: 'India Metros', picks: ['IN:Delhi', 'IN:Bengaluru', 'IN:Chennai', 'IN:Kolkata'] },
   { id: 'seasia', label: 'SE Asia', picks: ['SG:Singapore', 'ID:Jakarta', 'TH:Bangkok', 'VN:Ho Chi Minh City'] },
   { id: 'centasia', label: 'Central Asia & Caucasus', picks: ['KZ:Almaty', 'UZ:Tashkent', 'GE:Tbilisi', 'AZ:Baku'] },
@@ -36,7 +37,7 @@ function applyComparePreset(presetId) {
 
   const COL_DEFS = {
     rank: { label: '#', num: true, sort: 'rank', get: (d, rm) => rm.get(d.id), cell: (d, rm) => `<td class="muted num-col">${rm.get(d.id)}</td>`, csv: (d, rm) => rm.get(d.id) },
-    name: { label: 'City', num: false, sort: 'name', get: d => d.name, cell: d => `<td><strong>${esc(d.name)}</strong></td>`, csv: d => d.name },
+    name: { label: 'City', num: false, sort: 'name', get: d => d.name, cell: d => { const sg = d.settlement_group ? settlementGroupMeta(d.settlement_group) : null; return `<td><strong>${esc(d.name)}</strong>${sg ? ` <span class="badge ${sg.cls}" style="font-size:.66rem;padding:.08rem .35rem">${esc(sg.short)}</span>` : ''}</td>`; }, csv: d => d.name },
     country: { label: 'Country', num: false, sort: 'country', get: d => d.country, cell: d => `<td>${countryBadge(d.country)}</td>`, csv: d => d.country },
     region: { label: 'Region', num: false, sort: 'region', get: d => d.region || '', cell: d => `<td>${esc(d.region || '—')}</td>`, csv: d => d.region || '' },
     streets: { label: 'Streets', num: true, sort: 'streets', get: d => d.streets, cell: d => `<td class="num-col">${fmt(d.streets)}</td>`, csv: d => d.streets },
@@ -326,8 +327,8 @@ function applyComparePreset(presetId) {
       const s = String(v ?? '');
       return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
     };
-    const header = colKeys.map(k => csvEsc(COL_DEFS[k].label)).join(',');
-    const lines = rows.map(d => colKeys.map(k => csvEsc(COL_DEFS[k].csv(d, rankMap))).join(','));
+    const header = colKeys.map(k => csvEsc(COL_DEFS[k].label)).join(',') + (ACTIVE_COUNTRY === 'PS' ? ',Settlement Group,Settlement Group Source,He Script %,Ar Script %,IL Overlap %,IL-Pool Rarity %' : '');
+    const lines = rows.map(d => colKeys.map(k => csvEsc(COL_DEFS[k].csv(d, rankMap))).join(',') + (ACTIVE_COUNTRY === 'PS' ? `,${csvEsc(d.settlement_group ?? '')},${csvEsc(d.settlement_group_source ?? '')},${csvEsc(d.he_script_pct ?? '')},${csvEsc(d.ar_script_pct ?? '')},${csvEsc(d.il_overlap_pct ?? '')},${csvEsc(d.il_pool_rarity_sqrt ?? '')}` : ''));
     const blob = new Blob([[header, ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -337,6 +338,102 @@ function applyComparePreset(presetId) {
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+  }
+
+  function renderPsIlGroupComparison() {
+    const el = document.getElementById('ps-il-group-compare');
+    if (!el) return;
+    const ilCities = (CITY_CACHE.IL || []).filter(d => d.streets >= MIN_STREETS);
+    const psCities = (CITY_CACHE.PS || []).filter(d => d.streets >= MIN_STREETS);
+    if (!ilCities.length || !psCities.length) {
+      el.innerHTML = '';
+      return;
+    }
+    const psJewish = psCities.filter(d => d.settlement_group === 'jewish');
+    const psArab = psCities.filter(d => d.settlement_group === 'arab');
+    const psMixed = psCities.filter(d => d.settlement_group === 'mixed');
+
+    const summarize = (list, isIl) => {
+      const withW = list.filter(d => d.mean_width_m != null);
+      const lens = list.map(d => d.median_street_m).filter(v => v != null && v > 0);
+      const dens = list.map(d => d.pop_density).filter(v => v != null && v > 0);
+      const yrs = list.map(d => d.founded_year).filter(v => v != null);
+      const wide = withW.map(d => d.wide_road_pct).filter(v => v != null);
+      const wgR = list.map(d => d.within_group_rarity_sqrt).filter(v => v != null);
+      const wgE = list.map(d => d.within_group_exclusive_pct).filter(v => v != null);
+      const ilO = list.map(d => d.il_overlap_pct).filter(v => v != null);
+      const ilR = list.map(d => d.il_pool_rarity_sqrt).filter(v => v != null);
+      return {
+        n: list.length,
+        streets: list.reduce((s, d) => s + (d.streets || 0), 0),
+        nativeRar: list.length ? avg(list.map(meanOf)) : null,
+        wgRar: isIl ? (list.length ? avg(list.map(d => d.rarity_mean_sqrt)) : null) : (wgR.length ? avg(wgR) : null),
+        wgExcl: isIl ? (list.length ? avg(list.map(d => d.exclusive_pct)) : null) : (wgE.length ? avg(wgE) : null),
+        ilOverlap: isIl ? null : (ilO.length ? avg(ilO) : null),
+        ilPoolRar: isIl ? null : (ilR.length ? avg(ilR) : null),
+        medLen: lens.length ? median(lens) : null,
+        medW: withW.length ? median(withW.map(d => d.mean_width_m)) : null,
+        medWide: wide.length ? median(wide) : null,
+        medDens: dens.length ? median(dens) : null,
+        medYr: yrs.length ? Math.round(median(yrs)) : null,
+        list
+      };
+    };
+
+    const cols = [
+      { title: 'Israel (IL)', sub: 'All qualifying IL cities', color: '#06b6d4', st: summarize(ilCities, true), isIl: true },
+      { title: 'PS — Jewish Localities', sub: 'Hebrew-script majority', color: '#38bdf8', st: summarize(psJewish, false), isIl: false },
+      { title: 'PS — Arab Localities', sub: 'Arabic-script majority (standalone)', color: '#10b981', st: summarize(psArab, false), isIl: false }
+    ];
+    const fmtVal = (v, sfx = '', dec = 1) => v == null || isNaN(v) ? '—' : Number(v).toFixed(dec) + sfx;
+    const chipList = list => list.map(c => `<button type="button" class="chip btn-chip" data-ps-city-id="${esc(c.id)}" data-ps-cc="${esc(c.country)}">${esc(c.name)}</button>`).join('');
+
+    const rows = [
+      ['Qualifying Localities (≥' + fmt(MIN_STREETS) + ' sts)', c => fmt(c.st.n)],
+      ['Total Named Streets', c => fmt(c.st.streets)],
+      [`Native Country Rarity (${metricLabel()})`, c => fmtVal(c.st.nativeRar, '%')],
+      ['Within-Group Rarity (Sqrt %)', c => fmtVal(c.st.wgRar, '%')],
+      ['Within-Group Exclusive %', c => fmtVal(c.st.wgExcl, '%')],
+      ['Shared-Street Overlap with IL (n≥2)', c => c.isIl ? '<span class="muted">Reference pool</span>' : fmtVal(c.st.ilOverlap, '%')],
+      ['Rarity Scored vs. IL City Pool', c => c.isIl ? fmtVal(c.st.wgRar, '%') : fmtVal(c.st.ilPoolRar, '%')],
+      ['Median Street Length (Overture)', c => c.st.medLen != null ? Math.round(c.st.medLen) + ' m' : '—'],
+      ['Median Road Width (MS ML)', c => fmtVal(c.st.medW, ' m', 2)],
+      ['Wide Roads ≥14m (Median %)', c => fmtVal(c.st.medWide, '%')],
+      ['Built-Up Pop Density (Median)', c => c.st.medDens != null ? fmt(Math.round(c.st.medDens)) + '/km²' : '—'],
+      ['Median Founded Year (Wikidata)', c => c.st.medYr != null ? esc(fmtYear(c.st.medYr, true)) : '—']
+    ];
+
+    el.innerHTML = `
+      <section style="background:var(--surface2);margin-top:.5rem">
+        <h2 style="font-size:1.05rem;margin-bottom:.25rem">
+          <span>Palestine (PS) Settlement Groups vs. Israel (IL)</span>
+          <span class="badge other">Street-script proxy comparison</span>
+        </h2>
+        <p class="muted" style="margin:.15rem 0 .75rem">Non-destructive comparison of street-naming and urban-geometry patterns under identical filters (≥${fmt(MIN_STREETS)} streets). Existing <code>IL</code> and <code>PS</code> country scores are unchanged. <code>IL</code> overlap is measured against <code>data/search/IL.json</code> (shared Israeli streets appearing in ≥2 IL cities).</p>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead><tr>
+              <th>Metric</th>
+              ${cols.map(c => `<th class="num-col"><span class="cc-dot" style="background:${c.color};margin-right:5px"></span>${esc(c.title)}<div class="muted" style="font-weight:400;font-size:.72rem">${esc(c.sub)}</div></th>`).join('')}
+            </tr></thead>
+            <tbody>
+              ${rows.map(([label, fn]) => `<tr><td class="muted">${esc(label)}</td>${cols.map(c => `<td class="num-col">${fn(c)}</td>`).join('')}</tr>`).join('')}
+              <tr>
+                <td class="muted">Included Localities</td>
+                ${cols.map(c => `<td style="white-space:normal;max-width:280px">${c.isIl ? `<span class="muted">${fmt(c.st.n)} cities (select IL filter above to browse)</span>` : (chipList(c.st.list) || '—')}</td>`).join('')}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        ${psMixed.length ? `<div class="muted" style="margin-top:.6rem;font-size:.82rem"><span class="badge amber">Mixed / Disputed</span> Excluded from both comparative groups: ${chipList(psMixed)} (Overture <code>XW</code> polygon 70.3 km² · <code>disputed_status_override</code> — shared city, distinct from single-script localities).</div>` : ''}
+        <p class="muted" style="margin:.55rem 0 0;font-size:.78rem"><strong>Classification rule:</strong> Localities are grouped by Overture street-name script majority (<code>he_script_pct ≥ 60%</code> &amp; ≥75% of Semitic-script streets → Jewish/Hebrew-script; <code>ar_streets &gt; he_streets</code> &amp; <code>he_script_pct ≤ 15%</code> → Arab/Arabic-script; Jerusalem explicitly separated as Mixed/Disputed). This proxy classifies street-naming scripts rather than ranking populations.</p>
+      </section>`;
+    el.querySelectorAll('[data-ps-city-id]').forEach(btn => {
+      btn.onclick = () => {
+        const city = (CITY_CACHE[btn.dataset.psCc] || []).find(x => x.id === btn.dataset.psCityId);
+        if (city) openCityModal(city);
+      };
+    });
   }
 
   function renderMetaTable() {
@@ -382,6 +479,7 @@ function applyComparePreset(presetId) {
             </section>
             <div id="cmp-matrix"></div>
           </div>
+          <div id="ps-il-group-compare" style="margin-top:1.15rem"></div>
         </section>
 
         <section id="cities-sec-table">
@@ -533,6 +631,7 @@ function applyComparePreset(presetId) {
     render() {
       populateCitiesFilters();
       renderComparator();
+      renderPsIlGroupComparison();
       renderCitiesTable();
     },
     renderComparator() {

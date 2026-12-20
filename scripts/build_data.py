@@ -49,6 +49,30 @@ _ADMIN_BOILERPLATE_SUFFIX_RE = re.compile(
     re.IGNORECASE,
 )
 _ADMIN_BOILERPLATE_PREFIX_RE = re.compile(r"^(?:City of|Shire of|Town of)\s+", re.IGNORECASE)
+_HE_SCRIPT_RE = re.compile(r"[\u0590-\u05FF]")
+_AR_SCRIPT_RE = re.compile(r"[\u0600-\u06FF]")
+
+
+def classify_settlement_group(
+    city_id: str,
+    raw_street_names: list[str] | set[str],
+    disputed_mixed_ids: set[str] | None = None,
+) -> tuple[str, str, float, float]:
+    """Classify a locality by street-name script majority (with disputed-status override)."""
+    uniq = set(str(s) for s in raw_street_names if isinstance(s, str) and s.strip())
+    raw_n = len(uniq)
+    he_n = sum(1 for s in uniq if _HE_SCRIPT_RE.search(s))
+    ar_n = sum(1 for s in uniq if _AR_SCRIPT_RE.search(s))
+    he_pct = round(100.0 * he_n / max(1, raw_n), 1)
+    ar_pct = round(100.0 * ar_n / max(1, raw_n), 1)
+    if disputed_mixed_ids and str(city_id) in disputed_mixed_ids:
+        return "mixed", "disputed_status_override", he_pct, ar_pct
+    semitic_n = he_n + ar_n
+    if he_pct >= 60.0 and semitic_n > 0 and (he_n / semitic_n) >= 0.75:
+        return "jewish", "overture_street_script_majority", he_pct, ar_pct
+    if ar_n > he_n and he_pct <= 15.0:
+        return "arab", "overture_street_script_majority", he_pct, ar_pct
+    return "mixed", "overture_street_script_majority", he_pct, ar_pct
 
 
 def clean_city_display_name(name: str, country_cfg: dict[str, Any]) -> str:
@@ -243,6 +267,7 @@ def process_country(
     lang_rules: dict[str, dict[str, list[str]]],
     force_extract: bool = False,
     min_named_streets: int = 5,
+    fallback_min_streets_no_pop: int = 50,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any], dict[str, tuple[str, int]]]:
     """Process one country end-to-end and return (country_summary, cities_list, search_index, street_prevalence)."""
     code = country_cfg["code"]
@@ -344,14 +369,17 @@ def process_country(
         .agg(len_m=("len_m", "sum"), display=("display", "first"), orig_key=("orig_key", "first"))
     )
 
-    # Keep cities with >= min_streets total (named + numbered) and >= min_named_streets named streets
+    # Keep cities with >= min_streets total (or fallback_min_streets_no_pop when pop metadata is missing)
+    pop_by_cid = cities_df.set_index("city_id")["population"].to_dict()
     city_counts = dedup.groupby("city_id")["norm_key"].count()
-    kept_ids = {
-        cid
-        for cid, named_n in city_counts.items()
-        if int(named_n) >= min_named_streets
-        and (int(named_n) + int(numbered_per_city.get(cid, 0))) >= min_streets
-    }
+    kept_ids = set()
+    for cid, named_n in city_counts.items():
+        tot_n = int(named_n) + int(numbered_per_city.get(cid, 0))
+        pop_val = pop_by_cid.get(cid)
+        has_pop = pd.notna(pop_val) and float(pop_val) > 0
+        req_total = min_streets if has_pop else max(min_streets, fallback_min_streets_no_pop)
+        if int(named_n) >= min_named_streets and tot_n >= req_total:
+            kept_ids.add(cid)
     dedup = dedup[dedup["city_id"].isin(kept_ids)].copy()
     cities_df = cities_df[cities_df["city_id"].isin(kept_ids)].copy()
 
@@ -531,6 +559,61 @@ def process_country(
             "sample_common": common_disp,
         })
 
+    if country_cfg.get("classify_street_script"):
+        disputed_ids = {str(x) for x in country_cfg.get("disputed_mixed_ids", [])}
+        raw_by_cid: dict[str, list[str]] = defaultdict(list)
+        for cid_v, sname in zip(streets_df["city_id"].tolist(), streets_df["street_name"].tolist()):
+            raw_by_cid[str(cid_v)].append(str(sname))
+        keys_by_cid: dict[str, set[str]] = defaultdict(set)
+        for cid_v, k in zip(dedup["city_id"].tolist(), dedup["norm_key"].tolist()):
+            keys_by_cid[str(cid_v)].add(str(k))
+
+        grp_key_counts: dict[str, Counter[str]] = {"jewish": Counter(), "arab": Counter()}
+        for c in cities_out:
+            cid_s = str(c["id"])
+            grp, src, he_pct, ar_pct = classify_settlement_group(
+                cid_s, raw_by_cid.get(cid_s, []), disputed_mixed_ids=disputed_ids
+            )
+            c["settlement_group"] = grp
+            c["settlement_group_source"] = src
+            c["he_script_pct"] = he_pct
+            c["ar_script_pct"] = ar_pct
+            if grp in grp_key_counts:
+                for k in keys_by_cid.get(cid_s, ()):
+                    grp_key_counts[grp][k] += 1
+
+        il_search_path = DATA_DIR / "search" / "IL.json"
+        il_streets: dict[str, list[Any]] = {}
+        if il_search_path.exists():
+            il_streets = json.loads(il_search_path.read_text(encoding="utf-8")).get("streets", {})
+
+        for c in cities_out:
+            cid_s = str(c["id"])
+            keys = keys_by_cid.get(cid_s, set())
+            grp = c["settlement_group"]
+            if grp in grp_key_counts and keys:
+                gc = grp_key_counts[grp]
+                c["within_group_rarity_sqrt"] = round(
+                    100.0 * sum(1.0 / math.sqrt(gc[k]) for k in keys) / len(keys), 1
+                )
+                c["within_group_exclusive_pct"] = round(
+                    100.0 * sum(1 for k in keys if gc[k] == 1) / len(keys), 1
+                )
+            else:
+                c["within_group_rarity_sqrt"] = None
+                c["within_group_exclusive_pct"] = None
+            if il_streets and keys:
+                c["il_overlap_pct"] = round(
+                    100.0 * sum(1 for k in keys if k in il_streets) / len(keys), 1
+                )
+                c["il_pool_rarity_sqrt"] = round(
+                    100.0 * sum((1.0 / math.sqrt(il_streets[k][1] + 1)) if k in il_streets else 1.0 for k in keys) / len(keys),
+                    1,
+                )
+            else:
+                c["il_overlap_pct"] = None
+                c["il_pool_rarity_sqrt"] = None
+
     cities_out.sort(key=lambda x: (-x["rarity_mean_sqrt"], -x["streets"], x["name"]))
 
     city_index_map = {c["id"]: idx for idx, c in enumerate(cities_out)}
@@ -658,6 +741,7 @@ def main() -> None:
     min_pop = cfg["defaults"]["min_population"]
     min_streets = cfg["defaults"]["min_streets"]
     min_named_streets = int(cfg["defaults"].get("min_named_streets", 5))
+    fallback_min_streets_no_pop = int(cfg["defaults"].get("fallback_min_streets_no_pop", 50))
     lang_rules = load_lang_rules()
 
     selected_codes = {c.strip().upper() for c in args.countries.split(",") if c.strip()}
@@ -710,6 +794,7 @@ def main() -> None:
             lang_rules,
             force_extract=args.force_extract and not use_pool_extract,
             min_named_streets=min_named_streets,
+            fallback_min_streets_no_pop=fallback_min_streets_no_pop,
         )
         code = c_cfg["code"]
         cpath = DATA_DIR / "countries" / f"{code}.json"
