@@ -95,10 +95,14 @@ const MACRO_REGIONS = [
   { id: 'eastaf', name: 'East Africa & Indian Ocean', color: '#22c55e', codes: ['SS', 'DJ', 'ET', 'SO', 'KE', 'UG', 'BI', 'TZ', 'MW', 'MZ', 'ZM', 'ZW', 'MG', 'MU', 'RE', 'YT'] },
   { id: 'southaf', name: 'Southern Africa', color: '#8b5cf6', codes: ['NA', 'BW', 'ZA', 'LS', 'SZ'] },
   { id: 'southasia', name: 'South Asia', color: '#ea580c', codes: ['IN'] },
+  { id: 'seasia', name: 'Southeast Asia', color: '#0ea5e9', codes: ['ID', 'TH', 'VN', 'PH', 'MY', 'MM', 'KH', 'LA', 'BN'] },
+  { id: 'caucasus', name: 'South Caucasus', color: '#f43f5e', codes: ['GE', 'AM', 'AZ'] },
+  { id: 'centasia', name: 'Central Asia', color: '#d946ef', codes: ['KZ', 'UZ', 'KG', 'TJ', 'TM', 'AF', 'MN'] },
+  { id: 'oceania', name: 'Oceania', color: '#0284c7', codes: ['AU', 'NZ', 'PG', 'FJ', 'NC', 'PF', 'VU'] },
   { id: 'southam', name: 'South America', color: '#16a34a', codes: ['BR', 'AR', 'CO', 'PE', 'VE', 'CL', 'EC', 'BO', 'PY', 'UY', 'GY', 'SR', 'GF'] },
   { id: 'northam', name: 'North America', color: '#6366f1', codes: ['US', 'CA', 'MX'] },
   { id: 'centam', name: 'Central America & Caribbean', color: '#06b6d4', codes: ['BZ', 'GT', 'HN', 'SV', 'NI', 'CR', 'PA', 'CU', 'DO', 'HT', 'PR', 'GP', 'MQ', 'JM', 'TT', 'BS', 'LC', 'KY'] },
-  { id: 'bench', name: 'Benchmarks (IL · NY)', color: '#a855f7', codes: ['IL', 'NY'] }
+  { id: 'bench', name: 'Benchmarks (IL · NY · SG)', color: '#a855f7', codes: ['IL', 'NY', 'SG'] }
 ];
 
 const HISTORICAL_ERAS = [
@@ -204,25 +208,30 @@ const SCRIPT_MAP = {
   'и':'i','і':'i','ї':'ji','й':'j','ј':'j','к':'k','л':'l','љ':'lj','м':'m','н':'n','њ':'nj','о':'o','п':'p','р':'r',
   'с':'s','т':'t','ћ':'c','ќ':'k','у':'u','ў':'u','ф':'f','х':'h','ц':'c','ч':'c','џ':'dz','ш':'s','щ':'st','ъ':'a',
   'ы':'y','ь':'','э':'e','ю':'ju','я':'ja',
+  'ә':'a','ғ':'g','қ':'k','ң':'n','ө':'o','ұ':'u','ү':'u','һ':'h','ҳ':'h','ҷ':'j','ӣ':'i','ӯ':'u',
   'α':'a','ά':'a','β':'v','γ':'g','δ':'d','ε':'e','έ':'e','ζ':'z','η':'i','ή':'i','θ':'th','ι':'i','ί':'i','ϊ':'i','ΐ':'i',
   'κ':'k','λ':'l','μ':'m','ν':'n','ξ':'x','ο':'o','ό':'o','π':'p','ρ':'r','σ':'s','ς':'s','τ':'t','υ':'y','ύ':'y','ϋ':'y','ΰ':'y',
   'φ':'f','χ':'ch','ψ':'ps','ω':'o','ώ':'o'
 };
 function foldQuery(s) {
   const mapped = String(s || '')
-    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u061c]/g, '')
+    .replace(/[\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\u061c]/g, '')
     .replace(/\u200c/g, ' ')
     .replace(/[\u064b-\u065f\u0670\u0640]/g, '')
     .replace(/[أإآٱ]/g, 'ا').replace(/[ىی]/g, 'ي').replace(/ک/g, 'ك').replace(/[ةۀ]/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
     .replace(/[٠-٩]/g, ch => String(ch.charCodeAt(0) - 0x0660))
     .replace(/[\u06f0-\u06f9]/g, ch => String(ch.charCodeAt(0) - 0x06f0))
     .replace(/[\u0966-\u096f]/g, ch => String(ch.charCodeAt(0) - 0x0966))
-    .replace(/İ/g, 'i').replace(/ı/g, 'i')
+    .replace(/[\u0e50-\u0e59]/g, ch => String(ch.charCodeAt(0) - 0x0e50))
+    .replace(/[\u0ed0-\u0ed9]/g, ch => String(ch.charCodeAt(0) - 0x0ed0))
+    .replace(/[\u1040-\u1049]/g, ch => String(ch.charCodeAt(0) - 0x1040))
+    .replace(/[\u17e0-\u17e9]/g, ch => String(ch.charCodeAt(0) - 0x17e0))
+    .replace(/İ/g, 'i').replace(/ı/g, 'i').replace(/Ə/g, 'e').replace(/ə/g, 'e')
     .toLowerCase()
     .replace(/[\u0370-\u04ff]/g, ch => SCRIPT_MAP[ch] ?? ch)
     .replace(/đ/g, 'dj').replace(/ð/g, 'd').replace(/þ/g, 'th').replace(/ß/g, 'ss').replace(/ł/g, 'l');
   return mapped.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFC')
-    .replace(/[^a-z0-9\u0590-\u05ff\u0600-\u06ff\u0900-\u0d7f\u1200-\u137f\s']/g, ' ').replace(/\s+/g, ' ').trim();
+    .replace(/[^a-z0-9\u0530-\u058f\u0590-\u05ff\u0600-\u06ff\u0900-\u0eff\u1000-\u10ff\u1200-\u137f\u1780-\u17ff\s']/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function meanKey() { return METRIC === 'idf' ? 'rarity_mean_idf' : METRIC === 'log' ? 'rarity_mean_log' : 'rarity_mean_sqrt'; }

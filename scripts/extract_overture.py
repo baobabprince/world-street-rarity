@@ -196,9 +196,20 @@ def _build_cities_sql(
     unify_exclude_d = ""
     unify_exclude_a = ""
     if unify_regions:
-        rc_quoted = ", ".join("'" + u["overture_region"].replace("'", "''") + "'" for u in unify_regions)
-        unify_exclude_d = f"AND (d.region IS NULL OR d.region NOT IN ({rc_quoted}))"
-        unify_exclude_a = f"AND (a.region IS NULL OR a.region NOT IN ({rc_quoted}))"
+        rc_list = [u["overture_region"] for u in unify_regions if u.get("overture_region")]
+        did_list = [u["division_id"] for u in unify_regions if u.get("division_id")]
+        ex_d_parts = []
+        ex_a_parts = []
+        if rc_list:
+            rc_quoted = ", ".join("'" + rc.replace("'", "''") + "'" for rc in rc_list)
+            ex_d_parts.append(f"(d.region IS NULL OR d.region NOT IN ({rc_quoted}))")
+            ex_a_parts.append(f"(a.region IS NULL OR a.region NOT IN ({rc_quoted}))")
+        if did_list:
+            did_quoted = ", ".join("'" + did.replace("'", "''") + "'" for did in did_list)
+            ex_d_parts.append(f"d.id NOT IN ({did_quoted})")
+            ex_a_parts.append(f"a.division_id NOT IN ({did_quoted})")
+        unify_exclude_d = "AND " + " AND ".join(ex_d_parts) if ex_d_parts else ""
+        unify_exclude_a = "AND " + " AND ".join(ex_a_parts) if ex_a_parts else ""
 
     div_url = f"s3://overturemaps-us-west-2/release/{release}/theme=divisions/type=division/*"
     area_url = f"s3://overturemaps-us-west-2/release/{release}/theme=divisions/type=division_area/*"
@@ -225,9 +236,11 @@ def _build_cities_sql(
 
     unify_parts: list[str] = []
     for u in unify_regions:
-        rc = u["overture_region"].replace("'", "''")
+        rc = u.get("overture_region")
+        did = u.get("division_id")
         uname = u.get("name")
         ulocal = u.get("local_name")
+        upop = u.get("population")
         name_expr = (
             "'" + uname.replace("'", "''") + "'"
             if uname
@@ -238,6 +251,36 @@ def _build_cities_sql(
             if ulocal
             else "ANY_VALUE(d.names.primary)"
         )
+        if did:
+            did_esc = did.replace("'", "''")
+            a_match = f"AND a.division_id = '{did_esc}'"
+            d_match = f"AND d.id = '{did_esc}'"
+            pop_expr = (
+                f"{int(upop)}"
+                if upop is not None
+                else "MAX(d.population)"
+            )
+        else:
+            rc_esc = str(rc).replace("'", "''")
+            a_match = f"AND a.region = '{rc_esc}'"
+            d_match = f"AND d.region = '{rc_esc}'"
+            pop_expr = (
+                f"COALESCE(MAX(d.population), {int(upop)})"
+                if upop is not None
+                else (
+                    f"""COALESCE(
+                    MAX(d.population),
+                    (
+                        SELECT MAX(l2.population)
+                        FROM read_parquet('{div_url}') l2
+                        WHERE l2.country = '{overture_country}'
+                          AND l2.region = '{rc_esc}'
+                          AND l2.subtype = 'locality'
+                          AND l2.population >= {min_population}
+                    )
+                )"""
+                )
+            )
         unify_parts.append(
             f"""
             UNION ALL
@@ -246,17 +289,7 @@ def _build_cities_sql(
                 {name_expr} AS name,
                 {local_expr} AS local_name,
                 ANY_VALUE(d.names.primary) AS region,
-                COALESCE(
-                    MAX(d.population),
-                    (
-                        SELECT MAX(l2.population)
-                        FROM read_parquet('{div_url}') l2
-                        WHERE l2.country = '{overture_country}'
-                          AND l2.region = '{rc}'
-                          AND l2.subtype = 'locality'
-                          AND l2.population >= {min_population}
-                    )
-                ) AS population,
+                {pop_expr} AS population,
                 ROUND(SUM(ST_Area_Spheroid(a.geometry)) / 1e6, 2) AS muni_area_km2,
                 ROUND(COALESCE(ANY_VALUE(ST_Y(ST_Centroid(d.geometry))), ST_Y(ST_Centroid(ANY_VALUE(a.geometry)))), 5) AS lat,
                 ROUND(COALESCE(ANY_VALUE(ST_X(ST_Centroid(d.geometry))), ST_X(ST_Centroid(ANY_VALUE(a.geometry)))), 5) AS lon,
@@ -266,12 +299,12 @@ def _build_cities_sql(
             JOIN read_parquet('{area_url}') a
               ON a.division_id = d.id
              AND a.country = '{overture_country}'
-             AND a.region = '{rc}'
+             {a_match}
              AND a.subtype = 'region'
              AND a.is_land = true
              {area_bbox_filter}
             WHERE d.country = '{overture_country}'
-              AND d.region = '{rc}'
+              {d_match}
               AND d.subtype = 'region'
             GROUP BY d.id
             """

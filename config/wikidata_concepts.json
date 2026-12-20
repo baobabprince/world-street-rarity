@@ -1482,6 +1482,279 @@
         "fa",
         "en"
       ]
+    },
+    "KZ": {
+      "qid": "Q232",
+      "hist_qids": [
+        "Q15180",
+        "Q168811",
+        "Q34266"
+      ],
+      "search_langs": [
+        "kk",
+        "ru",
+        "en"
+      ]
+    },
+    "UZ": {
+      "qid": "Q265",
+      "hist_qids": [
+        "Q15180",
+        "Q34266",
+        "Q484195"
+      ],
+      "search_langs": [
+        "uz",
+        "ru",
+        "en"
+      ]
+    },
+    "KG": {
+      "qid": "Q813",
+      "hist_qids": [
+        "Q15180",
+        "Q34266"
+      ],
+      "search_langs": [
+        "ky",
+        "ru",
+        "en"
+      ]
+    },
+    "TJ": {
+      "qid": "Q863",
+      "hist_qids": [
+        "Q15180",
+        "Q34266"
+      ],
+      "search_langs": [
+        "tg",
+        "ru",
+        "en"
+      ]
+    },
+    "TM": {
+      "qid": "Q874",
+      "hist_qids": [
+        "Q15180",
+        "Q34266"
+      ],
+      "search_langs": [
+        "tk",
+        "ru",
+        "en"
+      ]
+    },
+    "AF": {
+      "qid": "Q889",
+      "hist_qids": [],
+      "search_langs": [
+        "fa",
+        "ps",
+        "en"
+      ]
+    },
+    "MN": {
+      "qid": "Q711",
+      "hist_qids": [
+        "Q12557"
+      ],
+      "search_langs": [
+        "mn",
+        "en"
+      ]
+    },
+    "GE": {
+      "qid": "Q230",
+      "hist_qids": [
+        "Q15180",
+        "Q34266"
+      ],
+      "search_langs": [
+        "ka",
+        "ru",
+        "en"
+      ]
+    },
+    "AM": {
+      "qid": "Q399",
+      "hist_qids": [
+        "Q15180",
+        "Q34266"
+      ],
+      "search_langs": [
+        "hy",
+        "ru",
+        "en"
+      ]
+    },
+    "AZ": {
+      "qid": "Q227",
+      "hist_qids": [
+        "Q15180",
+        "Q34266"
+      ],
+      "search_langs": [
+        "az",
+        "ru",
+        "en"
+      ]
+    },
+    "ID": {
+      "qid": "Q252",
+      "hist_qids": [
+        "Q188161"
+      ],
+      "search_langs": [
+        "id",
+        "en"
+      ]
+    },
+    "TH": {
+      "qid": "Q869",
+      "hist_qids": [],
+      "search_langs": [
+        "th",
+        "en"
+      ]
+    },
+    "VN": {
+      "qid": "Q881",
+      "hist_qids": [],
+      "search_langs": [
+        "vi",
+        "en"
+      ]
+    },
+    "PH": {
+      "qid": "Q928",
+      "hist_qids": [],
+      "search_langs": [
+        "en",
+        "tl",
+        "es"
+      ]
+    },
+    "MY": {
+      "qid": "Q833",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "ms",
+        "en"
+      ]
+    },
+    "SG": {
+      "qid": "Q334",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en",
+        "ms"
+      ]
+    },
+    "MM": {
+      "qid": "Q836",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "my",
+        "en"
+      ]
+    },
+    "KH": {
+      "qid": "Q424",
+      "hist_qids": [],
+      "search_langs": [
+        "km",
+        "en",
+        "fr"
+      ]
+    },
+    "LA": {
+      "qid": "Q819",
+      "hist_qids": [],
+      "search_langs": [
+        "lo",
+        "en",
+        "fr"
+      ]
+    },
+    "BN": {
+      "qid": "Q921",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "ms",
+        "en"
+      ]
+    },
+    "AU": {
+      "qid": "Q408",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "NZ": {
+      "qid": "Q664",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en",
+        "mi"
+      ]
+    },
+    "PG": {
+      "qid": "Q691",
+      "hist_qids": [],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "FJ": {
+      "qid": "Q712",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "NC": {
+      "qid": "Q33788",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr"
+      ]
+    },
+    "PF": {
+      "qid": "Q30971",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr"
+      ]
+    },
+    "VU": {
+      "qid": "Q686",
+      "hist_qids": [],
+      "search_langs": [
+        "en",
+        "fr"
+      ]
     }
   },
   "concepts": [
@@ -1515,7 +1788,14 @@
         "הורד",
         "ורד",
         "שושנה",
-        "השושנה"
+        "השושנה",
+        "mawar",
+        "hoa hong",
+        "atirgul",
+        "qizilgul",
+        "qyzylgul",
+        "vardenis",
+        "vardi"
       ]
     },
     {
@@ -2305,7 +2585,11 @@
         "jazmines",
         "jasmim",
         "היסמין",
-        "יסמין"
+        "יסמין",
+        "melati",
+        "sampaguita",
+        "yasaman",
+        "yasmin"
       ]
     },
     {
@@ -2427,8 +2711,38 @@
         "florilor",
         "הפרח",
         "פרחים",
-        "geliu"
-      ]
+        "geliu",
+        "bunga",
+        "melati",
+        "anggrek",
+        "kembang",
+        "gullar",
+        "tsaghk",
+        "yvavili"
+      ],
+      "lang_stems": {
+        "uz": [
+          "gul"
+        ],
+        "kk": [
+          "gul"
+        ],
+        "ky": [
+          "gul"
+        ],
+        "tg": [
+          "gul"
+        ],
+        "tk": [
+          "gul"
+        ],
+        "az": [
+          "gul"
+        ],
+        "fa": [
+          "gul"
+        ]
+      }
     },
     {
       "id": "garden",
@@ -2617,7 +2931,13 @@
         "soncna",
         "suncana",
         "השמש",
-        "שמש"
+        "שמש",
+        "matahari",
+        "gunes",
+        "kuyosh",
+        "quyos",
+        "mze",
+        "arev"
       ],
       "lang_stems": {
         "hu": [
@@ -2625,6 +2945,15 @@
         ],
         "nl": [
           "zon"
+        ],
+        "uz": [
+          "kun"
+        ],
+        "kk": [
+          "kun"
+        ],
+        "ky": [
+          "kun"
         ]
       }
     },
@@ -2658,7 +2987,14 @@
         "csillag",
         "stelelor",
         "הכוכב",
-        "כוכב"
+        "כוכב",
+        "bintang",
+        "yulduz",
+        "juldyz",
+        "ulduz",
+        "astgh",
+        "varskvlavi",
+        "ngoi sao"
       ]
     },
     {
@@ -4467,7 +4803,15 @@
         "baris",
         "السلام",
         "سلام",
-        "amani"
+        "amani",
+        "damai",
+        "hoa binh",
+        "beybitshilik",
+        "tinchlik",
+        "sulh",
+        "mshvidoba",
+        "khaghaghutyan",
+        "kapayapaan"
       ]
     },
     {
@@ -4508,7 +4852,16 @@
         "الحرية",
         "حرية",
         "uhuru",
-        "vryheid"
+        "vryheid",
+        "merdeka",
+        "tu do",
+        "tavisupleba",
+        "azatutyan",
+        "azadliq",
+        "azattyq",
+        "ozodlik",
+        "ozodi",
+        "erkinlik"
       ]
     },
     {
@@ -4537,7 +4890,18 @@
         "bagimsizlik",
         "الاستقلال",
         "استقلال",
-        "onafhanklikheid"
+        "onafhanklikheid",
+        "kemerdekaan",
+        "doc lap",
+        "mustaqillik",
+        "tauelsizdik",
+        "azattyk",
+        "istiqlol",
+        "garassyzlyk",
+        "musteqillik",
+        "damoukidebloba",
+        "ankakhutyan",
+        "kasarinlan"
       ]
     },
     {
@@ -4570,7 +4934,15 @@
         "النصر",
         "نصر",
         "ushindi",
-        "oorwinning"
+        "oorwinning",
+        "kemenangan",
+        "chien thang",
+        "galaba",
+        "gamarjveba",
+        "haghtanaki",
+        "qelebe",
+        "zhenis",
+        "jenish"
       ]
     },
     {
@@ -4648,7 +5020,14 @@
         "unirii",
         "eenheid",
         "enhet",
-        "האחדות"
+        "האחדות",
+        "thong nhat",
+        "persatuan",
+        "birlik",
+        "birdemlik",
+        "yerotyan",
+        "ertainoba",
+        "pagkakaisa"
       ]
     },
     {
@@ -4743,8 +5122,18 @@
         "primaverii",
         "proletna",
         "האביב",
-        "אביב"
-      ]
+        "אביב",
+        "bahor",
+        "koktem",
+        "gazapkhuli",
+        "garun",
+        "mua xuan"
+      ],
+      "lang_stems": {
+        "az": [
+          "yaz"
+        ]
+      }
     },
     {
       "id": "hope",
@@ -4839,7 +5228,15 @@
         "pratelstvi",
         "prieteniei",
         "baratsag",
-        "הידידות"
+        "הידידות",
+        "dostyk",
+        "dostlik",
+        "dostluq",
+        "dostluk",
+        "megobroba",
+        "barekamutyan",
+        "persahabatan",
+        "huu nghi"
       ]
     },
     {
@@ -7637,7 +8034,9 @@
         "ibn sina",
         "ابن سينا",
         "ابو علي سينا",
-        "بوعلي سينا"
+        "بوعلي سينا",
+        "ibn sino",
+        "abu ali ibn sino"
       ]
     },
     {
@@ -7652,7 +8051,10 @@
         "al khwarizmi",
         "khwarizmi",
         "الخوارزمي",
-        "خوارزمي"
+        "خوارزمي",
+        "al xorazmiy",
+        "xorazmiy",
+        "muhammad xorazmiy"
       ]
     },
     {
@@ -7667,7 +8069,10 @@
         "al farabi",
         "farabi",
         "الفارابي",
-        "فارابي"
+        "فارابي",
+        "farobi",
+        "al farobi",
+        "abu nasr farobi"
       ]
     },
     {
@@ -7957,6 +8362,709 @@
       "match_surnames": [
         "palestine",
         "فلسطين"
+      ]
+    },
+    {
+      "id": "sukarno",
+      "label": "Sukarno",
+      "theme": "leaders",
+      "qids": [
+        "Q76127"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "sukarno",
+        "soekarno",
+        "ir sukarno",
+        "ir soekarno"
+      ]
+    },
+    {
+      "id": "mohammad_hatta",
+      "label": "Mohammad Hatta",
+      "theme": "leaders",
+      "qids": [
+        "Q29050"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "mohammad hatta",
+        "moh hatta",
+        "hatta",
+        "bung hatta"
+      ]
+    },
+    {
+      "id": "sudirman",
+      "label": "Sudirman",
+      "theme": "leaders",
+      "qids": [
+        "Q2367329"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "sudirman",
+        "soedirman",
+        "jenderal sudirman",
+        "jend sudirman"
+      ]
+    },
+    {
+      "id": "diponegoro",
+      "label": "Diponegoro",
+      "theme": "leaders",
+      "qids": [
+        "Q28899"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "diponegoro",
+        "pangeran diponegoro",
+        "diponegara"
+      ]
+    },
+    {
+      "id": "kartini",
+      "label": "R.A. Kartini",
+      "theme": "leaders",
+      "qids": [
+        "Q1373764"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "kartini",
+        "r a kartini",
+        "ra kartini",
+        "raden ajeng kartini"
+      ]
+    },
+    {
+      "id": "ahmad_yani",
+      "label": "Ahmad Yani",
+      "theme": "leaders",
+      "qids": [
+        "Q2992817"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ahmad yani",
+        "a yani",
+        "jend ahmad yani"
+      ]
+    },
+    {
+      "id": "ho_chi_minh",
+      "label": "Ho Chi Minh",
+      "theme": "leaders",
+      "qids": [
+        "Q36014"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ho chi minh",
+        "nguyen ai quoc"
+      ]
+    },
+    {
+      "id": "tran_hung_dao",
+      "label": "Trần Hưng Đạo",
+      "theme": "leaders",
+      "qids": [
+        "Q511375"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "tran hung dao",
+        "hung dao"
+      ]
+    },
+    {
+      "id": "le_loi",
+      "label": "Lê Lợi",
+      "theme": "leaders",
+      "qids": [
+        "Q1195391"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "le loi",
+        "le thai to"
+      ]
+    },
+    {
+      "id": "trung_sisters",
+      "label": "Trưng Sisters",
+      "theme": "leaders",
+      "qids": [
+        "Q1207428"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "hai ba trung",
+        "trung trac",
+        "trung nhi",
+        "trung nu vuong"
+      ]
+    },
+    {
+      "id": "nguyen_trai",
+      "label": "Nguyễn Trãi",
+      "theme": "arts",
+      "qids": [
+        "Q1347181"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "nguyen trai"
+      ]
+    },
+    {
+      "id": "nguyen_hue",
+      "label": "Nguyễn Huệ (Quang Trung)",
+      "theme": "leaders",
+      "qids": [
+        "Q379775"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "nguyen hue",
+        "quang trung"
+      ]
+    },
+    {
+      "id": "jose_rizal",
+      "label": "José Rizal",
+      "theme": "leaders",
+      "qids": [
+        "Q1500"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "jose rizal",
+        "rizal",
+        "j rizal"
+      ]
+    },
+    {
+      "id": "andres_bonifacio",
+      "label": "Andrés Bonifacio",
+      "theme": "leaders",
+      "qids": [
+        "Q313604"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "andres bonifacio",
+        "bonifacio",
+        "a bonifacio"
+      ]
+    },
+    {
+      "id": "buddha",
+      "label": "Gautama Buddha",
+      "theme": "religion",
+      "qids": [
+        "Q9441"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "buddha",
+        "gautama buddha",
+        "siddhartha gautama"
+      ]
+    },
+    {
+      "id": "chulalongkorn",
+      "label": "Chulalongkorn (Rama V)",
+      "theme": "leaders",
+      "qids": [
+        "Q158861"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "chulalongkorn",
+        "rama v"
+      ]
+    },
+    {
+      "id": "bhumibol",
+      "label": "Bhumibol Adulyadej (Rama IX)",
+      "theme": "leaders",
+      "qids": [
+        "Q855252"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "bhumibol",
+        "bhumibol adulyadej",
+        "rama ix"
+      ]
+    },
+    {
+      "id": "aung_san",
+      "label": "Aung San",
+      "theme": "leaders",
+      "qids": [
+        "Q194161"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "aung san",
+        "bogyoke aung san"
+      ]
+    },
+    {
+      "id": "abai",
+      "label": "Abai Qunanbaiuly",
+      "theme": "arts",
+      "qids": [
+        "Q304890"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "abai",
+        "abay",
+        "abaj",
+        "abai qunanbaiuly",
+        "abaja kunanbaeva"
+      ]
+    },
+    {
+      "id": "zhambyl",
+      "label": "Zhambyl Zhabayuly",
+      "theme": "arts",
+      "qids": [
+        "Q2072231"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "zhambyl",
+        "jambyl",
+        "zambyl",
+        "dzambyl",
+        "zambyla",
+        "zhabayuly"
+      ]
+    },
+    {
+      "id": "alisher_navoi",
+      "label": "Alisher Navoi",
+      "theme": "arts",
+      "qids": [
+        "Q503340"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "alisher navoi",
+        "alisher navoiy",
+        "navoiy",
+        "navoi",
+        "aliser navoi"
+      ]
+    },
+    {
+      "id": "timur",
+      "label": "Timur (Tamerlane)",
+      "theme": "leaders",
+      "qids": [
+        "Q8462"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "amir temur",
+        "temur",
+        "tamerlane",
+        "amir timur"
+      ]
+    },
+    {
+      "id": "ulugh_beg",
+      "label": "Ulugh Beg",
+      "theme": "science",
+      "qids": [
+        "Q486088"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ulugh beg",
+        "mirzo ulugbek",
+        "ulugbek",
+        "ulug beg"
+      ]
+    },
+    {
+      "id": "al_biruni",
+      "label": "Al-Biruni",
+      "theme": "science",
+      "qids": [
+        "Q11826"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "al biruni",
+        "beruniy",
+        "biruni",
+        "abu rayhon beruniy"
+      ]
+    },
+    {
+      "id": "genghis_khan",
+      "label": "Genghis Khan",
+      "theme": "leaders",
+      "qids": [
+        "Q720"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "genghis khan",
+        "chinggis khaan",
+        "cingis haan",
+        "chingizkhan"
+      ]
+    },
+    {
+      "id": "aitmatov",
+      "label": "Chinghiz Aitmatov",
+      "theme": "arts",
+      "qids": [
+        "Q484292"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "chinghiz aitmatov",
+        "chingiz aitmatov",
+        "ajmatov",
+        "ajtmatov",
+        "ajtmata"
+      ]
+    },
+    {
+      "id": "toktogul",
+      "label": "Toktogul Satylganov",
+      "theme": "arts",
+      "qids": [
+        "Q426378"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "toktogul",
+        "toktogula",
+        "toktogul satylganov"
+      ]
+    },
+    {
+      "id": "rudaki",
+      "label": "Rudaki",
+      "theme": "arts",
+      "qids": [
+        "Q312954"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "rudaki",
+        "rudakii"
+      ]
+    },
+    {
+      "id": "ayni",
+      "label": "Sadriddin Ayni",
+      "theme": "arts",
+      "qids": [
+        "Q558794"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "sadriddin ayni",
+        "sadriddin ajni",
+        "ajni",
+        "ayni"
+      ]
+    },
+    {
+      "id": "magtymguly",
+      "label": "Magtymguly Pyragy",
+      "theme": "arts",
+      "qids": [
+        "Q2355095"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "magtymguly",
+        "mahtumkuli",
+        "magtymguly pyragy"
+      ]
+    },
+    {
+      "id": "rustaveli",
+      "label": "Shota Rustaveli",
+      "theme": "arts",
+      "qids": [
+        "Q132984"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "shota rustaveli",
+        "rustaveli"
+      ]
+    },
+    {
+      "id": "vazha_pshavela",
+      "label": "Vazha-Pshavela",
+      "theme": "arts",
+      "qids": [
+        "Q317040"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "vazha pshavela",
+        "vaza psavela"
+      ]
+    },
+    {
+      "id": "david_iv_georgia",
+      "label": "David IV (The Builder)",
+      "theme": "leaders",
+      "qids": [
+        "Q36760"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "davit aghmashenebeli",
+        "david the builder",
+        "davit agmashenebeli"
+      ]
+    },
+    {
+      "id": "tamar_georgia",
+      "label": "Queen Tamar of Georgia",
+      "theme": "leaders",
+      "qids": [
+        "Q244007"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "tamar mepe",
+        "queen tamar",
+        "tamara mepe"
+      ]
+    },
+    {
+      "id": "chavchavadze",
+      "label": "Ilia Chavchavadze",
+      "theme": "arts",
+      "qids": [
+        "Q333411"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ilia chavchavadze",
+        "chavchavadze",
+        "ilja cavcavadze"
+      ]
+    },
+    {
+      "id": "mesrop_mashtots",
+      "label": "Mesrop Mashtots",
+      "theme": "arts",
+      "qids": [
+        "Q104804"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "mesrop mashtots",
+        "mashtots",
+        "mastoc"
+      ]
+    },
+    {
+      "id": "komitas",
+      "label": "Komitas",
+      "theme": "arts",
+      "qids": [
+        "Q351670"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "komitas",
+        "gomidas"
+      ]
+    },
+    {
+      "id": "tumanyan",
+      "label": "Hovhannes Tumanyan",
+      "theme": "arts",
+      "qids": [
+        "Q380797"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "hovhannes tumanyan",
+        "tumanyan",
+        "tumanjan"
+      ]
+    },
+    {
+      "id": "charents",
+      "label": "Yeghishe Charents",
+      "theme": "arts",
+      "qids": [
+        "Q739413"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "yeghishe charents",
+        "charents",
+        "carenc"
+      ]
+    },
+    {
+      "id": "nzhdeh",
+      "label": "Garegin Nzhdeh",
+      "theme": "leaders",
+      "qids": [
+        "Q1650282"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "garegin nzhdeh",
+        "nzhdeh",
+        "nzde"
+      ]
+    },
+    {
+      "id": "nizami_ganjavi",
+      "label": "Nizami Ganjavi",
+      "theme": "arts",
+      "qids": [
+        "Q234908"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "nizami ganjavi",
+        "nizami gencevi",
+        "nizami",
+        "nizami gəncəvi"
+      ]
+    },
+    {
+      "id": "heydar_aliyev",
+      "label": "Heydar Aliyev",
+      "theme": "leaders",
+      "qids": [
+        "Q157451"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "heydar aliyev",
+        "heydər əliyev",
+        "heyder eliyev",
+        "gejdar aliev"
+      ]
+    },
+    {
+      "id": "samad_vurgun",
+      "label": "Samad Vurgun",
+      "theme": "arts",
+      "qids": [
+        "Q983507"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "samad vurgun",
+        "səməd vurğun",
+        "semed vurgun",
+        "samed vurgun"
+      ]
+    },
+    {
+      "id": "james_cook",
+      "label": "Captain James Cook",
+      "theme": "leaders",
+      "qids": [
+        "Q7324"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "james cook",
+        "captain cook"
+      ]
+    },
+    {
+      "id": "abel_tasman",
+      "label": "Abel Tasman",
+      "theme": "leaders",
+      "qids": [
+        "Q42188"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "abel tasman",
+        "tasman"
+      ]
+    },
+    {
+      "id": "matthew_flinders",
+      "label": "Matthew Flinders",
+      "theme": "leaders",
+      "qids": [
+        "Q219895"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "matthew flinders",
+        "flinders"
+      ]
+    },
+    {
+      "id": "lachlan_macquarie",
+      "label": "Lachlan Macquarie",
+      "theme": "leaders",
+      "qids": [
+        "Q467694"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "lachlan macquarie",
+        "macquarie"
+      ]
+    },
+    {
+      "id": "anzac",
+      "label": "ANZAC",
+      "theme": "leaders",
+      "qids": [
+        "Q433119"
+      ],
+      "extra_stems": [
+        "anzac",
+        "anzacs"
+      ]
+    },
+    {
+      "id": "elizabeth_ii",
+      "label": "Queen Elizabeth II",
+      "theme": "leaders",
+      "qids": [
+        "Q9682"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "elizabeth ii",
+        "queen elizabeth",
+        "queen elizabeth ii"
+      ]
+    },
+    {
+      "id": "george_v",
+      "label": "King George V",
+      "theme": "leaders",
+      "qids": [
+        "Q269412"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "george v",
+        "king george v"
       ]
     }
   ]

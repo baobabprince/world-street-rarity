@@ -39,7 +39,7 @@
       "rampe", "rond-point", "rond point", "terrasse", "traverse", "villa",
       "voie", "ruelle", "venelle", "montee", "descente", "carrefour", "mail", "lotissement", "residence",
       "chaussee", "dreve", "rangee", "croissant", "autoroute", "entree", "entrée", "corridor", "carre", "carré",
-      "allees", "allées", "corniche", "rocade", "boucle", "bretelle", "piste", "troncon", "tronçon",
+      "allees", "allées", "corniche", "rocade", "boucle", "bretelle", "piste", "troncon", "tronçon", "servitude",
       "zankat", "zenkat", "zanqat", "zenqa", "derb", "abrid n", "abrid"
     ],
     "connectors": [
@@ -817,11 +817,11 @@
       "بن بست", "بن‌بست", "بلوار", "میدان", "جاده", "گذر", "چهارراه",
       "سه راه", "سه‌راه", "فلکه", "پاساژ", "بازارچه", "کوی", "فرعی",
       "پیاده راه", "پیاده‌راه", "کمربندی", "کنارگذر", "زیرگذر", "روگذر",
-      "تقاطع", "پل", "شهرک", "بزرگراه", "آزادراه"
+      "تقاطع", "پل", "شهرک", "بزرگراه", "آزادراه", "سرک", "سرك"
     ],
     "connectors": [],
     "suffixes": [
-      "خیابان", "کوچه", "بلوار", "میدان", "بن بست", "بن‌بست", "فرعی", "گذر", "جاده", "پاساژ"
+      "خیابان", "کوچه", "بلوار", "میدان", "بن بست", "بن‌بست", "فرعی", "گذر", "جاده", "پاساژ", "سرک", "سرك"
     ],
     "directionals": [
       "شرقی", "غربی", "شمالی", "جنوبی", "مرکزی"
@@ -850,5 +850,263 @@
     "titles_multi": [
       "شەهید", "شێخ", "مەلا", "سەرۆک", "پێشەوا"
     ]
+  },
+  "id": {
+    "prefixes": [
+      "jalan", "jln.", "jln", "jl.", "jl", "gang", "gg.", "gg", "lorong", "lr.", "lr",
+      "simpang", "komplek", "kompleks", "perumahan", "blok", "lingkungan", "raya"
+    ],
+    "connectors": [],
+    "suffixes": ["raya", "barat", "timur", "utara", "selatan", "tengah"],
+    "directionals": ["utara", "selatan", "timur", "barat", "tengah"],
+    "fused_suffixes": [],
+    "titles": ["dr.", "dr", "drs.", "prof.", "ir."],
+    "titles_multi": [
+      "jenderal", "jend.", "kolonel", "mayor", "kapten", "letnan", "letjen", "mayjen", "brigjen",
+      "h.", "haji", "hj.", "kh.", "kyai", "pangeran", "raden", "r.", "sultan", "teuku", "cut", "sri"
+    ]
+  },
+  "ms": {
+    "prefixes": [
+      "jalan", "jln.", "jln", "jl.", "jl", "lorong", "lrg.", "lrg", "persiaran", "lebuh",
+      "lebuhraya", "lintang", "solok", "taman", "simpang", "spg.", "kampung", "kg.", "dataran"
+    ],
+    "connectors": [],
+    "suffixes": ["jaya", "utama", "indah"],
+    "directionals": ["utara", "selatan", "timur", "barat", "tengah"],
+    "fused_suffixes": [],
+    "titles": ["dr.", "dr", "prof.", "ir."],
+    "titles_multi": [
+      "tun", "tan sri", "dato'", "dato", "datuk", "datin", "sultan", "tunku", "tengku",
+      "raja", "haji", "hj.", "syed", "wan", "pangeran", "pengiran"
+    ]
+  },
+  "vi": {
+    "prefixes": [
+      "duong", "d.", "pho", "dai lo", "quoc lo", "tinh lo", "duong tinh",
+      "ngach", "hem", "h.", "kiet", "khu pho", "duong so", "cao toc"
+    ],
+    "connectors": [],
+    "suffixes": [],
+    "directionals": ["dong", "tay", "nam", "bac"],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": [
+      "chu tich", "dai tuong", "thuong tuong"
+    ]
+  },
+  "th": {
+    "prefixes": [
+      "ถนน", "ถ.", "ซอย", "ตรอก", "ทางหลวงแผ่นดินหมายเลข", "ทางหลวงชนบท", "ทางหลวงหมายเลข", "ทางหลวง",
+      "ทล.", "ทล", "ถนนสาย", "road", "rd.", "soi", "alley", "lane", "avenue", "ave."
+    ],
+    "fused_prefixes": [
+      "ทางหลวงแผ่นดินหมายเลข", "ทางหลวงชนบท", "ทางหลวงหมายเลข", "ทางหลวง",
+      "ถนนสาย", "ถนน", "ตรอก", "ซอย"
+    ],
+    "connectors": [],
+    "suffixes": ["road", "rd.", "alley", "lane", "soi"],
+    "fused_suffixes": [],
+    "titles": ["ดร.", "ศ.", "พล.อ.", "พล.ต."],
+    "titles_multi": ["พระ", "สมเด็จ", "เจ้า", "หลวง", "นาย", "นาง"]
+  },
+  "lo": {
+    "prefixes": [
+      "ຖະໜົນ", "ຖະຫນົນ", "ທາງ", "ຮ່ອມ", "ຊອຍ", "ເສັ້ນທາງ", "rue", "avenue", "av.", "road", "rd."
+    ],
+    "fused_prefixes": ["ເສັ້ນທາງ", "ຖະໜົນ", "ຖະຫນົນ", "ຮ່ອມ", "ຊອຍ", "ທາງ"],
+    "connectors": [],
+    "suffixes": ["road", "rd."],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": ["ເຈົ້າ", "ພະຍາ"]
+  },
+  "km": {
+    "prefixes": [
+      "មហាវិថី", "វិថី", "ផ្លូវជាតិលេខ", "ផ្លូវជាតិ", "ផ្លូវខេត្តលេខ", "ផ្លូវលេខ", "ផ្លូវ",
+      "blvd", "boulevard", "street", "st.", "st", "road", "rd.", "avenue", "ave."
+    ],
+    "fused_prefixes": ["ផ្លូវជាតិលេខ", "ផ្លូវខេត្តលេខ", "ផ្លូវជាតិ", "ផ្លូវលេខ", "មហាវិថី", "វិថី", "ផ្លូវ"],
+    "connectors": [],
+    "suffixes": ["street", "st.", "road", "rd.", "boulevard", "blvd", "avenue", "ave."],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": ["សម្តេច", "ព្រះ", "ឧកញ៉ា"]
+  },
+  "my": {
+    "prefixes": [
+      "လမ်းမကြီး", "လမ်းမ", "လမ်း", "road", "rd.", "street", "st.", "avenue", "ave."
+    ],
+    "connectors": [],
+    "suffixes": [
+      "လမ်းမကြီး", "လမ်းမ", "လမ်းသွယ်", "လမ်းကြား", "လမ်း", "ရိပ်သာ", "တံတား",
+      "road", "rd.", "street", "st.", "avenue", "ave.", "lane"
+    ],
+    "fused_suffixes": ["လမ်းမကြီး", "လမ်းမ", "လမ်းသွယ်", "လမ်းကြား", "လမ်း", "ရိပ်သာ"],
+    "titles": [],
+    "titles_multi": ["ဗိုလ်ချုပ်", "ဦး", "ဒေါ်", "သခင်", "ဆရာ"]
+  },
+  "tl": {
+    "prefixes": [
+      "kalsada", "kalye", "daan", "ab.", "avenida", "calle"
+    ],
+    "connectors": ["ng", "ni", "mga"],
+    "suffixes": ["ext.", "ext", "extension", "st.", "st", "ave.", "ave", "rd.", "rd"],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": [
+      "gat", "mang", "ka", "don", "dona", "doña", "hen.", "heneral", "dr.", "dr", "gov.", "sen."
+    ]
+  },
+  "kk": {
+    "prefixes": [
+      "көшесі", "көше", "даңғылы", "даңғыл", "орам", "шағын аудан", "тұйық", "бурылыс",
+      "улица", "ул.", "проспект", "пр."
+    ],
+    "connectors": ["атындағы", "им.", "имени"],
+    "suffixes": [
+      "көшесі", "көше", "даңғылы", "даңғыл", "тұйық көшесі", "тұйығы", "бурылысы", "бурылыс",
+      "өткелі", "алаңы", "шоссесі", "шағын ауданы", "kóshesi", "koshesi", "dangyly", "dańǵyly"
+    ],
+    "fused_suffixes": [],
+    "titles": ["академик", "профессор", "дәрігер"],
+    "titles_multi": ["батыр", "хан", "би", "ақын", "генерал", "кеңес"]
+  },
+  "uz": {
+    "prefixes": [
+      "ko'chasi", "kochasi", "shoh ko'chasi", "shoh kochasi", "tor ko'cha", "berk ko'cha",
+      "mavze", "daha", "massiv", "prospekt", "yo'li", "yoli",
+      "кўчаси", "кўча", "шоҳ кўчаси", "тор кўча", "берк кўча"
+    ],
+    "connectors": ["nomidagi"],
+    "suffixes": [
+      "ko'chasi", "kochasi", "ko'cha", "kocha", "shoh ko'chasi", "shoh kochasi", "tor ko'chasi", "tor ko'cha",
+      "berk ko'chasi", "berk ko'cha", "yo'li", "yoli", "prospekti", "prospekt", "xiyoboni", "maydoni", "ko'prigi",
+      "кўчаси", "кўча", "шоҳ кўчаси", "йўли", "проспекти", "майдони"
+    ],
+    "fused_suffixes": [],
+    "titles": ["akademik", "professor", "doktor"],
+    "titles_multi": ["mirzo", "amir", "imom", "shayx", "general"]
+  },
+  "ky": {
+    "prefixes": [
+      "көчөсү", "көчө", "проспектиси", "проспекти", "проспект", "тилкеси", "чолок көчөсү",
+      "улица", "ул.", "пр."
+    ],
+    "connectors": ["атындагы"],
+    "suffixes": [
+      "көчөсү", "көчө", "проспектиси", "проспекти", "булуңу", "чолок көчөсү", "чолок көчө", "аянтчасы", "аянты", "жолу"
+    ],
+    "fused_suffixes": [],
+    "titles": ["академик", "профессор"],
+    "titles_multi": ["батыр", "генерал", "ата"]
+  },
+  "tg": {
+    "prefixes": [
+      "кӯчаи", "кучаи", "кӯча", "куча", "хиёбони", "хиёбон", "гузаргоҳи", "гузаргоҳ",
+      "майдони", "шаҳраки", "маҳаллаи", "улица", "ул.", "пр."
+    ],
+    "connectors": ["ба номи"],
+    "suffixes": ["кӯчаси", "кӯчаи", "кӯча", "куча", "хиёбони", "гузаргоҳи"],
+    "fused_suffixes": [],
+    "titles": ["академик", "профессор", "доктор"],
+    "titles_multi": ["устод", "аллома", "мирзо", "генерал"]
+  },
+  "tk": {
+    "prefixes": [
+      "köçesi", "kocesi", "şaýoly", "sayoly", "prospekti", "ýoly", "yoly", "geçelgesi",
+      "улица", "ул.", "пр."
+    ],
+    "connectors": [],
+    "suffixes": [
+      "köçesi", "kocesi", "köçe", "koce", "şaýoly", "sayoly", "prospekti", "prospekt",
+      "ýoly", "yoly", "geçelgesi", "gecelgesi", "meýdançasy", "meydancasy"
+    ],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": ["general"]
+  },
+  "mn": {
+    "prefixes": ["гудамж", "өргөн чөлөө", "зам", "тойруу", "хороолол", "street", "st.", "avenue", "ave."],
+    "connectors": [],
+    "suffixes": [
+      "гудамж", "өргөн чөлөө", "зам", "тойруу", "гудам", "өвс", "чөлөө",
+      "street", "st.", "avenue", "ave.", "road", "rd."
+    ],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": ["жанжин", "маршал", "хаан", "их"]
+  },
+  "ps": {
+    "prefixes": ["سړک", "کوڅه", "واټ", "چوک", "سرک", "کوچه", "جاده", "لویه لار"],
+    "connectors": [],
+    "suffixes": ["سړک", "کوڅه", "واټ", "چوک", "سرک", "کوچه", "جاده"],
+    "fused_suffixes": [],
+    "titles": ["ډاکټر", "استاد", "انجنیر"],
+    "titles_multi": ["شهید", "غازی", "امیر", "پاچا", "مولانا"]
+  },
+  "ka": {
+    "prefixes": [
+      "ქუჩა", "ქ.", "გამზირი", "გამზ.", "ჩიხი", "შესახვევი", "ხეივანი", "მოედანი",
+      "სანაპირო", "გზატკეცილი", "გზა", "ხიდი", "აღმართი", "დაღმართი"
+    ],
+    "connectors": [],
+    "suffixes": [
+      "ქუჩა", "ქ.", "გამზირი", "ჩიხი", "შესახვევი", "ხეივანი", "მოედანი",
+      "სანაპირო", "გზატკეცილი", "გზა", "აღმართი", "დაღმართი", "kucha", "k'ucha", "gamziri"
+    ],
+    "fused_suffixes": [],
+    "titles": ["აკადემიკოს", "პროფესორ", "დოქტორ"],
+    "titles_multi": ["გენერალ", "მეფე", "წმინდა", "პატრიარქ"]
+  },
+  "hy": {
+    "prefixes": [
+      "փողոց", "փ.", "պողոտա", "պող.", "նրբանցք", "փակուղի", "հրապարակ", "ճանապարհ",
+      "խճուղի", "թաղամաս", "կամուրջ", "անտառուղի"
+    ],
+    "connectors": [],
+    "suffixes": [
+      "փողոց", "փ.", "պողոտա", "պող.", "նրբանցք", "նրբ.", "փակուղի", "հրապարակ",
+      "ճանապարհ", "խճուղի", "թաղամաս", "փողոցի", "պողոտայի", "street", "st.", "ave."
+    ],
+    "fused_suffixes": [],
+    "titles": ["ակադեմիկոս", "պրոֆեսոր", "դոկտոր"],
+    "titles_multi": ["զորավար", "սպարապետ", "գեներալ", "մարշալ", "սուրբ", "արքա"]
+  },
+  "az": {
+    "prefixes": [
+      "küçəsi", "kucesi", "prospekti", "döngəsi", "dongesi", "yolu", "şossesi", "sossesi",
+      "meydanı", "meydani", "улица", "ул.", "пр."
+    ],
+    "connectors": [],
+    "suffixes": [
+      "küçəsi", "kucesi", "küç.", "kuc.", "küçə", "kuce", "prospekti", "pr.", "prospekt",
+      "döngəsi", "dongesi", "yolu", "şossesi", "sossesi", "meydanı", "meydani", "keçidi", "kecidi", "bulvarı", "bulvari"
+    ],
+    "fused_suffixes": [],
+    "titles": ["akademik", "professor", "doktor", "dr."],
+    "titles_multi": ["general", "marşal", "şəhid", "sehid", "hacı", "haci", "şah", "sah", "xan"]
+  },
+  "en_au": {
+    "prefixes": [],
+    "connectors": [],
+    "suffixes": [
+      "parade", "pde.", "pde", "circuit", "cct.", "cct", "rise", "grove", "gr.", "gr",
+      "vista", "retreat", "glade", "mead", "ridge", "heights", "downs", "outlook",
+      "chase", "crest", "vale", "wynd", "nook", "brae",
+      "highway", "hwy", "freeway", "fwy", "motorway", "mwy", "bypass",
+      "esplanade", "esp", "espl", "concourse", "boulevarde", "bvd", "gardens", "gdns"
+    ],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": []
+  },
+  "mi": {
+    "prefixes": ["te ara", "ara", "huarahi", "tiriti"],
+    "connectors": ["o", "te"],
+    "suffixes": ["ara", "huarahi", "tiriti"],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": []
   }
 }

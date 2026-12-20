@@ -198,6 +198,121 @@ _INDIC_DIGIT_TRANSLIT = str.maketrans({
     "५": "5", "६": "6", "७": "7", "८": "8", "९": "9",
 })
 
+# Southeast Asian native digits (Thai, Lao, Myanmar, Khmer)
+_SEA_DIGIT_TRANSLIT = str.maketrans({
+    "๐": "0", "๑": "1", "๒": "2", "๓": "3", "๔": "4",
+    "๕": "5", "๖": "6", "๗": "7", "๘": "8", "๙": "9",
+    "໐": "0", "໑": "1", "໒": "2", "໓": "3", "໔": "4",
+    "໕": "5", "໖": "6", "໗": "7", "໘": "8", "໙": "9",
+    "၀": "0", "၁": "1", "၂": "2", "၃": "3", "၄": "4",
+    "၅": "5", "၆": "6", "၇": "7", "၈": "8", "၉": "9",
+    "០": "0", "១": "1", "២": "2", "៣": "3", "៤": "4",
+    "៥": "5", "៦": "6", "៧": "7", "៨": "8", "៩": "9",
+})
+
+# Indonesian / Malaysian / Bruneian placeholder & numbered urban grids
+_ID_MS_NOISE_RE = re.compile(
+    r"^(?:tanpa nama|tidak bernama|tak bernama|jalan tanpa nama|unnamed|unknown|no name|jalan|lorong|gang)$",
+    re.IGNORECASE,
+)
+_ID_MS_GRID_RE = re.compile(
+    r"^(?:"
+    r"(?:gang|gg|lorong|lr|jalan|jl|jln|blok|block|rt|rw|simpang|spg|no|nomor)\s+\d+[a-z]?(?:\s+\d+[a-z]?)?"
+    r"|(?:ss|pju|usj|pjs|pj|bp|sd)\s*\d+(?:\s+\d+[a-z]?)+"
+    r"|(?:ss|pju|usj|pjs|bp)\s*\d+[a-z]?"
+    r"|blok\s+[a-z]\s*\d+[a-z]?"
+    r"|\d+\s+\d+[a-z]?"
+    r"|\d+[a-z]?\s+\d+[a-z]?(?:\s+[a-z])?"
+    r")$",
+    re.IGNORECASE,
+)
+
+# Vietnamese highway codes, numbered streets & preserved historical dates
+_VI_HIST_DATE_RE = re.compile(
+    r"^(?:30\s+4|2\s+9|19\s+5|3\s+2|26\s+3|23\s+10|8\s+3|20\s+11|22\s+12|27\s+7|1\s+5|1\s+6|10\s+10|7\s+5|19\s+8|27\s+2|23\s+9|30\s+thang\s+4|2\s+thang\s+9)$",
+    re.IGNORECASE,
+)
+_VI_HIGHWAY_RE = re.compile(
+    r"^(?:(?:ql|dt|tl|ct|ah|hl|dh|quoc lo|tinh lo|duong tinh|cao toc)\s*\d+[a-z]?(?:\s+\d+[a-z]?)?)$",
+    re.IGNORECASE,
+)
+_VI_NOISE_RE = re.compile(
+    r"^(?:duong khong ten|khong ten|unnamed|unknown|no name|duong|hem|ngo|ngach)$",
+    re.IGNORECASE,
+)
+_VI_NUMERIC_RE = re.compile(
+    r"^(?:"
+    r"(?:duong\s+|hem\s+|ngo\s+|ngach\s+)?so\s*\d+[a-z]?(?:\s+\d+[a-z]?)?"
+    r"|(?:d|n|k|h|l|a|b|c)\s*\d+[a-z]?"
+    r"|\d+\s+\d+(?:\s+\d+)?"
+    r")$",
+    re.IGNORECASE,
+)
+
+# Thai highway codes & numbered sois
+_TH_HIGHWAY_RE = re.compile(
+    r"^(?:(?:ทางหลวงแผ่นดินหมายเลข|ทางหลวงชนบท|ทางหลวงหมายเลข|ทางหลวง|ทล)\s*\d+[a-z]?|(?:route|hwy)\s*\d+[a-z]?)$",
+    re.IGNORECASE,
+)
+_TH_NOISE_RE = re.compile(
+    r"^(?:ไม่มีชื่อ|ไม่ระบุชื่อ|ถนนไม่มีชื่อ|ถนน|ซอย|ตรอก|unnamed|unknown|no name)$",
+    re.IGNORECASE,
+)
+_TH_NUMERIC_RE = re.compile(
+    r"^(?:"
+    r"(?:ซอย|แยก|หมู่ที่|หมู่|ตรอก|เทศบาล|soi|yaek|moo)\s*\d+[a-z]?(?:\s+\d+[a-z]?)*"
+    r"|\d+\s+(?:แยก|ซอย)\s*\d+[a-z]?"
+    r"|\d+\s+\d+(?:\s+\d+)?"
+    r")$",
+    re.IGNORECASE,
+)
+
+# Khmer (Phnom Penh) numbered streets & national roads
+_KM_HIGHWAY_RE = re.compile(
+    r"^(?:(?:ផ្លូវជាតិលេខ|ផ្លូវជាតិ|ផ្លូវខេត្តលេខ|ផ្លូវលេខ|nr|nh)\s*\d+[a-z]?)$",
+    re.IGNORECASE,
+)
+_KM_NUMERIC_RE = re.compile(
+    r"^(?:"
+    r"(?:ផ្លូវលេខ|ផ្លូវ|street|st|road|rd|lane)\s*\d+[a-z]?(?:\s+\d+[a-z]?)?"
+    r"|\d+[a-z]?\s*(?:st|street|rd|road)"
+    r")$",
+    re.IGNORECASE,
+)
+
+# Philippine / Tagalog numbered subdivision grids
+_TL_NUMERIC_RE = re.compile(
+    r"^(?:"
+    r"(?:phase|block|blk|lot|purok|sitio|zone|road|rd|street|st|avenue|ave|lane|ext|extension)\s*(?:no\s*)?\d+[a-z]?(?:\s+[a-z])?"
+    r"|\d+(?:st|nd|rd|th)\s+(?:street|st|avenue|ave|road|rd|lane|ext|extension)"
+    r")$",
+    re.IGNORECASE,
+)
+
+# Australia / New Zealand state highway codes (e.g. "SH 1", "State Highway 1")
+_AU_NZ_HIGHWAY_RE = re.compile(
+    r"^(?:sh\s*[-/]?\s*\d+[a-z]?|state\s+highway\s+\d+[a-z]?|metroad\s+\d+|m\s*\d+)$",
+    re.IGNORECASE,
+)
+_FR_TERRITORIAL_HWY_RE = re.compile(
+    r"^(?:territoriale|provinciale(?:\s+(?:nord|sud))?|rt|rp)\s*\d+[a-z]?$",
+    re.IGNORECASE,
+)
+
+# Central Asia & Caucasus highway codes and Soviet/post-Soviet numbered microdistricts/lanes
+_CA_EU_HIGHWAY_RE = re.compile(
+    r"^(?:(?:m|a|p|r|s|e|sh|k|h)\s*[-/]?\s*\d{1,3}[a-z]?|(?:трасса|автодорога|автомагистраль)\s+[a-zа-яё]?\s*\d+[a-z]?)$",
+    re.IGNORECASE,
+)
+_CA_EU_NUMERIC_RE = re.compile(
+    r"^(?:"
+    r"(?:\d+\s+(?:микрорайон|мкр|квартал|линия|тупик|проезд|переулок|улица|участок|құрылыс|көше|көшесі|бурылыс|шағын аудан|даңғылы|միկրոշրջան|փողոց|նրբանցք|քუჩა|ჩიხი|შესახვევი))"
+    r"|(?:(?:микрорайон|мкр|квартал|линия|тупик|проезд|переулок|көше|көшесі|mikrorayon|mkr|mavze|daha|massiv|kochasi|ko'chasi|tor ko'cha|berk ko'cha|kucəsi|kucesi|donge|məhəllə|mehelle|ქუჩა|ჩიხი|შესახვევი|նրբանցք|թաղամաս)\s+\d+[a-z]?)"
+    r"|\d+\s*(?:i|yi|y|in|ci|cu|üncü|nci|inchi|нчи|ыншы|інші|րդ|ე)\s*(?:линия|проезд|переулок|тупик|улица|көше|көшесі|kucəsi|kucesi|ko'chasi|kochasi|քუჩა|ჩიხი|փողոց|նրբանցք)"
+    r")$",
+    re.IGNORECASE,
+)
+
 # Middle East Arabic, Kurdish, and Persian placeholder/grid/sub-alley normalization (post-fold_for_key)
 _ME_AR_NOISE_RE = re.compile(
     r"^(?:بدون اسم|غير مسمي|غير مسما|بوليفارد|شارع|طريق|سكه|ممر|unnamed|unknown|no name)$",
@@ -217,7 +332,7 @@ _ME_AR_SUB_ALLEY_RE = re.compile(
     re.IGNORECASE,
 )
 _FA_NOISE_RE = re.compile(
-    r"^(?:بدون نام|بي نام|نامشخص|فرعي|اصلي|كوچه|خيابان|بلوار|ميدان|بن بست|unnamed|unknown)$",
+    r"^(?:بدون نام|بي نام|نامشخص|فرعي|اصلي|كوچه|خيابان|بلوار|ميدان|بن بست|سرك|سڑك|unnamed|unknown)$",
     re.IGNORECASE,
 )
 _FA_ORDINAL_WORDS_RE = re.compile(
@@ -225,7 +340,7 @@ _FA_ORDINAL_WORDS_RE = re.compile(
     r"اول|يكم|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|"
     r"يازدهم|دوازدهم|سيزدهم|چهاردهم|پانزدهم|شانزدهم|هفدهم|هجدهم|نوزدهم|بيستم"
     r"|\d+\s+(?:شرقي|غربي|شمالي|جنوبي)"
-    r"|(?:فرعي|كوچه|خيابان|بلوك|فاز)\s+\d+"
+    r"|(?:فرعي|كوچه|خيابان|بلوك|فاز|سرك|سڑك)\s+\d+"
     r"|(?:\d+|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|دوازده|پانزده|بيست|سي|چهل)\s*متري(?:\s+(?:\d+|اول|يكم|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|يازدهم|دوازدهم|سيزدهم|چهاردهم|پانزدهم|شانزدهم|هفدهم|هجدهم|نوزدهم|بيستم|شرقي|غربي|شمالي|جنوبي))*"
     r")$",
     re.IGNORECASE,
@@ -368,6 +483,20 @@ _LATIN_TRANSLIT = str.maketrans({
     "χ": "ch", "Χ": "ch",
     "ψ": "ps", "Ψ": "ps",
     "ω": "o", "Ω": "o", "ώ": "o", "Ώ": "o",
+    # Extended Cyrillic (Kazakh, Kyrgyz, Tajik, Mongolian) & Azeri -> Latin
+    "ә": "a", "Ә": "a",
+    "ə": "e", "Ə": "e",
+    "ғ": "g", "Ғ": "g",
+    "қ": "k", "Қ": "k",
+    "ң": "n", "Ң": "n",
+    "ө": "o", "Ө": "o",
+    "ұ": "u", "Ұ": "u",
+    "ү": "u", "Ү": "u",
+    "һ": "h", "Һ": "h",
+    "ҳ": "h", "Ҳ": "h",
+    "ҷ": "j", "Ҷ": "j",
+    "ӣ": "i", "Ӣ": "i",
+    "ӯ": "u", "Ӯ": "u",
 })
 
 # Nouns that should not lose a leading directional (e.g. "West End", "North Side", "East River")
@@ -385,7 +514,7 @@ _PREPARED_CACHE: dict[
 _SLASH_SEP_RE = re.compile(r"\s+/\s+")
 _DASH_SEP_RE = re.compile(r"\s+[-–—]\s+")
 _BILINGUAL_SEP_RE = re.compile(r"\s+(?:/|[-–—])\s+")
-_CYRILLIC_LANG_ORDER = ("ru", "sr", "mk", "bg", "uk")
+_CYRILLIC_LANG_ORDER = ("ru", "sr", "mk", "bg", "uk", "kk", "ky", "tg", "mn")
 
 
 def load_lang_rules(path: Path = LANG_CONFIG_PATH) -> dict[str, dict[str, list[str]]]:
@@ -402,14 +531,14 @@ def load_lang_rules(path: Path = LANG_CONFIG_PATH) -> dict[str, dict[str, list[s
 def _prepare_lang_affixes(
     languages: list[str],
     rules: dict[str, dict[str, list[str]]],
-) -> tuple[list[tuple[str, bool]], list[tuple[str, bool]], list[str], list[str], list[str], list[str], list[str]]:
+) -> tuple[list[tuple[str, bool]], list[tuple[str, bool]], list[str], list[str], list[str], list[str], list[str], list[str]]:
     cache_key = (id(rules), tuple(languages))
     cached = _PREPARED_CACHE.get(cache_key)
     if cached is not None:
         return cached
 
-    raw_pref, raw_conn, raw_suf, raw_dir, raw_fused, raw_titles, raw_titles_multi = (
-        [], [], [], [], [], [], []
+    raw_pref, raw_conn, raw_suf, raw_dir, raw_fused, raw_fused_pref, raw_titles, raw_titles_multi = (
+        [], [], [], [], [], [], [], []
     )
     for lang in languages:
         lr = rules.get(lang, {})
@@ -418,6 +547,7 @@ def _prepare_lang_affixes(
         raw_suf.extend(lr.get("suffixes", []))
         raw_dir.extend(lr.get("directionals", []))
         raw_fused.extend(lr.get("fused_suffixes", []))
+        raw_fused_pref.extend(lr.get("fused_prefixes", []))
         raw_titles.extend(lr.get("titles", []))
         raw_titles_multi.extend(lr.get("titles_multi", []))
 
@@ -452,6 +582,7 @@ def _prepare_lang_affixes(
         _prep_plain(raw_suf),
         _prep_plain(raw_dir),
         _prep_plain(raw_fused),
+        _prep_plain(raw_fused_pref),
         _prep_plain(raw_titles),
         _prep_plain(raw_titles_multi),
     )
@@ -483,7 +614,7 @@ _ASCII_FOLD_TABLE = str.maketrans({
 
 def fold_for_key(text: str) -> str:
     """Fold case, diacritics, and punctuation for language-agnostic canonical key matching."""
-    s = _BIDI_CTRL_RE.sub("", text).replace("\u200c", " ").strip()
+    s = _BIDI_CTRL_RE.sub("", text).replace("\u200b", "").replace("\u200c", " ").strip()
     if s.isascii():
         return _WS_RE.sub(" ", s.lower().translate(_ASCII_FOLD_TABLE)).strip()
     s = unicodedata.normalize("NFC", s)
@@ -491,15 +622,19 @@ def fold_for_key(text: str) -> str:
     s = _AR_DIACRITICS_RE.sub("", s)
     s = s.translate(_AR_NORM_TRANSLIT)
     s = s.translate(_INDIC_DIGIT_TRANSLIT)
+    s = s.translate(_SEA_DIGIT_TRANSLIT)
     s = s.translate(_LATIN_TRANSLIT).lower()
-    # Strip combining marks (accents) from Latin scripts while preserving Hebrew/Arabic/Indic letters & matras
+    # Strip combining marks (accents) from Latin scripts while preserving Hebrew/Arabic/Indic/SEA marks
     nfkd = unicodedata.normalize("NFKD", s)
     s = "".join(
         ch for ch in nfkd
-        if unicodedata.category(ch) != "Mn" or (0x0900 <= ord(ch) <= 0x0DFF)
+        if unicodedata.category(ch) != "Mn"
+        or (0x0900 <= ord(ch) <= 0x0EFF)
+        or (0x1000 <= ord(ch) <= 0x109F)
+        or (0x1780 <= ord(ch) <= 0x17FF)
     )
     s = unicodedata.normalize("NFC", s)
-    for ch in ("'", "`", "’", "‘", "´", "׳"):
+    for ch in ("'", "`", "’", "‘", "´", "׳", "ʼ", "ʻ"):
         s = s.replace(ch, "'")
     for ch in ('"', "”", "“", "״"):
         s = s.replace(ch, '"')
@@ -510,9 +645,16 @@ def fold_for_key(text: str) -> str:
     return _WS_RE.sub(" ", s).strip()
 
 
+def _fold_for_langs(text: str, languages: list[str]) -> str:
+    """Fold text using language-aware rules (e.g. Vietnamese đ/Đ -> d without altering sr đ -> dj)."""
+    if "vi" in languages and ("đ" in text or "Đ" in text):
+        text = text.replace("đ", "d").replace("Đ", "d")
+    return fold_for_key(text)
+
+
 def clean_display(text: str) -> str:
     """Clean display text while preserving natural capitalization & diacritics."""
-    s = unicodedata.normalize("NFC", _BIDI_CTRL_RE.sub("", text).strip())
+    s = unicodedata.normalize("NFC", _BIDI_CTRL_RE.sub("", text).replace("\u200b", "").strip())
     s = _HE_NIQQUD_RE.sub("", s)
     s = re.sub(r"\s*\([^)]*\)\s*$", "", s).strip()
     return re.sub(r"\s+", " ", s).strip()
@@ -530,6 +672,16 @@ def _strip_prefix_list(s: str, prefixes: list[tuple[str, bool]]) -> str:
     return s
 
 
+def _strip_fused_prefix_list(s: str, fused_prefixes: list[str]) -> str:
+    """Strip fused road-type prefixes (Thai, Lao, Khmer) without requiring a space separator."""
+    for fp in fused_prefixes:
+        if s.startswith(fp) and len(s) > len(fp):
+            rem = s[len(fp):].strip()
+            if len(rem.replace(" ", "")) >= 2:
+                return rem
+    return s
+
+
 def _strip_suffix_list(s: str, suffixes: list[str]) -> str:
     for sf in suffixes:
         if s.endswith(" " + sf) and len(s) > len(sf) + 1:
@@ -538,13 +690,14 @@ def _strip_suffix_list(s: str, suffixes: list[str]) -> str:
 
 
 def _strip_fused_german_suffix(s: str, fused_suffixes: list[str]) -> str:
-    """Strip fused German compound road suffixes (e.g. 'goethestrasse' -> 'goethe')."""
+    """Strip fused compound road suffixes (e.g. 'goethestrasse' -> 'goethe', Burmese 'လမ်း')."""
     tokens = s.split()
     if not tokens:
         return s
     last = tokens[-1]
+    min_stem = 3 if last.isascii() else 2
     for sf in fused_suffixes:
-        if last.endswith(sf) and len(last) >= len(sf) + 3:
+        if last.endswith(sf) and len(last) >= len(sf) + min_stem:
             stem = last[: -len(sf)]
             # Clean linking 's' only for common Germanic/Dutch/Nordic compound patterns
             if stem.endswith((
@@ -554,7 +707,7 @@ def _strip_fused_german_suffix(s: str, fused_suffixes: list[str]) -> str:
                 "handels", "friedens", "freiheits",
             )):
                 stem = stem[:-1]
-            if len(stem) >= 3:
+            if len(stem) >= min_stem:
                 tokens[-1] = stem
                 return " ".join(tokens)
     return s
@@ -595,10 +748,13 @@ def _strip_affixes(
     suffixes: list[str],
     directionals: list[str],
     fused_suffixes: list[str],
+    fused_prefixes: list[str] | None = None,
 ) -> str:
-    """Strip road-type prefixes, suffixes, directionals, German fused suffixes, and connectors."""
+    """Strip road-type prefixes, fused prefixes, suffixes, directionals, fused suffixes, and connectors."""
     for _ in range(2):
         nxt = _strip_prefix_list(key, prefixes)
+        if nxt == key and fused_prefixes:
+            nxt = _strip_fused_prefix_list(key, fused_prefixes)
         if nxt == key:
             break
         key = nxt
@@ -633,7 +789,9 @@ def _scripts_of(text: str) -> set[str]:
     scripts: set[str] = set()
     for ch in text:
         code = ord(ch)
-        if 0x0590 <= code <= 0x05FF:
+        if 0x0530 <= code <= 0x058F:
+            scripts.add("armn")
+        elif 0x0590 <= code <= 0x05FF:
             scripts.add("he")
         elif 0x0600 <= code <= 0x06FF:
             scripts.add("ar")
@@ -643,6 +801,16 @@ def _scripts_of(text: str) -> set[str]:
             scripts.add("grek")
         elif 0x0900 <= code <= 0x0DFF:
             scripts.add("indic")
+        elif 0x0E00 <= code <= 0x0E7F:
+            scripts.add("thai")
+        elif 0x0E80 <= code <= 0x0EFF:
+            scripts.add("lao")
+        elif 0x1000 <= code <= 0x109F:
+            scripts.add("mymr")
+        elif 0x10A0 <= code <= 0x10FF:
+            scripts.add("geor")
+        elif 0x1780 <= code <= 0x17FF:
+            scripts.add("khmr")
         elif ("a" <= ch.lower() <= "z") or (0x00C0 <= code <= 0x024F):
             scripts.add("latn")
     return scripts
@@ -655,7 +823,7 @@ def _detect_side_matches(
     scripts: set[str],
 ) -> tuple[dict[str, tuple[str, bool]], str | None]:
     """Match a bilingual street side against country languages, falling back to other known rules."""
-    s = fold_for_key(raw_side)
+    s = _fold_for_langs(raw_side, languages)
     matches: dict[str, tuple[str, bool]] = {}
     if not s:
         return matches, None
@@ -666,7 +834,7 @@ def _detect_side_matches(
         allow_fused: bool = True,
         min_fused_len: int = 3,
     ) -> tuple[str, bool] | None:
-        prefs, conns, sufs, _, fused, _, _ = _prepare_lang_affixes([lang], rules)
+        prefs, conns, sufs, _, fused, fused_pref, _, _ = _prepare_lang_affixes([lang], rules)
         for p, is_apos in prefs:
             if len(p) < min_affix_len:
                 continue
@@ -679,13 +847,18 @@ def _detect_side_matches(
                 rem = (s[len(p) :] if is_apos else s[len(p) + 1 :]).strip()
                 conn_ok = bool(conns and _strip_prefix_list(rem, conns) != rem)
                 return ("prefix", conn_ok)
+        if fused_pref and allow_fused:
+            for fp in fused_pref:
+                if len(fp) >= min_affix_len and s.startswith(fp) and len(s[len(fp):].replace(" ", "")) >= 2:
+                    return ("prefix", False)
         for sf in sufs:
             if len(sf) >= min_affix_len and s.endswith(" " + sf) and len(s) > len(sf) + 1:
                 return ("suffix", False)
         if fused and allow_fused:
             last = s.split()[-1]
+            eff_min = min_fused_len if last.isascii() else 2
             for sf in fused:
-                if len(sf) >= min_fused_len and last.endswith(sf) and len(last) >= len(sf) + 3:
+                if len(sf) >= eff_min and last.endswith(sf) and len(last) >= len(sf) + eff_min:
                     return ("fused", False)
         return None
 
@@ -709,7 +882,24 @@ def _detect_side_matches(
     if "he" in scripts and "ar" not in scripts:
         script_lang = "he"
     elif "ar" in scripts and "he" not in scripts:
-        script_lang = "fa" if ("fa" in languages and "ar" not in languages) else "ar"
+        if "ps" in languages and "ar" not in languages and "fa" not in languages:
+            script_lang = "ps"
+        elif "fa" in languages and "ar" not in languages:
+            script_lang = "fa"
+        else:
+            script_lang = "ar"
+    elif "thai" in scripts:
+        script_lang = "th"
+    elif "lao" in scripts:
+        script_lang = "lo"
+    elif "mymr" in scripts:
+        script_lang = "my"
+    elif "khmr" in scripts:
+        script_lang = "km"
+    elif "geor" in scripts:
+        script_lang = "ka"
+    elif "armn" in scripts:
+        script_lang = "hy"
     elif "grek" in scripts:
         script_lang = "el"
     elif "cyrl" in scripts:
@@ -754,7 +944,10 @@ def _pick_side_lang(
 _LATIN_AR_SPACE_RE = re.compile(r"^([^\u0600-\u06FF]+?)\s+([\u0600-\u06FF].+)$")
 _AR_LATIN_SPACE_RE = re.compile(r"^([\u0600-\u06FF][^A-Za-z\u00C0-\u024F]+?)\s+([A-Za-z\u00C0-\u024F].+)$")
 _LATIN_LETTER_RE = re.compile(r"[A-Za-z\u00C0-\u024F]")
-_NON_LATIN_LANGS = {"ar", "fa", "ku", "he", "el", "ru", "uk", "be", "bg", "mk", "am"}
+_NON_LATIN_LANGS = {
+    "ar", "fa", "ku", "he", "el", "ru", "uk", "be", "bg", "mk", "am",
+    "th", "lo", "my", "km", "ka", "hy", "kk", "ky", "tg", "mn", "ps",
+}
 
 
 def _resolve_bilingual(
@@ -786,11 +979,11 @@ def _resolve_bilingual(
                 ar_lang = next((lg for lg in languages if lg in ("ar", "fa", "ku")), None)
                 rank_ar = languages.index(ar_lang) if ar_lang else 999
                 primary, fallback = (ar_part, lat_part) if rank_ar < rank_lat else (lat_part, ar_part)
-                p_fold = fold_for_key(primary)
-                f_fold = fold_for_key(fallback)
-                prefs_p, conns_p, sufs_p, dirs_p, fused_p, _, _ = _prepare_lang_affixes(languages, rules)
-                p_core = _strip_affixes(p_fold, prefs_p, conns_p, sufs_p, dirs_p, fused_p)
-                f_core = _strip_affixes(f_fold, prefs_p, conns_p, sufs_p, dirs_p, fused_p)
+                p_fold = _fold_for_langs(primary, languages)
+                f_fold = _fold_for_langs(fallback, languages)
+                prefs_p, conns_p, sufs_p, dirs_p, fused_p, fused_pref_p, _, _ = _prepare_lang_affixes(languages, rules)
+                p_core = _strip_affixes(p_fold, prefs_p, conns_p, sufs_p, dirs_p, fused_p, fused_pref_p)
+                f_core = _strip_affixes(f_fold, prefs_p, conns_p, sufs_p, dirs_p, fused_p, fused_pref_p)
                 if p_core and f_core and not _HIGHWAY_CODE_RE.match(p_fold):
                     return primary
                 if f_core and not p_core and not _HIGHWAY_CODE_RE.match(f_fold):
@@ -818,13 +1011,13 @@ def _resolve_bilingual(
         k_l, lang_l = _pick_side_lang(m_l, m_r, sl_l, languages)
         k_r, lang_r = _pick_side_lang(m_r, m_l, sl_r, languages)
 
-        fold_l, fold_r = fold_for_key(left), fold_for_key(right)
+        fold_l, fold_r = _fold_for_langs(left, languages), _fold_for_langs(right, languages)
         same_fold = fold_l == fold_r
         same_core = False
         if not same_fold and k_l is not None and k_r is not None:
-            prefs, conns, sufs, dirs, fused, _, _ = _prepare_lang_affixes(languages, rules)
-            core_l = _strip_affixes(fold_l, prefs, conns, sufs, dirs, fused)
-            core_r = _strip_affixes(fold_r, prefs, conns, sufs, dirs, fused)
+            prefs, conns, sufs, dirs, fused, fused_pref, _, _ = _prepare_lang_affixes(languages, rules)
+            core_l = _strip_affixes(fold_l, prefs, conns, sufs, dirs, fused, fused_pref)
+            core_r = _strip_affixes(fold_r, prefs, conns, sufs, dirs, fused, fused_pref)
             same_core = len(core_l) >= 2 and core_l == core_r
 
         is_dual = (
@@ -887,7 +1080,12 @@ def normalize_street(
 
     chosen = _resolve_bilingual(no_paren, languages, rules)
 
-    key = fold_for_key(chosen)
+    # Guard Vietnamese hero surname Ngô (Ngô Quyền, Ngô Gia Tự) while stripping alley prefix Ngõ (with tilde)
+    fold_src = chosen
+    if "vi" in languages:
+        nfc_c = unicodedata.normalize("NFC", chosen)
+        fold_src = re.sub(r"^(?:ngõ|ngo(?=\s+\d))\s+", "", nfc_c, count=1, flags=re.IGNORECASE)
+    key = _fold_for_langs(fold_src, languages)
     if not key:
         return "", "", False
 
@@ -902,8 +1100,44 @@ def normalize_street(
     is_in = "en_in" in languages
     is_me_ar = "ar" in languages or "ku" in languages
     is_fa = "fa" in languages
+    is_id_ms = "id" in languages or "ms" in languages
+    is_vi = "vi" in languages
+    is_th = "th" in languages
+    is_km = "km" in languages
+    is_tl = "tl" in languages
+    is_au_nz = "en_au" in languages
+    is_ca_eu = any(lg in languages for lg in ("kk", "uz", "ky", "tg", "tk", "mn", "ka", "hy", "az", "ps"))
     if is_us and _US_HIGHWAY_RE.match(key):
         return "", "", False
+    if is_au_nz and _AU_NZ_HIGHWAY_RE.match(key):
+        return "", "", False
+    if is_ca_eu:
+        if _CA_EU_HIGHWAY_RE.match(key):
+            return "", "", False
+        if _CA_EU_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_id_ms:
+        if _ID_MS_NOISE_RE.match(key):
+            return "", "", False
+        if _ID_MS_GRID_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_vi:
+        if _VI_HIGHWAY_RE.match(key) or _VI_NOISE_RE.match(key):
+            return "", "", False
+        if not _VI_HIST_DATE_RE.match(key) and _VI_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_th:
+        if _TH_HIGHWAY_RE.match(key) or _TH_NOISE_RE.match(key):
+            return "", "", False
+        if _TH_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_km:
+        if _KM_HIGHWAY_RE.match(key):
+            return "", "", False
+        if _KM_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_tl and _TL_NUMERIC_RE.match(key):
+        return "", clean_display(chosen), True
     if is_tr and (_TR_HIGHWAY_RE.match(key) or _TR_NOISE_RE.match(key)):
         return "", "", False
     if is_me_ar:
@@ -936,11 +1170,11 @@ def normalize_street(
     if "en" in languages and not is_in:
         key = _EN_ADDR_PREFIX_RE.sub("", key, count=1).strip()
 
-    prefixes, connectors, suffixes, directionals, fused_suffixes, titles, titles_multi = (
+    prefixes, connectors, suffixes, directionals, fused_suffixes, fused_prefixes, titles, titles_multi = (
         _prepare_lang_affixes(languages, rules)
     )
 
-    key = _strip_affixes(key, prefixes, connectors, suffixes, directionals, fused_suffixes)
+    key = _strip_affixes(key, prefixes, connectors, suffixes, directionals, fused_suffixes, fused_prefixes)
 
     if is_br or is_latam_es:
         nxt = _strip_prefix_list(key, prefixes)
@@ -995,8 +1229,17 @@ def normalize_street(
             return "", "", False
         if _IN_NUMERIC_RE.match(key):
             return "", clean_display(chosen), True
-    if "fr" in languages and (_FR_ORDINAL_STREET_RE.match(key) or _FR_AFRICA_GRID_RE.match(key)):
-        return "", clean_display(chosen), True
+    if "fr" in languages:
+        if _FR_TERRITORIAL_HWY_RE.match(key):
+            return "", "", False
+        if _FR_ORDINAL_STREET_RE.match(key) or _FR_AFRICA_GRID_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_au_nz and key == "the":
+        orig_folded = _fold_for_langs(fold_src, languages)
+        if orig_folded.startswith("the "):
+            rest = orig_folded[4:].strip()
+            if rest and not _AU_NZ_HIGHWAY_RE.match(rest):
+                key = rest
     if "pt" in languages and not is_br and _PT_AFRICA_GRID_RE.match(key):
         return "", clean_display(chosen), True
     if "en" in languages and (_CA_GRID_RE.match(key) or _ET_GRID_RE.match(key)):
@@ -1029,6 +1272,34 @@ def normalize_street(
         if _FA_NOISE_RE.match(key):
             return "", "", False
         if _FA_ORDINAL_WORDS_RE.match(key) or _ME_AR_GRID_RE.match(key):
+            return "", clean_display(chosen), True
+
+    if is_id_ms:
+        if _ID_MS_NOISE_RE.match(key):
+            return "", "", False
+        if _ID_MS_GRID_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_vi:
+        if _VI_HIGHWAY_RE.match(key) or _VI_NOISE_RE.match(key):
+            return "", "", False
+        if not _VI_HIST_DATE_RE.match(key) and _VI_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_th:
+        if _TH_HIGHWAY_RE.match(key) or _TH_NOISE_RE.match(key):
+            return "", "", False
+        if _TH_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_km:
+        if _KM_HIGHWAY_RE.match(key):
+            return "", "", False
+        if _KM_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_tl and _TL_NUMERIC_RE.match(key):
+        return "", clean_display(chosen), True
+    if is_ca_eu:
+        if _CA_EU_HIGHWAY_RE.match(key):
+            return "", "", False
+        if _CA_EU_NUMERIC_RE.match(key):
             return "", clean_display(chosen), True
 
     # Check if purely numeric / ordinal street (e.g. "42", "1st", "10a")

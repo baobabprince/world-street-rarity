@@ -44,19 +44,32 @@ CONFIG_PATH = ROOT / "config" / "countries.json"
 DATA_DIR = ROOT / "data"
 _LATAM_MUNI_SUFFIX_RE = re.compile(r"\s+Municipality$")
 _OM_WILAYAT_PREFIX_RE = re.compile(r"^WILAYAT\s+", re.IGNORECASE)
+_ADMIN_BOILERPLATE_SUFFIX_RE = re.compile(
+    r"\s+(?:City Municipality|Town Municipality|Subdistrict Municipality|Municipal Council|City Council|Regional Council|District Council|Area Council|Township|Regional|City|District|community)$",
+    re.IGNORECASE,
+)
+_ADMIN_BOILERPLATE_PREFIX_RE = re.compile(r"^(?:City of|Shire of|Town of)\s+", re.IGNORECASE)
 
 
 def clean_city_display_name(name: str, country_cfg: dict[str, Any]) -> str:
-    """Strip English ' Municipality' suffix from Mexican and LatAm county-mode city names, and 'WILAYAT ' in Oman."""
+    """Strip administrative boilerplate suffixes/prefixes from county-mode city display names."""
     s = str(name).strip()
     if not s:
         return s
-    if country_cfg.get("code") == "OM":
+    cc = country_cfg.get("code")
+    if cc == "OM":
         cleaned = _OM_WILAYAT_PREFIX_RE.sub("", s).strip()
         if cleaned:
             return cleaned.title() if cleaned.isupper() else cleaned
+    if cc in ("TH", "MY", "ID", "MM", "LA", "AU", "NZ", "PG", "UZ", "KG", "TM", "AF", "TJ", "AM"):
+        if cc == "PG" and s.lower() == "national capital district":
+            return s
+        cleaned = _ADMIN_BOILERPLATE_PREFIX_RE.sub("", s).strip()
+        cleaned = _ADMIN_BOILERPLATE_SUFFIX_RE.sub("", cleaned).strip()
+        if cleaned and len(cleaned) >= 2:
+            return cleaned
     is_latam_county = (
-        country_cfg.get("code") == "MX"
+        cc == "MX"
         or (
             "es_latam" in country_cfg.get("languages", [])
             and country_cfg.get("area_mode") == "county_spatial"
@@ -716,7 +729,10 @@ def main() -> None:
         )
 
     cfg_order = {c["code"]: i for i, c in enumerate(cfg["countries"])}
-    ordered_summaries = sorted(existing_summaries.values(), key=lambda x: cfg_order.get(x["code"], 999))
+    ordered_summaries = sorted(
+        (v for k, v in existing_summaries.items() if k in cfg_order),
+        key=lambda x: cfg_order[x["code"]],
+    )
     bench_cfg_codes = {c["code"] for c in cfg["countries"] if c.get("is_benchmark")}
     for cs in ordered_summaries:
         if cs["code"] in bench_cfg_codes:

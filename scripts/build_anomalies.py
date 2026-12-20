@@ -909,6 +909,7 @@ def build_ms_coverage_gaps_audit(benchmark_codes: set[str] | None = None) -> lis
         "MD": "Edineț has only 7 segments in MDA.parquet (0 in ROU/UKR), below the >=10 segment quality threshold.",
         "UA": "Interior Ukrainian municipalities missing upstream Microsoft 2025.04.28 detections across UKR and neighboring partitions.",
         "RU": "Remote Urals/Siberian towns missing upstream Microsoft 2025.04.28 detections across RUS and neighboring partitions.",
+        "VN": "Northern Vietnam wards (Bắc Ninh, Lào Cai, Phú Thọ, Sơn La) fall in patchwork upstream Microsoft 2025.04.28 imagery gaps (0 segments in Vu Ninh & Nghĩa Lộ; CHN partition absent on Source Coop, 0 in LAO).",
     }
     rows: list[dict[str, Any]] = []
     for cs in summary.get("countries", []):

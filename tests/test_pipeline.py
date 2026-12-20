@@ -830,6 +830,13 @@ def test_road_width_country_mapping():
     assert ISO2_TO_MS_CODES["IN"] == ["IND", "PAK"]
     for me_code in ("SA", "AE", "QA", "BH", "KW", "OM", "YE", "JO", "LB", "SY", "IQ", "IR"):
         assert me_code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[me_code]
+    for new_code in (
+        "KZ", "UZ", "KG", "TJ", "TM", "AF", "MN", "GE", "AM", "AZ",
+        "ID", "TH", "VN", "PH", "MY", "SG", "MM", "KH", "LA", "BN",
+        "AU", "NZ", "PG", "FJ", "NC", "PF", "VU",
+    ):
+        assert new_code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[new_code]
+    assert "TL" not in ISO2_TO_MS_CODES
 
 
 def test_generated_outputs_integrity():
@@ -914,17 +921,31 @@ def test_generated_outputs_integrity():
             and "stazione" in bahnhof_entry[3]
         )
 
-    # Stage 1: NY benchmark exclusion & LatAm grid recovery checks
+    # Stage 1: NY & SG benchmark exclusion & LatAm grid recovery checks
     by_cc = {c["code"]: c for c in countries}
+    assert "TL" not in by_cc
     assert by_cc["NY"].get("is_benchmark") is True
+    assert by_cc["SG"].get("is_benchmark") is True
+    assert by_cc["SG"]["cities_count"] == 1
     non_bench = [c for c in countries if not c.get("is_benchmark")]
-    assert summary["total_countries"] == len(non_bench) == 136
+    assert summary["total_countries"] == len(non_bench) == 162
     assert summary["total_cities"] == sum(c["cities_count"] for c in non_bench)
     assert summary["total_city_streets"] == sum(c["total_city_streets"] for c in non_bench)
     assert summary["total_with_road_width"] <= summary["total_cities"]
     assert summary["total_with_founded_year"] <= summary["total_cities"]
     for cross in summary.get("cross_country_shared", []):
         assert "NY" not in cross.get("by_country", {}), cross["key"]
+        assert "SG" not in cross.get("by_country", {}), cross["key"]
+
+    # Central Asia, South Caucasus, Southeast Asia & Oceania city floors
+    new_floors = {
+        "KZ": 140, "UZ": 55, "KG": 35, "TJ": 10, "TM": 15, "AF": 20, "MN": 4,
+        "GE": 25, "AM": 25, "AZ": 65,
+        "ID": 230, "TH": 90, "VN": 130, "PH": 370, "MY": 95, "MM": 35, "KH": 5, "LA": 4, "BN": 7,
+        "AU": 135, "NZ": 55, "PG": 14, "FJ": 5, "NC": 9, "PF": 3, "VU": 2,
+    }
+    for cc, floor in new_floors.items():
+        assert by_cc[cc]["cities_count"] >= floor, f"{cc}: {by_cc[cc]['cities_count']} < {floor}"
 
     assert by_cc["IR"]["cities_count"] >= 400
     assert by_cc["IQ"]["cities_count"] >= 40
@@ -976,6 +997,7 @@ def test_anomalies_json_integrity():
     assert len(cross) >= 15 and cross[0]["n_countries"] >= 15
     for row in cross:
         assert "NY" not in row.get("countries", []), row["key"]
+        assert "SG" not in row.get("countries", []), row["key"]
     audit = data.get("ml_artifact_audit", [])
     assert len(audit) >= 4
     for row in audit:
@@ -990,10 +1012,11 @@ def test_anomalies_json_integrity():
         assert row["cause"] in ("z17_low_lat_unpaved", "rural_polygon_sprawl", "extreme_wide_outlier")
 
     gaps_audit = data.get("ms_coverage_gaps_audit", [])
-    assert isinstance(gaps_audit, list) and len(gaps_audit) == 4
+    assert isinstance(gaps_audit, list) and len(gaps_audit) == 5
     assert {g["code"]: g["missing_count"] for g in gaps_audit} == {
         "CH": 27,
         "RU": 19,
+        "VN": 11,
         "UA": 4,
         "MD": 1,
     }
@@ -1319,11 +1342,12 @@ def test_themes_json_integrity():
 
     for u in uni:
         assert "NY" not in u["by_country"], u["id"]
+        assert "SG" not in u["by_country"], u["id"]
         for cc, val in u["by_country"].items():
             assert 1 <= val[2] <= cities_by_cc[cc], f"{u['id']} {cc}: {val}"
 
     profiles = data.get("country_profiles", [])
-    assert len(profiles) == len(summary["countries"]) == 137
+    assert len(profiles) == len(summary["countries"]) == 164
     prof_by_cc = {p["code"]: p for p in profiles}
     for cc in ("US", "IN", "IL", "FR", "IT"):
         assert prof_by_cc[cc]["top_n_evaluated"] == 250
@@ -1366,4 +1390,43 @@ def test_themes_json_integrity():
     assert len(people) >= 25
     for p in people:
         assert "NY" not in {tc[0] for tc in p.get("top_countries", [])}, p["label"]
+        assert "SG" not in {tc[0] for tc in p.get("top_countries", [])}, p["label"]
+
+
+def test_asia_oceania_multilingual_normalization():
+    # Vietnamese đ -> d ONLY for vi; Serbian Đ -> dj unchanged
+    assert normalize_street("Đường Lê Lợi", ["vi"])[0] == "le loi"
+    assert normalize_street("Đường Độc Lập", ["vi"])[0] == "doc lap"
+    assert normalize_street("Đorđa Vajferta", ["sr"])[0] == "djordja vajferta"
+    # Vietnamese hero surname Ngô preserved vs alley prefix Ngõ stripped
+    assert normalize_street("Đường Ngô Quyền", ["vi"])[0] == "ngo quyen"
+    assert normalize_street("Ngõ 12", ["vi"]) == ("", "Ngõ 12", True)
+    assert normalize_street("Đường số 5", ["vi"]) == ("", "Đường số 5", True)
+    # Vietnamese historical dates preserved (not flagged as numbered)
+    assert normalize_street("Đường 30/4", ["vi"]) == ("30 4", "Đường 30/4", False)
+    assert normalize_street("Đường 2/9", ["vi"]) == ("2 9", "Đường 2/9", False)
+    # Malay Bunga Raya preserved vs Lorong 5 numbered
+    assert normalize_street("Jalan Bunga Raya", ["ms"])[0] == "bunga raya"
+    assert normalize_street("Lorong 5", ["ms"]) == ("", "Lorong 5", True)
+    # Thai, Khmer, Lao & Burmese fused affixes, SEA digits & Mn marks
+    assert normalize_street("ถนนสุขุมวิท", ["th"])[0] == "สุขุมวิท"
+    assert normalize_street("ถนนเทศบาล 1", ["th"]) == ("", "ถนนเทศบาล 1", True)
+    assert normalize_street("ถนน๑", ["th"])[0] == "ถนน1"
+    assert normalize_street("ផ្លូវ 271", ["km"]) == ("", "ផ្លូវ 271", True)
+    assert normalize_street("ປະຕູໄຊ", ["lo"])[0] == "ປະຕູໄຊ"
+    assert normalize_street("ပြည်လမ်း", ["my"])[0] == "ပြည်"
+    # Central Asia extended Cyrillic, Azeri, Georgian, Armenian, Dari
+    assert normalize_street("Әбілқайыр хан даңғылы", ["kk", "ru"])[0] == "abilkajyr han"
+    assert normalize_street("Қабанбай батыр көшесі", ["kk", "ru"])[0] == "kabanbaj batyr"
+    assert normalize_street("Heydər Əliyev prospekti", ["az", "ru"])[0] == "heyder eliyev"
+    assert normalize_street("რუსთაველის გამზირი", ["ka", "en", "ru"])[0] == "რუსთაველის"
+    assert normalize_street("Աբովյան փողոց", ["hy", "ru", "en"])[0] == "աբովյան"
+    assert normalize_street("سرک 3", ["fa", "ps", "en"]) == ("", "سرک 3", True)
+    # Oceania: en_au 'The Esplanade'/'The Terrace', SH 1, Maori Te Ara, NC & PF French Pacific
+    assert normalize_street("The Esplanade", ["en", "en_au"])[0] == "esplanade"
+    assert normalize_street("The Terrace", ["en", "en_au", "mi"])[0] == "terrace"
+    assert normalize_street("SH 1", ["en", "en_au"]) == ("", "", False)
+    assert normalize_street("Te Ara o Taranaki", ["en", "en_au", "mi"])[0] == "taranaki"
+    assert normalize_street("Route Territoriale 1", ["fr"]) == ("", "", False)
+    assert normalize_street("Servitude Bambridge", ["fr"])[0] == "bambridge"
 

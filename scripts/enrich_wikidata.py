@@ -60,8 +60,9 @@ USER_AGENT = (
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 WIKIDATA_LANGS = (
     "en|pt|es|fr|de|it|nl|da|sv|nb|no|sl|bg|el|sr|hr|bs|pl|ro|cs|sk|hu|fi|et|lv|lt|uk|ru|he|sq|ca|gl|eu|is|ga|cy|mt|"
-    "tr|ar|af|sw|mg|so|am|hi|fa"
+    "tr|ar|af|sw|mg|so|am|hi|fa|id|ms|vi|th|tl|km|my|lo|kk|uz|ky|tg|tk|mn|ps|ka|hy|az|mi"
 )
+WIKIDATA_LANG_LIST = tuple(WIKIDATA_LANGS.split("|"))
 
 # Countries whose Overture `locality` divisions are often administrative municipalities/parishes
 ADMIN_LOCALITY_COUNTRIES = {"RS", "BA", "PT", "CY", "XK"}
@@ -83,6 +84,11 @@ ADMIN_REFORM_P31 = {
     "Q101057139", # county of Iran (Torqabeh and Shandiz)
     "Q35174583",  # district of Jordan
     "Q867606",    # governorate of Bahrain
+    "Q3191695",   # regency of Indonesia
+    "Q3199141",   # city of Indonesia (kota)
+    "Q687188",    # ward of Vietnam (2025 admin reform)
+    "Q2112349",   # district-level town of Vietnam
+    "Q3249005",   # provincial city of Vietnam
 }
 
 _TIME_RE = re.compile(r"^([+-])(\d{1,5})-")
@@ -144,6 +150,15 @@ _ADMIN_PREFIXES = (
     "община ",
     "город ",
     "місто ",
+    "kota ",
+    "kabupaten ",
+    "kecamatan ",
+    "amphoe ",
+    "daerah ",
+    "mukim ",
+    "thành phố ",
+    "phường ",
+    "xã ",
 )
 
 _ADMIN_SUFFIXES = (
@@ -191,6 +206,18 @@ _ADMIN_SUFFIXES = (
     " province",
     " section",
     " central section",
+    " shahri",
+    " tumani",
+    " city municipality",
+    " town municipality",
+    " township",
+    " shire",
+    " regional council",
+    " district council",
+    " area council",
+    " administrative post",
+    " local board area",
+    " local board",
 )
 
 _WIKI_LANG_MAP = {
@@ -200,6 +227,7 @@ _WIKI_LANG_MAP = {
     "es_latam": "es",
     "en_us": "en",
     "en_in": "en",
+    "en_au": "en",
 }
 
 
@@ -302,7 +330,8 @@ def _extract_entity_claims(ent: dict[str, Any]) -> dict[str, Any]:
     labels_raw = ent.get("labels") or {}
     label_en = ((labels_raw.get("en") or {}).get("value") or "").strip()
     labels: list[str] = []
-    for v in labels_raw.values():
+    for lg in WIKIDATA_LANG_LIST:
+        v = labels_raw.get(lg)
         val = (v.get("value") or "").strip() if isinstance(v, dict) else ""
         if val and val not in labels:
             labels.append(val)
@@ -730,10 +759,11 @@ def fetch_wikidata_entities(
                 "action": "wbgetentities",
                 "ids": "|".join(batch),
                 "props": "labels|claims",
-                "languages": WIKIDATA_LANGS,
                 "format": "json",
             },
         )
+        if data.get("error"):
+            raise RuntimeError(f"Wikidata wbgetentities error: {data['error']}")
         out: dict[str, dict[str, Any]] = {}
         entities = data.get("entities") or {}
         for qid in batch:
@@ -1152,8 +1182,10 @@ def main() -> None:
                         yr, ftype = new_yr, new_ftype
                 else:
                     # Clear if old date came from a confirmed merger or municipal-reform entity
-                    primary_ent = ent_map.get(pq) if pq else None
-                    was_merger = _is_merger_entity(primary_ent, old_yr)
+                    all_cands = [pq, *extras]
+                    was_merger = any(
+                        _is_merger_entity(ent_map.get(q), old_yr) for q in all_cands if q
+                    )
                     if was_merger:
                         yr, ftype = None, None
                     else:

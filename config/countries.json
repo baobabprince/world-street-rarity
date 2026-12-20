@@ -1486,6 +1486,431 @@
       "center": [32.4, 53.7],
       "zoom": 5,
       "color": "#22c55e"
+    },
+    {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "languages": ["kk", "ru"],
+      "area_mode": "locality_or_county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "KZ-75",
+          "name": "Almaty",
+          "local_name": "Алматы"
+        },
+        {
+          "overture_region": "KZ-79",
+          "name": "Shymkent",
+          "local_name": "Шымкент"
+        }
+      ],
+      "bbox": [46.4, 40.5, 87.4, 55.5],
+      "road_bboxes": [
+        [46.4, 40.5, 68.0, 55.5],
+        [68.0, 40.5, 87.4, 55.5]
+      ],
+      "center": [48.0, 67.0],
+      "zoom": 4,
+      "color": "#06b6d4"
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "languages": ["uz", "ru"],
+      "area_mode": "locality_or_county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "UZ-TK",
+          "name": "Tashkent",
+          "local_name": "Toshkent"
+        }
+      ],
+      "bbox": [55.9, 37.1, 73.2, 45.6],
+      "center": [41.4, 64.6],
+      "zoom": 5,
+      "color": "#0ea5e9"
+    },
+    {
+      "code": "KG",
+      "name": "Kyrgyzstan",
+      "languages": ["ky", "ru"],
+      "area_mode": "locality_or_county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "KG-GB",
+          "name": "Bishkek",
+          "local_name": "Бишкек"
+        }
+      ],
+      "bbox": [69.2, 39.1, 80.3, 43.3],
+      "center": [41.2, 74.8],
+      "zoom": 6,
+      "color": "#ef4444"
+    },
+    {
+      "code": "TJ",
+      "name": "Tajikistan",
+      "languages": ["tg", "ru"],
+      "area_mode": "locality_or_county_spatial",
+      "bbox": [67.3, 36.6, 75.2, 41.1],
+      "center": [38.9, 71.3],
+      "zoom": 6,
+      "color": "#10b981"
+    },
+    {
+      "code": "TM",
+      "name": "Turkmenistan",
+      "languages": ["tk", "ru"],
+      "area_mode": "locality_or_county_spatial",
+      "bbox": [52.4, 35.1, 66.7, 42.8],
+      "center": [38.9, 59.6],
+      "zoom": 5,
+      "color": "#22c55e"
+    },
+    {
+      "code": "AF",
+      "name": "Afghanistan",
+      "languages": ["fa", "ps", "en"],
+      "area_mode": "county_spatial",
+      "bbox": [60.4, 29.3, 75.0, 38.5],
+      "center": [33.9, 67.7],
+      "zoom": 5,
+      "color": "#d97706"
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "languages": ["mn", "en"],
+      "area_mode": "county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "MN-1",
+          "name": "Ulaanbaatar",
+          "local_name": "Улаанбаатар"
+        }
+      ],
+      "bbox": [87.7, 41.5, 120.0, 52.2],
+      "center": [46.9, 103.8],
+      "zoom": 4,
+      "color": "#3b82f6"
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
+      "languages": ["ka", "en", "ru"],
+      "area_mode": "locality_or_county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "GE-TB",
+          "name": "Tbilisi",
+          "local_name": "თბილისი"
+        }
+      ],
+      "bbox": [39.9, 41.0, 46.8, 43.6],
+      "center": [42.3, 43.4],
+      "zoom": 7,
+      "color": "#dc2626"
+    },
+    {
+      "code": "AM",
+      "name": "Armenia",
+      "languages": ["hy", "ru", "en"],
+      "area_mode": "locality_or_county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "AM-ER",
+          "name": "Yerevan",
+          "local_name": "Երևան"
+        }
+      ],
+      "bbox": [43.4, 38.8, 46.7, 41.3],
+      "center": [40.1, 45.0],
+      "zoom": 7,
+      "color": "#f97316"
+    },
+    {
+      "code": "AZ",
+      "name": "Azerbaijan",
+      "languages": ["az", "ru"],
+      "area_mode": "locality",
+      "unify_regions": [
+        {
+          "division_id": "b5a686dc-227a-4ba5-98c2-51979646b854",
+          "name": "Baku",
+          "local_name": "Bakı",
+          "population": 2300500
+        }
+      ],
+      "bbox": [44.7, 38.3, 50.6, 42.0],
+      "center": [40.2, 47.6],
+      "zoom": 7,
+      "color": "#0284c7"
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "languages": ["id", "en"],
+      "area_mode": "county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "ID-JK",
+          "name": "Jakarta",
+          "local_name": "Jakarta"
+        }
+      ],
+      "bbox": [94.9, -11.1, 141.1, 6.2],
+      "road_bboxes": [
+        [94.9, -11.1, 111.0, 6.2],
+        [111.0, -11.1, 122.0, 6.2],
+        [122.0, -11.1, 141.1, 6.2]
+      ],
+      "center": [-2.5, 118.0],
+      "zoom": 4,
+      "color": "#ef4444"
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "languages": ["th", "en"],
+      "area_mode": "county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "TH-10",
+          "name": "Bangkok",
+          "local_name": "กรุงเทพมหานคร"
+        }
+      ],
+      "bbox": [97.3, 5.5, 105.7, 20.5],
+      "center": [13.8, 100.5],
+      "zoom": 5,
+      "color": "#6366f1"
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "languages": ["vi", "en"],
+      "area_mode": "locality",
+      "unify_regions": [
+        {
+          "overture_region": "VN-SG",
+          "name": "Ho Chi Minh City",
+          "local_name": "Thành phố Hồ Chí Minh"
+        },
+        {
+          "overture_region": "VN-HN",
+          "name": "Hanoi",
+          "local_name": "Hà Nội"
+        },
+        {
+          "overture_region": "VN-HP",
+          "name": "Haiphong",
+          "local_name": "Hải Phòng"
+        },
+        {
+          "overture_region": "VN-DN",
+          "name": "Da Nang",
+          "local_name": "Đà Nẵng"
+        },
+        {
+          "overture_region": "VN-CT",
+          "name": "Can Tho",
+          "local_name": "Cần Thơ"
+        },
+        {
+          "overture_region": "VN-26",
+          "name": "Hue",
+          "local_name": "Thành phố Huế"
+        }
+      ],
+      "bbox": [102.1, 8.4, 109.6, 23.4],
+      "center": [16.0, 106.3],
+      "zoom": 5,
+      "color": "#e11d48"
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "languages": ["en", "tl", "es"],
+      "area_mode": "locality",
+      "bbox": [116.8, 4.5, 126.7, 21.2],
+      "road_bboxes": [
+        [116.8, 4.5, 122.5, 21.2],
+        [122.5, 4.5, 126.7, 21.2]
+      ],
+      "center": [12.9, 121.8],
+      "zoom": 5,
+      "color": "#3b82f6"
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "languages": ["ms", "en"],
+      "area_mode": "county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "MY-14",
+          "name": "Kuala Lumpur",
+          "local_name": "Kuala Lumpur"
+        },
+        {
+          "overture_region": "MY-15",
+          "name": "Labuan",
+          "local_name": "Labuan"
+        },
+        {
+          "overture_region": "MY-16",
+          "name": "Putrajaya",
+          "local_name": "Putrajaya"
+        }
+      ],
+      "bbox": [99.6, 0.8, 119.3, 7.4],
+      "road_bboxes": [
+        [99.6, 0.8, 105.0, 7.4],
+        [108.5, 0.8, 119.3, 7.4]
+      ],
+      "center": [4.2, 109.0],
+      "zoom": 5,
+      "color": "#f59e0b"
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "is_benchmark": true,
+      "languages": ["en", "ms"],
+      "area_mode": "locality",
+      "bbox": [103.58, 1.15, 104.12, 1.5],
+      "center": [1.352, 103.82],
+      "zoom": 11,
+      "color": "#ec4899"
+    },
+    {
+      "code": "MM",
+      "name": "Myanmar",
+      "languages": ["my", "en"],
+      "area_mode": "county_spatial",
+      "bbox": [92.1, 9.7, 101.2, 28.6],
+      "center": [19.8, 96.1],
+      "zoom": 5,
+      "color": "#eab308"
+    },
+    {
+      "code": "KH",
+      "name": "Cambodia",
+      "languages": ["km", "en", "fr"],
+      "area_mode": "county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "KH-12",
+          "name": "Phnom Penh",
+          "local_name": "រាជធានីភ្នំពេញ"
+        }
+      ],
+      "bbox": [102.3, 10.3, 107.7, 14.7],
+      "center": [12.6, 104.9],
+      "zoom": 6,
+      "color": "#0ea5e9"
+    },
+    {
+      "code": "LA",
+      "name": "Laos",
+      "languages": ["lo", "en", "fr"],
+      "area_mode": "county_spatial",
+      "bbox": [100.0, 13.9, 107.7, 22.5],
+      "center": [18.2, 103.9],
+      "zoom": 6,
+      "color": "#14b8a6"
+    },
+    {
+      "code": "BN",
+      "name": "Brunei",
+      "languages": ["ms", "en"],
+      "area_mode": "locality_or_county_spatial",
+      "bbox": [114.0, 4.0, 115.4, 5.1],
+      "center": [4.6, 114.7],
+      "zoom": 9,
+      "color": "#84cc16"
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "languages": ["en", "en_au"],
+      "area_mode": "locality_or_county_spatial",
+      "unify_regions": [
+        {
+          "overture_region": "AU-ACT",
+          "name": "Canberra",
+          "local_name": "Canberra"
+        }
+      ],
+      "bbox": [112.9, -43.8, 153.7, -10.6],
+      "road_bboxes": [
+        [112.9, -43.8, 132.0, -10.6],
+        [132.0, -43.8, 146.5, -10.6],
+        [146.5, -43.8, 153.7, -10.6]
+      ],
+      "center": [-25.3, 133.8],
+      "zoom": 4,
+      "color": "#2563eb"
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "languages": ["en", "en_au", "mi"],
+      "area_mode": "locality",
+      "bbox": [166.4, -47.4, 178.6, -34.3],
+      "center": [-41.3, 173.2],
+      "zoom": 5,
+      "color": "#059669"
+    },
+    {
+      "code": "PG",
+      "name": "Papua New Guinea",
+      "languages": ["en"],
+      "area_mode": "county_spatial",
+      "bbox": [140.8, -11.7, 156.1, -1.3],
+      "center": [-6.3, 144.0],
+      "zoom": 5,
+      "color": "#eab308"
+    },
+    {
+      "code": "FJ",
+      "name": "Fiji",
+      "languages": ["en"],
+      "area_mode": "county_spatial",
+      "bbox": [176.8, -21.0, 179.99, -15.7],
+      "center": [-17.8, 178.0],
+      "zoom": 7,
+      "color": "#38bdf8"
+    },
+    {
+      "code": "NC",
+      "name": "New Caledonia",
+      "languages": ["fr"],
+      "area_mode": "county_spatial",
+      "bbox": [163.5, -22.8, 168.2, -19.5],
+      "center": [-21.2, 165.5],
+      "zoom": 7,
+      "color": "#a855f7"
+    },
+    {
+      "code": "PF",
+      "name": "French Polynesia",
+      "languages": ["fr"],
+      "area_mode": "county_spatial",
+      "bbox": [-155.0, -28.0, -134.0, -7.8],
+      "center": [-17.6, -149.4],
+      "zoom": 8,
+      "color": "#06b6d4"
+    },
+    {
+      "code": "VU",
+      "name": "Vanuatu",
+      "languages": ["en", "fr"],
+      "area_mode": "county_spatial",
+      "bbox": [166.4, -20.3, 170.3, -13.0],
+      "center": [-16.5, 167.5],
+      "zoom": 6,
+      "color": "#16a34a"
     }
   ]
 }

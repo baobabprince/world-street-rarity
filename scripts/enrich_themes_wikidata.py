@@ -72,6 +72,8 @@ ENTITY_LANGS = {
     "sl", "da", "sv", "nb", "nn", "no", "fi", "is", "et", "lv", "lt", "ro",
     "bg", "el", "mt", "sq", "cy", "ga", "lb",
     "tr", "af", "sw", "mg", "so", "am", "hi", "fa", "ku",
+    "id", "ms", "vi", "th", "tl", "km", "my", "lo",
+    "kk", "uz", "ky", "tg", "tk", "mn", "ps", "ka", "hy", "az", "mi",
 }
 SITELINK_WIKIS = {f"{lg}wiki" for lg in ENTITY_LANGS if lg != "mul"} | {"simplewiki"}
 
@@ -216,6 +218,20 @@ EXTRA_HIST_QIDS: dict[str, set[str]] = {
     "LB": {"Q12560"},
     "YE": {"Q12560", "Q267584", "Q199841"},
     "IR": {"Q18234383", "Q63158027", "Q107258515", "Q161205", "Q207991", "Q389688", "Q83891"},
+    "KZ": {"Q15180", "Q34266"},
+    "UZ": {"Q15180", "Q34266"},
+    "KG": {"Q15180", "Q34266"},
+    "TJ": {"Q15180", "Q34266"},
+    "TM": {"Q15180", "Q34266"},
+    "GE": {"Q15180", "Q34266"},
+    "AM": {"Q15180", "Q34266"},
+    "AZ": {"Q15180", "Q34266"},
+    "AU": {"Q8680", "Q145"},
+    "NZ": {"Q8680", "Q145"},
+    "MY": {"Q8680"},
+    "SG": {"Q8680"},
+    "MM": {"Q8680"},
+    "FJ": {"Q8680"},
 }
 
 COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
@@ -316,6 +332,33 @@ COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
     "SY": ("syrian", "arab"),
     "IQ": ("iraqi", "kurdish", "arab"),
     "IR": ("iranian", "persian"),
+    "ID": ("indonesian", "javanese"),
+    "TH": ("thai", "siamese"),
+    "VN": ("vietnamese",),
+    "PH": ("filipino", "philippine"),
+    "MY": ("malaysian", "malay"),
+    "SG": ("singaporean",),
+    "MM": ("burmese", "myanmar"),
+    "KH": ("cambodian", "khmer"),
+    "LA": ("lao", "laotian"),
+    "BN": ("bruneian",),
+    "KZ": ("kazakh", "kazakhstani", "soviet"),
+    "UZ": ("uzbek", "uzbekistani", "soviet"),
+    "KG": ("kyrgyz", "kirghiz", "soviet"),
+    "TJ": ("tajik", "tajikistani", "persian", "soviet"),
+    "TM": ("turkmen", "soviet"),
+    "AF": ("afghan", "pashtun"),
+    "MN": ("mongolian", "mongol"),
+    "GE": ("georgian", "soviet"),
+    "AM": ("armenian", "soviet"),
+    "AZ": ("azerbaijani", "azeri", "soviet"),
+    "AU": ("australian", "british"),
+    "NZ": ("new zealand", "kiwi", "british", "maori"),
+    "PG": ("papua new guinean",),
+    "FJ": ("fijian",),
+    "NC": ("new caledonian", "french"),
+    "PF": ("french polynesian", "tahitian", "french"),
+    "VU": ("ni-vanuatu", "vanuatuan"),
 }
 
 SINGLE_WORD_BLOCKED_PERSON_DESC = (
@@ -532,6 +575,12 @@ def fetch_entities_cached(
     return cached
 
 
+def _fold_vi(raw: str, is_vi: bool) -> str:
+    if is_vi and ("đ" in raw or "Đ" in raw):
+        raw = raw.replace("đ", "d").replace("Đ", "d")
+    return fold_for_key(raw)
+
+
 def _strip_article(s: str) -> list[str]:
     out = [s]
     for art in LEADING_ARTICLES:
@@ -637,7 +686,7 @@ def build_concept_stem_index(
 
         for lg, stems_raw in (c.get("lang_stems") or {}).items():
             for raw in stems_raw:
-                f = fold_for_key(raw)
+                f = _fold_vi(raw, lg == "vi")
                 if len(f) >= 2 and (not req_saint or _is_saint_prefixed(f)):
                     _put(stem_by_lang[lg], f, cid, base_prio + 45)
 
@@ -656,7 +705,7 @@ def build_concept_stem_index(
                     tagged_pool.append((lg, t))
 
                 for lg, raw in tagged_pool:
-                    f = fold_for_key(raw)
+                    f = _fold_vi(raw, lg == "vi")
                     if not f or len(f) < 2 or len(f) > 52 or f.isdigit():
                         continue
                     for variant in _strip_article(f):
@@ -700,7 +749,10 @@ _NATIVE_CYR_EL_PREF = (
 
 _RULE_LANG_FALLBACK = {"hr": "sr", "bs": "sr", "sk": "cs", "be": "uk", "nb": "no", "nn": "no"}
 _IS_FUSED_SUFFIXES = ("stígur", "stigur", "braut", "torg", "vegur", "gata", "hlíð", "hlid", "stræti", "garður")
-_NON_LATIN_PRIMARY_LANGS = {"el", "ru", "uk", "bg", "mk", "he", "ar", "be", "fa"}
+_NON_LATIN_PRIMARY_LANGS = {
+    "el", "ru", "uk", "bg", "mk", "he", "ar", "be", "fa",
+    "th", "lo", "my", "km", "ka", "hy", "kk", "ky", "tg", "mn", "ps",
+}
 _EL_TONOS_MAP = str.maketrans("άέήίόύώΐΰΆΈΉΊΌΎΏ", "αεηιουωιυΑΕΗΙΟΥΩ")
 
 _SOUTH_SLAVIC_SPECIAL = {
@@ -1338,15 +1390,16 @@ def pick_best_entity_for_street(
         *(country_meta.get("hist_qids") or []),
         *(EXTRA_HIST_QIDS.get(cc or "", set())),
     }
+    is_vn = cc == "VN"
     folded_queries: list[str] = []
     for q in queries:
-        fq = fold_for_key(q)
+        fq = _fold_vi(q, is_vn)
         if fq and len(fq) >= 3 and fq not in folded_queries:
             folded_queries.append(fq)
     if norm_key and len(norm_key) >= 3 and norm_key not in folded_queries:
         folded_queries.append(norm_key)
 
-    q0_folded = fold_for_key(queries[0]) if queries else norm_key
+    q0_folded = _fold_vi(queries[0], is_vn) if queries else norm_key
     is_single_word_street = bool(folded_queries) and all(len(fq.split()) == 1 for fq in folded_queries)
     raw_tail = (queries[-1] if queries else norm_key).strip().lower()
     non_person_adj = (
@@ -1417,7 +1470,7 @@ def pick_best_entity_for_street(
         label_forms: set[str] = set()
         for lg, val in (ent.get("labels") or {}).items():
             if lg in allowed_langs:
-                fv = fold_for_key(_strip_parens(val))
+                fv = _fold_vi(_strip_parens(val), is_vn or lg == "vi")
                 if fv:
                     ent_forms.add(fv)
                     label_forms.add(fv)
@@ -1430,20 +1483,20 @@ def pick_best_entity_for_street(
                 stripped = _strip_parens(val)
                 if len(stripped) <= 4 and sum(ch.isupper() for ch in stripped) >= 2 and not has_upper_acronym:
                     continue
-                fv = fold_for_key(stripped)
+                fv = _fold_vi(stripped, is_vn or lg == "vi")
                 if fv:
                     ent_forms.add(fv)
         sl_by_lang = ent.get("sl_by_lang")
         if sl_by_lang:
             for lg, t in sl_by_lang.items():
                 if lg in allowed_langs:
-                    fv = fold_for_key(t)
+                    fv = _fold_vi(t, is_vn or lg == "vi")
                     if fv:
                         ent_forms.add(fv)
                         label_forms.add(fv)
         else:
             for t in (ent.get("sl_titles") or [])[:10]:
-                fv = fold_for_key(t)
+                fv = _fold_vi(t, is_vn)
                 if fv:
                     ent_forms.add(fv)
                     label_forms.add(fv)
