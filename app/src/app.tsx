@@ -1,11 +1,26 @@
 import { useEffect, useState } from 'preact/hooks';
+import type { ComponentType } from 'preact';
+import { Skeleton } from './components/ui';
 import { parseRoute, type Route } from './router';
 import { loadSummary } from './data/client';
 import { Footer, Header, PageHead } from './components/ui';
 import { Home } from './views/Home';
-import { Atlas, Cities, Lab, Method, Names, Stories } from './views/Sections';
+import { Cities, Method, Names, Stories } from './views/Sections';
 import { CityProfile, CountryProfile, NameProfile, ConceptProfile } from './views/Profiles';
-import { Compare } from './views/Compare';
+
+/* Atlas (MapLibre), Lab and Compare are code-split: first paint stays lean. */
+function lazyView(load: () => Promise<{ default: ComponentType<{ query: string }> }>) {
+  return function LazyView({ query }: { query: string }) {
+    const [Comp, setComp] = useState<ComponentType<{ query: string }> | null>(null);
+    useEffect(() => { load().then((m) => setComp(() => m.default)).catch(() => {}); }, []);
+    return Comp ? <Comp query={query} /> : (
+      <main><div class="wrap" style={{ paddingTop: 48 }}><Skeleton lines={8} /></div></main>
+    );
+  };
+}
+const Atlas = lazyView(() => import('./views/Atlas').then((m) => ({ default: m.Atlas })));
+const Lab = lazyView(() => import('./views/Lab').then((m) => ({ default: m.Lab })));
+const Compare = lazyView(() => import('./views/Compare').then((m) => ({ default: m.Compare })));
 import { CompareTray } from './components/CompareTray';
 
 export function App() {

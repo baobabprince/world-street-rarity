@@ -296,3 +296,96 @@ a.cliche-row:hover { background: var(--surface-2); text-decoration: none; }
 .search-suggestions { padding: 10px 14px 14px; display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
 .search-suggestions-label { color: var(--faint); font-size: .85rem; }
 .search-suggestion { cursor: pointer; font: inherit; }
+
+/* phase 2: atlas + lab */
+.ctl-field { display: grid; gap: 4px; }
+.ctl-label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+.ctl-hint { font-size: .8rem; color: var(--faint); }
+.ctl-select, .ctl-input {
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  border-radius: 9px; padding: 8px 10px; font: inherit; font-size: .92rem; min-height: 38px;
+}
+.ctl-input { width: 100%; }
+.ctl-toggle { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: .9rem; cursor: pointer; }
+.ctl-toggle input { accent-color: var(--gold); width: 16px; height: 16px; }
+.legend { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--muted); margin: 6px 0; }
+.legend-bar { flex: 1; max-width: 340px; height: 9px; border-radius: 99px; }
+.share-buttons { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.caveat { color: var(--faint); font-size: .88rem; max-width: 88ch; }
+.export-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+.notice { color: var(--gold); font-size: .9rem; }
+.badge { display: inline-block; margin-left: 7px; padding: 1px 7px; border-radius: 99px;
+  background: var(--surface-2); border: 1px solid var(--border); font-size: .7rem; color: var(--muted); }
+table.data.mini th, table.data.mini td { padding: 6px 8px; }
+.hit-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.hit { width: 100%; display: flex; justify-content: space-between; gap: 12px; text-align: left;
+  background: var(--surface-2); border: 1px solid var(--border-soft); color: var(--text);
+  border-radius: 9px; padding: 8px 12px; font: inherit; font-size: .92rem; cursor: pointer; }
+.hit:hover { border-color: var(--gold); }
+
+/* atlas */
+.atlas-layout { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 18px; align-items: start; }
+.atlas-main { display: grid; gap: 14px; min-width: 0; }
+.atlas-side { display: grid; gap: 14px; }
+.atlas-controls, .lab-controls, .lab-filters {
+  display: flex; gap: 14px; flex-wrap: wrap; align-items: end; padding: 16px 18px;
+}
+.atlas-map-wrap { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-soft); }
+.atlas-map { height: min(68vh, 640px); min-height: 420px; background: var(--bg-2); }
+.atlas-loading { position: absolute; inset: auto 16px 16px 16px; pointer-events: none; }
+.atlas-banner {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 5;
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center;
+  background: rgba(18,26,36,.94); border: 1px solid var(--gold); border-radius: 999px;
+  padding: 8px 16px; font-size: .92rem; max-width: 94%;
+}
+.atlas-legend { display: grid; gap: 10px; }
+.maplibregl-popup-content { background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 9px; font-family: var(--font-body); font-size: .88rem; padding: 9px 12px; }
+.maplibregl-popup-tip { border-top-color: var(--surface-2) !important; border-bottom-color: var(--surface-2) !important; }
+.maplibregl-ctrl-attrib { background: rgba(10,14,19,.75) !important; color: var(--faint) !important; }
+.maplibregl-ctrl-attrib a { color: var(--muted) !important; }
+
+/* lab */
+.preset-questions { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.preset-card { text-align: left; font: inherit; cursor: pointer; width: 100%; }
+.lab-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.lab-tab { background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  border-radius: 999px; padding: 9px 20px; font: inherit; font-weight: 600; cursor: pointer; }
+.lab-tab:hover { color: var(--text); }
+.lab-tab.active { background: var(--gold); border-color: var(--gold); color: #0a0e13; }
+.scatter-wrap { position: relative; }
+.scatter { width: 100%; height: auto; display: block; border-radius: var(--radius-s);
+  touch-action: none; cursor: crosshair; }
+.scatter-tip { position: absolute; pointer-events: none; transform: translateY(-100%);
+  background: rgba(23,34,47,.96); border: 1px solid var(--border); border-radius: 9px;
+  padding: 8px 12px; font-size: .88rem; max-width: 280px; z-index: 4; }
+.lab-stats { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 12px; color: var(--muted); font-size: .95rem; }
+.lab-stats strong { color: var(--text); }
+.region-legend { display: flex; gap: 8px 16px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+.region-key { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: .85rem; }
+.region-key i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex: none; }
+.dist-svg { width: 100%; height: auto; display: block; }
+.compare-grid { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0,1fr); gap: 18px; align-items: start; }
+.compare-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.cc-dot { width: 10px; height: 10px; border-radius: 99px; display: inline-block; }
+.preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.preset-row .chip, .country-picker .chip { cursor: pointer; font: inherit; }
+.chip-active { background: var(--surface-2); font-weight: 700; }
+.country-picker { display: flex; gap: 6px; flex-wrap: wrap; max-height: 180px; overflow-y: auto; padding-right: 4px; }
+.radar { width: 100%; max-width: 400px; height: auto; display: block; margin: 0 auto; }
+td.best-val { font-weight: 800; color: var(--gold); }
+.col-picker summary { cursor: pointer; font-weight: 600; }
+.col-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px 16px; margin: 14px 0; }
+.table-scroller { overflow: auto; }
+.lab-table thead th { position: sticky; top: 0; background: var(--surface); z-index: 2; }
+.lab-table td, .lab-table th { white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .atlas-layout { grid-template-columns: 1fr; }
+  .atlas-map { height: 56vh; min-height: 340px; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .atlas-controls .ctl-field, .lab-controls .ctl-field { flex: 1 1 140px; }
+  .ctl-select { width: 100%; }
+}

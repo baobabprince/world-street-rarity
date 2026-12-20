@@ -4,8 +4,10 @@
 
 export interface SlimCountry {
   code: string; name: string; color: string; center: [number, number];
+  bbox: [number, number, number, number]; region: string | null;
   cities: number; median_rarity: number; mean_exclusive: number;
-  mean_numbered: number; median_width: number | null; median_street_m: number;
+  mean_numbered: number; median_cliche_gap: number;
+  median_width: number | null; median_street_m: number;
   top_shared: [string, number | null][]; benchmark: boolean;
 }
 /** Headline numbers for the findings wall, computed at index-build time. */
@@ -42,7 +44,7 @@ export type NameRow = [string, string, number, number, [string, number][], numbe
 
 export interface CountryFull {
   code: string; name: string; color: string;
-  center: [number, number]; bbox: [number, number, number, number];
+  center: [number, number]; bbox: [number, number, number, number]; region: string | null;
   cities: number; total_city_streets: number;
   unique_norm_streets: number; pure_exclusive_streets: number;
   median_rarity: number; mean_rarity: number; median_rarity_len: number;
@@ -128,6 +130,24 @@ export const loadCitiesLite = async (): Promise<CityRow[]> =>
   rowsToObjects(await load('cities-lite.json'));
 export const loadCitiesMid = async (): Promise<CityRow[]> =>
   rowsToObjects(await load('cities-mid.json'));
+/** Full lab index: all numeric fields + macro-region + PS fields (Atlas/Lab). */
+export const loadCitiesLab = async (): Promise<CityRow[]> =>
+  rowsToObjects(await load('cities-lab.json'));
+
+export interface ComparePreset { id: string; label: string; cities: string[] }
+export const loadComparePresets = () => load<ComparePreset[]>('compare-presets.json');
+
+/** City coordinates for a cross-language concept (union of variant forms). */
+export async function loadConceptFootprint(id: string): Promise<[number, number][]> {
+  try {
+    const flat = await load<number[]>(`concept-footprints/${encodeURIComponent(id)}.json`);
+    const points: [number, number][] = [];
+    for (let i = 0; i + 1 < flat.length; i += 2) points.push([flat[i], flat[i + 1]]);
+    return points;
+  } catch {
+    return [];
+  }
+}
 /** Full city records for one country (profiles, compare). */
 export const loadCountryCities = async (cc: string): Promise<CityRow[]> =>
   rowsToObjects(await load(`city-files/${cc.toUpperCase()}.json`));

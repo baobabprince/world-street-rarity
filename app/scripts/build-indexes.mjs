@@ -11,6 +11,9 @@
  *   concepts.json         lazy: themes/concepts/gender/people (from themes.json)
  *   names/<shard>.json    global street-name index sharded by 2-char key prefix
  *   footprints/<shard>.json  per-name city coordinates, same sharding as names
+ *   cities-lab.json       full columnar city index for Atlas/Lab/table (lazy)
+ *   concept-footprints/<id>.json  per-concept city coordinates (Atlas)
+ *   compare-presets.json  the old site's 12 compare presets, resolved to ids
  *   names-top.json        top 500 names worldwide (Names page, findings)
  *   names-manifest.json   split-prefix list for shard lookup
  *   percentiles.json      metric quantiles (world)
@@ -44,6 +47,32 @@ const r1 = (n) => (n == null ? null : Math.round(n * 10) / 10);
 const r2 = (n) => (n == null ? null : Math.round(n * 100) / 100);
 const r3 = (n) => (n == null ? null : Math.round(n * 1000) / 1000);
 const must = (v, what) => { if (v == null) throw new Error(`findings lookup failed: ${what}`); return v; };
+
+/* Macro-regions preserved verbatim from the old site (assets/core.js). */
+const MACRO_REGIONS = [
+  { id: 'west', name: 'Western Europe', color: '#3b82f6', codes: ['GB', 'IE', 'FR', 'NL', 'BE', 'LU', 'DE', 'CH', 'AT'] },
+  { id: 'south', name: 'Southern Europe', color: '#10b981', codes: ['ES', 'PT', 'IT', 'GR', 'MT', 'CY'] },
+  { id: 'north', name: 'Northern Europe', color: '#38bdf8', codes: ['DK', 'SE', 'NO', 'FI', 'IS', 'EE', 'LV', 'LT'] },
+  { id: 'east', name: 'Central & Eastern Europe', color: '#f59e0b', codes: ['PL', 'CZ', 'SK', 'HU', 'RO', 'BG', 'UA', 'BY', 'MD', 'RU'] },
+  { id: 'balkans', name: 'Balkans', color: '#f97316', codes: ['SI', 'HR', 'RS', 'BA', 'ME', 'MK', 'AL', 'XK'] },
+  { id: 'tr', name: 'Turkey', color: '#e11d48', codes: ['TR'] },
+  { id: 'middleeast', name: 'Middle East', color: '#ec4899', codes: ['SA', 'AE', 'QA', 'BH', 'KW', 'OM', 'YE', 'JO', 'LB', 'SY', 'IQ', 'IR', 'PS'] },
+  { id: 'northaf', name: 'North Africa', color: '#d97706', codes: ['MA', 'DZ', 'TN', 'LY', 'EG', 'SD'] },
+  { id: 'westaf', name: 'West Africa', color: '#eab308', codes: ['ML', 'SN', 'GM', 'GN', 'SL', 'LR', 'CI', 'BF', 'GH', 'TG', 'BJ', 'NG', 'CV'] },
+  { id: 'centaf', name: 'Central Africa', color: '#14b8a6', codes: ['CM', 'GQ', 'GA', 'CG', 'CD', 'AO'] },
+  { id: 'eastaf', name: 'East Africa & Indian Ocean', color: '#22c55e', codes: ['SS', 'DJ', 'ET', 'SO', 'KE', 'UG', 'BI', 'TZ', 'MW', 'MZ', 'ZM', 'ZW', 'MG', 'MU', 'RE', 'YT'] },
+  { id: 'southaf', name: 'Southern Africa', color: '#8b5cf6', codes: ['NA', 'BW', 'ZA', 'LS', 'SZ'] },
+  { id: 'southasia', name: 'South Asia', color: '#ea580c', codes: ['IN'] },
+  { id: 'seasia', name: 'Southeast Asia', color: '#0ea5e9', codes: ['ID', 'TH', 'VN', 'PH', 'MY', 'MM', 'KH', 'LA', 'BN'] },
+  { id: 'caucasus', name: 'South Caucasus', color: '#f43f5e', codes: ['GE', 'AM', 'AZ'] },
+  { id: 'centasia', name: 'Central Asia', color: '#d946ef', codes: ['KZ', 'UZ', 'KG', 'TJ', 'TM', 'AF', 'MN'] },
+  { id: 'oceania', name: 'Oceania', color: '#0284c7', codes: ['AU', 'NZ', 'PG', 'FJ', 'NC', 'PF', 'VU'] },
+  { id: 'southam', name: 'South America', color: '#16a34a', codes: ['BR', 'AR', 'CO', 'PE', 'VE', 'CL', 'EC', 'BO', 'PY', 'UY', 'GY', 'SR', 'GF'] },
+  { id: 'northam', name: 'North America', color: '#6366f1', codes: ['US', 'CA', 'MX'] },
+  { id: 'centam', name: 'Central America & Caribbean', color: '#06b6d4', codes: ['BZ', 'GT', 'HN', 'SV', 'NI', 'CR', 'PA', 'CU', 'DO', 'HT', 'PR', 'GP', 'MQ', 'JM', 'TT', 'BS', 'LC', 'KY'] },
+  { id: 'bench', name: 'Benchmarks (IL \u00b7 NY \u00b7 SG)', color: '#a855f7', codes: ['IL', 'NY', 'SG'] },
+];
+const regionOf = (cc) => MACRO_REGIONS.find((m) => m.codes.includes(cc))?.id ?? null;
 
 const summary = read(join(dataDir, 'summary.json'));
 const themes = read(join(dataDir, 'themes.json'));
@@ -85,7 +114,8 @@ for (const file of countryFiles) {
       slug, cc, name: c.name, local: c.local_name ?? null, region: c.region ?? null,
       lat: r2(c.lat), lon: r2(c.lon), pop: c.population ?? null, streets: c.streets,
       rarity: r1(c.rarity_mean_sqrt), rarity_idf: r1(c.rarity_mean_idf),
-      rarity_len: r1(c.rarity_len_sqrt),
+      rarity_log: r1(c.rarity_mean_log), rarity_len: r1(c.rarity_len_sqrt),
+      rarity_sum: r1(c.rarity_sum_sqrt), pure_exclusive: c.pure_exclusive ?? null,
       exclusive: r1(c.exclusive_pct), numbered: r1(c.numbered_pct),
       median_street_m: r1(c.median_street_m), mean_width: r2(c.mean_width_m),
       median_width: r2(c.median_width_m), wide_pct: r1(c.wide_road_pct),
@@ -96,7 +126,7 @@ for (const file of countryFiles) {
       sample_unique: (c.sample_unique ?? []).slice(0, 8),
       sample_common: (c.sample_common ?? []).slice(0, 8)
         .map((e) => [e.name, e.key, e.n]),
-      benchmark: benchmarkCodes.has(cc),
+      benchmark: benchmarkCodes.has(cc) ? 1 : 0, macro: regionOf(cc),
     });
   }
 }
@@ -153,6 +183,22 @@ const LITE_FIELDS = ['slug', 'cc', 'name', 'local', 'pop', 'streets', 'rarity', 
 emit('cities-lite.json', {
   fields: LITE_FIELDS,
   rows: cities.map((c) => LITE_FIELDS.map((f) => c[f] ?? null)),
+});
+/* Full lab index: every numeric city field the Atlas/Lab/table can plot,
+   sort or export (old Explorer's 37 columns included), plus macro-region,
+   benchmark flag and the PS settlement-group fields. Lazy per route. */
+const LAB_FIELDS = ['slug', 'cc', 'name', 'local', 'region', 'macro', 'benchmark',
+  'lat', 'lon', 'pop', 'streets', 'pure_exclusive', 'exclusive', 'numbered',
+  'rarity', 'rarity_idf', 'rarity_log', 'rarity_len', 'rarity_sum', 'cliche_gap',
+  'median_street_m', 'mean_street_m', 'total_street_km', 'street_km_per_km2',
+  'mean_width', 'median_width', 'p25_width', 'p90_width', 'wide_pct', 'ms_segs',
+  'built_area', 'muni_area', 'built_share', 'density', 'muni_density',
+  'pop_per_street', 'pop_per_street_km', 'founded', 'founded_type',
+  'settlement_group', 'he_script_pct', 'ar_script_pct', 'il_overlap_pct',
+  'within_group_rarity', 'il_pool_rarity'];
+emit('cities-lab.json', {
+  fields: LAB_FIELDS,
+  rows: cities.map((c) => LAB_FIELDS.map((f) => c[f] ?? null)),
 });
 
 /* ---------- global name index + footprints, sharded by 2-char prefix ---------- */
@@ -293,6 +339,26 @@ for (const [prefix, keys] of fpGroups) {
   footprintShards.set(id, obj);
 }
 fpGroups.clear();
+/* Per-concept footprints: union of variant name-form coordinates, deduped
+   by rounded coordinate, capped like name footprints. One file per concept
+   so the Atlas downloads only the concept being mapped. */
+mkdirSync(join(outDir, 'concept-footprints'), { recursive: true });
+let conceptFpRaw = 0, conceptFpGzip = 0, maxConceptFp = { id: null, gzip: 0 };
+for (const conceptDef of themes.universal_concepts) {
+  const seen = new Set();
+  const flat = [];
+  for (const [, key] of Object.values(conceptDef.by_country)) {
+    const pts = footprintAgg.get(key) ?? [];
+    for (let i = 0; i + 1 < pts.length; i += 2) {
+      const id = `${pts[i]},${pts[i + 1]}`;
+      if (!seen.has(id)) { seen.add(id); flat.push(pts[i], pts[i + 1]); }
+    }
+  }
+  const rel = join('concept-footprints', `${conceptDef.id}.json`);
+  emit(rel, thinFlat(flat));
+  conceptFpRaw += sizes[rel].raw; conceptFpGzip += sizes[rel].gzip;
+  if (sizes[rel].gzip > maxConceptFp.gzip) maxConceptFp = { id: conceptDef.id, gzip: sizes[rel].gzip, points: flat.length / 2 };
+}
 footprintAgg.clear();
 let fpRaw = 0, fpGzip = 0, maxFpShard = { id: null, gzip: 0 };
 for (const [id, obj] of footprintShards) {
@@ -382,9 +448,11 @@ const slim = {
   },
   findings,
   countries: summary.countries.map((c) => ({
-    code: c.code, name: c.name, color: c.color, center: c.center,
+    code: c.code, name: c.name, color: c.color, center: c.center, bbox: c.bbox,
+    region: regionOf(c.code),
     cities: c.cities_count, median_rarity: r1(c.median_rarity_sqrt),
     mean_exclusive: r1(c.mean_exclusive_pct), mean_numbered: r1(c.mean_numbered_pct),
+    median_cliche_gap: r1(c.median_cliche_gap),
     median_width: r2(c.median_mean_width_m), median_street_m: r1(c.median_street_m),
     top_shared: (c.top_shared ?? []).slice(0, 5).map((t) => [t.name ?? t.key, t.cities ?? t.count ?? null]),
     benchmark: !!c.is_benchmark,
@@ -398,6 +466,7 @@ const roundObj = (obj, fn) => Object.fromEntries(
   Object.entries(obj ?? {}).map(([k, v]) => [k, fn(v)]));
 emit('countries-full.json', summary.countries.map((c) => ({
   code: c.code, name: c.name, color: c.color, center: c.center, bbox: c.bbox,
+  region: regionOf(c.code),
   cities: c.cities_count,
   total_city_streets: c.total_city_streets,
   unique_norm_streets: c.unique_norm_streets,
@@ -494,6 +563,31 @@ emit('percentiles.json', {
   },
 });
 
+/* ---------- compare presets (old site's 12, resolved to CC/slug ids) ---------- */
+const CMP_PRESETS = [
+  ['icons', 'Global Icons', ['IL:Tel-Aviv', 'NY:Manhattan', 'IT:Rome', 'NL:Amsterdam']],
+  ['capitals', 'European Capitals', ['FR:Paris', 'ES:Madrid', 'PL:Warsaw', 'GR:Athens']],
+  ['planned', 'Planned vs Historic', ['BR:Bras\u00edlia', 'NY:Manhattan', 'IT:Naples', 'PL:Krakow']],
+  ['israel', 'Israel Cities', ['IL:Tel-Aviv', 'IL:Haifa', 'IL:Ashdod', 'IL:Rishon LeZion']],
+  ['mega', 'Megacities', ['BR:S\u00e3o Paulo', 'RU:Moscow', 'FR:Paris', 'NY:Brooklyn']],
+  ['af_tr', 'Africa & Turkey', ['EG:Cairo', 'ZA:Cape Town', 'MA:Casablanca', 'TR:Fatih']],
+  ['middleeast', 'Middle East', ['IR:Tehran', 'SA:Riyadh governorate', 'AE:Dubai Emirate', 'IQ:Baghdad']],
+  ['ps_il', 'PS & IL', ['PS:Ramallah', 'PS:Gaza', 'PS:Ariel', 'IL:Tel-Aviv']],
+  ['india', 'India Metros', ['IN:Delhi', 'IN:Bengaluru', 'IN:Chennai', 'IN:Kolkata']],
+  ['seasia', 'SE Asia', ['SG:Singapore', 'ID:Jakarta', 'TH:Bangkok', 'VN:Ho Chi Minh City']],
+  ['centasia', 'Central Asia & Caucasus', ['KZ:Almaty', 'UZ:Tashkent', 'GE:Tbilisi', 'AZ:Baku']],
+  ['oceania', 'Oceania', ['AU:Sydney', 'AU:Melbourne', 'NZ:Auckland', 'NZ:Wellington']],
+];
+emit('compare-presets.json', CMP_PRESETS.map(([id, label, picks]) => ({
+  id, label,
+  cities: picks.map((spec) => {
+    const [cc, ...rest] = spec.split(':');
+    const city = must(cities.find((c) => c.cc === cc && c.name === rest.join(':')),
+      `compare preset ${id} pick ${spec}`);
+    return `${cc}/${city.slug}`;
+  }),
+})));
+
 /* ---------- meta + report ---------- */
 const meta = {
   generated_from: { updated_at: summary.updated_at, overture_release: summary.overture_release },
@@ -510,11 +604,13 @@ const meta = {
   },
   sizes: {
     ...Object.fromEntries(Object.entries(sizes)
-      .filter(([k]) => !k.startsWith('names/') && !k.startsWith('footprints/'))),
+      .filter(([k]) => !k.startsWith('names/') && !k.startsWith('footprints/') && !k.startsWith('concept-footprints/'))),
     'names/* (all shards)': { raw: shardRaw, gzip: shardGzip },
     'names/largest shard': maxShard,
     'footprints/* (all shards)': { raw: fpRaw, gzip: fpGzip },
     'footprints/largest shard': maxFpShard,
+    'concept-footprints/* (all)': { raw: conceptFpRaw, gzip: conceptFpGzip },
+    'concept-footprints/largest': maxConceptFp,
   },
 };
 emit('meta.json', meta);

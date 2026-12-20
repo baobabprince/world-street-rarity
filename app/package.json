@@ -11,7 +11,10 @@
     "preview": "vite preview",
     "test": "vitest run"
   },
-  "dependencies": { "preact": "^10.26.0" },
+  "dependencies": {
+    "maplibre-gl": "^5.24.2",
+    "preact": "^10.26.0"
+  },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.0",
     "typescript": "^5.7.0",

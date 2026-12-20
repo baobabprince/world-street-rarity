@@ -100,9 +100,9 @@ export function Home() {
       tag: 'Copy-paste', cls: 'tag-sky', href: '#/name/park',
       big: fmt(f.park.us_cities),
       title: 'America, copy-pasted',
-      body: `Park Avenue alone appears in ${fmt(f.park.us_cities)} US cities. The US median rarity, ${fmt(f.park.us_median_rarity, 1)}, is the lowest of any country measured.`,
+      body: `A “Park” street (Park Avenue, Park Street…) appears in ${fmt(f.park.us_cities)} US cities. The US median rarity, ${fmt(f.park.us_median_rarity, 1)}, is the lowest of any country measured.`,
       bars: [
-        { label: 'US cities with Park Avenue', value: f.park.us_cities / f.park.us_total * 100, display: `${Math.round(f.park.us_cities / f.park.us_total * 100)}%`, cls: 'bar-sky' },
+        { label: 'US cities with a Park street', value: f.park.us_cities / f.park.us_total * 100, display: `${Math.round(f.park.us_cities / f.park.us_total * 100)}%`, cls: 'bar-sky' },
       ],
     },
     {
@@ -250,10 +250,10 @@ export function Home() {
             <a class="btn" href="#/lab">Open the Lab</a>
           </div>
           <div class="card-grid">
-            <a class="card" href="#/lab?min=500">
+            <a class="card" href="#/lab?view=scatter&x=mean_width&y=cliche_gap&logx=0&min=500">
               <div class="tag tag-gold">Question</div>
-              <h3>Do wide streets get generic names?</h3>
-              <p>Width vs rarity for cities with 500+ streets.</p>
+              <h3>Wide streets, generic names?</h3>
+              <p>Mean width vs boulevard cliché gap, cities with 500+ streets. Brush the cloud.</p>
             </a>
             <a class="card" href="#/compare?cities=TH/bangkok,US/hoffman-estates,FR/paris,IT/rome">
               <div class="tag tag-teal">Compare</div>

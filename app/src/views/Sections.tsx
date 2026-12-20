@@ -6,47 +6,8 @@ import {
 import { fmt, PageHead, Skeleton } from '../components/ui';
 import { parseQuery, globalFilterSchema } from '../urlstate';
 
-/* Phase-0 section views: designed shells wired to real data.
-   Full Atlas/Lab/Stories arrive in phases 2–3 (see app/README.md). */
-
-export function Atlas({ query }: { query: string }) {
-  const [summary, setSummary] = useState<SlimSummary | null>(null);
-  useEffect(() => { loadSummary().then(setSummary).catch(() => {}); }, []);
-  const filters = parseQuery(query, globalFilterSchema);
-  const countries = useMemo(() => {
-    const list = (summary?.countries ?? []).filter((c) => !c.benchmark);
-    return [...list].sort((a, b) => b.median_rarity - a.median_rarity);
-  }, [summary]);
-  return (
-    <main>
-      <PageHead eyebrow="Atlas" title="Originality, mapped">
-        Median street-name rarity by country. The interactive WebGL globe with city points and
-        name footprints lands in phase 2 — the data below is already live.
-        {filters.cc !== 'ALL' && <> Filtered to <strong>{filters.cc}</strong>.</>}
-      </PageHead>
-      <div class="wrap" style={{ paddingTop: 28 }}>
-        {!summary ? <Skeleton lines={6} /> : (
-          <div class="panel" style={{ padding: 8 }}>
-            <table class="data">
-              <thead><tr><th>Country</th><th class="n">Cities</th><th class="n">Median rarity</th><th style={{ width: '34%' }}>Scale</th><th>Top cliché</th></tr></thead>
-              <tbody>
-                {countries.slice(0, 40).map((c) => (
-                  <tr key={c.code}>
-                    <td><a href={`#/country/${c.code}`}>{c.name}</a></td>
-                    <td class="n num">{fmt(c.cities)}</td>
-                    <td class="n num">{fmt(c.median_rarity, 1)}</td>
-                    <td><div class="meter"><i style={{ width: `${c.median_rarity}%` }} /></div></td>
-                    <td dir="auto">{c.top_shared[0]?.[0] ?? '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
-    </main>
-  );
-}
+/* Section views: Names / Cities / Stories / Method.
+   Atlas + Lab are full views (phase 2); Stories chapters arrive phase 3. */
 
 export function Names() {
   const [top, setTop] = useState<NameRow[] | null>(null);
@@ -153,50 +114,6 @@ export function Cities({ query }: { query: string }) {
             <CityTable cities={generic} title="Least original" />
           </>
         )}
-      </div>
-    </main>
-  );
-}
-
-export function Lab({ query }: { query: string }) {
-  const [cities, setCities] = useState<CityRow[] | null>(null);
-  useEffect(() => { loadCitiesMid().then(setCities).catch(() => {}); }, []);
-  const filters = parseQuery(query, globalFilterSchema);
-  const points = useMemo(() => {
-    const rows = (cities ?? []).filter(
-      (c) => Number(c.streets) >= filters.min && c.mean_width != null && c.rarity != null,
-    );
-    // deterministic thinning for a light SVG in phase 0
-    return rows.filter((_, i) => i % 7 === 0).slice(0, 2600);
-  }, [cities, filters.min]);
-  const W = 1060, H = 460, pad = 44;
-  const x = (w: number) => pad + ((Math.min(w, 20) - 4) / 16) * (W - pad * 2);
-  const y = (r: number) => H - pad - (r / 100) * (H - pad * 2);
-  return (
-    <main>
-      <PageHead eyebrow="Research lab" title="Ask your own question">
-        Phase 0 preview: mean street width vs name rarity for {fmt(points.length)} sampled cities
-        (≥{fmt(filters.min)} streets). The full lab — any axis, brushing, compare, export — is phase 2.
-        State already lives in the URL: try <code>#/lab?min=500</code>.
-      </PageHead>
-      <div class="wrap" style={{ paddingTop: 28 }}>
-        <div class="panel">
-          {!cities ? <Skeleton lines={8} /> : (
-            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Scatter plot of street width versus name rarity" style={{ width: '100%', height: 'auto' }}>
-              {[0, 25, 50, 75, 100].map((g) => (
-                <g key={g}>
-                  <line x1={pad} x2={W - pad} y1={y(g)} y2={y(g)} stroke="#22303f" strokeDasharray="3 5" />
-                  <text x={pad - 8} y={y(g) + 4} fill="#64788c" fontSize="12" textAnchor="end">{g}</text>
-                </g>
-              ))}
-              {points.map((c, i) => (
-                <circle key={i} cx={x(Number(c.mean_width))} cy={y(Number(c.rarity))} r="2.1" fill="#2dd4bf" opacity="0.45" />
-              ))}
-              <text x={W / 2} y={H - 8} fill="#93a5b5" fontSize="13" textAnchor="middle">Mean street width (m, Microsoft ML)</text>
-              <text x={14} y={H / 2} fill="#93a5b5" fontSize="13" textAnchor="middle" transform={`rotate(-90 14 ${H / 2})`}>Name rarity</text>
-            </svg>
-          )}
-        </div>
       </div>
     </main>
   );

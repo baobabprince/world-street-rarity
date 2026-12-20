@@ -1,115 +1,82 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
-import { loadCountryCities, loadSummary, type CityRow } from '../data/client';
-import { fmt, PageHead, Skeleton } from '../components/ui';
+import { useEffect, useState } from 'preact/hooks';
+import {
+  loadCitiesLab, loadCountriesFull, loadSummary,
+  type CityRow, type CountryFull, type SlimSummary,
+} from '../data/client';
+import { PageHead, Skeleton } from '../components/ui';
 import { parseQuery } from '../urlstate';
-import { getCompare, removeFromCompare, clearCompare } from '../lib/compare';
-import { percentileLabel } from '../lib/logic';
+import { labSchema, type LabState } from './lab/state';
+import { ComparePanel } from './lab/ComparePanel';
 
-const schema = { cities: { default: [] as string[] } };
+/* #/compare?cities=TH/bangkok,FR/paris&countries=IT,JP — the shareable
+   compare page; same panel as the Lab's Compare view. */
 
-const ROWS: { label: string; get: (c: CityRow) => string; pct?: string }[] = [
-  { label: 'Rarity score', get: (c) => fmt(Number(c.rarity), 1), pct: 'rarity_pct_world' },
-  { label: 'Streets', get: (c) => fmt(Number(c.streets)), pct: 'streets_pct_world' },
-  { label: 'Exclusive names', get: (c) => `${fmt(Number(c.exclusive), 1)}%`, pct: 'exclusive_pct_world' },
-  { label: 'Numbered names', get: (c) => `${fmt(Number(c.numbered), 1)}%`, pct: 'numbered_pct_world' },
-  { label: 'Median street length', get: (c) => `${fmt(Number(c.median_street_m))} m`, pct: 'median_street_m_pct_world' },
-  { label: 'Mean street width (ML)', get: (c) => (c.mean_width == null ? '—' : `${fmt(Number(c.mean_width), 1)} m`), pct: 'mean_width_pct_world' },
-  { label: 'Population', get: (c) => fmt(Number(c.pop)), pct: 'pop_pct_world' },
-  { label: 'Built-up area', get: (c) => `${fmt(Number(c.built_area), 1)} km²`, pct: 'built_area_pct_world' },
-  { label: 'Density (built-up)', get: (c) => (c.density ? `${fmt(Number(c.density))} /km²` : '—'), pct: 'density_pct_world' },
-  { label: 'Founded', get: (c) => (c.founded ? String(c.founded) : 'unknown') },
-  { label: 'Boulevard cliché gap', get: (c) => (c.cliche_gap == null ? '—' : fmt(Number(c.cliche_gap), 1)) },
-];
+const schema = {
+  cities: { default: [] as string[] },
+  countries: { default: [] as string[] },
+};
 
 export function Compare({ query }: { query: string }) {
+  const initial = parseQuery(query, schema);
+  const [cityIds, setCityIds] = useState<string[]>(initial.cities);
+  const [countries, setCountries] = useState<string[]>(initial.countries);
   const [cities, setCities] = useState<CityRow[] | null>(null);
-  const [countryNames, setCountryNames] = useState<Record<string, string>>({});
-  const [tray, setTray] = useState<string[]>(() => getCompare());
-  const fromUrl0 = parseQuery(query, schema).cities;
-  const idsKey = (fromUrl0.length ? fromUrl0 : tray).join(',');
+  const [countriesFull, setCountriesFull] = useState<CountryFull[] | null>(null);
+  const [summary, setSummary] = useState<SlimSummary | null>(null);
+
   useEffect(() => {
-    const ccs = [...new Set(idsKey.split(',').filter(Boolean).map((id) => id.split('/')[0]))];
-    Promise.all(ccs.map((cc) => loadCountryCities(cc).catch(() => [] as CityRow[])))
-      .then((lists) => setCities(lists.flat()));
-  }, [idsKey]);
-  useEffect(() => {
-    loadSummary().then((s) => setCountryNames(Object.fromEntries(s.countries.map((c) => [c.code, c.name])))).catch(() => {});
-    const onChange = () => setTray(getCompare());
-    addEventListener('wsr-compare-changed', onChange);
-    return () => removeEventListener('wsr-compare-changed', onChange);
+    loadCitiesLab().then(setCities).catch(() => {});
+    loadCountriesFull().then(setCountriesFull).catch(() => {});
+    loadSummary().then(setSummary).catch(() => {});
   }, []);
-  const fromUrl = parseQuery(query, schema).cities;
-  const ids = fromUrl.length ? fromUrl : tray;
-  const picked = useMemo(
-    () => ids.map((id) => {
-      const [cc, slug] = id.split('/');
-      return cities?.find((c) => c.cc === cc && c.slug === slug) ?? null;
-    }),
-    [cities, ids.join(',')],
-  );
+
+  const syncUrl = (nextCities: string[], nextCountries: string[]) => {
+    const params = new URLSearchParams();
+    if (nextCities.length) params.set('cities', nextCities.join(','));
+    if (nextCountries.length) params.set('countries', nextCountries.join(','));
+    const s = params.toString();
+    history.replaceState(null, '', `#/compare${s ? `?${s}` : ''}`);
+  };
+
+  const state: LabState = {
+    ...Object.fromEntries(
+      Object.entries(labSchema).map(([k, v]) => [k, v.default]),
+    ) as LabState,
+    countries,
+  };
 
   return (
     <main>
       <PageHead eyebrow="Compare" title="Side by side">
-        Up to four cities, every measure with its worldwide percentile. The selection lives in the
-        URL — copy the link to share this exact comparison. Full Lab compare (radar, distributions,
-        export) arrives in phase 2.
+        Up to four cities and four countries, percentile radar and full matrix — including the
+        twelve classic presets. The selection lives in the URL; copy the link to share it, or
+        open the <a href="#/lab?view=compare">Lab compare view</a> for the same panel beside the
+        scatter and table.
       </PageHead>
-      <div class="wrap" style={{ paddingTop: 26 }}>
-        {!cities ? <Skeleton lines={8} /> : ids.length === 0 ? (
-          <div class="panel">
-            <h3 style={{ marginBottom: 8 }}>Nothing to compare yet</h3>
-            <p class="muted" style={{ margin: 0 }}>
-              Open any city profile and press “+ Compare”, or search above. Try{' '}
-              <a href="#/compare?cities=TH/bangkok,US/hoffman-estates,FR/paris,IT/rome">Bangkok vs Hoffman Estates vs Paris vs Rome</a>.
-            </p>
-          </div>
-        ) : (
-          <>
-            <div class="panel" style={{ padding: 8, overflowX: 'auto' }}>
-              <table class="data compare-table">
-                <thead>
-                  <tr>
-                    <th>Measure</th>
-                    {picked.map((c, i) => (
-                      <th key={ids[i]}>
-                        {c ? (
-                          <>
-                            <a href={`#/city/${c.cc}/${c.slug}`}>{String(c.name)}</a>
-                            <div class="muted" style={{ fontWeight: 400 }}>{countryNames[String(c.cc)] ?? c.cc}</div>
-                          </>
-                        ) : ids[i]}
-                        <button class="btn small" style={{ marginTop: 6 }} onClick={() => removeFromCompare(ids[i])} aria-label={`Remove ${ids[i]} from comparison`}>Remove</button>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {ROWS.map((row) => (
-                    <tr key={row.label}>
-                      <td class="muted">{row.label}</td>
-                      {picked.map((c, i) => (
-                        <td key={ids[i]} class="num">
-                          {c ? row.get(c) : 'not found'}
-                          {c && row.pct && c[row.pct] != null && (
-                            <div class="muted" style={{ fontSize: '.8rem' }}>{percentileLabel(Number(c[row.pct]))} worldwide</div>
-                          )}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p style={{ marginTop: 16 }}>
-              <button class="btn" onClick={() => clearCompare()}>Clear comparison</button>{' '}
-              <a class="btn" href="#/lab">Open in the Lab</a>
-            </p>
-            <p class="muted" style={{ fontSize: '.88rem' }}>
-              Rarity is measured within each country, so cross-country gaps partly reflect country
-              size and language isolation. Widths are Microsoft ML detections.
-            </p>
-          </>
+      <div class="wrap" style={{ paddingTop: 22, display: 'grid', gap: 18 }}>
+        {!cities ? <Skeleton lines={8} /> : (
+          <ComparePanel
+            allCities={cities}
+            countriesFull={countriesFull}
+            summary={summary}
+            state={state}
+            setState={(patch) => {
+              if (patch.countries) {
+                setCountries(patch.countries);
+                syncUrl(cityIds, patch.countries);
+              }
+            }}
+            cityIds={cityIds}
+            onCityIds={(ids) => { setCityIds(ids); syncUrl(ids, countries); }}
+          />
+        )}
+        {cityIds.length === 0 && (
+          <p class="muted">
+            Nothing selected yet — try a preset above, or{' '}
+            <a href="#/compare?cities=TH/bangkok,US/hoffman-estates,FR/paris,IT/rome">
+              Bangkok vs Hoffman Estates vs Paris vs Rome
+            </a>.
+          </p>
         )}
       </div>
     </main>
