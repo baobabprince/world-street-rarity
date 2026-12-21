@@ -94,6 +94,9 @@ ADMIN_REFORM_P31 = {
     "Q152732",    # district of Bangladesh (1984 admin reform)
     "Q1230110",   # district of Sri Lanka (1978/1984 admin reform)
     "Q3492039",   # municipality of Nepal (2014 municipal reform)
+    "Q748149",    # prefecture-level city of China (statutory elevation)
+    "Q29045252",  # city of South Korea (statutory elevation)
+    "Q482821",    # metropolitan city of South Korea (statutory elevation)
 }
 
 _TIME_RE = re.compile(r"^([+-])(\d{1,5})-")

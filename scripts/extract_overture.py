@@ -227,6 +227,7 @@ def _build_cities_sql(
     if unify_regions:
         rc_list = [u["overture_region"] for u in unify_regions if u.get("overture_region")]
         did_list = [u["division_id"] for u in unify_regions if u.get("division_id")]
+        cid_list = [cid for u in unify_regions for cid in (u.get("county_ids") or [])]
         ex_d_parts = []
         ex_a_parts = []
         if rc_list:
@@ -237,6 +238,10 @@ def _build_cities_sql(
             did_quoted = ", ".join("'" + did.replace("'", "''") + "'" for did in did_list)
             ex_d_parts.append(f"d.id NOT IN ({did_quoted})")
             ex_a_parts.append(f"a.division_id NOT IN ({did_quoted})")
+        if cid_list:
+            cid_quoted = ", ".join("'" + cid.replace("'", "''") + "'" for cid in cid_list)
+            ex_d_parts.append(f"d.id NOT IN ({cid_quoted})")
+            ex_a_parts.append(f"a.division_id NOT IN ({cid_quoted})")
         unify_exclude_d = "AND " + " AND ".join(ex_d_parts) if ex_d_parts else ""
         unify_exclude_a = "AND " + " AND ".join(ex_a_parts) if ex_a_parts else ""
 
@@ -265,6 +270,37 @@ def _build_cities_sql(
 
     unify_parts: list[str] = []
     for u in unify_regions:
+        county_ids = u.get("county_ids")
+        if county_ids:
+            cid_quoted = ", ".join("'" + str(c).replace("'", "''") + "'" for c in county_ids)
+            ucity_id = str(u["city_id"]).replace("'", "''")
+            uname = str(u["name"]).replace("'", "''")
+            ulocal = str(u.get("local_name", u["name"])).replace("'", "''")
+            ureg = str(u.get("region", ulocal)).replace("'", "''")
+            upop = int(u["population"]) if u.get("population") is not None else "NULL"
+            unify_parts.append(
+                f"""
+                UNION ALL
+                SELECT
+                    '{ucity_id}' AS city_id,
+                    '{uname}' AS name,
+                    '{ulocal}' AS local_name,
+                    '{ureg}' AS region,
+                    {upop} AS population,
+                    ROUND(SUM(ST_Area_Spheroid(a.geometry)) / 1e6, 2) AS muni_area_km2,
+                    ROUND(ST_Y(ST_Centroid(ST_Union_Agg(a.geometry))), 5) AS lat,
+                    ROUND(ST_X(ST_Centroid(ST_Union_Agg(a.geometry))), 5) AS lon,
+                    ST_Union_Agg(a.geometry) AS geom,
+                    {{'xmin': CAST(ST_XMin(ST_Envelope(ST_Union_Agg(a.geometry))) AS FLOAT), 'xmax': CAST(ST_XMax(ST_Envelope(ST_Union_Agg(a.geometry))) AS FLOAT), 'ymin': CAST(ST_YMin(ST_Envelope(ST_Union_Agg(a.geometry))) AS FLOAT), 'ymax': CAST(ST_YMax(ST_Envelope(ST_Union_Agg(a.geometry))) AS FLOAT)}} AS bbox
+                FROM read_parquet('{area_url}') a
+                WHERE {_overture_country_sql('a.country', overture_country)}
+                  AND a.division_id IN ({cid_quoted})
+                  AND a.subtype = 'county'
+                  AND a.is_land = true
+                  {area_bbox_filter}
+                """
+            )
+            continue
         rc = u.get("overture_region")
         did = u.get("division_id")
         uname = u.get("name")

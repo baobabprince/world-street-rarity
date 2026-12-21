@@ -1812,6 +1812,73 @@
         "en",
         "dz"
       ]
+    },
+    "CN": {
+      "qid": "Q148",
+      "hist_qids": [
+        "Q13426199",
+        "Q8733"
+      ],
+      "search_langs": [
+        "zh",
+        "en"
+      ]
+    },
+    "JP": {
+      "qid": "Q17",
+      "hist_qids": [
+        "Q188712"
+      ],
+      "search_langs": [
+        "ja",
+        "en"
+      ]
+    },
+    "KR": {
+      "qid": "Q884",
+      "hist_qids": [
+        "Q503585",
+        "Q28179"
+      ],
+      "search_langs": [
+        "ko",
+        "en"
+      ]
+    },
+    "TW": {
+      "qid": "Q865",
+      "hist_qids": [
+        "Q13426199",
+        "Q8733",
+        "Q188712"
+      ],
+      "search_langs": [
+        "zh",
+        "en"
+      ]
+    },
+    "HK": {
+      "qid": "Q8646",
+      "hist_qids": [
+        "Q8680",
+        "Q148"
+      ],
+      "search_langs": [
+        "zh",
+        "en"
+      ]
+    },
+    "MO": {
+      "qid": "Q14773",
+      "hist_qids": [
+        "Q200464",
+        "Q148"
+      ],
+      "search_langs": [
+        "zh",
+        "pt",
+        "en"
+      ]
     }
   },
   "concepts": [
@@ -9337,6 +9404,139 @@
         "anagarika dharmapala",
         "dharmapala"
       ]
+    },
+    {
+      "id": "sun_yat_sen",
+      "label": "Sun Yat-sen",
+      "theme": "leaders",
+      "qids": ["Q8573"],
+      "is_person": true,
+      "match_surnames": ["sun yat sen", "zhongshan", "中山", "孫中山", "孙中山"]
+    },
+    {
+      "id": "mao_zedong",
+      "label": "Mao Zedong",
+      "theme": "leaders",
+      "qids": ["Q5816"],
+      "is_person": true,
+      "match_surnames": ["mao zedong", "毛泽东", "毛澤東"]
+    },
+    {
+      "id": "chiang_kai_shek",
+      "label": "Chiang Kai-shek",
+      "theme": "leaders",
+      "qids": ["Q16574"],
+      "is_person": true,
+      "match_surnames": ["chiang kai shek", "zhongzheng", "中正", "蒋介石", "蔣介石"]
+    },
+    {
+      "id": "confucius",
+      "label": "Confucius",
+      "theme": "culture",
+      "qids": ["Q4604"],
+      "is_person": true,
+      "match_surnames": ["confucius", "孔子", "孔夫子", "공자", "kongzi"]
+    },
+    {
+      "id": "lu_xun",
+      "label": "Lu Xun",
+      "theme": "culture",
+      "qids": ["Q23114"],
+      "is_person": true,
+      "match_surnames": ["lu xun", "鲁迅", "魯迅"]
+    },
+    {
+      "id": "zhou_enlai",
+      "label": "Zhou Enlai",
+      "theme": "leaders",
+      "qids": ["Q17410"],
+      "is_person": true,
+      "match_surnames": ["zhou enlai", "周恩来", "周恩來"]
+    },
+    {
+      "id": "deng_xiaoping",
+      "label": "Deng Xiaoping",
+      "theme": "leaders",
+      "qids": ["Q16977"],
+      "is_person": true,
+      "match_surnames": ["deng xiaoping", "邓小平", "鄧小平"]
+    },
+    {
+      "id": "emperor_meiji",
+      "label": "Emperor Meiji",
+      "theme": "leaders",
+      "qids": ["Q174231"],
+      "is_person": true,
+      "match_surnames": ["meiji", "明治"]
+    },
+    {
+      "id": "tokugawa_ieyasu",
+      "label": "Tokugawa Ieyasu",
+      "theme": "leaders",
+      "qids": ["Q171977"],
+      "is_person": true,
+      "match_surnames": ["tokugawa ieyasu", "徳川家康"]
+    },
+    {
+      "id": "sakamoto_ryoma",
+      "label": "Sakamoto Ryōma",
+      "theme": "leaders",
+      "qids": ["Q378450"],
+      "is_person": true,
+      "match_surnames": ["sakamoto ryoma", "坂本龍馬", "坂本竜馬"]
+    },
+    {
+      "id": "sejong_the_great",
+      "label": "Sejong the Great",
+      "theme": "leaders",
+      "qids": ["Q37682"],
+      "is_person": true,
+      "match_surnames": ["sejong", "세종", "세종대왕"]
+    },
+    {
+      "id": "yi_sun_sin",
+      "label": "Yi Sun-sin",
+      "theme": "leaders",
+      "qids": ["Q50184"],
+      "is_person": true,
+      "match_surnames": ["yi sun sin", "충무공", "이순신"]
+    },
+    {
+      "id": "kim_gu",
+      "label": "Kim Gu",
+      "theme": "leaders",
+      "qids": ["Q215737"],
+      "is_person": true,
+      "match_surnames": ["kim gu", "백범", "김구"]
+    },
+    {
+      "id": "kim_il_sung",
+      "label": "Kim Il Sung",
+      "theme": "leaders",
+      "qids": ["Q41117"],
+      "is_person": true,
+      "match_surnames": ["kim il sung", "김일성"]
+    },
+    {
+      "id": "plum_blossom",
+      "label": "Plum Blossom",
+      "theme": "flora",
+      "qids": ["Q157763"],
+      "extra_stems": ["ume", "梅", "매화"]
+    },
+    {
+      "id": "lotus",
+      "label": "Lotus",
+      "theme": "flora",
+      "qids": ["Q16528"],
+      "extra_stems": ["lotus", "莲花", "蓮花", "荷花", "연꽃"]
+    },
+    {
+      "id": "bamboo",
+      "label": "Bamboo",
+      "theme": "flora",
+      "qids": ["Q670887"],
+      "extra_stems": ["bamboo", "竹", "대나무"]
     }
   ]
 }

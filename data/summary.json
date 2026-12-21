@@ -1,14 +1,14 @@
 {
   "updated_at": "2026-12-21",
-  "updated_at_iso": "2026-12-21 11:58 UTC",
+  "updated_at_iso": "2026-12-21 12:23 UTC",
   "overture_release": "2026-11-18.0",
   "default_metric": "sqrt",
   "min_population": 10000,
   "min_streets": 20,
   "min_named_streets": 5,
-  "total_countries": 168,
-  "total_cities": 23221,
-  "total_city_streets": 9035518,
+  "total_countries": 172,
+  "total_cities": 24477,
+  "total_city_streets": 9342785,
   "countries": [
     {
       "code": "IT",
@@ -43602,17 +43602,1503 @@
       "founded_coverage_pct": 100.0,
       "median_founded_year": 1982,
       "spearman_founded_rarity": null
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "color": "#dc2626",
+      "center": [
+        35.0,
+        105.0
+      ],
+      "zoom": 4,
+      "bbox": [
+        73.4,
+        18.0,
+        135.2,
+        53.7
+      ],
+      "languages": [
+        "zh"
+      ],
+      "cities_count": 338,
+      "total_city_streets": 196993,
+      "unique_norm_streets": 106972,
+      "pure_exclusive_streets": 86790,
+      "searchable_shared_streets": 20182,
+      "raw_valid_rows": 229278,
+      "mean_rarity_sqrt": 57.5,
+      "median_rarity_sqrt": 57.2,
+      "median_rarity_len_sqrt": 63.1,
+      "median_cliche_gap": -5.0,
+      "pct_longer_more_generic": 30.8,
+      "mean_rarity_idf": 70.2,
+      "median_rarity_idf": 70.2,
+      "mean_rarity_log": 56.7,
+      "median_rarity_log": 56.3,
+      "mean_exclusive_pct": 37.0,
+      "mean_numbered_pct": 0.83,
+      "median_built_area_km2": 76.8,
+      "median_muni_area_km2": 13176.1,
+      "median_built_share_pct": 0.6,
+      "median_pop_density": 25505.3,
+      "median_street_km_per_km2": 13.84,
+      "median_pop_per_street": 6128.2,
+      "median_pop_per_street_km": 1667.6,
+      "median_street_m": 1366.5,
+      "mean_street_m": 3758.3,
+      "spearman_built_area_rarity": 0.39,
+      "spearman_muni_area_rarity": 0.004,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 0.949,
+          "r": 0.938
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.797,
+          "r": 0.674
+        },
+        "streets_vs_muni_area": {
+          "exponent": -0.291,
+          "r": -0.279
+        },
+        "streets_vs_pop": {
+          "exponent": 0.58,
+          "r": 0.678
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.809,
+          "r": 0.917
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 86790,
+          "median_m": 955.5,
+          "mean_m": 3150.9
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 42190,
+          "median_m": 1117.3,
+          "mean_m": 3852.3
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 31293,
+          "median_m": 1106.3,
+          "mean_m": 2325.3
+        },
+        {
+          "tier": "Common (21-100)",
+          "count": 28262,
+          "median_m": 1399.8,
+          "mean_m": 2765.8
+        },
+        {
+          "tier": "Iconic (>100)",
+          "count": 8458,
+          "median_m": 2438.1,
+          "mean_m": 4574.3
+        }
+      ],
+      "most_unique_city": {
+        "name": "Lhoka",
+        "score_sqrt": 88.7,
+        "streets": 113
+      },
+      "most_generic_city": {
+        "name": "Karamay City",
+        "score_sqrt": 31.3,
+        "streets": 76
+      },
+      "top_shared": [
+        {
+          "key": "迎宾",
+          "name": "迎宾路",
+          "n_cities": 260,
+          "pct_cities": 76.9,
+          "weight_sqrt": 0.062,
+          "weight_idf": 0.045,
+          "weight_log": 0.125
+        },
+        {
+          "key": "建设",
+          "name": "建设路",
+          "n_cities": 250,
+          "pct_cities": 74.0,
+          "weight_sqrt": 0.063,
+          "weight_idf": 0.052,
+          "weight_log": 0.125
+        },
+        {
+          "key": "人民",
+          "name": "人民路",
+          "n_cities": 249,
+          "pct_cities": 73.7,
+          "weight_sqrt": 0.063,
+          "weight_idf": 0.052,
+          "weight_log": 0.126
+        },
+        {
+          "key": "滨河",
+          "name": "滨河路",
+          "n_cities": 221,
+          "pct_cities": 65.4,
+          "weight_sqrt": 0.067,
+          "weight_idf": 0.073,
+          "weight_log": 0.128
+        },
+        {
+          "key": "文化",
+          "name": "文化路",
+          "n_cities": 214,
+          "pct_cities": 63.3,
+          "weight_sqrt": 0.068,
+          "weight_idf": 0.078,
+          "weight_log": 0.129
+        },
+        {
+          "key": "朝阳",
+          "name": "朝阳路",
+          "n_cities": 209,
+          "pct_cities": 61.8,
+          "weight_sqrt": 0.069,
+          "weight_idf": 0.083,
+          "weight_log": 0.13
+        },
+        {
+          "key": "解放",
+          "name": "解放路",
+          "n_cities": 208,
+          "pct_cities": 61.5,
+          "weight_sqrt": 0.069,
+          "weight_idf": 0.083,
+          "weight_log": 0.13
+        },
+        {
+          "key": "新华",
+          "name": "新华路",
+          "n_cities": 200,
+          "pct_cities": 59.2,
+          "weight_sqrt": 0.071,
+          "weight_idf": 0.09,
+          "weight_log": 0.131
+        },
+        {
+          "key": "和平",
+          "name": "和平路",
+          "n_cities": 194,
+          "pct_cities": 57.4,
+          "weight_sqrt": 0.072,
+          "weight_idf": 0.095,
+          "weight_log": 0.131
+        },
+        {
+          "key": "光明",
+          "name": "光明路",
+          "n_cities": 186,
+          "pct_cities": 55.0,
+          "weight_sqrt": 0.073,
+          "weight_idf": 0.103,
+          "weight_log": 0.133
+        },
+        {
+          "key": "振兴",
+          "name": "振兴路",
+          "n_cities": 186,
+          "pct_cities": 55.0,
+          "weight_sqrt": 0.073,
+          "weight_idf": 0.103,
+          "weight_log": 0.133
+        },
+        {
+          "key": "育才",
+          "name": "育才路",
+          "n_cities": 179,
+          "pct_cities": 53.0,
+          "weight_sqrt": 0.075,
+          "weight_idf": 0.109,
+          "weight_log": 0.133
+        },
+        {
+          "key": "幸福",
+          "name": "幸福路",
+          "n_cities": 178,
+          "pct_cities": 52.7,
+          "weight_sqrt": 0.075,
+          "weight_idf": 0.11,
+          "weight_log": 0.134
+        },
+        {
+          "key": "公园",
+          "name": "公园路",
+          "n_cities": 176,
+          "pct_cities": 52.1,
+          "weight_sqrt": 0.075,
+          "weight_idf": 0.112,
+          "weight_log": 0.134
+        },
+        {
+          "key": "环城",
+          "name": "环城路",
+          "n_cities": 176,
+          "pct_cities": 52.1,
+          "weight_sqrt": 0.075,
+          "weight_idf": 0.112,
+          "weight_log": 0.134
+        }
+      ],
+      "width_coverage_pct": 0.0,
+      "median_mean_width_m": null,
+      "mean_width_m": null,
+      "median_p25_width_m": null,
+      "median_p90_width_m": null,
+      "median_wide_road_pct": null,
+      "spearman_len_width": null,
+      "spearman_width_rarity": null,
+      "widest_city": null,
+      "narrowest_city": null,
+      "founded_coverage_pct": 22.2,
+      "median_founded_year": 1949,
+      "spearman_founded_rarity": -0.318
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "color": "#e11d48",
+      "center": [
+        36.2,
+        138.25
+      ],
+      "zoom": 5,
+      "bbox": [
+        122.8,
+        24.0,
+        146.0,
+        45.6
+      ],
+      "languages": [
+        "ja"
+      ],
+      "cities_count": 675,
+      "total_city_streets": 45288,
+      "unique_norm_streets": 36145,
+      "pure_exclusive_streets": 31174,
+      "searchable_shared_streets": 4971,
+      "raw_valid_rows": 52649,
+      "mean_rarity_sqrt": 84.3,
+      "median_rarity_sqrt": 84.6,
+      "median_rarity_len_sqrt": 81.9,
+      "median_cliche_gap": 2.9,
+      "pct_longer_more_generic": 70.8,
+      "mean_rarity_idf": 93.2,
+      "median_rarity_idf": 93.4,
+      "mean_rarity_log": 81.8,
+      "median_rarity_log": 82.3,
+      "mean_exclusive_pct": 61.9,
+      "mean_numbered_pct": 0.06,
+      "median_built_area_km2": 10.3,
+      "median_muni_area_km2": 278.3,
+      "median_built_share_pct": 4.2,
+      "median_pop_density": 7336.7,
+      "median_street_km_per_km2": 12.14,
+      "median_pop_per_street": 1861.3,
+      "median_pop_per_street_km": 611.2,
+      "median_street_m": 1338.3,
+      "mean_street_m": 3085.1,
+      "spearman_built_area_rarity": 0.393,
+      "spearman_muni_area_rarity": 0.619,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 0.659,
+          "r": 0.649
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.587,
+          "r": 0.391
+        },
+        "streets_vs_muni_area": {
+          "exponent": 0.074,
+          "r": 0.141
+        },
+        "streets_vs_pop": {
+          "exponent": 0.447,
+          "r": 0.661
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.996,
+          "r": 0.963
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 31174,
+          "median_m": 473.1,
+          "mean_m": 2043.7
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 11111,
+          "median_m": 1799.5,
+          "mean_m": 3826.4
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 2218,
+          "median_m": 294.4,
+          "mean_m": 1287.8
+        },
+        {
+          "tier": "Common (21-100)",
+          "count": 785,
+          "median_m": 431.9,
+          "mean_m": 1191.4
+        }
+      ],
+      "most_unique_city": {
+        "name": "Oga",
+        "score_sqrt": 100.0,
+        "streets": 22
+      },
+      "most_generic_city": {
+        "name": "Hidaka",
+        "score_sqrt": 62.4,
+        "streets": 27
+      },
+      "top_shared": [
+        {
+          "key": "中央",
+          "name": "中央通り",
+          "n_cities": 64,
+          "pct_cities": 9.5,
+          "weight_sqrt": 0.125,
+          "weight_idf": 0.362,
+          "weight_log": 0.166
+        },
+        {
+          "key": "けやき",
+          "name": "けやき通り",
+          "n_cities": 46,
+          "pct_cities": 6.8,
+          "weight_sqrt": 0.147,
+          "weight_idf": 0.412,
+          "weight_log": 0.18
+        },
+        {
+          "key": "市役所",
+          "name": "市役所通り",
+          "n_cities": 35,
+          "pct_cities": 5.2,
+          "weight_sqrt": 0.169,
+          "weight_idf": 0.454,
+          "weight_log": 0.193
+        },
+        {
+          "key": "本町",
+          "name": "本町通り",
+          "n_cities": 35,
+          "pct_cities": 5.2,
+          "weight_sqrt": 0.169,
+          "weight_idf": 0.454,
+          "weight_log": 0.193
+        },
+        {
+          "key": "旧東海道",
+          "name": "旧東海道",
+          "n_cities": 34,
+          "pct_cities": 5.0,
+          "weight_sqrt": 0.171,
+          "weight_idf": 0.459,
+          "weight_log": 0.195
+        },
+        {
+          "key": "さくら",
+          "name": "さくら通り",
+          "n_cities": 33,
+          "pct_cities": 4.9,
+          "weight_sqrt": 0.174,
+          "weight_idf": 0.463,
+          "weight_log": 0.197
+        },
+        {
+          "key": "富士見",
+          "name": "富士見通り",
+          "n_cities": 31,
+          "pct_cities": 4.6,
+          "weight_sqrt": 0.18,
+          "weight_idf": 0.473,
+          "weight_log": 0.2
+        },
+        {
+          "key": "学園",
+          "name": "学園通り",
+          "n_cities": 30,
+          "pct_cities": 4.4,
+          "weight_sqrt": 0.183,
+          "weight_idf": 0.478,
+          "weight_log": 0.202
+        },
+        {
+          "key": "天神橋",
+          "name": "天神橋",
+          "n_cities": 29,
+          "pct_cities": 4.3,
+          "weight_sqrt": 0.186,
+          "weight_idf": 0.483,
+          "weight_log": 0.204
+        },
+        {
+          "key": "新橋",
+          "name": "新橋",
+          "n_cities": 29,
+          "pct_cities": 4.3,
+          "weight_sqrt": 0.186,
+          "weight_idf": 0.483,
+          "weight_log": 0.204
+        },
+        {
+          "key": "駅前",
+          "name": "駅前通り",
+          "n_cities": 28,
+          "pct_cities": 4.1,
+          "weight_sqrt": 0.189,
+          "weight_idf": 0.489,
+          "weight_log": 0.206
+        },
+        {
+          "key": "昭和橋",
+          "name": "昭和橋",
+          "n_cities": 28,
+          "pct_cities": 4.1,
+          "weight_sqrt": 0.189,
+          "weight_idf": 0.489,
+          "weight_log": 0.206
+        },
+        {
+          "key": "公園",
+          "name": "公園通り",
+          "n_cities": 28,
+          "pct_cities": 4.1,
+          "weight_sqrt": 0.189,
+          "weight_idf": 0.489,
+          "weight_log": 0.206
+        },
+        {
+          "key": "柳橋",
+          "name": "柳橋",
+          "n_cities": 28,
+          "pct_cities": 4.1,
+          "weight_sqrt": 0.189,
+          "weight_idf": 0.489,
+          "weight_log": 0.206
+        },
+        {
+          "key": "昭和",
+          "name": "昭和通り",
+          "n_cities": 27,
+          "pct_cities": 4.0,
+          "weight_sqrt": 0.192,
+          "weight_idf": 0.494,
+          "weight_log": 0.208
+        }
+      ],
+      "width_coverage_pct": 0.0,
+      "median_mean_width_m": null,
+      "mean_width_m": null,
+      "median_p25_width_m": null,
+      "median_p90_width_m": null,
+      "median_wide_road_pct": null,
+      "spearman_len_width": null,
+      "spearman_width_rarity": null,
+      "widest_city": null,
+      "narrowest_city": null,
+      "founded_coverage_pct": 99.9,
+      "median_founded_year": 1889,
+      "spearman_founded_rarity": -0.097
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "color": "#2563eb",
+      "center": [
+        36.3,
+        127.8
+      ],
+      "zoom": 7,
+      "bbox": [
+        124.5,
+        33.0,
+        131.0,
+        38.7
+      ],
+      "languages": [
+        "ko"
+      ],
+      "cities_count": 89,
+      "total_city_streets": 35784,
+      "unique_norm_streets": 29030,
+      "pure_exclusive_streets": 25659,
+      "searchable_shared_streets": 3371,
+      "raw_valid_rows": 79525,
+      "mean_rarity_sqrt": 85.0,
+      "median_rarity_sqrt": 85.2,
+      "median_rarity_len_sqrt": 77.9,
+      "median_cliche_gap": 7.4,
+      "pct_longer_more_generic": 94.4,
+      "mean_rarity_idf": 90.4,
+      "median_rarity_idf": 90.5,
+      "mean_rarity_log": 82.9,
+      "median_rarity_log": 83.1,
+      "mean_exclusive_pct": 66.7,
+      "mean_numbered_pct": 0.03,
+      "median_built_area_km2": 52.9,
+      "median_muni_area_km2": 553.5,
+      "median_built_share_pct": 12.8,
+      "median_pop_density": 4855.8,
+      "median_street_km_per_km2": 12.92,
+      "median_pop_per_street": 768.7,
+      "median_pop_per_street_km": 397.4,
+      "median_street_m": 882.2,
+      "mean_street_m": 2288.2,
+      "spearman_built_area_rarity": 0.475,
+      "spearman_muni_area_rarity": 0.295,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 0.836,
+          "r": 0.831
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.914,
+          "r": 0.657
+        },
+        "streets_vs_muni_area": {
+          "exponent": 0.485,
+          "r": 0.602
+        },
+        "streets_vs_pop": {
+          "exponent": 0.407,
+          "r": 0.562
+        },
+        "street_km_vs_built_area": {
+          "exponent": 1.006,
+          "r": 0.988
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 25659,
+          "median_m": 605.8,
+          "mean_m": 1666.3
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 7682,
+          "median_m": 1329.4,
+          "mean_m": 3413.1
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 2223,
+          "median_m": 1852.4,
+          "mean_m": 4182.5
+        },
+        {
+          "tier": "Common (21-100)",
+          "count": 220,
+          "median_m": 3011.7,
+          "mean_m": 5304.5
+        }
+      ],
+      "most_unique_city": {
+        "name": "Changwon-si",
+        "score_sqrt": 92.9,
+        "streets": 1118
+      },
+      "most_generic_city": {
+        "name": "Yeongju-si",
+        "score_sqrt": 75.0,
+        "streets": 109
+      },
+      "top_shared": [
+        {
+          "key": "중앙",
+          "name": "중앙로",
+          "n_cities": 53,
+          "pct_cities": 59.6,
+          "weight_sqrt": 0.137,
+          "weight_idf": 0.115,
+          "weight_log": 0.174
+        },
+        {
+          "key": "대학",
+          "name": "대학로",
+          "n_cities": 29,
+          "pct_cities": 32.6,
+          "weight_sqrt": 0.186,
+          "weight_idf": 0.25,
+          "weight_log": 0.204
+        },
+        {
+          "key": "시청",
+          "name": "시청로",
+          "n_cities": 24,
+          "pct_cities": 27.0,
+          "weight_sqrt": 0.204,
+          "weight_idf": 0.292,
+          "weight_log": 0.215
+        },
+        {
+          "key": "남산",
+          "name": "남산로",
+          "n_cities": 24,
+          "pct_cities": 27.0,
+          "weight_sqrt": 0.204,
+          "weight_idf": 0.292,
+          "weight_log": 0.215
+        },
+        {
+          "key": "문화",
+          "name": "문화로",
+          "n_cities": 23,
+          "pct_cities": 25.8,
+          "weight_sqrt": 0.209,
+          "weight_idf": 0.301,
+          "weight_log": 0.218
+        },
+        {
+          "key": "번영",
+          "name": "번영로",
+          "n_cities": 23,
+          "pct_cities": 25.8,
+          "weight_sqrt": 0.209,
+          "weight_idf": 0.301,
+          "weight_log": 0.218
+        },
+        {
+          "key": "향교",
+          "name": "향교길",
+          "n_cities": 22,
+          "pct_cities": 24.7,
+          "weight_sqrt": 0.213,
+          "weight_idf": 0.311,
+          "weight_log": 0.221
+        },
+        {
+          "key": "강변",
+          "name": "강변로",
+          "n_cities": 22,
+          "pct_cities": 24.7,
+          "weight_sqrt": 0.213,
+          "weight_idf": 0.311,
+          "weight_log": 0.221
+        },
+        {
+          "key": "양지",
+          "name": "양지길",
+          "n_cities": 19,
+          "pct_cities": 21.3,
+          "weight_sqrt": 0.229,
+          "weight_idf": 0.344,
+          "weight_log": 0.231
+        },
+        {
+          "key": "신촌",
+          "name": "신촌길",
+          "n_cities": 19,
+          "pct_cities": 21.3,
+          "weight_sqrt": 0.229,
+          "weight_idf": 0.344,
+          "weight_log": 0.231
+        },
+        {
+          "key": "송정",
+          "name": "송정길",
+          "n_cities": 19,
+          "pct_cities": 21.3,
+          "weight_sqrt": 0.229,
+          "weight_idf": 0.344,
+          "weight_log": 0.231
+        },
+        {
+          "key": "동부",
+          "name": "동부로",
+          "n_cities": 19,
+          "pct_cities": 21.3,
+          "weight_sqrt": 0.229,
+          "weight_idf": 0.344,
+          "weight_log": 0.231
+        },
+        {
+          "key": "서부",
+          "name": "서부로",
+          "n_cities": 18,
+          "pct_cities": 20.2,
+          "weight_sqrt": 0.236,
+          "weight_idf": 0.356,
+          "weight_log": 0.235
+        },
+        {
+          "key": "공단",
+          "name": "공단로",
+          "n_cities": 18,
+          "pct_cities": 20.2,
+          "weight_sqrt": 0.236,
+          "weight_idf": 0.356,
+          "weight_log": 0.235
+        },
+        {
+          "key": "평화",
+          "name": "평화길",
+          "n_cities": 17,
+          "pct_cities": 19.1,
+          "weight_sqrt": 0.243,
+          "weight_idf": 0.369,
+          "weight_log": 0.24
+        }
+      ],
+      "width_coverage_pct": 0.0,
+      "median_mean_width_m": null,
+      "mean_width_m": null,
+      "median_p25_width_m": null,
+      "median_p90_width_m": null,
+      "median_wide_road_pct": null,
+      "spearman_len_width": null,
+      "spearman_width_rarity": null,
+      "widest_city": null,
+      "narrowest_city": null,
+      "founded_coverage_pct": 13.5,
+      "median_founded_year": 1646,
+      "spearman_founded_rarity": -0.529
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "color": "#0ea5e9",
+      "center": [
+        23.7,
+        121.0
+      ],
+      "zoom": 7,
+      "bbox": [
+        114.0,
+        10.0,
+        122.3,
+        26.5
+      ],
+      "languages": [
+        "zh"
+      ],
+      "cities_count": 154,
+      "total_city_streets": 29202,
+      "unique_norm_streets": 18352,
+      "pure_exclusive_streets": 14958,
+      "searchable_shared_streets": 3394,
+      "raw_valid_rows": 63935,
+      "mean_rarity_sqrt": 63.1,
+      "median_rarity_sqrt": 62.8,
+      "median_rarity_len_sqrt": 58.0,
+      "median_cliche_gap": 4.5,
+      "pct_longer_more_generic": 74.7,
+      "mean_rarity_idf": 72.9,
+      "median_rarity_idf": 72.8,
+      "mean_rarity_log": 61.3,
+      "median_rarity_log": 61.0,
+      "mean_exclusive_pct": 39.4,
+      "mean_numbered_pct": 0.34,
+      "median_built_area_km2": 7.8,
+      "median_muni_area_km2": 65.9,
+      "median_built_share_pct": 13.1,
+      "median_pop_density": 4141.4,
+      "median_street_km_per_km2": 12.89,
+      "median_pop_per_street": 431.2,
+      "median_pop_per_street_km": 321.5,
+      "median_street_m": 764.9,
+      "mean_street_m": 1401.2,
+      "spearman_built_area_rarity": 0.312,
+      "spearman_muni_area_rarity": 0.395,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 0.968,
+          "r": 0.945
+        },
+        "pop_vs_built_area": {
+          "exponent": 1.048,
+          "r": 0.867
+        },
+        "streets_vs_muni_area": {
+          "exponent": 0.44,
+          "r": 0.453
+        },
+        "streets_vs_pop": {
+          "exponent": 0.754,
+          "r": 0.89
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.924,
+          "r": 0.959
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 14958,
+          "median_m": 494.2,
+          "mean_m": 1127.5
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 7626,
+          "median_m": 650.5,
+          "mean_m": 1514.3
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 4047,
+          "median_m": 775.0,
+          "mean_m": 1782.2
+        },
+        {
+          "tier": "Common (21-100)",
+          "count": 2341,
+          "median_m": 891.0,
+          "mean_m": 2416.5
+        },
+        {
+          "tier": "Iconic (>100)",
+          "count": 230,
+          "median_m": 2421.6,
+          "mean_m": 6487.0
+        }
+      ],
+      "most_unique_city": {
+        "name": "Taimali",
+        "score_sqrt": 89.6,
+        "streets": 61
+      },
+      "most_generic_city": {
+        "name": "Tianwei",
+        "score_sqrt": 40.9,
+        "streets": 53
+      },
+      "top_shared": [
+        {
+          "key": "中正",
+          "name": "中正路",
+          "n_cities": 116,
+          "pct_cities": 75.3,
+          "weight_sqrt": 0.093,
+          "weight_idf": 0.056,
+          "weight_log": 0.146
+        },
+        {
+          "key": "中山",
+          "name": "中山路",
+          "n_cities": 114,
+          "pct_cities": 74.0,
+          "weight_sqrt": 0.094,
+          "weight_idf": 0.06,
+          "weight_log": 0.146
+        },
+        {
+          "key": "中兴",
+          "name": "中興路",
+          "n_cities": 90,
+          "pct_cities": 58.4,
+          "weight_sqrt": 0.105,
+          "weight_idf": 0.107,
+          "weight_log": 0.154
+        },
+        {
+          "key": "民生",
+          "name": "民生路",
+          "n_cities": 81,
+          "pct_cities": 52.6,
+          "weight_sqrt": 0.111,
+          "weight_idf": 0.128,
+          "weight_log": 0.157
+        },
+        {
+          "key": "和平",
+          "name": "和平路",
+          "n_cities": 80,
+          "pct_cities": 51.9,
+          "weight_sqrt": 0.112,
+          "weight_idf": 0.13,
+          "weight_log": 0.158
+        },
+        {
+          "key": "复兴",
+          "name": "復興路",
+          "n_cities": 74,
+          "pct_cities": 48.1,
+          "weight_sqrt": 0.116,
+          "weight_idf": 0.146,
+          "weight_log": 0.161
+        },
+        {
+          "key": "仁爱",
+          "name": "仁愛路",
+          "n_cities": 74,
+          "pct_cities": 48.1,
+          "weight_sqrt": 0.116,
+          "weight_idf": 0.146,
+          "weight_log": 0.161
+        },
+        {
+          "key": "成功",
+          "name": "成功路",
+          "n_cities": 71,
+          "pct_cities": 46.1,
+          "weight_sqrt": 0.119,
+          "weight_idf": 0.154,
+          "weight_log": 0.162
+        },
+        {
+          "key": "中华",
+          "name": "中華路",
+          "n_cities": 68,
+          "pct_cities": 44.2,
+          "weight_sqrt": 0.121,
+          "weight_idf": 0.162,
+          "weight_log": 0.164
+        },
+        {
+          "key": "忠孝",
+          "name": "忠孝路",
+          "n_cities": 68,
+          "pct_cities": 44.2,
+          "weight_sqrt": 0.121,
+          "weight_idf": 0.162,
+          "weight_log": 0.164
+        },
+        {
+          "key": "文化",
+          "name": "文化路",
+          "n_cities": 67,
+          "pct_cities": 43.5,
+          "weight_sqrt": 0.122,
+          "weight_idf": 0.165,
+          "weight_log": 0.164
+        },
+        {
+          "key": "信义",
+          "name": "信義路",
+          "n_cities": 66,
+          "pct_cities": 42.9,
+          "weight_sqrt": 0.123,
+          "weight_idf": 0.168,
+          "weight_log": 0.165
+        },
+        {
+          "key": "民权",
+          "name": "民權路",
+          "n_cities": 66,
+          "pct_cities": 42.9,
+          "weight_sqrt": 0.123,
+          "weight_idf": 0.168,
+          "weight_log": 0.165
+        },
+        {
+          "key": "民族",
+          "name": "民族路",
+          "n_cities": 65,
+          "pct_cities": 42.2,
+          "weight_sqrt": 0.124,
+          "weight_idf": 0.171,
+          "weight_log": 0.165
+        },
+        {
+          "key": "新兴",
+          "name": "新興路",
+          "n_cities": 64,
+          "pct_cities": 41.6,
+          "weight_sqrt": 0.125,
+          "weight_idf": 0.174,
+          "weight_log": 0.166
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 13.16,
+      "mean_width_m": 13.21,
+      "median_p25_width_m": 9.84,
+      "median_p90_width_m": 17.58,
+      "median_wide_road_pct": 35.7,
+      "spearman_len_width": -0.267,
+      "spearman_width_rarity": 0.245,
+      "widest_city": {
+        "name": "Zaoqiao",
+        "mean_width_m": 15.7,
+        "median_street_m": 941.5
+      },
+      "narrowest_city": {
+        "name": "Xinyi",
+        "mean_width_m": 11.21,
+        "median_street_m": 2143.3
+      },
+      "founded_coverage_pct": 66.9,
+      "median_founded_year": 1946,
+      "spearman_founded_rarity": -0.108
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong",
+      "color": "#f43f5e",
+      "center": [
+        22.32,
+        114.17
+      ],
+      "zoom": 11,
+      "bbox": [
+        113.8,
+        22.1,
+        114.5,
+        22.6
+      ],
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "cities_count": 1,
+      "total_city_streets": 3475,
+      "unique_norm_streets": 3475,
+      "pure_exclusive_streets": 3475,
+      "searchable_shared_streets": 0,
+      "raw_valid_rows": 3777,
+      "mean_rarity_sqrt": 100.0,
+      "median_rarity_sqrt": 100.0,
+      "median_rarity_len_sqrt": 100.0,
+      "median_cliche_gap": 0.0,
+      "pct_longer_more_generic": 0.0,
+      "mean_rarity_idf": 100.0,
+      "median_rarity_idf": 100.0,
+      "mean_rarity_log": 100.0,
+      "median_rarity_log": 100.0,
+      "mean_exclusive_pct": 100.0,
+      "mean_numbered_pct": 0.0,
+      "median_built_area_km2": 185.8,
+      "median_muni_area_km2": 2121.6,
+      "median_built_share_pct": 8.8,
+      "median_pop_density": 40561.0,
+      "median_street_km_per_km2": 11.88,
+      "median_pop_per_street": 2168.1,
+      "median_pop_per_street_km": 3415.2,
+      "median_street_m": 294.4,
+      "mean_street_m": 634.8,
+      "spearman_built_area_rarity": null,
+      "spearman_muni_area_rarity": null,
+      "scaling": {
+        "streets_vs_built_area": null,
+        "pop_vs_built_area": null,
+        "streets_vs_muni_area": null,
+        "streets_vs_pop": null,
+        "street_km_vs_built_area": null
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 3475,
+          "median_m": 294.4,
+          "mean_m": 634.8
+        }
+      ],
+      "most_unique_city": {
+        "name": "Hong Kong",
+        "score_sqrt": 100.0,
+        "streets": 3475
+      },
+      "most_generic_city": {
+        "name": "Hong Kong",
+        "score_sqrt": 100.0,
+        "streets": 3475
+      },
+      "top_shared": [
+        {
+          "key": "39区",
+          "name": "39區路",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "5号",
+          "name": "5號橋",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "b段第一",
+          "name": "B段第一街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "b段第七",
+          "name": "B段第七街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "b段第三",
+          "name": "B段第三街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "b段第二",
+          "name": "B段第二街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "b段第五",
+          "name": "B段第五街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "b段第六",
+          "name": "B段第六街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "b段第四",
+          "name": "B段第四街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "cheung tung road access",
+          "name": "Cheung Tung Road Access Road",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "c段第一",
+          "name": "C段第一街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "c段第七",
+          "name": "C段第七街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "c段第三",
+          "name": "C段第三街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "c段第九",
+          "name": "C段第九街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "c段第二",
+          "name": "C段第二街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        }
+      ],
+      "is_benchmark": true,
+      "width_coverage_pct": 0.0,
+      "median_mean_width_m": null,
+      "mean_width_m": null,
+      "median_p25_width_m": null,
+      "median_p90_width_m": null,
+      "median_wide_road_pct": null,
+      "spearman_len_width": null,
+      "spearman_width_rarity": null,
+      "widest_city": null,
+      "narrowest_city": null,
+      "founded_coverage_pct": 100.0,
+      "median_founded_year": 1841,
+      "spearman_founded_rarity": null
+    },
+    {
+      "code": "MO",
+      "name": "Macau",
+      "color": "#14b8a6",
+      "center": [
+        22.19,
+        113.55
+      ],
+      "zoom": 12,
+      "bbox": [
+        113.5,
+        22.08,
+        113.62,
+        22.25
+      ],
+      "languages": [
+        "zh",
+        "pt"
+      ],
+      "cities_count": 1,
+      "total_city_streets": 898,
+      "unique_norm_streets": 898,
+      "pure_exclusive_streets": 898,
+      "searchable_shared_streets": 0,
+      "raw_valid_rows": 1186,
+      "mean_rarity_sqrt": 100.0,
+      "median_rarity_sqrt": 100.0,
+      "median_rarity_len_sqrt": 100.0,
+      "median_cliche_gap": 0.0,
+      "pct_longer_more_generic": 0.0,
+      "mean_rarity_idf": 100.0,
+      "median_rarity_idf": 100.0,
+      "mean_rarity_log": 100.0,
+      "median_rarity_log": 100.0,
+      "mean_exclusive_pct": 100.0,
+      "mean_numbered_pct": 0.0,
+      "median_built_area_km2": 21.6,
+      "median_muni_area_km2": 37.6,
+      "median_built_share_pct": 57.6,
+      "median_pop_density": 28782.6,
+      "median_street_km_per_km2": 14.31,
+      "median_pop_per_street": 693.3,
+      "median_pop_per_street_km": 2010.8,
+      "median_street_m": 155.6,
+      "mean_street_m": 344.8,
+      "spearman_built_area_rarity": null,
+      "spearman_muni_area_rarity": null,
+      "scaling": {
+        "streets_vs_built_area": null,
+        "pop_vs_built_area": null,
+        "streets_vs_muni_area": null,
+        "streets_vs_pop": null,
+        "street_km_vs_built_area": null
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 898,
+          "median_m": 155.6,
+          "mean_m": 344.8
+        }
+      ],
+      "most_unique_city": {
+        "name": "Macau",
+        "score_sqrt": 100.0,
+        "streets": 898
+      },
+      "most_generic_city": {
+        "name": "Macau",
+        "score_sqrt": 100.0,
+        "streets": 898
+      },
+      "top_shared": [
+        {
+          "key": "1 号臨时",
+          "name": "1 號臨時路",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "3 号臨时",
+          "name": "3 號臨時路",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "ho lin vong",
+          "name": "Rua Ho Lin Vong",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "pagode do patane",
+          "name": "Largo do Pagode do Patane",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "丁香围 中和里 patio do cravo",
+          "name": "丁香圍(中和里) Pátio do Cravo",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "七潭",
+          "name": "七潭公路",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "万安",
+          "name": "萬安巷",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "三层楼",
+          "name": "三層樓街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "三层楼上",
+          "name": "三層樓上街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "三巴仔",
+          "name": "三巴仔斜巷",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "上海",
+          "name": "上海街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "下环",
+          "name": "下環正街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "下环旧",
+          "name": "下環舊巷",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "业兴",
+          "name": "業興大馬路",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "业兴一",
+          "name": "業興一街",
+          "n_cities": 1,
+          "pct_cities": 100.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        }
+      ],
+      "is_benchmark": true,
+      "width_coverage_pct": 0.0,
+      "median_mean_width_m": null,
+      "mean_width_m": null,
+      "median_p25_width_m": null,
+      "median_p90_width_m": null,
+      "median_wide_road_pct": null,
+      "spearman_len_width": null,
+      "spearman_width_rarity": null,
+      "widest_city": null,
+      "narrowest_city": null,
+      "founded_coverage_pct": 100.0,
+      "median_founded_year": 1557,
+      "spearman_founded_rarity": null
     }
   ],
   "cross_country_shared": [
     {
       "key": "central",
-      "name": "Central Avenue",
+      "name": "Calle Central",
       "countries_count": 37,
       "total_cities": 2435,
       "by_country": {
-        "PK": 8,
-        "LK": 7,
         "ES": 48,
         "CH": 8,
         "GB": 132,
@@ -43647,16 +45133,17 @@
         "PH": 11,
         "MY": 3,
         "AU": 27,
-        "NZ": 11
+        "NZ": 11,
+        "PK": 8,
+        "LK": 7
       }
     },
     {
       "key": "victoria",
-      "name": "Victoria Lane",
+      "name": "Avenue Victoria",
       "countries_count": 31,
       "total_cities": 1824,
       "by_country": {
-        "LK": 4,
         "FR": 20,
         "DE": 6,
         "ES": 83,
@@ -43686,16 +45173,16 @@
         "ID": 5,
         "PH": 33,
         "AU": 66,
-        "NZ": 32
+        "NZ": 32,
+        "LK": 4
       }
     },
     {
       "key": "union",
-      "name": "Union Road",
+      "name": "Rue de l'Union",
       "countries_count": 30,
       "total_cities": 1884,
       "by_country": {
-        "LK": 3,
         "FR": 95,
         "DE": 10,
         "ES": 97,
@@ -43724,7 +45211,8 @@
         "PH": 12,
         "MY": 5,
         "AU": 23,
-        "NZ": 13
+        "NZ": 13,
+        "LK": 3
       }
     },
     {
@@ -43766,13 +45254,10 @@
     },
     {
       "key": "hospital",
-      "name": "Hospital Road",
+      "name": "Hospitalstraße",
       "countries_count": 29,
       "total_cities": 845,
       "by_country": {
-        "BD": 28,
-        "NP": 3,
-        "LK": 19,
         "DE": 97,
         "ES": 120,
         "GB": 70,
@@ -43798,7 +45283,10 @@
         "PH": 5,
         "MY": 25,
         "AU": 14,
-        "NZ": 7
+        "NZ": 7,
+        "BD": 28,
+        "NP": 3,
+        "LK": 19
       }
     },
     {
@@ -43909,12 +45397,10 @@
     },
     {
       "key": "park",
-      "name": "Park Road",
+      "name": "Parkstraße",
       "countries_count": 26,
       "total_cities": 4254,
       "by_country": {
-        "PK": 11,
-        "LK": 9,
         "DE": 587,
         "CH": 48,
         "GB": 187,
@@ -43938,7 +45424,9 @@
         "PH": 25,
         "MY": 3,
         "AU": 81,
-        "NZ": 37
+        "NZ": 37,
+        "PK": 11,
+        "LK": 9
       }
     },
     {
@@ -43977,11 +45465,10 @@
     },
     {
       "key": "paris",
-      "name": "Paris Road",
+      "name": "Rue de Paris",
       "countries_count": 25,
       "total_cities": 966,
       "by_country": {
-        "PK": 4,
         "FR": 235,
         "DE": 3,
         "ES": 115,
@@ -44005,7 +45492,8 @@
         "ZA": 7,
         "ID": 4,
         "PH": 26,
-        "AU": 11
+        "AU": 11,
+        "PK": 4
       }
     },
     {
@@ -44205,14 +45693,10 @@
     },
     {
       "key": "main",
-      "name": "Main Road / مین بازار",
+      "name": "Mainstraße",
       "countries_count": 23,
       "total_cities": 2545,
       "by_country": {
-        "PK": 33,
-        "BD": 4,
-        "NP": 3,
-        "LK": 18,
         "DE": 108,
         "GB": 129,
         "IE": 27,
@@ -44231,19 +45715,19 @@
         "PH": 45,
         "MM": 6,
         "AU": 28,
-        "NZ": 18
+        "NZ": 18,
+        "PK": 33,
+        "BD": 4,
+        "NP": 3,
+        "LK": 18
       }
     },
     {
       "key": "school",
-      "name": "School Road",
+      "name": "Schoolweg",
       "countries_count": 23,
       "total_cities": 1408,
       "by_country": {
-        "PK": 18,
-        "BD": 9,
-        "NP": 5,
-        "LK": 21,
         "DE": 3,
         "GB": 172,
         "IE": 5,
@@ -44262,7 +45746,11 @@
         "PH": 3,
         "MM": 7,
         "AU": 22,
-        "NZ": 12
+        "NZ": 12,
+        "PK": 18,
+        "BD": 9,
+        "NP": 5,
+        "LK": 21
       }
     },
     {
@@ -44391,11 +45879,10 @@
     },
     {
       "key": "golf",
-      "name": "Golf Road",
+      "name": "Via del Golf",
       "countries_count": 23,
       "total_cities": 553,
       "by_country": {
-        "PK": 3,
         "IT": 5,
         "FR": 47,
         "DE": 40,
@@ -44417,7 +45904,8 @@
         "PH": 7,
         "MY": 3,
         "AU": 12,
-        "NZ": 8
+        "NZ": 8,
+        "PK": 3
       }
     },
     {
@@ -44451,7 +45939,7 @@
       }
     }
   ],
-  "total_with_founded_year": 9801,
-  "total_with_road_width": 23159,
+  "total_with_founded_year": 10665,
+  "total_with_road_width": 23313,
   "ms_road_detections_drop": "2025.04.28"
 }

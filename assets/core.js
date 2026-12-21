@@ -96,13 +96,14 @@ const MACRO_REGIONS = [
   { id: 'southaf', name: 'Southern Africa', color: '#8b5cf6', codes: ['NA', 'BW', 'ZA', 'LS', 'SZ'] },
   { id: 'southasia', name: 'South Asia', color: '#ea580c', codes: ['IN', 'PK', 'BD', 'NP', 'LK', 'BT'] },
   { id: 'seasia', name: 'Southeast Asia', color: '#0ea5e9', codes: ['ID', 'TH', 'VN', 'PH', 'MY', 'MM', 'KH', 'LA', 'BN'] },
+  { id: 'eastasia', name: 'East Asia', color: '#e11d48', codes: ['CN', 'JP', 'KR', 'TW'] },
   { id: 'caucasus', name: 'South Caucasus', color: '#f43f5e', codes: ['GE', 'AM', 'AZ'] },
   { id: 'centasia', name: 'Central Asia', color: '#d946ef', codes: ['KZ', 'UZ', 'KG', 'TJ', 'TM', 'AF', 'MN'] },
   { id: 'oceania', name: 'Oceania', color: '#0284c7', codes: ['AU', 'NZ', 'PG', 'FJ', 'NC', 'PF', 'VU'] },
   { id: 'southam', name: 'South America', color: '#16a34a', codes: ['BR', 'AR', 'CO', 'PE', 'VE', 'CL', 'EC', 'BO', 'PY', 'UY', 'GY', 'SR', 'GF'] },
   { id: 'northam', name: 'North America', color: '#6366f1', codes: ['US', 'CA', 'MX'] },
   { id: 'centam', name: 'Central America & Caribbean', color: '#06b6d4', codes: ['BZ', 'GT', 'HN', 'SV', 'NI', 'CR', 'PA', 'CU', 'DO', 'HT', 'PR', 'GP', 'MQ', 'JM', 'TT', 'BS', 'LC', 'KY'] },
-  { id: 'bench', name: 'Benchmarks (IL · NY · SG)', color: '#a855f7', codes: ['IL', 'NY', 'SG'] }
+  { id: 'bench', name: 'Benchmarks (IL · NY · SG · HK · MO)', color: '#a855f7', codes: ['IL', 'NY', 'SG', 'HK', 'MO'] }
 ];
 
 const HISTORICAL_ERAS = [

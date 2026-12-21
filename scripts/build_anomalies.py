@@ -910,6 +910,9 @@ def build_ms_coverage_gaps_audit(benchmark_codes: set[str] | None = None) -> lis
         "UA": "Interior Ukrainian municipalities missing upstream Microsoft 2025.04.28 detections across UKR and neighboring partitions.",
         "RU": "Remote Urals/Siberian towns missing upstream Microsoft 2025.04.28 detections across RUS and neighboring partitions.",
         "VN": "Northern Vietnam wards (Bắc Ninh, Lào Cai, Phú Thọ, Sơn La) fall in patchwork upstream Microsoft 2025.04.28 imagery gaps (0 segments in Vu Ninh & Nghĩa Lộ; CHN partition absent on Source Coop, 0 in LAO).",
+        "CN": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the CHN partition (HTTP 404 across all 235 country partitions).",
+        "JP": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the JPN partition (HTTP 404 across all 235 country partitions).",
+        "KR": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the KOR partition (HTTP 404 across all 235 country partitions).",
     }
     rows: list[dict[str, Any]] = []
     for cs in summary.get("countries", []):

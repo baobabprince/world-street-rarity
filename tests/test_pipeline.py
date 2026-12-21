@@ -802,9 +802,14 @@ def test_resolve_country_lang_tags_and_universal_rules():
 
 def test_road_width_country_mapping():
     cfg = json.loads((ROOT / "config" / "countries.json").read_text(encoding="utf-8"))
+    upstream_absent_ms = {"CN", "JP", "KR", "HK", "MO"}
     for c in cfg["countries"]:
         code = c["code"]
-        assert code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[code], f"Missing Microsoft Road Detections mapping for {code}"
+        assert code in ISO2_TO_MS_CODES, f"Missing Microsoft Road Detections mapping for {code}"
+        if code in upstream_absent_ms:
+            assert ISO2_TO_MS_CODES[code] == [], f"Expected empty MS mapping for upstream-absent {code}"
+        else:
+            assert ISO2_TO_MS_CODES[code], f"Empty Microsoft Road Detections mapping for {code}"
     assert ISO2_TO_MS_CODES["XK"] == ["XKS"]
     assert ISO2_TO_MS_CODES["IL"] == ["ISR", "XXW", "XXH"]
     assert ISO2_TO_MS_CODES["FI"] == ["FIN", "ALA"]
@@ -927,16 +932,20 @@ def test_generated_outputs_integrity():
     assert "TL" not in by_cc
     assert by_cc["NY"].get("is_benchmark") is True
     assert by_cc["SG"].get("is_benchmark") is True
+    assert by_cc["HK"].get("is_benchmark") is True
+    assert by_cc["MO"].get("is_benchmark") is True
     assert by_cc["SG"]["cities_count"] == 1
+    assert by_cc["HK"]["cities_count"] == 1
+    assert by_cc["MO"]["cities_count"] == 1
     non_bench = [c for c in countries if not c.get("is_benchmark")]
-    assert summary["total_countries"] == len(non_bench) == 168
+    assert summary["total_countries"] == len(non_bench) == 172
     assert summary["total_cities"] == sum(c["cities_count"] for c in non_bench)
     assert summary["total_city_streets"] == sum(c["total_city_streets"] for c in non_bench)
     assert summary["total_with_road_width"] <= summary["total_cities"]
     assert summary["total_with_founded_year"] <= summary["total_cities"]
     for cross in summary.get("cross_country_shared", []):
-        assert "NY" not in cross.get("by_country", {}), cross["key"]
-        assert "SG" not in cross.get("by_country", {}), cross["key"]
+        for bcode in ("NY", "SG", "HK", "MO"):
+            assert bcode not in cross.get("by_country", {}), cross["key"]
 
     # Central Asia, South Caucasus, Southeast Asia & Oceania city floors
     new_floors = {
@@ -946,6 +955,7 @@ def test_generated_outputs_integrity():
         "AU": 135, "NZ": 55, "PG": 14, "FJ": 5, "NC": 9, "PF": 3, "VU": 2,
         "PS": 15,
         "PK": 65, "BD": 40, "NP": 20, "LK": 25, "BT": 2,
+        "CN": 330, "JP": 650, "KR": 85, "TW": 150,
     }
     for cc, floor in new_floors.items():
         assert by_cc[cc]["cities_count"] >= floor, f"{cc}: {by_cc[cc]['cities_count']} < {floor}"
@@ -1001,6 +1011,16 @@ def test_generated_outputs_integrity():
     bt_cities = json.loads((ROOT / "data" / "countries" / "BT.json").read_text(encoding="utf-8"))
     assert {c["name"] for c in bt_cities} == {"Thimphu", "Gelephu"}
 
+    # East Asia (Issue #17): KR Gwangju unified separately from Gwangju-si, CN 4 municipalities, TW 9 cities
+    assert "KP" not in by_cc
+    kr_cities = json.loads((ROOT / "data" / "countries" / "KR.json").read_text(encoding="utf-8"))
+    kr_names = {c["name"] for c in kr_cities}
+    assert {"Seoul", "Busan", "Daegu", "Incheon", "Gwangju", "Daejeon", "Ulsan", "Sejong", "Gwangju-si"}.issubset(kr_names)
+    cn_names = {c["name"] for c in json.loads((ROOT / "data" / "countries" / "CN.json").read_text(encoding="utf-8"))}
+    assert {"Beijing", "Shanghai", "Tianjin", "Chongqing"}.issubset(cn_names)
+    tw_names = {c["name"] for c in json.loads((ROOT / "data" / "countries" / "TW.json").read_text(encoding="utf-8"))}
+    assert {"Taipei", "New Taipei", "Taoyuan", "Taichung", "Tainan", "Kaohsiung", "Keelung", "Hsinchu", "Chiayi"}.issubset(tw_names)
+
 
 def test_anomalies_json_integrity():
     anom_path = ROOT / "data" / "anomalies.json"
@@ -1027,8 +1047,8 @@ def test_anomalies_json_integrity():
     cross = data.get("cross_border_cliches", [])
     assert len(cross) >= 15 and cross[0]["n_countries"] >= 15
     for row in cross:
-        assert "NY" not in row.get("countries", []), row["key"]
-        assert "SG" not in row.get("countries", []), row["key"]
+        for bcode in ("NY", "SG", "HK", "MO"):
+            assert bcode not in row.get("countries", []), row["key"]
     audit = data.get("ml_artifact_audit", [])
     assert len(audit) >= 4
     for row in audit:
@@ -1043,8 +1063,11 @@ def test_anomalies_json_integrity():
         assert row["cause"] in ("z17_low_lat_unpaved", "rural_polygon_sprawl", "extreme_wide_outlier")
 
     gaps_audit = data.get("ms_coverage_gaps_audit", [])
-    assert isinstance(gaps_audit, list) and len(gaps_audit) == 5
+    assert isinstance(gaps_audit, list) and len(gaps_audit) == 8
     assert {g["code"]: g["missing_count"] for g in gaps_audit} == {
+        "JP": 675,
+        "CN": 338,
+        "KR": 89,
         "CH": 27,
         "RU": 19,
         "VN": 11,
@@ -1372,13 +1395,13 @@ def test_themes_json_integrity():
         assert "IN" not in kc["by_country"]
 
     for u in uni:
-        assert "NY" not in u["by_country"], u["id"]
-        assert "SG" not in u["by_country"], u["id"]
+        for bcode in ("NY", "SG", "HK", "MO"):
+            assert bcode not in u["by_country"], u["id"]
         for cc, val in u["by_country"].items():
             assert 1 <= val[2] <= cities_by_cc[cc], f"{u['id']} {cc}: {val}"
 
     profiles = data.get("country_profiles", [])
-    assert len(profiles) == len(summary["countries"]) == 170
+    assert len(profiles) == len(summary["countries"]) == 176
     prof_by_cc = {p["code"]: p for p in profiles}
     for cc in ("US", "IN", "IL", "FR", "IT"):
         assert prof_by_cc[cc]["top_n_evaluated"] == 250
@@ -1420,8 +1443,8 @@ def test_themes_json_integrity():
     people = data.get("global_people", [])
     assert len(people) >= 25
     for p in people:
-        assert "NY" not in {tc[0] for tc in p.get("top_countries", [])}, p["label"]
-        assert "SG" not in {tc[0] for tc in p.get("top_countries", [])}, p["label"]
+        for bcode in ("NY", "SG", "HK", "MO"):
+            assert bcode not in {tc[0] for tc in p.get("top_countries", [])}, p["label"]
 
 
 def test_asia_oceania_multilingual_normalization():
@@ -1559,4 +1582,77 @@ def test_south_asia_multilingual_normalization():
     assert normalize_street("Pemaling Zam", ["dz", "en"])[0] == "pemaling"
     assert normalize_street("Thori Zur Lam 83 Kaa SW", ["dz", "en"])[0] == "thori"
     assert normalize_street("Dolay Zur Lam 106 SE", ["dz", "en"])[0] == "dolay"
+
+
+def test_east_asia_multilingual_normalization():
+    # China (Simplified & Traditional folded)
+    zh = ["zh"]
+    assert normalize_street("中关村南大街", zh)[0] == "中关村"
+    assert normalize_street("延吉东路", zh)[0] == "延吉"
+    assert normalize_street("双榆树东里西巷", zh)[0] == "双榆树东里"
+    assert normalize_street("解放东路", zh)[0] == "解放"
+    # Historical dates preserved (NOT flagged as numbered streets)
+    assert normalize_street("八一路", zh) == ("八一", "八一路", False)
+    assert normalize_street("五四路", zh) == ("五四", "五四路", False)
+    assert normalize_street("二七路", zh) == ("二七", "二七路", False)
+    # 2-char directional names stay intact
+    assert normalize_street("华东路", zh)[0] == "华东"
+    assert normalize_street("浦东大道", zh)[0] == "浦东"
+    # Pure numbered roads & highway codes
+    assert normalize_street("一路", zh) == ("", "一路", True)
+    assert normalize_street("12号路", zh) == ("", "12号路", True)
+    assert normalize_street("纬二路", zh) == ("", "纬二路", True)
+    assert normalize_street("G107", zh) == ("", "", False)
+    assert normalize_street("省道204", zh) == ("", "", False)
+
+    # Taiwan section (段), lane (巷), alley (弄)
+    assert normalize_street("忠孝路三段84巷", zh)[0] == "忠孝"
+    assert normalize_street("力行路二段76巷1弄", zh)[0] == "力行"
+    assert normalize_street("永安北路二段", zh)[0] == "永安"
+    assert normalize_street("集賢路269巷", zh)[0] == "集贤"
+
+    # Hong Kong (zh, en) & Macau (zh, pt) space-separated bilingual
+    hk = ["zh", "en"]
+    mo = ["zh", "pt"]
+    assert normalize_street("貨櫃碼頭南路 Container Port Road South", hk)[0] == "货柜码头"
+    assert normalize_street("青山公路－葵涌段 Castle Peak Road – Kwai Chung", hk)[0] == "青山"
+    assert normalize_street("7號迴旋處 Roundabout No.7", hk)[2] is True
+    assert normalize_street("鄉村馬路 Estrada da Aldeia", mo)[0] == "乡村"
+    assert normalize_street("法令司士古街 Rua de António Francisco", mo)[0] == "法令司士古"
+    assert normalize_street("離島醫院大馬路 Avenida do Hospital das Ilhas", mo)[0] == "离岛医院"
+
+    # Japan (ja) — planning-road parenthetical unwrapping, route codes, kana dakuten preserved
+    ja = ["ja"]
+    assert normalize_street("弦巻通り", ja)[0] == "弦巻"
+    assert normalize_street("都市計画道路補助第154号線（区役所西通り）", ja)[0] == "区役所西"
+    assert normalize_street("一条通", ja) == ("一条", "一条通", False)
+    assert normalize_street("三条通", ja) == ("三条", "三条通", False)
+    assert normalize_street("四条通", ja) == ("四条", "四条通", False)
+    assert normalize_street("補助54号線", ja) == ("", "", False)
+    assert normalize_street("衣笠経35号線", ja) == ("", "", False)
+    assert normalize_street("国道1号", ja) == ("", "", False)
+    assert normalize_street("京都市道 西第三緯15号線", ja) == ("", "", False)
+    assert normalize_street("青葉台１０号線", ja) == ("", "", False)
+    assert normalize_street("南部1-1047号線", ja) == ("", "", False)
+    assert normalize_street("広域基幹林道", ja) == ("", "", False)
+    assert normalize_street("ばばどおり", ja)[0] == "ばば"
+    assert normalize_street("6-85-15M", zh)[2] is True
+    assert normalize_street("10M-21", zh)[2] is True
+    assert normalize_street("Gosam-ro", ["ko"])[0] == "gosam"
+    assert normalize_street("Seommal Bridge", ["ko"])[0] == "seommal"
+    assert normalize_street("陳樂圍", mo)[0] == "陈乐"
+    assert normalize_street("田灣徑", hk)[0] == "田湾"
+
+    # Korea (ko) — 도로명주소 sub-alley collapsing & KP 거리
+    ko = ["ko"]
+    assert normalize_street("천호대로29길", ko)[0] == "천호"
+    assert normalize_street("천호대로45가길", ko)[0] == "천호"
+    assert normalize_street("왕산로32길", ko)[0] == "왕산"
+    assert normalize_street("경동시장로10가길", ko)[0] == "경동시장"
+    assert normalize_street("중앙로123번길", ko)[0] == "중앙"
+    assert normalize_street("대학거리", ko)[0] == "대학"
+    assert normalize_street("영웅거리", ko)[0] == "영웅"
+    assert normalize_street("만수대거리", ko)[0] == "만수대"
+    assert normalize_street("123번길", ko)[2] is True
+    assert normalize_street("국도1호선", ko) == ("", "", False)
 

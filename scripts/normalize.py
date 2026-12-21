@@ -217,6 +217,36 @@ _PK_HIGHWAY_RE = re.compile(
     r"^(?:(?:n|m|e)\s*[-/]?\s*\d{1,3}[a-z]?|(?:motorway|gt\s+road\s+n)\s*\d+)$",
     re.IGNORECASE,
 )
+
+# East Asia (CN/TW/HK/MO zh, JP ja, KR/KP ko) route, planning-road, historical-date & sub-alley rules
+_JA_PLANNING_PREFIX_RE = re.compile(
+    r"^(?:都市計画道路|主要地方道|一般(?:県|府|道|都)道|(?:都|道|府|県|市|区|町|村)道|国道|補助第?\d+号線|放射第?\d+号線|環状第?\d+号線)"
+)
+_JA_TRAILING_PAREN_RE = re.compile(r"(?:（([^）]{2,})）|\(([^)]{2,})\))\s*$")
+_JA_HIGHWAY_RE = re.compile(
+    r"^(?:国道\d+号.*|[\u3040-\u30FF\u3400-\u9FFF]{0,6}(?:都|道|府|県|市|区|町|村)道(?:\s+.*|.*\d+号線?.*)|補助第?\d+号線.*|放射第?\d+号線.*|環状第?\d+号線.*|衣笠経\d+号線.*|主要地方道.*|都市計画道路.*|.*\d+(?:\s+\d+)*号線?$|.*林道.*|[re]\d+)$",
+    re.IGNORECASE,
+)
+_ZH_HIST_DATE_RE = re.compile(
+    r"^(?:八一|五四|五一|七一|十一|三八|六一|二七|九一八|一二八|双十)(?:大道|大街|路|街|道)?$"
+)
+_ZH_HIGHWAY_RE = re.compile(
+    r"^(?:[gsxyc]\d{1,4}|(?:国|省|县|乡|市)道\d+号?|台\d+[甲乙丙]?线?)$",
+    re.IGNORECASE,
+)
+_ZH_NUMERIC_RE = re.compile(
+    r"^(?:[经纬纵横]?[一二三四五六七八九十百\d]+(?:号)?(?:路|街|大道|大街|巷|弄|胡同|道|环路|回旋处)|(?:\d+\s+)+\d+m|\d+m\s+\d+)$",
+    re.IGNORECASE,
+)
+_ZH_HK_SECTION_RE = re.compile(r"[－\-–—][^－\-–—]{1,6}段$")
+_ZH_TW_TAIL_RE = re.compile(r"(?:[一二三四五六七八九十\d]+段)?(?:\d+巷(?:\d+弄)?)?$")
+_ZH_TW_NONG_RE = re.compile(r"\d+弄$")
+_ZH_TRAILING_DIR_RE = re.compile(r"(?<=[\u3400-\u9FFF])[东西南北中]$")
+_KO_HIGHWAY_RE = re.compile(
+    r"^(?:국도|지방도|시도|군도|고속도로|고속국도)\s*\d+호?선?$"
+)
+_KO_SUBALLEY_RE = re.compile(r"(?:대로|로|거리|길)\s*\d+(?:[가-하])?(?:번)?길$")
+_KO_NUMERIC_RE = re.compile(r"^(?:제?\d+(?:[가-하])?(?:번)?(?:대로|로|길|거리|가))$")
 _IN_NOISE_RE = re.compile(
     r"^(?:unnamed|unknown|no name|not named|unamed|untitled|"
     r"road|street|avenue|lane|marg|flyover|flyover ramp|underpass|"
@@ -1383,13 +1413,13 @@ def _resolve_bilingual(
     rules: dict[str, dict[str, list[str]]],
 ) -> str:
     """Resolve dual-language street names ('Rue X - Xstraat', 'Chemin A / Aweg') to one canonical side."""
-    if " / " not in raw_name and " - " not in raw_name and " – " not in raw_name and " — " not in raw_name:
+    if " / " not in raw_name:
         sc = _scripts_of(raw_name)
         if "latn" in sc and (sc & {"cjk", "kana", "hangul"}):
             cjk_part: str | None = None
             lat_part: str | None = None
             m_cl = _CJK_LATIN_SPACE_RE.match(raw_name)
-            if m_cl and _CJK_CHAR_RE.search(m_cl.group(1)) and not _CJK_CHAR_RE.search(m_cl.group(2)):
+            if m_cl and _CJK_CHAR_RE.search(m_cl.group(1)) and not _CJK_CHAR_RE.search(m_cl.group(2)) and not _LATIN_LETTER_RE.search(m_cl.group(1)):
                 cjk_part, lat_part = m_cl.group(1).strip(), m_cl.group(2).strip()
             else:
                 m_lc = _LATIN_CJK_SPACE_RE.match(raw_name)
@@ -1406,6 +1436,8 @@ def _resolve_bilingual(
                 if p_fold and not _HIGHWAY_CODE_RE.match(p_fold):
                     return primary
                 return fallback
+    if " / " not in raw_name and " - " not in raw_name and " – " not in raw_name and " — " not in raw_name:
+        sc = _scripts_of(raw_name)
         if "latn" in sc and "ar" in sc:
             lat_part: str | None = None
             ar_part: str | None = None
@@ -1518,6 +1550,13 @@ def normalize_street(
     if not raw or len(raw) < 2:
         return "", "", False
 
+    if "ja" in languages and _JA_PLANNING_PREFIX_RE.match(raw):
+        m_jp = _JA_TRAILING_PAREN_RE.search(raw)
+        if m_jp:
+            inner = (m_jp.group(1) or m_jp.group(2) or "").strip()
+            if inner and not _JA_HIGHWAY_RE.match(inner):
+                raw = inner
+
     # Strip trailing parenthetical disambiguations like "(tratto nord)" or "（区役所西通り）"
     no_paren = re.sub(r"\s*(?:\([^)]*\)|（[^）]*）)\s*$", "", raw).strip()
     if not no_paren:
@@ -1533,6 +1572,11 @@ def normalize_street(
     if "vi" in languages:
         nfc_c = unicodedata.normalize("NFC", chosen)
         fold_src = re.sub(r"^(?:ngõ|ngo(?=\s+\d))\s+", "", nfc_c, count=1, flags=re.IGNORECASE)
+    if "zh" in languages:
+        # Strip HK dash-section suffix (e.g. 青山公路－葵涌段 -> 青山公路) BEFORE dash folding
+        cand_hk = _ZH_HK_SECTION_RE.sub("", fold_src).strip()
+        if cand_hk != fold_src and len(cand_hk) >= 2:
+            fold_src = cand_hk
     key = _fold_for_langs(fold_src, languages)
     if not key:
         return "", "", False
@@ -1549,6 +1593,9 @@ def normalize_street(
     is_ur = "ur" in languages or "en_pk" in languages
     is_bn = "bn" in languages or "en_bd" in languages
     is_si_ta = "si" in languages or "ta" in languages
+    is_zh = "zh" in languages
+    is_ja = "ja" in languages
+    is_ko = "ko" in languages
     is_me_ar = "ar" in languages or "ku" in languages
     is_fa = "fa" in languages
     is_id_ms = "id" in languages or "ms" in languages
@@ -1615,6 +1662,31 @@ def normalize_street(
         if _BN_NOISE_RE.match(key):
             return "", "", False
         if _BN_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_ja and _JA_HIGHWAY_RE.match(key):
+        return "", "", False
+    if is_zh:
+        if _ZH_HIGHWAY_RE.match(key):
+            return "", "", False
+        if not _ZH_HIST_DATE_RE.match(key) and _ZH_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+        cand_tw = _ZH_TW_TAIL_RE.sub("", key).strip()
+        if cand_tw != key and len(cand_tw) >= 2:
+            key = cand_tw
+        cand_nong = _ZH_TW_NONG_RE.sub("", key).strip()
+        if cand_nong != key and len(cand_nong) >= 2:
+            key = cand_nong
+        if not _ZH_HIST_DATE_RE.match(key) and _ZH_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_ko:
+        if _KO_HIGHWAY_RE.match(key):
+            return "", "", False
+        if _KO_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+        cand_ko = _KO_SUBALLEY_RE.sub("", key).strip()
+        if cand_ko != key and len(cand_ko) >= 2 and not cand_ko.isdigit():
+            key = cand_ko
+        if _KO_NUMERIC_RE.match(key):
             return "", clean_display(chosen), True
     if is_si_ta:
         if _SI_TA_NUMERIC_RE.match(key):
@@ -1704,6 +1776,31 @@ def normalize_street(
             return "", "", False
         if _BN_NUMERIC_RE.match(key):
             return "", clean_display(chosen), True
+    if is_ja and _JA_HIGHWAY_RE.match(key):
+        return "", "", False
+    if is_zh:
+        if _ZH_HIGHWAY_RE.match(key):
+            return "", "", False
+        if not _ZH_HIST_DATE_RE.match(key) and _ZH_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+        cand_tw = _ZH_TW_TAIL_RE.sub("", key).strip()
+        if cand_tw != key and len(cand_tw) >= 2:
+            key = cand_tw
+        cand_nong = _ZH_TW_NONG_RE.sub("", key).strip()
+        if cand_nong != key and len(cand_nong) >= 2:
+            key = cand_nong
+        if not _ZH_HIST_DATE_RE.match(key) and _ZH_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_ko:
+        if _KO_HIGHWAY_RE.match(key):
+            return "", "", False
+        if _KO_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+        cand_ko = _KO_SUBALLEY_RE.sub("", key).strip()
+        if cand_ko != key and len(cand_ko) >= 2 and not cand_ko.isdigit():
+            key = cand_ko
+        if _KO_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
     if is_si_ta:
         if _SI_TA_NUMERIC_RE.match(key):
             return "", clean_display(chosen), True
@@ -1714,6 +1811,10 @@ def normalize_street(
         cand_dz = re.sub(r"\s+zur(?:\s+lam)?\s+\d+(?:\s+(?:kaa|kha|ga|nga))?$", "", key).strip()
         if cand_dz != key and len(cand_dz) >= 2:
             key = cand_dz
+    if is_zh and len(key) >= 3:
+        cand_zdir = _ZH_TRAILING_DIR_RE.sub("", key).strip()
+        if len(cand_zdir) >= 2:
+            key = cand_zdir
     if "fr" in languages:
         if _FR_TERRITORIAL_HWY_RE.match(key):
             return "", "", False

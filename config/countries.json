@@ -2002,6 +2002,133 @@
       "center": [27.45, 90.4],
       "zoom": 8,
       "color": "#d97706"
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "languages": ["zh"],
+      "area_mode": "county_spatial",
+      "unify_regions": [
+        {"overture_region": "CN-BJ", "name": "Beijing", "local_name": "北京市"},
+        {"overture_region": "CN-SH", "name": "Shanghai", "local_name": "上海市"},
+        {"overture_region": "CN-TJ", "name": "Tianjin", "local_name": "天津市"},
+        {"overture_region": "CN-CQ", "name": "Chongqing", "local_name": "重庆市"}
+      ],
+      "bbox": [73.4, 18.0, 135.2, 53.7],
+      "road_bboxes": [
+        [73.4, 18.0, 100.0, 53.7],
+        [100.0, 18.0, 110.0, 53.7],
+        [110.0, 18.0, 116.0, 53.7],
+        [116.0, 18.0, 121.5, 53.7],
+        [121.5, 18.0, 135.2, 53.7]
+      ],
+      "center": [35.0, 105.0],
+      "zoom": 4,
+      "color": "#dc2626"
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "languages": ["ja"],
+      "area_mode": "locality",
+      "bbox": [122.8, 24.0, 146.0, 45.6],
+      "road_bboxes": [
+        [122.8, 24.0, 134.0, 45.6],
+        [134.0, 24.0, 139.0, 45.6],
+        [139.0, 24.0, 146.0, 45.6]
+      ],
+      "center": [36.2, 138.25],
+      "zoom": 5,
+      "color": "#e11d48"
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "languages": ["ko"],
+      "area_mode": "county_spatial",
+      "unify_regions": [
+        {"overture_region": "KR-11", "name": "Seoul", "local_name": "서울특별시"},
+        {"overture_region": "KR-26", "name": "Busan", "local_name": "부산광역시"},
+        {"overture_region": "KR-27", "name": "Daegu", "local_name": "대구광역시"},
+        {"overture_region": "KR-28", "name": "Incheon", "local_name": "인천광역시"},
+        {"overture_region": "KR-30", "name": "Daejeon", "local_name": "대전광역시"},
+        {"overture_region": "KR-31", "name": "Ulsan", "local_name": "울산광역시"},
+        {"overture_region": "KR-50", "name": "Sejong", "local_name": "세종특별자치시"},
+        {
+          "city_id": "76c77c98-05aa-4c13-b1b2-6fb946f5751b",
+          "name": "Gwangju",
+          "local_name": "광주광역시",
+          "region": "광주광역시",
+          "population": 1460745,
+          "county_ids": [
+            "dab05b4d-e70e-40c1-b16b-9a9e18017cee",
+            "77100afe-1b22-4b53-8ab8-6456aae83700",
+            "027ca2d4-9e11-40e9-a80d-553adcfe4929",
+            "c9fab07b-2aa1-47a1-9399-0db73f1c5e45",
+            "726626ea-5845-4cdb-b2bd-5a046add896f"
+          ]
+        }
+      ],
+      "bbox": [124.5, 33.0, 131.0, 38.7],
+      "center": [36.3, 127.8],
+      "zoom": 7,
+      "color": "#2563eb"
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "languages": ["zh"],
+      "area_mode": "locality",
+      "unify_regions": [
+        {"overture_region": "TW-TPE", "name": "Taipei", "local_name": "臺北市"},
+        {"overture_region": "TW-NWT", "name": "New Taipei", "local_name": "新北市", "population": 4041120},
+        {"overture_region": "TW-TAO", "name": "Taoyuan", "local_name": "桃園市", "population": 2317445},
+        {"overture_region": "TW-TXG", "name": "Taichung", "local_name": "臺中市", "population": 2845909},
+        {"overture_region": "TW-TNN", "name": "Tainan", "local_name": "臺南市", "population": 1859946},
+        {"overture_region": "TW-KHH", "name": "Kaohsiung", "local_name": "高雄市"},
+        {"overture_region": "TW-KEE", "name": "Keelung", "local_name": "基隆市", "population": 362255},
+        {"overture_region": "TW-HSZ", "name": "Hsinchu", "local_name": "新竹市", "population": 456475},
+        {"overture_region": "TW-CYI", "name": "Chiayi", "local_name": "嘉義市", "population": 263584}
+      ],
+      "bbox": [114.0, 10.0, 122.3, 26.5],
+      "road_bboxes": [[118.1, 21.8, 122.2, 26.5]],
+      "center": [23.7, 121.0],
+      "zoom": 7,
+      "color": "#0ea5e9"
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong",
+      "is_benchmark": true,
+      "languages": ["zh", "en"],
+      "lang_tags": {"zh": "zh", "en": "en"},
+      "area_mode": "country_union",
+      "unify_country": {
+        "name": "Hong Kong",
+        "local_name": "香港",
+        "population": 7534200
+      },
+      "bbox": [113.8, 22.1, 114.5, 22.6],
+      "center": [22.32, 114.17],
+      "zoom": 11,
+      "color": "#f43f5e"
+    },
+    {
+      "code": "MO",
+      "name": "Macau",
+      "is_benchmark": true,
+      "languages": ["zh", "pt"],
+      "lang_tags": {"zh": "zh", "pt": "pt"},
+      "area_mode": "country_union",
+      "unify_country": {
+        "name": "Macau",
+        "local_name": "澳門",
+        "population": 622567
+      },
+      "bbox": [113.5, 22.08, 113.62, 22.25],
+      "center": [22.19, 113.55],
+      "zoom": 12,
+      "color": "#14b8a6"
     }
   ]
 }

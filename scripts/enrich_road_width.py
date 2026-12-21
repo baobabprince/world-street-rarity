@@ -221,6 +221,12 @@ ISO2_TO_MS_CODES: dict[str, list[str]] = {
     "NP": ["NPL", "IND"],
     "LK": ["LKA"],
     "BT": ["BTN", "IND"],
+    "TW": ["TWN"],
+    "CN": [],
+    "JP": [],
+    "KR": [],
+    "HK": [],
+    "MO": [],
 }
 
 WIDTH_FIELDS = (

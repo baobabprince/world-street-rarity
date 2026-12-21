@@ -240,6 +240,12 @@ EXTRA_HIST_QIDS: dict[str, set[str]] = {
     "PK": {"Q129286", "Q8680"},
     "BD": {"Q129286", "Q8680", "Q843"},
     "LK": {"Q8680"},
+    "CN": {"Q13426199", "Q8733"},
+    "TW": {"Q13426199", "Q8733", "Q188712"},
+    "HK": {"Q8680", "Q148"},
+    "MO": {"Q200464", "Q148"},
+    "JP": {"Q188712"},
+    "KR": {"Q503585", "Q28179"},
 }
 
 COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
@@ -373,6 +379,12 @@ COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
     "NP": ("nepali", "nepalese"),
     "LK": ("sri lankan", "sinhalese", "tamil", "ceylonese"),
     "BT": ("bhutanese",),
+    "CN": ("chinese",),
+    "JP": ("japanese",),
+    "KR": ("korean", "south korean"),
+    "TW": ("taiwanese", "chinese"),
+    "HK": ("hong kong", "chinese", "british"),
+    "MO": ("macanese", "chinese", "portuguese"),
 }
 
 SINGLE_WORD_BLOCKED_PERSON_DESC = (

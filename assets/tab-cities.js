@@ -12,6 +12,7 @@ const CMP_PRESETS = [
   { id: 'india', label: 'India Metros', picks: ['IN:Delhi', 'IN:Bengaluru', 'IN:Chennai', 'IN:Kolkata'] },
   { id: 'southasia', label: 'South Asia', picks: ['PK:Lahore', 'PK:Islamabad', 'BD:Dhaka', 'NP:Kathmandu'] },
   { id: 'seasia', label: 'SE Asia', picks: ['SG:Singapore', 'ID:Jakarta', 'TH:Bangkok', 'VN:Ho Chi Minh City'] },
+  { id: 'eastasia', label: 'East Asia', picks: ['JP:Kyoto', 'KR:Seoul', 'TW:Taipei', 'CN:Beijing'] },
   { id: 'centasia', label: 'Central Asia & Caucasus', picks: ['KZ:Almaty', 'UZ:Tashkent', 'GE:Tbilisi', 'AZ:Baku'] },
   { id: 'oceania', label: 'Oceania', picks: ['AU:Sydney', 'AU:Melbourne', 'NZ:Auckland', 'NZ:Wellington'] }
 ];
