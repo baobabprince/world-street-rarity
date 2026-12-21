@@ -10,6 +10,7 @@ const CMP_PRESETS = [
   { id: 'middleeast', label: 'Middle East', picks: ['IR:Tehran', 'SA:Riyadh governorate', 'AE:Dubai Emirate', 'IQ:Baghdad'] },
   { id: 'ps_il', label: 'PS & IL', picks: ['PS:Ramallah', 'PS:Gaza', 'PS:Ariel', 'IL:Tel-Aviv'] },
   { id: 'india', label: 'India Metros', picks: ['IN:Delhi', 'IN:Bengaluru', 'IN:Chennai', 'IN:Kolkata'] },
+  { id: 'southasia', label: 'South Asia', picks: ['PK:Lahore', 'PK:Islamabad', 'BD:Dhaka', 'NP:Kathmandu'] },
   { id: 'seasia', label: 'SE Asia', picks: ['SG:Singapore', 'ID:Jakarta', 'TH:Bangkok', 'VN:Ho Chi Minh City'] },
   { id: 'centasia', label: 'Central Asia & Caucasus', picks: ['KZ:Almaty', 'UZ:Tashkent', 'GE:Tbilisi', 'AZ:Baku'] },
   { id: 'oceania', label: 'Oceania', picks: ['AU:Sydney', 'AU:Melbourne', 'NZ:Auckland', 'NZ:Wellington'] }

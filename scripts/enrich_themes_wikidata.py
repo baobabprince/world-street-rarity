@@ -46,7 +46,7 @@ ROOT = SCRIPT_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from normalize import fold_for_key, load_lang_rules  # noqa: E402
+from normalize import fold_for_key, fold_zh_t2s, load_lang_rules  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SEARCH_DIR = DATA_DIR / "search"
@@ -74,8 +74,13 @@ ENTITY_LANGS = {
     "tr", "af", "sw", "mg", "so", "am", "hi", "fa", "ku",
     "id", "ms", "vi", "th", "tl", "km", "my", "lo",
     "kk", "uz", "ky", "tg", "tk", "mn", "ps", "ka", "hy", "az", "mi",
+    "zh", "zh-hans", "zh-hant", "zh-cn", "zh-tw", "zh-hk",
+    "ja", "ko", "ur", "bn", "ne", "si", "ta", "dv", "dz",
 }
-SITELINK_WIKIS = {f"{lg}wiki" for lg in ENTITY_LANGS if lg != "mul"} | {"simplewiki"}
+_ZH_LANG_VARIANTS = ("zh", "zh-hans", "zh-cn", "zh-hant", "zh-tw", "zh-hk")
+_CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+_ZH_COUNTRIES = {"CN", "TW", "HK", "MO"}
+SITELINK_WIKIS = {f"{lg}wiki" for lg in ENTITY_LANGS if lg != "mul" and not lg.startswith("zh-")} | {"simplewiki"}
 
 SAINT_PREFIXES = (
     "saint ", "st ", "san ", "santa ", "santo ", "sao ", "sankt ", "sint ",
@@ -232,6 +237,9 @@ EXTRA_HIST_QIDS: dict[str, set[str]] = {
     "SG": {"Q8680"},
     "MM": {"Q8680"},
     "FJ": {"Q8680"},
+    "PK": {"Q129286", "Q8680"},
+    "BD": {"Q129286", "Q8680", "Q843"},
+    "LK": {"Q8680"},
 }
 
 COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
@@ -360,6 +368,11 @@ COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
     "NC": ("new caledonian", "french"),
     "PF": ("french polynesian", "tahitian", "french"),
     "VU": ("ni-vanuatu", "vanuatuan"),
+    "PK": ("pakistani", "urdu"),
+    "BD": ("bangladeshi", "bengali"),
+    "NP": ("nepali", "nepalese"),
+    "LK": ("sri lankan", "sinhalese", "tamil", "ceylonese"),
+    "BT": ("bhutanese",),
 }
 
 SINGLE_WORD_BLOCKED_PERSON_DESC = (
@@ -492,14 +505,38 @@ def _slim_entity(ent: dict[str, Any]) -> dict[str, Any]:
     labels = {
         lg: v["value"]
         for lg, v in labels_raw.items()
-        if lg in ENTITY_LANGS and isinstance(v, dict) and v.get("value")
+        if lg in ENTITY_LANGS and not lg.startswith("zh-") and isinstance(v, dict) and v.get("value")
     }
     aliases: dict[str, list[str]] = {}
     for lg, items in aliases_raw.items():
-        if lg in ENTITY_LANGS and isinstance(items, list):
+        if lg in ENTITY_LANGS and not lg.startswith("zh-") and isinstance(items, list):
             vals = [it["value"] for it in items if isinstance(it, dict) and it.get("value")]
             if vals:
                 aliases[lg] = vals[:8]
+
+    # Fold zh-* label/alias variants cleanly into zh so both Simplified and Traditional forms match
+    zh_extra: list[str] = []
+    for zlg in _ZH_LANG_VARIANTS:
+        zv = labels_raw.get(zlg)
+        if isinstance(zv, dict) and zv.get("value"):
+            val = zv["value"]
+            if "zh" not in labels:
+                labels["zh"] = val
+            elif val != labels["zh"] and val not in zh_extra:
+                zh_extra.append(val)
+        zals = aliases_raw.get(zlg)
+        if isinstance(zals, list):
+            for it in zals:
+                if isinstance(it, dict) and it.get("value"):
+                    val = it["value"]
+                    if val != labels.get("zh") and val not in zh_extra:
+                        zh_extra.append(val)
+    if zh_extra:
+        cur_zh = aliases.get("zh", [])
+        for val in zh_extra:
+            if val not in cur_zh:
+                cur_zh.append(val)
+        aliases["zh"] = cur_zh[:16]
 
     sl_by_lang: dict[str, str] = {}
     sl_titles: list[str] = []
@@ -532,16 +569,20 @@ def fetch_entities_cached(
     client: PoliteWikidataClient,
     workers: int = 4,
     require_sl_by_lang: bool = False,
+    force_refresh: bool = False,
 ) -> dict[str, dict[str, Any]]:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cached: dict[str, dict[str, Any]] = {}
     if cache_path.exists():
         cached = json.loads(cache_path.read_text(encoding="utf-8"))
 
-    missing = sorted({
-        q for q in qids
-        if q and (q not in cached or (require_sl_by_lang and "sl_by_lang" not in cached[q]))
-    })
+    if force_refresh:
+        missing = sorted({q for q in qids if q})
+    else:
+        missing = sorted({
+            q for q in qids
+            if q and (q not in cached or (require_sl_by_lang and "sl_by_lang" not in cached[q]))
+        })
     if not missing:
         return cached
 
@@ -571,9 +612,19 @@ def fetch_entities_cached(
             done += 1
             if done % 10 == 0 or done == len(batches):
                 print(f"  {done}/{len(batches)} entity batches ({time.time() - t0:.1f}s)...", flush=True)
+            if done % 20 == 0:
+                cache_path.write_text(json.dumps(cached, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     cache_path.write_text(json.dumps(cached, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return cached
+
+
+def _fold_lang(raw: str, lg: str) -> str:
+    if lg == "vi" and ("đ" in raw or "Đ" in raw):
+        raw = raw.replace("đ", "d").replace("Đ", "d")
+    elif lg == "zh":
+        raw = fold_zh_t2s(raw)
+    return fold_for_key(raw)
 
 
 def _fold_vi(raw: str, is_vi: bool) -> str:
@@ -706,7 +757,7 @@ def build_concept_stem_index(
                     tagged_pool.append((lg, t))
 
                 for lg, raw in tagged_pool:
-                    f = _fold_vi(raw, lg == "vi")
+                    f = _fold_lang(raw, lg)
                     if not f or len(f) < 2 or len(f) > 52 or f.isdigit():
                         continue
                     for variant in _strip_article(f):
@@ -716,11 +767,13 @@ def build_concept_stem_index(
                             v_toks = variant.split()
                             if all(len(t) == 1 for t in v_toks) and len(v_toks) < 3 and variant not in explicit_set:
                                 continue
-                            if len(variant) >= 3 and (
-                                " " in variant or any(variant == s or variant.startswith(s) for s in explicit_set)
+                            has_cjk_v = bool(_CJK_RE.search(variant))
+                            if (len(variant) >= 3 or (has_cjk_v and len(variant) >= 2)) and (
+                                has_cjk_v or " " in variant or any(variant == s or variant.startswith(s) for s in explicit_set)
                             ):
                                 if not req_saint or _is_saint_prefixed(variant):
-                                    _put(global_stems, variant, cid, base_prio)
+                                    target_p = stem_by_lang["zh"] if lg == "zh" else global_stems
+                                    _put(target_p, variant, cid, base_prio)
                         else:
                             if len(variant.split()) > 2:
                                 continue
@@ -753,6 +806,7 @@ _IS_FUSED_SUFFIXES = ("stígur", "stigur", "braut", "torg", "vegur", "gata", "hl
 _NON_LATIN_PRIMARY_LANGS = {
     "el", "ru", "uk", "bg", "mk", "he", "ar", "be", "fa",
     "th", "lo", "my", "km", "ka", "hy", "kk", "ky", "tg", "mn", "ps",
+    "zh", "ja", "ko", "ur", "bn", "ne", "si", "ta", "dv", "dz",
 }
 _EL_TONOS_MAP = str.maketrans("άέήίόύώΐΰΆΈΉΊΌΎΏ", "αεηιουωιυΑΕΗΙΟΥΩ")
 
@@ -1392,16 +1446,26 @@ def pick_best_entity_for_street(
         *(EXTRA_HIST_QIDS.get(cc or "", set())),
     }
     is_vn = cc == "VN"
+    is_zh_cc = cc in _ZH_COUNTRIES
+
+    def _fold_cc(val: str, lg: str = "") -> str:
+        if is_zh_cc or lg == "zh":
+            val = fold_zh_t2s(val)
+        return _fold_vi(val, is_vn or lg == "vi")
+
+    def _min_q_len(s: str) -> int:
+        return 2 if _CJK_RE.search(s) else 3
+
     folded_queries: list[str] = []
     for q in queries:
-        fq = _fold_vi(q, is_vn)
-        if fq and len(fq) >= 3 and fq not in folded_queries:
+        fq = _fold_cc(q)
+        if fq and len(fq) >= _min_q_len(fq) and fq not in folded_queries:
             folded_queries.append(fq)
-    if norm_key and len(norm_key) >= 3 and norm_key not in folded_queries:
+    if norm_key and len(norm_key) >= _min_q_len(norm_key) and norm_key not in folded_queries:
         folded_queries.append(norm_key)
 
-    q0_folded = _fold_vi(queries[0], is_vn) if queries else norm_key
-    is_single_word_street = bool(folded_queries) and all(len(fq.split()) == 1 for fq in folded_queries)
+    q0_folded = _fold_cc(queries[0]) if queries else norm_key
+    is_single_word_street = bool(folded_queries) and all(len(fq.split()) == 1 and not _CJK_RE.search(fq) for fq in folded_queries)
     raw_tail = (queries[-1] if queries else norm_key).strip().lower()
     non_person_adj = (
         " " not in raw_tail
@@ -1471,7 +1535,7 @@ def pick_best_entity_for_street(
         label_forms: set[str] = set()
         for lg, val in (ent.get("labels") or {}).items():
             if lg in allowed_langs:
-                fv = _fold_vi(_strip_parens(val), is_vn or lg == "vi")
+                fv = _fold_cc(_strip_parens(val), lg)
                 if fv:
                     ent_forms.add(fv)
                     label_forms.add(fv)
@@ -1484,20 +1548,20 @@ def pick_best_entity_for_street(
                 stripped = _strip_parens(val)
                 if len(stripped) <= 4 and sum(ch.isupper() for ch in stripped) >= 2 and not has_upper_acronym:
                     continue
-                fv = _fold_vi(stripped, is_vn or lg == "vi")
+                fv = _fold_cc(stripped, lg)
                 if fv:
                     ent_forms.add(fv)
         sl_by_lang = ent.get("sl_by_lang")
         if sl_by_lang:
             for lg, t in sl_by_lang.items():
                 if lg in allowed_langs:
-                    fv = _fold_vi(t, is_vn or lg == "vi")
+                    fv = _fold_cc(t, lg)
                     if fv:
                         ent_forms.add(fv)
                         label_forms.add(fv)
         else:
             for t in (ent.get("sl_titles") or [])[:10]:
-                fv = _fold_vi(t, is_vn)
+                fv = _fold_cc(t)
                 if fv:
                     ent_forms.add(fv)
                     label_forms.add(fv)
@@ -1599,6 +1663,7 @@ def main() -> None:
     parser.add_argument("--top-n", type=int, default=250, help="Top recurring unified streets/entities per country for Stage 2 linking")
     parser.add_argument("--workers", type=int, default=4, help="Concurrent entity batch workers")
     parser.add_argument("--all-stage2b", action="store_true", help="Run Stage 2B search across all 77 countries instead of inflected/low-coverage focus")
+    parser.add_argument("--refresh-concepts", action="store_true", help="Force refresh cached universal concept entities from Wikidata")
     args = parser.parse_args()
 
     t0 = time.time()
@@ -1618,7 +1683,12 @@ def main() -> None:
     # ---- STAGE 1: Top-Down Universal Concepts ----
     concept_qids = [q for c in concepts for q in c["qids"]]
     concept_entities = fetch_entities_cached(
-        concept_qids, CONCEPT_ENTITIES_CACHE, client, workers=args.workers, require_sl_by_lang=True
+        concept_qids,
+        CONCEPT_ENTITIES_CACHE,
+        client,
+        workers=args.workers,
+        require_sl_by_lang=True,
+        force_refresh=args.refresh_concepts,
     )
     global_stems, stem_by_lang, concept_meta = build_concept_stem_index(concepts, concept_entities)
     qid_to_s1_cid: dict[str, str] = {}

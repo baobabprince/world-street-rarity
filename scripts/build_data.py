@@ -45,7 +45,8 @@ DATA_DIR = ROOT / "data"
 _LATAM_MUNI_SUFFIX_RE = re.compile(r"\s+Municipality$")
 _OM_WILAYAT_PREFIX_RE = re.compile(r"^WILAYAT\s+", re.IGNORECASE)
 _ADMIN_BOILERPLATE_SUFFIX_RE = re.compile(
-    r"\s+(?:City Municipality|Town Municipality|Subdistrict Municipality|Municipal Council|City Council|Regional Council|District Council|Area Council|Township|Regional|City|District|community)$",
+    r"\s+(?:City Municipality|Town Municipality|Subdistrict Municipality|Municipal Council|City Council|Regional Council|District Council|Area Council|Township|Regional|City|District|community|"
+    r"Hill District|Metropolitan City|Sub-Metropolitan City|Rural Municipality|Municipality|City Tehsil|City Taluka)$",
     re.IGNORECASE,
 )
 _ADMIN_BOILERPLATE_PREFIX_RE = re.compile(r"^(?:City of|Shire of|Town of)\s+", re.IGNORECASE)
@@ -85,7 +86,9 @@ def clean_city_display_name(name: str, country_cfg: dict[str, Any]) -> str:
         cleaned = _OM_WILAYAT_PREFIX_RE.sub("", s).strip()
         if cleaned:
             return cleaned.title() if cleaned.isupper() else cleaned
-    if cc in ("TH", "MY", "ID", "MM", "LA", "AU", "NZ", "PG", "UZ", "KG", "TM", "AF", "TJ", "AM"):
+    if cc == "BT" and s.lower() == "dzongkhag thromde":
+        return "Gelephu"
+    if cc in ("TH", "MY", "ID", "MM", "LA", "AU", "NZ", "PG", "UZ", "KG", "TM", "AF", "TJ", "AM", "PK", "BD", "NP", "LK", "BT"):
         if cc == "PG" and s.lower() == "national capital district":
             return s
         cleaned = _ADMIN_BOILERPLATE_PREFIX_RE.sub("", s).strip()

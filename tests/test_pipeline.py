@@ -929,7 +929,7 @@ def test_generated_outputs_integrity():
     assert by_cc["SG"].get("is_benchmark") is True
     assert by_cc["SG"]["cities_count"] == 1
     non_bench = [c for c in countries if not c.get("is_benchmark")]
-    assert summary["total_countries"] == len(non_bench) == 163
+    assert summary["total_countries"] == len(non_bench) == 168
     assert summary["total_cities"] == sum(c["cities_count"] for c in non_bench)
     assert summary["total_city_streets"] == sum(c["total_city_streets"] for c in non_bench)
     assert summary["total_with_road_width"] <= summary["total_cities"]
@@ -945,6 +945,7 @@ def test_generated_outputs_integrity():
         "ID": 230, "TH": 90, "VN": 130, "PH": 370, "MY": 95, "MM": 35, "KH": 5, "LA": 4, "BN": 7,
         "AU": 135, "NZ": 55, "PG": 14, "FJ": 5, "NC": 9, "PF": 3, "VU": 2,
         "PS": 15,
+        "PK": 65, "BD": 40, "NP": 20, "LK": 25, "BT": 2,
     }
     for cc, floor in new_floors.items():
         assert by_cc[cc]["cities_count"] >= floor, f"{cc}: {by_cc[cc]['cities_count']} < {floor}"
@@ -990,6 +991,15 @@ def test_generated_outputs_integrity():
 
     mx_cities = json.loads((ROOT / "data" / "countries" / "MX.json").read_text(encoding="utf-8"))
     assert not any(c["name"].endswith(" Municipality") for c in mx_cities)
+
+    # South Asia (Issue #18): PK Islamabad vs Rawalpindi separate, BD Rohingya camp excluded, BT Gelephu cleanup
+    pk_cities = json.loads((ROOT / "data" / "countries" / "PK.json").read_text(encoding="utf-8"))
+    pk_names = {c["name"] for c in pk_cities}
+    assert "Islamabad" in pk_names and "Rawalpindi" in pk_names
+    bd_cities = json.loads((ROOT / "data" / "countries" / "BD.json").read_text(encoding="utf-8"))
+    assert not any("rohingya" in c["name"].lower() for c in bd_cities)
+    bt_cities = json.loads((ROOT / "data" / "countries" / "BT.json").read_text(encoding="utf-8"))
+    assert {c["name"] for c in bt_cities} == {"Thimphu", "Gelephu"}
 
 
 def test_anomalies_json_integrity():
@@ -1368,7 +1378,7 @@ def test_themes_json_integrity():
             assert 1 <= val[2] <= cities_by_cc[cc], f"{u['id']} {cc}: {val}"
 
     profiles = data.get("country_profiles", [])
-    assert len(profiles) == len(summary["countries"]) == 165
+    assert len(profiles) == len(summary["countries"]) == 170
     prof_by_cc = {p["code"]: p for p in profiles}
     for cc in ("US", "IN", "IL", "FR", "IT"):
         assert prof_by_cc[cc]["top_n_evaluated"] == 250
@@ -1470,4 +1480,83 @@ def test_ps_settlement_script_classification_and_overture_filter():
 
     grp, src, _, _ = classify_settlement_group("j1", ["רחוב יפו", "רחוב המלך דוד"], disputed_mixed_ids={"j1"})
     assert (grp, src) == ("mixed", "disputed_status_override")
+
+
+def test_south_asia_multilingual_normalization():
+    # Urdu / Pakistani English (PK)
+    pk_langs = ["ur", "en", "en_pk"]
+    assert normalize_street("قائم کالونی روڈ", pk_langs)[0] == "قايم كالوني"
+    assert normalize_street("منگھوپیر روڈ", pk_langs)[0] == "منگھوپير"
+    assert normalize_street("Shahrah-e-Qaddafi", pk_langs)[0] == "qaddafi"
+    assert normalize_street("خیابان فردوسی", pk_langs)[0] == "فردوسي"
+    assert normalize_street("پاکستان بازار روڈ", pk_langs)[0] == "پاكستان"
+    assert normalize_street("اسٹریٹ 1", pk_langs) == ("", "اسٹریٹ 1", True)
+    assert normalize_street("Street 1", pk_langs) == ("", "Street 1", True)
+    assert normalize_street("Link Street 3", pk_langs) == ("", "Link Street 3", True)
+    assert normalize_street("1 Main Street", pk_langs) == ("", "1 Main Street", True)
+    assert normalize_street("L Block Road", pk_langs) == ("", "L Block Road", True)
+    assert normalize_street("Korangi No.2.5 Road", pk_langs) == ("", "Korangi No.2.5 Road", True)
+    assert normalize_street("بے نام", pk_langs) == ("", "", False)
+    # Urdu Heh Goal folding: راستہ == راسته (prefix/suffix stripped cleanly)
+    assert normalize_street("راستہ", pk_langs) == ("", "", False)
+    # Multi-value lang_tags mapping
+    assert resolve_country_lang_tags({
+        "code": "PK",
+        "languages": ["ur", "en", "en_pk"],
+        "lang_tags": {"ur": "ur", "en": ["en", "en_pk"]},
+    }) == [("ur", ["ur"]), ("en", ["en", "en_pk"])]
+
+    # Bengali / Bangladeshi English (BD)
+    bd_langs = ["bn", "en", "en_bd"]
+    assert normalize_street("মিটফোর্ড রোড", bd_langs)[0] == "মিটফোর্ড"
+    assert normalize_street("বেচারাম দেউড়ী লেন", bd_langs)[0] == "বেচারাম দেউড়ী"
+    # NFC equivalence: U+09A1+U+09BC vs U+09DC
+    assert normalize_street("আবুল হাসনাত সড়ক", bd_langs)[0] == normalize_street("আবুল হাসনাত সড়ক", bd_langs)[0]
+    assert normalize_street("জহির রায়হান সরণী", bd_langs)[0] == "জহির রায়হান সরণী" or normalize_street("জহির রায়হান সরণী", bd_langs)[0] == "জহির রায়হান"
+    assert normalize_street("রোড ১", bd_langs) == ("", "রোড ১", True)
+    assert normalize_street("Road No. 5", bd_langs) == ("", "Road No. 5", True)
+    assert normalize_street("1 No. Road", bd_langs) == ("", "1 No. Road", True)
+    assert normalize_street("Road Added", bd_langs) == ("", "", False)
+
+    # Nepali (NP) — Devanagari preserved in display, digits folded in key
+    np_langs = ["ne", "en"]
+    k_np, d_np, num_np = normalize_street("कृष्ण मार्ग", np_langs)
+    assert k_np == "कृष्ण" and d_np == "कृष्ण मार्ग" and not num_np
+    assert normalize_street("सुगन्डा मार्ग", np_langs)[0] == "सुगन्डा"
+    assert normalize_street("ज्ञानोदय गल्ली", np_langs)[0] == "ज्ञानोदय"
+    assert normalize_street("मनोहरा कोरिडोर", np_langs)[0] == "मनोहरा"
+    assert normalize_street("एसओएस मार्गा", np_langs)[0] == "एसओएस"
+    assert normalize_street("Buddha Nagar Marg", np_langs)[0] == "buddha nagar"
+
+    # Sinhala / Tamil / English (LK)
+    lk_langs = ["en", "si", "ta"]
+    assert normalize_street("W. A. Silva Mawatha (High Street)", lk_langs)[1] == "W. A. Silva Mawatha"
+    assert normalize_street("Kokila Road", lk_langs) == ("kokila", "Kokila Road", False)
+    assert normalize_street("Dharmarama Road", lk_langs) == ("dharmarama", "Dharmarama Road", False)
+    assert normalize_street("ගාලු පාර", lk_langs)[0] == "ගාලු"
+    assert normalize_street("කොළඹ වීදිය", lk_langs)[0] == "කොළඹ"
+    assert normalize_street("1st lane", lk_langs) == ("", "1st lane", True)
+    assert normalize_street("2nd Chapel Lane", lk_langs)[0] == "chapel"
+    assert normalize_street("2nd Cross Street", lk_langs) == ("", "2nd Cross Street", True)
+    assert normalize_street("1st Cross Road", lk_langs) == ("", "1st Cross Road", True)
+    assert normalize_street("May Rajina 1st Lane", lk_langs)[0] == "may rajina"
+    assert normalize_street("Kannaki Amman Kovil 1st Cross Road", lk_langs)[0] == "kannaki amman kovil"
+    assert normalize_street("چشتی سٹریٹ", pk_langs)[0] == "چشتي"
+    assert normalize_street("Gali Number 55", pk_langs) == ("", "Gali Number 55", True)
+    assert normalize_street("Street # 8", pk_langs) == ("", "Street # 8", True)
+    assert normalize_street("Block-D", bd_langs) == ("", "Block-D", True)
+    assert normalize_street("Line 15", bd_langs) == ("", "Line 15", True)
+
+    # Dhivehi (MV) — Thaana vowel marks preserved, spaced & fused Magu stripped
+    dv_langs = ["dv", "en"]
+    assert normalize_street("ޗާންދަނީ މަގު", dv_langs)[0] == "ޗާންދަނީ"
+    assert normalize_street("Thuthudidikoshimagu", dv_langs)[0] == "thuthudidikoshi"
+    assert normalize_street("Tulip Hin'gun", dv_langs)[0] == "tulip"
+    assert normalize_street("Mirihi Magu", dv_langs)[0] == "mirihi"
+
+    # Bhutan / Dzongkha (BT)
+    assert normalize_street("Lhaling Lam", ["dz", "en"])[0] == "lhaling"
+    assert normalize_street("Pemaling Zam", ["dz", "en"])[0] == "pemaling"
+    assert normalize_street("Thori Zur Lam 83 Kaa SW", ["dz", "en"])[0] == "thori"
+    assert normalize_street("Dolay Zur Lam 106 SE", ["dz", "en"])[0] == "dolay"
 

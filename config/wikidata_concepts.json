@@ -1764,6 +1764,54 @@
         "he",
         "en"
       ]
+    },
+    "PK": {
+      "qid": "Q843",
+      "hist_qids": [
+        "Q129286"
+      ],
+      "search_langs": [
+        "ur",
+        "en"
+      ]
+    },
+    "BD": {
+      "qid": "Q902",
+      "hist_qids": [
+        "Q843",
+        "Q129286"
+      ],
+      "search_langs": [
+        "bn",
+        "en"
+      ]
+    },
+    "NP": {
+      "qid": "Q837",
+      "hist_qids": [],
+      "search_langs": [
+        "ne",
+        "en"
+      ]
+    },
+    "LK": {
+      "qid": "Q854",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en",
+        "si",
+        "ta"
+      ]
+    },
+    "BT": {
+      "qid": "Q917",
+      "hist_qids": [],
+      "search_langs": [
+        "en",
+        "dz"
+      ]
     }
   },
   "concepts": [
@@ -9074,6 +9122,220 @@
       "match_surnames": [
         "george v",
         "king george v"
+      ]
+    },
+    {
+      "id": "muhammad_ali_jinnah",
+      "label": "Muhammad Ali Jinnah",
+      "theme": "leaders",
+      "qids": [
+        "Q160554"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "muhammad ali jinnah",
+        "mohammad ali jinnah",
+        "quaid e azam",
+        "jinnah"
+      ]
+    },
+    {
+      "id": "allama_iqbal",
+      "label": "Allama Iqbal",
+      "theme": "arts",
+      "qids": [
+        "Q484141"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "allama iqbal",
+        "muhammad iqbal",
+        "iqbal"
+      ]
+    },
+    {
+      "id": "benazir_bhutto",
+      "label": "Benazir Bhutto",
+      "theme": "leaders",
+      "qids": [
+        "Q34413"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "benazir bhutto",
+        "benazir"
+      ]
+    },
+    {
+      "id": "zulfikar_ali_bhutto",
+      "label": "Zulfikar Ali Bhutto",
+      "theme": "leaders",
+      "qids": [
+        "Q131355"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "zulfikar ali bhutto",
+        "zulfiqar ali bhutto"
+      ]
+    },
+    {
+      "id": "syed_ahmad_khan",
+      "label": "Syed Ahmad Khan",
+      "theme": "science",
+      "qids": [
+        "Q196546"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "syed ahmad khan",
+        "syed ahmed khan"
+      ]
+    },
+    {
+      "id": "sheikh_mujibur_rahman",
+      "label": "Sheikh Mujibur Rahman",
+      "theme": "leaders",
+      "qids": [
+        "Q191375"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "sheikh mujibur rahman",
+        "mujibur rahman",
+        "bangabandhu",
+        "mujib"
+      ]
+    },
+    {
+      "id": "kazi_nazrul_islam",
+      "label": "Kazi Nazrul Islam",
+      "theme": "arts",
+      "qids": [
+        "Q334818"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "kazi nazrul islam",
+        "nazrul islam",
+        "nazrul"
+      ]
+    },
+    {
+      "id": "ziaur_rahman",
+      "label": "Ziaur Rahman",
+      "theme": "leaders",
+      "qids": [
+        "Q198313"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "ziaur rahman"
+      ]
+    },
+    {
+      "id": "begum_rokeya",
+      "label": "Begum Rokeya",
+      "theme": "arts",
+      "qids": [
+        "Q467083"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "begum rokeya",
+        "rokeya sakhawat hossain"
+      ]
+    },
+    {
+      "id": "prithvi_narayan_shah",
+      "label": "Prithvi Narayan Shah",
+      "theme": "leaders",
+      "qids": [
+        "Q574450"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "prithvi narayan shah",
+        "prithivi narayan shah"
+      ]
+    },
+    {
+      "id": "laxmi_prasad_devkota",
+      "label": "Laxmi Prasad Devkota",
+      "theme": "arts",
+      "qids": [
+        "Q3629422"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "laxmi prasad devkota",
+        "devkota"
+      ]
+    },
+    {
+      "id": "b_p_koirala",
+      "label": "B. P. Koirala",
+      "theme": "leaders",
+      "qids": [
+        "Q560515"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "b p koirala",
+        "bp koirala",
+        "bishweshwar prasad koirala"
+      ]
+    },
+    {
+      "id": "tribhuvan_of_nepal",
+      "label": "King Tribhuvan of Nepal",
+      "theme": "leaders",
+      "qids": [
+        "Q381928"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "tribhuvan"
+      ]
+    },
+    {
+      "id": "d_s_senanayake",
+      "label": "D. S. Senanayake",
+      "theme": "leaders",
+      "qids": [
+        "Q663001"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "d s senanayake",
+        "don stephen senanayake",
+        "senanayake"
+      ]
+    },
+    {
+      "id": "s_w_r_d_bandaranaike",
+      "label": "S. W. R. D. Bandaranaike",
+      "theme": "leaders",
+      "qids": [
+        "Q313997"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "s w r d bandaranaike",
+        "bandaranaike"
+      ]
+    },
+    {
+      "id": "anagarika_dharmapala",
+      "label": "Anagarika Dharmapala",
+      "theme": "religion",
+      "qids": [
+        "Q3518574"
+      ],
+      "is_person": true,
+      "match_surnames": [
+        "anagarika dharmapala",
+        "dharmapala"
       ]
     }
   ]

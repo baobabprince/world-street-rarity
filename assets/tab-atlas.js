@@ -27,6 +27,7 @@ let ATLAS_SELECTED_CITY = null;
     { id: 'westaf', label: 'West Africa', center: [12.0, -4.0], zoom: 5 },
     { id: 'eastafrica', label: 'East Africa', center: [1.0, 37.0], zoom: 5 },
     { id: 'southaf', label: 'Southern Africa', center: [-24.0, 24.0], zoom: 5 },
+    { id: 'southasia', label: 'South Asia', center: [22.0, 79.0], zoom: 4 },
     { id: 'in', label: 'India', center: [22.0, 79.0], zoom: 4 },
     { id: 'caucasus', label: 'Caucasus', center: [41.5, 44.5], zoom: 6 },
     { id: 'centasia', label: 'Central Asia', center: [43.0, 68.0], zoom: 4 },

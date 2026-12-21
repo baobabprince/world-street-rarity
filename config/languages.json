@@ -1108,5 +1108,106 @@
     "fused_suffixes": [],
     "titles": [],
     "titles_multi": []
+  },
+  "ur": {
+    "prefixes": [
+      "شاہراہ", "شاہراہِ", "خیابان", "خیابانِ", "سڑک", "روڈ", "لنک روڈ", "گلی نمبر", "سٹریٹ نمبر", "گلی", "اسٹریٹ", "سٹریٹ", "لین", "راستہ", "گزر", "چوک", "بازار", "بائی پاس"
+    ],
+    "connectors": ["ای", "کا", "کی", "کے"],
+    "suffixes": [
+      "لنک روڈ", "روڈ", "سڑک", "گلی نمبر", "سٹریٹ نمبر", "گلی", "اسٹریٹ", "سٹریٹ", "لین", "راستہ", "گزر", "چوک", "بازار", "شاہراہ", "خیابان", "بائی پاس", "ایوینیو"
+    ],
+    "fused_suffixes": [],
+    "titles": ["ڈاکٹر", "پروفیسر", "انجینئر", "مولانا", "حکیم"],
+    "titles_multi": ["شہید", "علامہ", "سر", "قائد", "جنرل", "میجر", "کیپٹن", "کرنل", "حاجی", "سید", "مفتی", "شاہ", "نواب", "مرزا", "پیر"]
+  },
+  "en_pk": {
+    "prefixes": [
+      "shahrah e", "shahrah-e-", "shara e", "khayaban e", "khayaban-e-", "link road", "link street",
+      "street no", "street no.", "street number", "road no", "road no.", "gali no", "gali no.", "gali", "sarak", "sadak"
+    ],
+    "connectors": ["e"],
+    "suffixes": [
+      "link road", "link street", "service road", "main road", "bypass", "flyover",
+      "chowk", "chok", "bazaar", "bazar", "gali", "sarak", "sadak", "raasta", "rasta", "colony"
+    ],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": ["allama", "quaid", "shaheed", "maulana", "hakeem", "mirza", "sardar", "nawab", "syed", "pir", "mian", "chaudhry"]
+  },
+  "bn": {
+    "prefixes": [
+      "সড়ক নং", "রোড নং", "লেন নং", "রাস্তা", "সড়ক", "রোড", "লেন", "বাই লেন", "সরণি", "সরণী", "এভিনিউ", "মহাসড়ক", "বাইপাস", "চত্বর", "মোড়", "গলি"
+    ],
+    "connectors": [],
+    "suffixes": [
+      "বাই লেন", "রাস্তা", "সড়ক", "রোড", "লেন", "সরণি", "সরণী", "এভিনিউ", "মহাসড়ক", "বাইপাস", "চত্বর", "মোড়", "গলি", "ব্রিজ", "সেতু"
+    ],
+    "fused_suffixes": [],
+    "titles": ["ড.", "ডক্টর", "অধ্যাপক", "প্রফেসর", "ইঞ্জিনিয়ার", "কবি", "বিচারপতি"],
+    "titles_multi": ["শহীদ", "বীর", "মাওলানা", "কাজী", "হাজী", "সৈয়দ", "মীর", "বেগম", "শেখ", "বঙ্গবন্ধু", "মুক্তিযোদ্ধা"]
+  },
+  "en_bd": {
+    "prefixes": [
+      "road no", "road no.", "road number", "lane no", "lane no.", "by lane", "bye lane",
+      "sarak", "sarani", "rasta", "goli", "gali"
+    ],
+    "connectors": [],
+    "suffixes": [
+      "by lane", "bye lane", "bylane", "link road", "circular road", "bypass",
+      "sarak", "sarani", "rasta", "goli", "gali", "more", "mor", "chattar", "chowk", "bridge", "flyover"
+    ],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": ["shaheed", "bir", "maulana", "kazi", "haji", "syed", "begum", "bangabandhu", "justice", "engr", "engr.", "kobi"]
+  },
+  "ne": {
+    "prefixes": [
+      "मार्ग", "मार्गा", "सडक", "रोड", "गल्ली", "चोक", "पथ", "कोरिडोर", "राजमार्ग", "चक्रपथ",
+      "marg", "marga", "sadak", "galli", "chok", "chowk", "path", "corridor"
+    ],
+    "connectors": [],
+    "suffixes": [
+      "मार्ग", "मार्गा", "सडक", "रोड", "गल्ली", "चोक", "पथ", "कोरिडोर", "राजमार्ग", "चक्रपथ", "पुल", "बजार",
+      "marg", "marga", "sadak", "galli", "chok", "chowk", "path", "corridor", "highway", "rajmarg", "ring road", "road", "rd", "street", "st", "lane"
+    ],
+    "fused_suffixes": [],
+    "titles": ["डा.", "प्रा.", "डाक्टर"],
+    "titles_multi": ["शहीद", "महाकवि", "राजा", "रानी", "गुरु", "shree", "shri", "sri", "mahakavi", "shahid"]
+  },
+  "si": {
+    "prefixes": ["වීදිය", "මාර්ගය", "මාවත", "පාර", "පටුමග", "පෙදෙස"],
+    "connectors": [],
+    "suffixes": [
+      "වීදිය", "මාර්ගය", "මාවත", "පාර", "පටුමග", "පෙදෙස", "චතුරස්‍රය",
+      "mawatha", "mw", "mw.", "veediya", "vidiya", "para", "patumaga", "pedesa", "marga"
+    ],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": ["anagarika", "srimath", "d. s.", "sir", "ven.", "ven"]
+  },
+  "ta": {
+    "prefixes": ["வீதி", "சாலை", "தெரு", "ஒழுங்கை"],
+    "connectors": [],
+    "suffixes": ["வீதி", "சாலை", "தெரு", "ஒழுங்கை", "salai", "theru", "veethi", "olungai"],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": ["thiru", "arignar", "kavignar"]
+  },
+  "dv": {
+    "prefixes": ["މަގު", "ހިނގުން", "ގޯޅި"],
+    "connectors": [],
+    "suffixes": ["މަގު", "ހިނގުން", "ގޯޅި", "magu", "hin'gun", "hingun", "higun", "goalhi", "golhi"],
+    "fused_suffixes": ["magu", "hingun", "higun", "goalhi"],
+    "titles": [],
+    "titles_multi": []
+  },
+  "dz": {
+    "prefixes": ["ལམ"],
+    "connectors": [],
+    "suffixes": ["lam", "zam", "ལམ"],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": []
   }
 }

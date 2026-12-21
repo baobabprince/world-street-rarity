@@ -94,7 +94,7 @@ const MACRO_REGIONS = [
   { id: 'centaf', name: 'Central Africa', color: '#14b8a6', codes: ['CM', 'GQ', 'GA', 'CG', 'CD', 'AO'] },
   { id: 'eastaf', name: 'East Africa & Indian Ocean', color: '#22c55e', codes: ['SS', 'DJ', 'ET', 'SO', 'KE', 'UG', 'BI', 'TZ', 'MW', 'MZ', 'ZM', 'ZW', 'MG', 'MU', 'RE', 'YT'] },
   { id: 'southaf', name: 'Southern Africa', color: '#8b5cf6', codes: ['NA', 'BW', 'ZA', 'LS', 'SZ'] },
-  { id: 'southasia', name: 'South Asia', color: '#ea580c', codes: ['IN'] },
+  { id: 'southasia', name: 'South Asia', color: '#ea580c', codes: ['IN', 'PK', 'BD', 'NP', 'LK', 'BT'] },
   { id: 'seasia', name: 'Southeast Asia', color: '#0ea5e9', codes: ['ID', 'TH', 'VN', 'PH', 'MY', 'MM', 'KH', 'LA', 'BN'] },
   { id: 'caucasus', name: 'South Caucasus', color: '#f43f5e', codes: ['GE', 'AM', 'AZ'] },
   { id: 'centasia', name: 'Central Asia', color: '#d946ef', codes: ['KZ', 'UZ', 'KG', 'TJ', 'TM', 'AF', 'MN'] },
@@ -217,11 +217,14 @@ function foldQuery(s) {
   const mapped = String(s || '')
     .replace(/[\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\u061c]/g, '')
     .replace(/\u200c/g, ' ')
+    .replace(/\u3000/g, ' ')
+    .replace(/[\uff01-\uff5e]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
     .replace(/[\u064b-\u065f\u0670\u0640]/g, '')
-    .replace(/[أإآٱ]/g, 'ا').replace(/[ىی]/g, 'ي').replace(/ک/g, 'ك').replace(/[ةۀ]/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/[أإآٱ]/g, 'ا').replace(/[ىی]/g, 'ي').replace(/ک/g, 'ك').replace(/[ةۀہۂۃ]/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
     .replace(/[٠-٩]/g, ch => String(ch.charCodeAt(0) - 0x0660))
     .replace(/[\u06f0-\u06f9]/g, ch => String(ch.charCodeAt(0) - 0x06f0))
     .replace(/[\u0966-\u096f]/g, ch => String(ch.charCodeAt(0) - 0x0966))
+    .replace(/[\u09e6-\u09ef]/g, ch => String(ch.charCodeAt(0) - 0x09e6))
     .replace(/[\u0e50-\u0e59]/g, ch => String(ch.charCodeAt(0) - 0x0e50))
     .replace(/[\u0ed0-\u0ed9]/g, ch => String(ch.charCodeAt(0) - 0x0ed0))
     .replace(/[\u1040-\u1049]/g, ch => String(ch.charCodeAt(0) - 0x1040))
@@ -231,7 +234,7 @@ function foldQuery(s) {
     .replace(/[\u0370-\u04ff]/g, ch => SCRIPT_MAP[ch] ?? ch)
     .replace(/đ/g, 'dj').replace(/ð/g, 'd').replace(/þ/g, 'th').replace(/ß/g, 'ss').replace(/ł/g, 'l');
   return mapped.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFC')
-    .replace(/[^a-z0-9\u0530-\u058f\u0590-\u05ff\u0600-\u06ff\u0900-\u0eff\u1000-\u10ff\u1200-\u137f\u1780-\u17ff\s']/g, ' ').replace(/\s+/g, ' ').trim();
+    .replace(/[^a-z0-9\u0530-\u058f\u0590-\u05ff\u0600-\u06ff\u0780-\u07bf\u0900-\u0eff\u0f00-\u0fff\u1000-\u10ff\u1100-\u11ff\u1200-\u137f\u1780-\u17ff\u3040-\u30ff\u3130-\u318f\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\s']/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function meanKey() { return METRIC === 'idf' ? 'rarity_mean_idf' : METRIC === 'log' ? 'rarity_mean_log' : 'rarity_mean_sqrt'; }

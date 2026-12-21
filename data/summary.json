@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-20",
-  "updated_at_iso": "2026-12-20 10:28 UTC",
+  "updated_at": "2026-12-21",
+  "updated_at_iso": "2026-12-21 11:58 UTC",
   "overture_release": "2026-11-18.0",
   "default_metric": "sqrt",
   "min_population": 10000,
   "min_streets": 20,
   "min_named_streets": 5,
-  "total_countries": 163,
-  "total_cities": 23059,
-  "total_city_streets": 8996663,
+  "total_countries": 168,
+  "total_cities": 23221,
+  "total_city_streets": 9035518,
   "countries": [
     {
       "code": "IT",
@@ -42312,15 +42312,1307 @@
       "founded_coverage_pct": 0.0,
       "median_founded_year": null,
       "spearman_founded_rarity": null
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "color": "#16a34a",
+      "center": [
+        30.4,
+        69.3
+      ],
+      "zoom": 5,
+      "bbox": [
+        60.8,
+        23.6,
+        77.9,
+        37.2
+      ],
+      "languages": [
+        "ur",
+        "en",
+        "en_pk"
+      ],
+      "cities_count": 69,
+      "total_city_streets": 11158,
+      "unique_norm_streets": 9073,
+      "pure_exclusive_streets": 8061,
+      "searchable_shared_streets": 1012,
+      "raw_valid_rows": 18660,
+      "mean_rarity_sqrt": 86.0,
+      "median_rarity_sqrt": 86.3,
+      "median_rarity_len_sqrt": 84.8,
+      "median_cliche_gap": 1.8,
+      "pct_longer_more_generic": 65.2,
+      "mean_rarity_idf": 90.0,
+      "median_rarity_idf": 90.7,
+      "mean_rarity_log": 84.3,
+      "median_rarity_log": 84.2,
+      "mean_exclusive_pct": 70.4,
+      "mean_numbered_pct": 19.71,
+      "median_built_area_km2": 13.4,
+      "median_muni_area_km2": 592.6,
+      "median_built_share_pct": 1.9,
+      "median_pop_density": 95981.0,
+      "median_street_km_per_km2": 12.1,
+      "median_pop_per_street": 9946.9,
+      "median_pop_per_street_km": 10011.3,
+      "median_street_m": 711.4,
+      "mean_street_m": 1615.5,
+      "spearman_built_area_rarity": 0.134,
+      "spearman_muni_area_rarity": -0.023,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 0.902,
+          "r": 0.811
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.464,
+          "r": 0.494
+        },
+        "streets_vs_muni_area": {
+          "exponent": -0.123,
+          "r": -0.186
+        },
+        "streets_vs_pop": {
+          "exponent": 0.592,
+          "r": 0.671
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.859,
+          "r": 0.927
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 8061,
+          "median_m": 401.6,
+          "mean_m": 1247.5
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 2269,
+          "median_m": 521.0,
+          "mean_m": 1609.9
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 745,
+          "median_m": 753.3,
+          "mean_m": 1645.1
+        },
+        {
+          "tier": "Common (21-100)",
+          "count": 83,
+          "median_m": 1711.1,
+          "mean_m": 4094.0
+        }
+      ],
+      "most_unique_city": {
+        "name": "Chakwal Tehsil",
+        "score_sqrt": 96.7,
+        "streets": 80
+      },
+      "most_generic_city": {
+        "name": "Vehari",
+        "score_sqrt": 71.8,
+        "streets": 18
+      },
+      "top_shared": [
+        {
+          "key": "main",
+          "name": "Main Road / مین بازار",
+          "n_cities": 33,
+          "pct_cities": 47.8,
+          "weight_sqrt": 0.174,
+          "weight_idf": 0.174,
+          "weight_log": 0.197
+        },
+        {
+          "key": "سروس",
+          "name": "سروس روڈ / Service Road",
+          "n_cities": 27,
+          "pct_cities": 39.1,
+          "weight_sqrt": 0.192,
+          "weight_idf": 0.222,
+          "weight_log": 0.208
+        },
+        {
+          "key": "جناح",
+          "name": "جناح روڈ / Jinnah Street",
+          "n_cities": 23,
+          "pct_cities": 33.3,
+          "weight_sqrt": 0.209,
+          "weight_idf": 0.259,
+          "weight_log": 0.218
+        },
+        {
+          "key": "جيل",
+          "name": "جیل روڈ",
+          "n_cities": 20,
+          "pct_cities": 29.0,
+          "weight_sqrt": 0.224,
+          "weight_idf": 0.292,
+          "weight_log": 0.228
+        },
+        {
+          "key": "ريلوے",
+          "name": "ریلوے روڈ / Railway Road",
+          "n_cities": 20,
+          "pct_cities": 29.0,
+          "weight_sqrt": 0.224,
+          "weight_idf": 0.292,
+          "weight_log": 0.228
+        },
+        {
+          "key": "school",
+          "name": "School Road",
+          "n_cities": 18,
+          "pct_cities": 26.1,
+          "weight_sqrt": 0.236,
+          "weight_idf": 0.317,
+          "weight_log": 0.235
+        },
+        {
+          "key": "سركلر",
+          "name": "سرکلر روڈ / Circular Road",
+          "n_cities": 18,
+          "pct_cities": 26.1,
+          "weight_sqrt": 0.236,
+          "weight_idf": 0.317,
+          "weight_log": 0.235
+        },
+        {
+          "key": "iqbal",
+          "name": "Iqbal Road / اقبال روڈ",
+          "n_cities": 18,
+          "pct_cities": 26.1,
+          "weight_sqrt": 0.236,
+          "weight_idf": 0.317,
+          "weight_log": 0.235
+        },
+        {
+          "key": "كالج",
+          "name": "کالج روڈ",
+          "n_cities": 18,
+          "pct_cities": 26.1,
+          "weight_sqrt": 0.236,
+          "weight_idf": 0.317,
+          "weight_log": 0.235
+        },
+        {
+          "key": "اسٹيڈيم",
+          "name": "اسٹیڈیم روڈ / Stadium Road",
+          "n_cities": 16,
+          "pct_cities": 23.2,
+          "weight_sqrt": 0.25,
+          "weight_idf": 0.345,
+          "weight_log": 0.245
+        },
+        {
+          "key": "ھسپتال",
+          "name": "ھسپتال روڈ / Hospital Road",
+          "n_cities": 16,
+          "pct_cities": 23.2,
+          "weight_sqrt": 0.25,
+          "weight_idf": 0.345,
+          "weight_log": 0.245
+        },
+        {
+          "key": "علامه اقبال",
+          "name": "علامہ اقبال روڈ / Allama Iqbal Av",
+          "n_cities": 16,
+          "pct_cities": 23.2,
+          "weight_sqrt": 0.25,
+          "weight_idf": 0.345,
+          "weight_log": 0.245
+        },
+        {
+          "key": "لنك",
+          "name": "لنک روڈ / Link Rd",
+          "n_cities": 14,
+          "pct_cities": 20.3,
+          "weight_sqrt": 0.267,
+          "weight_idf": 0.377,
+          "weight_log": 0.256
+        },
+        {
+          "key": "babar",
+          "name": "Babar Road",
+          "n_cities": 13,
+          "pct_cities": 18.8,
+          "weight_sqrt": 0.277,
+          "weight_idf": 0.394,
+          "weight_log": 0.263
+        },
+        {
+          "key": "canal",
+          "name": "Canal Road",
+          "n_cities": 13,
+          "pct_cities": 18.8,
+          "weight_sqrt": 0.277,
+          "weight_idf": 0.394,
+          "weight_log": 0.263
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.35,
+      "mean_width_m": 10.53,
+      "median_p25_width_m": 8.13,
+      "median_p90_width_m": 13.4,
+      "median_wide_road_pct": 7.9,
+      "spearman_len_width": -0.487,
+      "spearman_width_rarity": -0.171,
+      "widest_city": {
+        "name": "Saddar Town",
+        "mean_width_m": 13.72,
+        "median_street_m": 328.4
+      },
+      "narrowest_city": {
+        "name": "Khushab Tehsil",
+        "mean_width_m": 8.81,
+        "median_street_m": 2069.7
+      },
+      "founded_coverage_pct": 31.9,
+      "median_founded_year": 1934,
+      "spearman_founded_rarity": 0.239
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "color": "#059669",
+      "center": [
+        23.7,
+        90.4
+      ],
+      "zoom": 7,
+      "bbox": [
+        88.0,
+        20.6,
+        92.7,
+        26.7
+      ],
+      "languages": [
+        "bn",
+        "en",
+        "en_bd"
+      ],
+      "cities_count": 44,
+      "total_city_streets": 8920,
+      "unique_norm_streets": 8309,
+      "pure_exclusive_streets": 7954,
+      "searchable_shared_streets": 355,
+      "raw_valid_rows": 9612,
+      "mean_rarity_sqrt": 92.6,
+      "median_rarity_sqrt": 92.8,
+      "median_rarity_len_sqrt": 92.9,
+      "median_cliche_gap": 0.2,
+      "pct_longer_more_generic": 52.3,
+      "mean_rarity_idf": 94.4,
+      "median_rarity_idf": 94.2,
+      "mean_rarity_log": 91.5,
+      "median_rarity_log": 91.6,
+      "mean_exclusive_pct": 82.5,
+      "mean_numbered_pct": 2.6,
+      "median_built_area_km2": 16.0,
+      "median_muni_area_km2": 2397.6,
+      "median_built_share_pct": 0.8,
+      "median_pop_density": 10813.2,
+      "median_street_km_per_km2": 14.21,
+      "median_pop_per_street": 2090.4,
+      "median_pop_per_street_km": 829.9,
+      "median_street_m": 846.2,
+      "mean_street_m": 2549.2,
+      "spearman_built_area_rarity": 0.401,
+      "spearman_muni_area_rarity": 0.286,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 1.116,
+          "r": 0.92
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.908,
+          "r": 0.508
+        },
+        "streets_vs_muni_area": {
+          "exponent": 0.58,
+          "r": 0.33
+        },
+        "streets_vs_pop": {
+          "exponent": 0.417,
+          "r": 0.615
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.822,
+          "r": 0.935
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 7954,
+          "median_m": 446.9,
+          "mean_m": 1496.9
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 773,
+          "median_m": 913.2,
+          "mean_m": 3284.9
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 143,
+          "median_m": 525.9,
+          "mean_m": 1034.8
+        },
+        {
+          "tier": "Common (21-100)",
+          "count": 50,
+          "median_m": 1079.5,
+          "mean_m": 1366.4
+        }
+      ],
+      "most_unique_city": {
+        "name": "Dhaka",
+        "score_sqrt": 98.5,
+        "streets": 3135
+      },
+      "most_generic_city": {
+        "name": "Jhalokathi",
+        "score_sqrt": 84.9,
+        "streets": 25
+      },
+      "top_shared": [
+        {
+          "key": "hospital",
+          "name": "Hospital Road",
+          "n_cities": 28,
+          "pct_cities": 63.6,
+          "weight_sqrt": 0.189,
+          "weight_idf": 0.119,
+          "weight_log": 0.206
+        },
+        {
+          "key": "college",
+          "name": "College Road / কলেজ রোড",
+          "n_cities": 22,
+          "pct_cities": 50.0,
+          "weight_sqrt": 0.213,
+          "weight_idf": 0.183,
+          "weight_log": 0.221
+        },
+        {
+          "key": "station",
+          "name": "Station Road / স্টেশন সড়ক",
+          "n_cities": 19,
+          "pct_cities": 43.2,
+          "weight_sqrt": 0.229,
+          "weight_idf": 0.222,
+          "weight_log": 0.231
+        },
+        {
+          "key": "thana",
+          "name": "Thana Road / থানা রোড",
+          "n_cities": 13,
+          "pct_cities": 29.5,
+          "weight_sqrt": 0.277,
+          "weight_idf": 0.322,
+          "weight_log": 0.263
+        },
+        {
+          "key": "bazar",
+          "name": "Bazar Road",
+          "n_cities": 12,
+          "pct_cities": 27.3,
+          "weight_sqrt": 0.289,
+          "weight_idf": 0.343,
+          "weight_log": 0.27
+        },
+        {
+          "key": "school",
+          "name": "School Road",
+          "n_cities": 9,
+          "pct_cities": 20.5,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.419,
+          "weight_log": 0.301
+        },
+        {
+          "key": "eidgah",
+          "name": "Eidgah Road",
+          "n_cities": 8,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.354,
+          "weight_idf": 0.45,
+          "weight_log": 0.315
+        },
+        {
+          "key": "post office",
+          "name": "Post Office Road",
+          "n_cities": 8,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.354,
+          "weight_idf": 0.45,
+          "weight_log": 0.315
+        },
+        {
+          "key": "high school",
+          "name": "High School Road",
+          "n_cities": 8,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.354,
+          "weight_idf": 0.45,
+          "weight_log": 0.315
+        },
+        {
+          "key": "islampur",
+          "name": "Islampur Road",
+          "n_cities": 8,
+          "pct_cities": 18.2,
+          "weight_sqrt": 0.354,
+          "weight_idf": 0.45,
+          "weight_log": 0.315
+        },
+        {
+          "key": "circuit house",
+          "name": "Circuit House Road",
+          "n_cities": 7,
+          "pct_cities": 15.9,
+          "weight_sqrt": 0.378,
+          "weight_idf": 0.486,
+          "weight_log": 0.333
+        },
+        {
+          "key": "bridge",
+          "name": "Bridge",
+          "n_cities": 7,
+          "pct_cities": 15.9,
+          "weight_sqrt": 0.378,
+          "weight_idf": 0.486,
+          "weight_log": 0.333
+        },
+        {
+          "key": "airport",
+          "name": "বিমানবন্দর সড়ক / Airport Road",
+          "n_cities": 7,
+          "pct_cities": 15.9,
+          "weight_sqrt": 0.378,
+          "weight_idf": 0.486,
+          "weight_log": 0.333
+        },
+        {
+          "key": "girls school",
+          "name": "Girls School Road",
+          "n_cities": 7,
+          "pct_cities": 15.9,
+          "weight_sqrt": 0.378,
+          "weight_idf": 0.486,
+          "weight_log": 0.333
+        },
+        {
+          "key": "মহিলা কলেজ",
+          "name": "মহিলা কলেজ রোড",
+          "n_cities": 6,
+          "pct_cities": 13.6,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.527,
+          "weight_log": 0.356
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 10.86,
+      "mean_width_m": 10.87,
+      "median_p25_width_m": 7.67,
+      "median_p90_width_m": 14.82,
+      "median_wide_road_pct": 14.6,
+      "spearman_len_width": -0.366,
+      "spearman_width_rarity": 0.353,
+      "widest_city": {
+        "name": "Munshiganj",
+        "mean_width_m": 12.86,
+        "median_street_m": 1059.1
+      },
+      "narrowest_city": {
+        "name": "Pirojpur",
+        "mean_width_m": 9.5,
+        "median_street_m": 1429.3
+      },
+      "founded_coverage_pct": 36.4,
+      "median_founded_year": 1868,
+      "spearman_founded_rarity": 0.498
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "color": "#dc2626",
+      "center": [
+        28.4,
+        84.1
+      ],
+      "zoom": 7,
+      "bbox": [
+        80.0,
+        26.3,
+        88.3,
+        30.5
+      ],
+      "languages": [
+        "ne",
+        "en"
+      ],
+      "cities_count": 22,
+      "total_city_streets": 4712,
+      "unique_norm_streets": 4193,
+      "pure_exclusive_streets": 3880,
+      "searchable_shared_streets": 313,
+      "raw_valid_rows": 7872,
+      "mean_rarity_sqrt": 91.6,
+      "median_rarity_sqrt": 92.8,
+      "median_rarity_len_sqrt": 90.0,
+      "median_cliche_gap": 0.8,
+      "pct_longer_more_generic": 63.6,
+      "mean_rarity_idf": 92.7,
+      "median_rarity_idf": 93.9,
+      "mean_rarity_log": 90.2,
+      "median_rarity_log": 91.6,
+      "mean_exclusive_pct": 79.6,
+      "mean_numbered_pct": 1.59,
+      "median_built_area_km2": 4.3,
+      "median_muni_area_km2": 96.3,
+      "median_built_share_pct": 7.3,
+      "median_pop_density": 30535.7,
+      "median_street_km_per_km2": 10.86,
+      "median_pop_per_street": 3810.8,
+      "median_pop_per_street_km": 2773.1,
+      "median_street_m": 397.4,
+      "mean_street_m": 748.8,
+      "spearman_built_area_rarity": -0.022,
+      "spearman_muni_area_rarity": -0.212,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 1.257,
+          "r": 0.906
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.581,
+          "r": 0.396
+        },
+        "streets_vs_muni_area": {
+          "exponent": 0.003,
+          "r": 0.003
+        },
+        "streets_vs_pop": {
+          "exponent": 0.377,
+          "r": 0.359
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.988,
+          "r": 0.968
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 3880,
+          "median_m": 262.6,
+          "mean_m": 530.1
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 753,
+          "median_m": 309.7,
+          "mean_m": 649.8
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 79,
+          "median_m": 467.1,
+          "mean_m": 868.0
+        }
+      ],
+      "most_unique_city": {
+        "name": "Patrasi",
+        "score_sqrt": 98.9,
+        "streets": 50
+      },
+      "most_generic_city": {
+        "name": "Butwal",
+        "score_sqrt": 80.3,
+        "streets": 116
+      },
+      "top_shared": [
+        {
+          "key": "buddha",
+          "name": "Buddha Marg",
+          "n_cities": 10,
+          "pct_cities": 45.5,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.255,
+          "weight_log": 0.289
+        },
+        {
+          "key": "shanti",
+          "name": "Shanti Path",
+          "n_cities": 9,
+          "pct_cities": 40.9,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.289,
+          "weight_log": 0.301
+        },
+        {
+          "key": "milan",
+          "name": "Milan Path",
+          "n_cities": 8,
+          "pct_cities": 36.4,
+          "weight_sqrt": 0.354,
+          "weight_idf": 0.327,
+          "weight_log": 0.315
+        },
+        {
+          "key": "saraswati",
+          "name": "Saraswati Marg",
+          "n_cities": 8,
+          "pct_cities": 36.4,
+          "weight_sqrt": 0.354,
+          "weight_idf": 0.327,
+          "weight_log": 0.315
+        },
+        {
+          "key": "annapurna",
+          "name": "Annapurna Marga",
+          "n_cities": 7,
+          "pct_cities": 31.8,
+          "weight_sqrt": 0.378,
+          "weight_idf": 0.37,
+          "weight_log": 0.333
+        },
+        {
+          "key": "new",
+          "name": "New Road",
+          "n_cities": 7,
+          "pct_cities": 31.8,
+          "weight_sqrt": 0.378,
+          "weight_idf": 0.37,
+          "weight_log": 0.333
+        },
+        {
+          "key": "pragati",
+          "name": "Pragati Marga",
+          "n_cities": 6,
+          "pct_cities": 27.3,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.42,
+          "weight_log": 0.356
+        },
+        {
+          "key": "shiva",
+          "name": "Shiva Marg",
+          "n_cities": 6,
+          "pct_cities": 27.3,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.42,
+          "weight_log": 0.356
+        },
+        {
+          "key": "kalika",
+          "name": "Kalika Path",
+          "n_cities": 6,
+          "pct_cities": 27.3,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.42,
+          "weight_log": 0.356
+        },
+        {
+          "key": "adarsha",
+          "name": "Adarsha Marg",
+          "n_cities": 6,
+          "pct_cities": 27.3,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.42,
+          "weight_log": 0.356
+        },
+        {
+          "key": "bhimsen",
+          "name": "Bhimsen Path",
+          "n_cities": 6,
+          "pct_cities": 27.3,
+          "weight_sqrt": 0.408,
+          "weight_idf": 0.42,
+          "weight_log": 0.356
+        },
+        {
+          "key": "manakamana",
+          "name": "Manakamana Marg",
+          "n_cities": 5,
+          "pct_cities": 22.7,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.479,
+          "weight_log": 0.387
+        },
+        {
+          "key": "jyoti",
+          "name": "Jyoti Marg",
+          "n_cities": 5,
+          "pct_cities": 22.7,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.479,
+          "weight_log": 0.387
+        },
+        {
+          "key": "siddhartha",
+          "name": "Siddhartha Marg",
+          "n_cities": 5,
+          "pct_cities": 22.7,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.479,
+          "weight_log": 0.387
+        },
+        {
+          "key": "krishna",
+          "name": "Krishna Path",
+          "n_cities": 5,
+          "pct_cities": 22.7,
+          "weight_sqrt": 0.447,
+          "weight_idf": 0.479,
+          "weight_log": 0.387
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 11.22,
+      "mean_width_m": 11.2,
+      "median_p25_width_m": 9.51,
+      "median_p90_width_m": 13.88,
+      "median_wide_road_pct": 9.2,
+      "spearman_len_width": -0.043,
+      "spearman_width_rarity": -0.218,
+      "widest_city": {
+        "name": "Pokhara",
+        "mean_width_m": 11.86,
+        "median_street_m": 352.0
+      },
+      "narrowest_city": {
+        "name": "Patrasi",
+        "mean_width_m": 8.76,
+        "median_street_m": 718.0
+      },
+      "founded_coverage_pct": 13.6,
+      "median_founded_year": 1897,
+      "spearman_founded_rarity": null
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "color": "#f59e0b",
+      "center": [
+        7.87,
+        80.77
+      ],
+      "zoom": 7,
+      "bbox": [
+        79.5,
+        5.8,
+        82.0,
+        9.9
+      ],
+      "languages": [
+        "en",
+        "si",
+        "ta"
+      ],
+      "cities_count": 25,
+      "total_city_streets": 13663,
+      "unique_norm_streets": 11835,
+      "pure_exclusive_streets": 10763,
+      "searchable_shared_streets": 1072,
+      "raw_valid_rows": 15358,
+      "mean_rarity_sqrt": 88.8,
+      "median_rarity_sqrt": 89.9,
+      "median_rarity_len_sqrt": 91.6,
+      "median_cliche_gap": -1.7,
+      "pct_longer_more_generic": 20.0,
+      "mean_rarity_idf": 90.0,
+      "median_rarity_idf": 91.3,
+      "mean_rarity_log": 87.2,
+      "median_rarity_log": 88.2,
+      "mean_exclusive_pct": 74.2,
+      "mean_numbered_pct": 4.67,
+      "median_built_area_km2": 60.6,
+      "median_muni_area_km2": 2063.8,
+      "median_built_share_pct": 3.0,
+      "median_pop_density": 1446.5,
+      "median_street_km_per_km2": 15.12,
+      "median_pop_per_street": 251.8,
+      "median_pop_per_street_km": 83.0,
+      "median_street_m": 1115.1,
+      "mean_street_m": 2765.5,
+      "spearman_built_area_rarity": 0.67,
+      "spearman_muni_area_rarity": -0.364,
+      "scaling": {
+        "streets_vs_built_area": {
+          "exponent": 1.238,
+          "r": 0.948
+        },
+        "pop_vs_built_area": {
+          "exponent": 0.279,
+          "r": 0.274
+        },
+        "streets_vs_muni_area": {
+          "exponent": -0.589,
+          "r": -0.298
+        },
+        "streets_vs_pop": {
+          "exponent": 0.531,
+          "r": 0.414
+        },
+        "street_km_vs_built_area": {
+          "exponent": 0.858,
+          "r": 0.969
+        }
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 10763,
+          "median_m": 613.3,
+          "mean_m": 1888.2
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 2425,
+          "median_m": 755.9,
+          "mean_m": 2111.1
+        },
+        {
+          "tier": "Medium (6-20)",
+          "count": 454,
+          "median_m": 738.4,
+          "mean_m": 1687.2
+        },
+        {
+          "tier": "Common (21-100)",
+          "count": 21,
+          "median_m": 1240.4,
+          "mean_m": 2795.5
+        }
+      ],
+      "most_unique_city": {
+        "name": "Batticaloa",
+        "score_sqrt": 95.8,
+        "streets": 1509
+      },
+      "most_generic_city": {
+        "name": "Mannar",
+        "score_sqrt": 75.2,
+        "streets": 35
+      },
+      "top_shared": [
+        {
+          "key": "school",
+          "name": "School Lane",
+          "n_cities": 21,
+          "pct_cities": 84.0,
+          "weight_sqrt": 0.218,
+          "weight_idf": 0.054,
+          "weight_log": 0.224
+        },
+        {
+          "key": "hospital",
+          "name": "Hospital Road",
+          "n_cities": 19,
+          "pct_cities": 76.0,
+          "weight_sqrt": 0.229,
+          "weight_idf": 0.085,
+          "weight_log": 0.231
+        },
+        {
+          "key": "temple",
+          "name": "Temple Road",
+          "n_cities": 18,
+          "pct_cities": 72.0,
+          "weight_sqrt": 0.236,
+          "weight_idf": 0.102,
+          "weight_log": 0.235
+        },
+        {
+          "key": "main",
+          "name": "Main Street",
+          "n_cities": 18,
+          "pct_cities": 72.0,
+          "weight_sqrt": 0.236,
+          "weight_idf": 0.102,
+          "weight_log": 0.235
+        },
+        {
+          "key": "station",
+          "name": "Station Road",
+          "n_cities": 16,
+          "pct_cities": 64.0,
+          "weight_sqrt": 0.25,
+          "weight_idf": 0.139,
+          "weight_log": 0.245
+        },
+        {
+          "key": "market",
+          "name": "Market Road",
+          "n_cities": 16,
+          "pct_cities": 64.0,
+          "weight_sqrt": 0.25,
+          "weight_idf": 0.139,
+          "weight_log": 0.245
+        },
+        {
+          "key": "residential",
+          "name": "Residential Road",
+          "n_cities": 15,
+          "pct_cities": 60.0,
+          "weight_sqrt": 0.258,
+          "weight_idf": 0.159,
+          "weight_log": 0.25
+        },
+        {
+          "key": "samagi",
+          "name": "Samagi Mawatha",
+          "n_cities": 13,
+          "pct_cities": 52.0,
+          "weight_sqrt": 0.277,
+          "weight_idf": 0.203,
+          "weight_log": 0.263
+        },
+        {
+          "key": "beach",
+          "name": "Beach Road",
+          "n_cities": 12,
+          "pct_cities": 48.0,
+          "weight_sqrt": 0.289,
+          "weight_idf": 0.228,
+          "weight_log": 0.27
+        },
+        {
+          "key": "church",
+          "name": "Church Road",
+          "n_cities": 11,
+          "pct_cities": 44.0,
+          "weight_sqrt": 0.302,
+          "weight_idf": 0.255,
+          "weight_log": 0.279
+        },
+        {
+          "key": "post office",
+          "name": "Post Office Road",
+          "n_cities": 10,
+          "pct_cities": 40.0,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.285,
+          "weight_log": 0.289
+        },
+        {
+          "key": "jaya",
+          "name": "Jaya Mawatha",
+          "n_cities": 10,
+          "pct_cities": 40.0,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.285,
+          "weight_log": 0.289
+        },
+        {
+          "key": "mosque",
+          "name": "Mosque Road",
+          "n_cities": 10,
+          "pct_cities": 40.0,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.285,
+          "weight_log": 0.289
+        },
+        {
+          "key": "cemetery",
+          "name": "Cemetery Road",
+          "n_cities": 9,
+          "pct_cities": 36.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.317,
+          "weight_log": 0.301
+        },
+        {
+          "key": "vihara",
+          "name": "Vihara Mawatha",
+          "n_cities": 9,
+          "pct_cities": 36.0,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.317,
+          "weight_log": 0.301
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 12.53,
+      "mean_width_m": 12.5,
+      "median_p25_width_m": 10.62,
+      "median_p90_width_m": 16.56,
+      "median_wide_road_pct": 31.1,
+      "spearman_len_width": -0.122,
+      "spearman_width_rarity": 0.176,
+      "widest_city": {
+        "name": "Kegalle",
+        "mean_width_m": 13.26,
+        "median_street_m": 1399.9
+      },
+      "narrowest_city": {
+        "name": "Ampara",
+        "mean_width_m": 11.63,
+        "median_street_m": 657.0
+      },
+      "founded_coverage_pct": 8.0,
+      "median_founded_year": 1791,
+      "spearman_founded_rarity": null
+    },
+    {
+      "code": "BT",
+      "name": "Bhutan",
+      "color": "#d97706",
+      "center": [
+        27.45,
+        90.4
+      ],
+      "zoom": 8,
+      "bbox": [
+        88.7,
+        26.6,
+        92.2,
+        28.4
+      ],
+      "languages": [
+        "dz",
+        "en"
+      ],
+      "cities_count": 2,
+      "total_city_streets": 402,
+      "unique_norm_streets": 399,
+      "pure_exclusive_streets": 396,
+      "searchable_shared_streets": 3,
+      "raw_valid_rows": 1517,
+      "mean_rarity_sqrt": 99.4,
+      "median_rarity_sqrt": 99.4,
+      "median_rarity_len_sqrt": 98.6,
+      "median_cliche_gap": 0.8,
+      "pct_longer_more_generic": 100.0,
+      "mean_rarity_idf": 98.0,
+      "median_rarity_idf": 98.0,
+      "mean_rarity_log": 99.2,
+      "median_rarity_log": 99.2,
+      "mean_exclusive_pct": 98.0,
+      "mean_numbered_pct": 0.0,
+      "median_built_area_km2": 11.5,
+      "median_muni_area_km2": 19.3,
+      "median_built_share_pct": 54.8,
+      "median_pop_density": 5500.3,
+      "median_street_km_per_km2": 14.62,
+      "median_pop_per_street": 324.6,
+      "median_pop_per_street_km": 423.6,
+      "median_street_m": 225.6,
+      "mean_street_m": 803.2,
+      "spearman_built_area_rarity": null,
+      "spearman_muni_area_rarity": null,
+      "scaling": {
+        "streets_vs_built_area": null,
+        "pop_vs_built_area": null,
+        "streets_vs_muni_area": null,
+        "streets_vs_pop": null,
+        "street_km_vs_built_area": null
+      },
+      "length_by_tier": [
+        {
+          "tier": "Unique (n=1)",
+          "count": 396,
+          "median_m": 223.6,
+          "mean_m": 759.3
+        },
+        {
+          "tier": "Rare (2-5)",
+          "count": 6,
+          "median_m": 1419.0,
+          "mean_m": 2428.7
+        }
+      ],
+      "most_unique_city": {
+        "name": "Thimphu",
+        "score_sqrt": 99.7,
+        "streets": 304
+      },
+      "most_generic_city": {
+        "name": "Gelephu",
+        "score_sqrt": 99.1,
+        "streets": 98
+      },
+      "top_shared": [
+        {
+          "key": "jangchub",
+          "name": "Jangchub Lam SE",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "thori",
+          "name": "Thori Zur Lam 4 NW",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "phendey",
+          "name": "E Phendey Lam",
+          "n_cities": 2,
+          "pct_cities": 100.0,
+          "weight_sqrt": 0.707,
+          "weight_idf": 0.0,
+          "weight_log": 0.631
+        },
+        {
+          "key": "peljor zur lam 14b",
+          "name": "Peljor Zur Lam 14B NW",
+          "n_cities": 1,
+          "pct_cities": 50.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "peljor zur lam 14a",
+          "name": "Peljor Zur Lam 14A NW",
+          "n_cities": 1,
+          "pct_cities": 50.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "peljor zur lam 11a",
+          "name": "Peljor Zur Lam 11A NW",
+          "n_cities": 1,
+          "pct_cities": 50.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "peljor",
+          "name": "Peljor Lam NW",
+          "n_cities": 1,
+          "pct_cities": 50.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "pamtsho lam 5",
+          "name": "Pamtsho Lam 5",
+          "n_cities": 1,
+          "pct_cities": 50.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "pamtsho lam 4",
+          "name": "Pamtsho Lam 4",
+          "n_cities": 1,
+          "pct_cities": 50.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "pamtsho lam 3e",
+          "name": "Pamtsho Lam 3E",
+          "n_cities": 1,
+          "pct_cities": 50.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "pamtsho lam 3b",
+          "name": "Pamtsho Lam 3B",
+          "n_cities": 1,
+          "pct_cities": 50.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "pamtsho lam 1d",
+          "name": "Pamtsho Lam 1D",
+          "n_cities": 1,
+          "pct_cities": 50.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "peljor zur lam nw 5a",
+          "name": "Peljor Zur Lam NW 5A",
+          "n_cities": 1,
+          "pct_cities": 50.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "paldrup",
+          "name": "Paldrup Zur Lam 9 NE",
+          "n_cities": 1,
+          "pct_cities": 50.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        },
+        {
+          "key": "omkha",
+          "name": "Omkha Zur Lam 8 SE",
+          "n_cities": 1,
+          "pct_cities": 50.0,
+          "weight_sqrt": 1.0,
+          "weight_idf": 1.0,
+          "weight_log": 1.0
+        }
+      ],
+      "width_coverage_pct": 100.0,
+      "median_mean_width_m": 13.38,
+      "mean_width_m": 13.38,
+      "median_p25_width_m": 11.14,
+      "median_p90_width_m": 16.98,
+      "median_wide_road_pct": 30.7,
+      "spearman_len_width": null,
+      "spearman_width_rarity": null,
+      "widest_city": {
+        "name": "Thimphu",
+        "mean_width_m": 13.55,
+        "median_street_m": 247.2
+      },
+      "narrowest_city": {
+        "name": "Gelephu",
+        "mean_width_m": 13.2,
+        "median_street_m": 204.1
+      },
+      "founded_coverage_pct": 100.0,
+      "median_founded_year": 1982,
+      "spearman_founded_rarity": null
     }
   ],
   "cross_country_shared": [
     {
       "key": "central",
-      "name": "Calle Central",
-      "countries_count": 35,
-      "total_cities": 2420,
+      "name": "Central Avenue",
+      "countries_count": 37,
+      "total_cities": 2435,
       "by_country": {
+        "PK": 8,
+        "LK": 7,
         "ES": 48,
         "CH": 8,
         "GB": 132,
@@ -42360,10 +43652,11 @@
     },
     {
       "key": "victoria",
-      "name": "Avenue Victoria",
-      "countries_count": 30,
-      "total_cities": 1820,
+      "name": "Victoria Lane",
+      "countries_count": 31,
+      "total_cities": 1824,
       "by_country": {
+        "LK": 4,
         "FR": 20,
         "DE": 6,
         "ES": 83,
@@ -42398,10 +43691,11 @@
     },
     {
       "key": "union",
-      "name": "Rue de l'Union",
-      "countries_count": 29,
-      "total_cities": 1881,
+      "name": "Union Road",
+      "countries_count": 30,
+      "total_cities": 1884,
       "by_country": {
+        "LK": 3,
         "FR": 95,
         "DE": 10,
         "ES": 97,
@@ -42468,6 +43762,43 @@
         "PH": 32,
         "AU": 17,
         "NZ": 6
+      }
+    },
+    {
+      "key": "hospital",
+      "name": "Hospital Road",
+      "countries_count": 29,
+      "total_cities": 845,
+      "by_country": {
+        "BD": 28,
+        "NP": 3,
+        "LK": 19,
+        "DE": 97,
+        "ES": 120,
+        "GB": 70,
+        "PT": 14,
+        "BR": 58,
+        "CO": 3,
+        "PE": 8,
+        "VE": 5,
+        "CL": 5,
+        "US": 183,
+        "CA": 18,
+        "MX": 26,
+        "CU": 5,
+        "DO": 10,
+        "PR": 3,
+        "GH": 7,
+        "NG": 5,
+        "KE": 6,
+        "ZW": 5,
+        "MU": 3,
+        "ZA": 29,
+        "IN": 64,
+        "PH": 5,
+        "MY": 25,
+        "AU": 14,
+        "NZ": 7
       }
     },
     {
@@ -42577,37 +43908,37 @@
       }
     },
     {
-      "key": "hospital",
-      "name": "Hospitalstraße",
+      "key": "park",
+      "name": "Park Road",
       "countries_count": 26,
-      "total_cities": 795,
+      "total_cities": 4254,
       "by_country": {
-        "DE": 97,
-        "ES": 120,
-        "GB": 70,
-        "PT": 14,
-        "BR": 58,
-        "CO": 3,
-        "PE": 8,
-        "VE": 5,
-        "CL": 5,
-        "US": 183,
-        "CA": 18,
-        "MX": 26,
-        "CU": 5,
-        "DO": 10,
-        "PR": 3,
-        "GH": 7,
-        "NG": 5,
-        "KE": 6,
-        "ZW": 5,
-        "MU": 3,
-        "ZA": 29,
-        "IN": 64,
-        "PH": 5,
-        "MY": 25,
-        "AU": 14,
-        "NZ": 7
+        "PK": 11,
+        "LK": 9,
+        "DE": 587,
+        "CH": 48,
+        "GB": 187,
+        "IE": 20,
+        "NL": 140,
+        "BE": 99,
+        "AT": 17,
+        "HU": 17,
+        "DK": 53,
+        "SE": 115,
+        "NO": 48,
+        "US": 2337,
+        "CA": 239,
+        "BZ": 3,
+        "TT": 4,
+        "TR": 83,
+        "ZW": 3,
+        "NA": 5,
+        "ZA": 37,
+        "IN": 46,
+        "PH": 25,
+        "MY": 3,
+        "AU": 81,
+        "NZ": 37
       }
     },
     {
@@ -42642,6 +43973,39 @@
         "PH": 14,
         "AU": 18,
         "NZ": 7
+      }
+    },
+    {
+      "key": "paris",
+      "name": "Paris Road",
+      "countries_count": 25,
+      "total_cities": 966,
+      "by_country": {
+        "PK": 4,
+        "FR": 235,
+        "DE": 3,
+        "ES": 115,
+        "GB": 15,
+        "PT": 8,
+        "RO": 14,
+        "BR": 177,
+        "AR": 15,
+        "PE": 20,
+        "CL": 16,
+        "EC": 8,
+        "PY": 3,
+        "UY": 3,
+        "US": 175,
+        "CA": 21,
+        "MX": 66,
+        "DO": 3,
+        "PR": 5,
+        "MA": 7,
+        "RE": 5,
+        "ZA": 7,
+        "ID": 4,
+        "PH": 26,
+        "AU": 11
       }
     },
     {
@@ -42744,38 +44108,6 @@
       }
     },
     {
-      "key": "park",
-      "name": "Parkstraße",
-      "countries_count": 24,
-      "total_cities": 4234,
-      "by_country": {
-        "DE": 587,
-        "CH": 48,
-        "GB": 187,
-        "IE": 20,
-        "NL": 140,
-        "BE": 99,
-        "AT": 17,
-        "HU": 17,
-        "DK": 53,
-        "SE": 115,
-        "NO": 48,
-        "US": 2337,
-        "CA": 239,
-        "BZ": 3,
-        "TT": 4,
-        "TR": 83,
-        "ZW": 3,
-        "NA": 5,
-        "ZA": 37,
-        "IN": 46,
-        "PH": 25,
-        "MY": 3,
-        "AU": 81,
-        "NZ": 37
-      }
-    },
-    {
       "key": "kennedy",
       "name": "Via Kennedy",
       "countries_count": 24,
@@ -42805,38 +44137,6 @@
         "PH": 8,
         "AU": 39,
         "NZ": 14
-      }
-    },
-    {
-      "key": "paris",
-      "name": "Rue de Paris",
-      "countries_count": 24,
-      "total_cities": 962,
-      "by_country": {
-        "FR": 235,
-        "DE": 3,
-        "ES": 115,
-        "GB": 15,
-        "PT": 8,
-        "RO": 14,
-        "BR": 177,
-        "AR": 15,
-        "PE": 20,
-        "CL": 16,
-        "EC": 8,
-        "PY": 3,
-        "UY": 3,
-        "US": 175,
-        "CA": 21,
-        "MX": 66,
-        "DO": 3,
-        "PR": 5,
-        "MA": 7,
-        "RE": 5,
-        "ZA": 7,
-        "ID": 4,
-        "PH": 26,
-        "AU": 11
       }
     },
     {
@@ -42901,6 +44201,68 @@
         "PH": 9,
         "AU": 19,
         "NZ": 4
+      }
+    },
+    {
+      "key": "main",
+      "name": "Main Road / مین بازار",
+      "countries_count": 23,
+      "total_cities": 2545,
+      "by_country": {
+        "PK": 33,
+        "BD": 4,
+        "NP": 3,
+        "LK": 18,
+        "DE": 108,
+        "GB": 129,
+        "IE": 27,
+        "NL": 3,
+        "GY": 3,
+        "US": 1858,
+        "CA": 116,
+        "PR": 3,
+        "TT": 4,
+        "GH": 3,
+        "UG": 5,
+        "ZM": 3,
+        "ZW": 3,
+        "ZA": 36,
+        "IN": 89,
+        "PH": 45,
+        "MM": 6,
+        "AU": 28,
+        "NZ": 18
+      }
+    },
+    {
+      "key": "school",
+      "name": "School Road",
+      "countries_count": 23,
+      "total_cities": 1408,
+      "by_country": {
+        "PK": 18,
+        "BD": 9,
+        "NP": 5,
+        "LK": 21,
+        "DE": 3,
+        "GB": 172,
+        "IE": 5,
+        "NL": 164,
+        "BE": 90,
+        "US": 743,
+        "CA": 26,
+        "TT": 4,
+        "NG": 6,
+        "KE": 3,
+        "ZW": 3,
+        "MU": 9,
+        "NA": 4,
+        "ZA": 25,
+        "IN": 54,
+        "PH": 3,
+        "MM": 7,
+        "AU": 22,
+        "NZ": 12
       }
     },
     {
@@ -43028,6 +44390,37 @@
       }
     },
     {
+      "key": "golf",
+      "name": "Golf Road",
+      "countries_count": 23,
+      "total_cities": 553,
+      "by_country": {
+        "PK": 3,
+        "IT": 5,
+        "FR": 47,
+        "DE": 40,
+        "ES": 25,
+        "GB": 43,
+        "NL": 7,
+        "BE": 7,
+        "DK": 11,
+        "SE": 14,
+        "NO": 4,
+        "FI": 5,
+        "BR": 6,
+        "AR": 5,
+        "US": 224,
+        "CA": 50,
+        "ZA": 16,
+        "IN": 3,
+        "ID": 8,
+        "PH": 7,
+        "MY": 3,
+        "AU": 12,
+        "NZ": 8
+      }
+    },
+    {
       "key": "washington",
       "name": "Viale Washington",
       "countries_count": 22,
@@ -43056,99 +44449,9 @@
         "AU": 16,
         "NZ": 8
       }
-    },
-    {
-      "key": "roma",
-      "name": "Via Roma",
-      "countries_count": 22,
-      "total_cities": 1783,
-      "by_country": {
-        "IT": 1015,
-        "ES": 135,
-        "GB": 5,
-        "PT": 8,
-        "RO": 8,
-        "GR": 3,
-        "BR": 218,
-        "AR": 38,
-        "PE": 27,
-        "VE": 3,
-        "CL": 30,
-        "EC": 6,
-        "BO": 5,
-        "UY": 5,
-        "US": 125,
-        "CA": 4,
-        "MX": 112,
-        "PR": 4,
-        "ZA": 6,
-        "PH": 9,
-        "AU": 14,
-        "NZ": 3
-      }
-    },
-    {
-      "key": "flores",
-      "name": "Calle de las Flores / Carrer de les Flors",
-      "countries_count": 22,
-      "total_cities": 1462,
-      "by_country": {
-        "ES": 131,
-        "PT": 95,
-        "NL": 19,
-        "BR": 764,
-        "AR": 9,
-        "CO": 5,
-        "PE": 7,
-        "VE": 7,
-        "CL": 7,
-        "EC": 5,
-        "BO": 5,
-        "UY": 10,
-        "US": 81,
-        "MX": 248,
-        "CR": 6,
-        "CU": 4,
-        "DO": 4,
-        "PR": 6,
-        "AO": 3,
-        "ID": 25,
-        "PH": 17,
-        "AU": 4
-      }
-    },
-    {
-      "key": "santa maria",
-      "name": "Via Santa Maria",
-      "countries_count": 22,
-      "total_cities": 1441,
-      "by_country": {
-        "IT": 181,
-        "FR": 4,
-        "ES": 160,
-        "PT": 33,
-        "BR": 483,
-        "AR": 31,
-        "PE": 61,
-        "VE": 5,
-        "CL": 60,
-        "EC": 8,
-        "BO": 6,
-        "PY": 4,
-        "UY": 6,
-        "US": 147,
-        "CA": 5,
-        "MX": 188,
-        "BZ": 3,
-        "SV": 3,
-        "CU": 3,
-        "DO": 5,
-        "PR": 9,
-        "PH": 36
-      }
     }
   ],
-  "total_with_founded_year": 9756,
-  "total_with_road_width": 22997,
+  "total_with_founded_year": 9801,
+  "total_with_road_width": 23159,
   "ms_road_detections_drop": "2025.04.28"
 }

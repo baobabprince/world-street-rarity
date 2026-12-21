@@ -60,7 +60,8 @@ USER_AGENT = (
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 WIKIDATA_LANGS = (
     "en|pt|es|fr|de|it|nl|da|sv|nb|no|sl|bg|el|sr|hr|bs|pl|ro|cs|sk|hu|fi|et|lv|lt|uk|ru|he|sq|ca|gl|eu|is|ga|cy|mt|"
-    "tr|ar|af|sw|mg|so|am|hi|fa|id|ms|vi|th|tl|km|my|lo|kk|uz|ky|tg|tk|mn|ps|ka|hy|az|mi"
+    "tr|ar|af|sw|mg|so|am|hi|fa|id|ms|vi|th|tl|km|my|lo|kk|uz|ky|tg|tk|mn|ps|ka|hy|az|mi|"
+    "zh|ja|ko|ur|bn|ne|si|ta|dv|dz"
 )
 WIKIDATA_LANG_LIST = tuple(WIKIDATA_LANGS.split("|"))
 
@@ -89,6 +90,10 @@ ADMIN_REFORM_P31 = {
     "Q687188",    # ward of Vietnam (2025 admin reform)
     "Q2112349",   # district-level town of Vietnam
     "Q3249005",   # provincial city of Vietnam
+    "Q18670606",  # tehsil of Pakistan
+    "Q152732",    # district of Bangladesh (1984 admin reform)
+    "Q1230110",   # district of Sri Lanka (1978/1984 admin reform)
+    "Q3492039",   # municipality of Nepal (2014 municipal reform)
 }
 
 _TIME_RE = re.compile(r"^([+-])(\d{1,5})-")
@@ -218,6 +223,24 @@ _ADMIN_SUFFIXES = (
     " administrative post",
     " local board area",
     " local board",
+    " prefecture",
+    " special ward",
+    "-si",
+    "-gun",
+    "-gu",
+    " zila",
+    " upazila",
+    " city corporation",
+    " metropolitan city",
+    " sub-metropolitan city",
+    " rural municipality",
+    " city tehsil",
+    " city taluka",
+    "市",
+    "区",
+    "區",
+    "縣",
+    "县",
 )
 
 _WIKI_LANG_MAP = {
@@ -228,6 +251,8 @@ _WIKI_LANG_MAP = {
     "en_us": "en",
     "en_in": "en",
     "en_au": "en",
+    "en_pk": "en",
+    "en_bd": "en",
 }
 
 
@@ -549,10 +574,17 @@ def fetch_overture_qids(release: str, needed_ids: set[str], countries: list[str]
         print(f"Stage A: All {len(needed_ids):,} city division IDs checked in {QID_CACHE.name}.", flush=True)
         return cached
 
-    div_url = f"s3://overturemaps-us-west-2/release/{release}/theme=divisions/type=division/*"
+    from overture_fast import local_division_cache_paths
+    local_divs = local_division_cache_paths(release, sorted(set(countries)))
+    div_url = (
+        local_divs[0].as_posix()
+        if local_divs is not None
+        else f"s3://overturemaps-us-west-2/release/{release}/theme=divisions/type=division/*"
+    )
     cc_sql = ", ".join(f"'{c}'" for c in sorted(set(countries)))
+    src_note = "local cache" if local_divs is not None else "S3"
     print(
-        f"Stage A: Fetching Overture ({release}) division QIDs for {len(missing):,} cities "
+        f"Stage A: Fetching Overture ({release}) division QIDs ({src_note}) for {len(missing):,} cities "
         f"across {len(set(countries))} countries...",
         flush=True,
     )
@@ -665,10 +697,17 @@ def fetch_locality_qids_in_polygons(
     wanted_df = pd.DataFrame(wanted_rows)
     ov_countries = sorted(wanted_df["overture_country"].unique().tolist())
     ov_sql = ", ".join(f"'{c}'" for c in ov_countries)
-    div_url = f"s3://overturemaps-us-west-2/release/{release}/theme=divisions/type=division/*"
+    from overture_fast import local_division_cache_paths
+    local_divs = local_division_cache_paths(release, ov_countries)
+    div_url = (
+        local_divs[0].as_posix()
+        if local_divs is not None
+        else f"s3://overturemaps-us-west-2/release/{release}/theme=divisions/type=division/*"
+    )
+    src_note = "local cache" if local_divs is not None else "S3"
 
     print(
-        f"Stage B: Spatial-joining {len(missing_items):,} polygons against Overture `locality` QIDs "
+        f"Stage B: Spatial-joining {len(missing_items):,} polygons against Overture `locality` QIDs ({src_note}) "
         f"across {len(ov_countries)} Overture countries...",
         flush=True,
     )
@@ -784,6 +823,10 @@ def fetch_wikidata_entities(
             done += 1
             if done % 30 == 0 or done == len(batches):
                 print(f"  Completed {done}/{len(batches)} entity batches ({time.time() - t0:.1f}s)...", flush=True)
+                FOUNDED_V2_CACHE.write_text(
+                    json.dumps(cached, ensure_ascii=False, separators=(",", ":")),
+                    encoding="utf-8",
+                )
 
     FOUNDED_V2_CACHE.write_text(
         json.dumps(cached, ensure_ascii=False, separators=(",", ":")),
@@ -1029,6 +1072,13 @@ def fetch_geosearch_qids(
                 done += 1
                 if done % 200 == 0 or done == len(zero_qid_todo):
                     print(f"  Stage D2 {done}/{len(zero_qid_todo)} ({time.time() - t_d2:.1f}s)...", flush=True)
+                    with lock:
+                        partial = dict(cached)
+                        for _, cc_item in todo:
+                            cid_item = cc_item["id"]
+                            if cid_item in matched_qids_by_cid:
+                                partial[cid_item] = matched_qids_by_cid[cid_item][:3]
+                    GEOSEARCH_QID_CACHE.write_text(json.dumps(partial, separators=(",", ":")), encoding="utf-8")
 
     for _, c in todo:
         cid = c["id"]

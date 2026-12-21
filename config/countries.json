@@ -1931,6 +1931,77 @@
       "center": [-16.5, 167.5],
       "zoom": 6,
       "color": "#16a34a"
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "languages": ["ur", "en", "en_pk"],
+      "lang_tags": {"ur": "ur", "en": ["en", "en_pk"]},
+      "area_mode": "locality",
+      "include_null_pop": true,
+      "unify_regions": [
+        {
+          "overture_region": "PK-IS",
+          "name": "Islamabad",
+          "local_name": "اسلام آباد",
+          "population": 1108872
+        }
+      ],
+      "bbox": [60.8, 23.6, 77.9, 37.2],
+      "road_bboxes": [
+        [60.8, 23.6, 71.0, 37.2],
+        [71.0, 23.6, 77.9, 37.2]
+      ],
+      "center": [30.4, 69.3],
+      "zoom": 5,
+      "color": "#16a34a"
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "languages": ["bn", "en", "en_bd"],
+      "lang_tags": {"bn": "bn", "en": ["en", "en_bd"]},
+      "area_mode": "county_spatial",
+      "exclude_names": [
+        "বাংলাদেশে রোহিঙ্গা শরণার্থী শিবির",
+        "Rohingya Refugee Camp in Bangladesh"
+      ],
+      "bbox": [88.0, 20.6, 92.7, 26.7],
+      "center": [23.7, 90.4],
+      "zoom": 7,
+      "color": "#059669"
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "languages": ["ne", "en"],
+      "area_mode": "locality_or_county_spatial",
+      "include_null_pop": true,
+      "bbox": [80.0, 26.3, 88.3, 30.5],
+      "center": [28.4, 84.1],
+      "zoom": 7,
+      "color": "#dc2626"
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "languages": ["en", "si", "ta"],
+      "area_mode": "county_spatial",
+      "bbox": [79.5, 5.8, 82.0, 9.9],
+      "center": [7.87, 80.77],
+      "zoom": 7,
+      "color": "#f59e0b"
+    },
+    {
+      "code": "BT",
+      "name": "Bhutan",
+      "languages": ["dz", "en"],
+      "area_mode": "locality",
+      "include_null_pop": true,
+      "bbox": [88.7, 26.6, 92.2, 28.4],
+      "center": [27.45, 90.4],
+      "zoom": 8,
+      "color": "#d97706"
     }
   ]
 }

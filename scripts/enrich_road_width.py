@@ -24,6 +24,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import io
 import json
 import math
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,6 +36,8 @@ import pyarrow.parquet as pq
 import requests
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 ROOT = SCRIPT_DIR.parent
 CACHE_DIR = ROOT / ".cache"
 DATA_DIR = ROOT / "data"
@@ -213,6 +216,11 @@ ISO2_TO_MS_CODES: dict[str, list[str]] = {
     "NC": ["NCL"],
     "PF": ["PYF"],
     "VU": ["VUT"],
+    "PK": ["PAK", "IND"],
+    "BD": ["BGD", "IND"],
+    "NP": ["NPL", "IND"],
+    "LK": ["LKA"],
+    "BT": ["BTN", "IND"],
 }
 
 WIDTH_FIELDS = (
@@ -348,6 +356,8 @@ def fetch_city_polygons(
         overture_country = c_cfg.get("overture_country", code)
         ov_list = overture_country if isinstance(overture_country, list) else [overture_country]
         area_mode = c_cfg.get("area_mode", "locality")
+        if area_mode == "country_union":
+            continue
         subtype = _AREA_MODE_TO_SUBTYPE.get(area_mode, "locality")
         allow_county = area_mode == "locality_or_county_spatial"
         allow_region = bool(c_cfg.get("unify_regions"))
@@ -443,6 +453,79 @@ def fetch_city_polygons(
             extra += f" AND a.region IN ({reg_sql})"
         ov_subtype_clauses.append(f"(a.country = '{oc}' AND a.subtype IN ({st_sql}){extra})")
     ov_subtype_sql = " OR ".join(ov_subtype_clauses)
+
+    from overture_fast import local_division_cache_paths
+    local_divs = local_division_cache_paths(release, ov_countries)
+    if local_divs is not None:
+        local_area_pq = local_divs[1]
+        print(
+            f"Extracting city polygons from local cache {local_area_pq.name} "
+            f"for {len(wanted_df):,} cities across {len(ov_countries)} Overture countries...",
+            flush=True,
+        )
+        t0 = time.time()
+        tmp_pq = polygons_pq.with_suffix(".tmp.parquet")
+        union_existing_sql = (
+            f"UNION ALL SELECT country_code, city_id, geom_wkb, xmin, xmax, ymin, ymax FROM read_parquet('{polygons_pq.as_posix()}')"
+            if has_existing
+            else ""
+        )
+        con = duckdb.connect()
+        con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
+        con.register("wanted_cities", wanted_df)
+        con.execute(
+            f"""
+            COPY (
+                SELECT w.country_code,
+                       a.division_id AS city_id,
+                       ST_AsWKB(ST_Union_Agg(a.geometry)) AS geom_wkb,
+                       MIN(a.bbox.xmin) AS xmin,
+                       MAX(a.bbox.xmax) AS xmax,
+                       MIN(a.bbox.ymin) AS ymin,
+                       MAX(a.bbox.ymax) AS ymax
+                FROM read_parquet('{local_area_pq.as_posix()}') a
+                JOIN wanted_cities w
+                  ON a.division_id = w.city_id
+                 AND a.country = w.overture_country
+                 AND (
+                     a.subtype = w.allowed_subtype
+                     OR (w.allow_county AND a.subtype = 'county')
+                     OR (w.allow_region AND a.subtype = 'region')
+                 )
+                 AND (
+                     w.lat IS NULL OR w.lon IS NULL OR (
+                         a.bbox.xmax >= w.lon - 5.0 AND a.bbox.xmin <= w.lon + 5.0
+                         AND a.bbox.ymax >= w.lat - 5.0 AND a.bbox.ymin <= w.lat + 5.0
+                     )
+                 )
+                WHERE a.country IN ({ov_sql})
+                  AND a.is_land = true
+                  AND ({ov_subtype_sql})
+                GROUP BY w.country_code, a.division_id
+                {union_existing_sql}
+            ) TO '{tmp_pq.as_posix()}' (FORMAT PARQUET)
+            """
+        )
+        con.close()
+        tmp_pq.replace(polygons_pq)
+        con = duckdb.connect()
+        stats = con.execute(
+            f"SELECT country_code, COUNT(*) AS cnt FROM read_parquet('{polygons_pq.as_posix()}') GROUP BY country_code"
+        ).fetchall()
+        con.close()
+        matched_map = dict(stats)
+        total_matched = sum(matched_map.values())
+        print(
+            f"Cached {total_matched:,}/{total_wanted:,} city polygons from local cache "
+            f"({total_matched / max(1, total_wanted) * 100.0:.1f}%) in {time.time() - t0:.1f}s",
+            flush=True,
+        )
+        for code in sorted({r["country_code"] for r in wanted_rows}):
+            exp_n = len(cities_by_cc.get(code, []))
+            got_n = matched_map.get(code, 0)
+            if got_n < exp_n:
+                print(f"  [{code}] Polygon note: matched {got_n}/{exp_n} cities", flush=True)
+        return polygons_pq
 
     print(
         f"Fetching Overture ({release}) division_area polygons via metadata + targeted row groups "
@@ -650,6 +733,26 @@ def extract_country_widths(
         )
 
     ms_codes = ISO2_TO_MS_CODES[code]
+    if not ms_codes:
+        con_empty = duckdb.connect()
+        con_empty.execute(
+            f"""
+            COPY (
+                SELECT ''::VARCHAR AS city_id,
+                       0::INTEGER AS ms_road_segs,
+                       0.0::DOUBLE AS mean_width_m,
+                       0.0::DOUBLE AS median_width_m,
+                       0.0::DOUBLE AS p25_width_m,
+                       0.0::DOUBLE AS p75_width_m,
+                       0.0::DOUBLE AS p90_width_m,
+                       0.0::DOUBLE AS wide_road_pct
+                WHERE false
+            ) TO '{out_pq.as_posix()}' (FORMAT PARQUET)
+            """
+        )
+        con_empty.close()
+        print(f"[{code}] Upstream Microsoft ML Road Detections partition absent; wrote empty cache", flush=True)
+        return out_pq
     urls = [f"{MS_BASE_URL}/country={mc}/{mc}.parquet" for mc in ms_codes]
     url_list = "[" + ", ".join(f"'{u}'" for u in urls) + "]"
 
