@@ -389,3 +389,51 @@ td.best-val { font-weight: 800; color: var(--gold); }
   .atlas-controls .ctl-field, .lab-controls .ctl-field { flex: 1 1 140px; }
   .ctl-select { width: 100%; }
 }
+
+/* stories (phase 3) */
+.story-head .story-hero-stat {
+  font-family: var(--font-display); font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+  font-weight: 650; margin: 22px 0 16px; color: var(--muted);
+}
+.story-hero-stat .num { color: var(--gold); font-weight: 800; }
+.story-body { display: grid; gap: 20px; padding-top: 26px; max-width: 980px; }
+.story-p { font-size: 1.08rem; line-height: 1.7; color: var(--text); margin: 0; max-width: 72ch; }
+.story-p em { color: var(--gold); }
+.story-caveat {
+  margin: 0; padding: 14px 18px; border-left: 3px solid var(--gold);
+  background: var(--surface); border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  color: var(--muted); font-size: .94rem; max-width: 72ch;
+}
+.story-figure { margin: 0; }
+.story-figure figcaption { margin-top: 14px; font-size: .86rem; }
+.story-figure table.data { width: 100%; }
+.story-bar-row { grid-template-columns: minmax(180px, 1.2fr) 1fr 110px; }
+.story-bar-row .mini-bar-label { white-space: normal; }
+.story-explore { display: grid; gap: 10px; padding: 6px 0 2px; }
+.story-nav {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  padding-top: 34px; padding-bottom: 10px; max-width: 980px;
+}
+.story-nav .card:last-child { text-align: right; }
+.diverging-track {
+  position: relative; height: 7px; background: var(--bg-2);
+  border-radius: 99px;
+}
+.diverging-zero {
+  position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px;
+  background: var(--border);
+}
+.diverging-dot {
+  position: absolute; top: 50%; width: 13px; height: 13px; border-radius: 50%;
+  transform: translate(-50%, -50%); border: 2px solid var(--bg);
+}
+@media (max-width: 720px) {
+  .story-bar-row { grid-template-columns: 1fr 84px; }
+  .story-bar-row .mini-bar-track, .story-bar-row .diverging-track { grid-column: 1 / -1; order: 3; }
+  .story-nav { grid-template-columns: 1fr; }
+  .story-figure { overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  a.card:hover { transform: none; }
+}

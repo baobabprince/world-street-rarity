@@ -6,8 +6,8 @@ import {
 import { fmt, PageHead, Skeleton } from '../components/ui';
 import { parseQuery, globalFilterSchema } from '../urlstate';
 
-/* Section views: Names / Cities / Stories / Method.
-   Atlas + Lab are full views (phase 2); Stories chapters arrive phase 3. */
+/* Section views: Names / Cities / Method. Atlas, Lab (phase 2) and
+   Stories chapters (phase 3) are full lazy views of their own. */
 
 export function Names() {
   const [top, setTop] = useState<NameRow[] | null>(null);
@@ -114,37 +114,6 @@ export function Cities({ query }: { query: string }) {
             <CityTable cities={generic} title="Least original" />
           </>
         )}
-      </div>
-    </main>
-  );
-}
-
-const STORIES = [
-  ['The clichés', 'tag-gold', 'Church Road, Via Roma ×1,015, and the Scandinavian birch belt.'],
-  ['Exported names', 'tag-teal', 'Freedom in 98 countries; Pasteur beats Columbus; Lenin still owns Belarus’s widest roads.'],
-  ['Prestige & gender', 'tag-violet', 'Founders get boulevards, women get lanes — measured in metres.'],
-  ['Urban geometry', 'tag-sky', '62 m streets in Sicily, 3.1 km in Brazil; Finland is narrow, Saudi Arabia is wide.'],
-  ['Numbered nations', 'tag-coral', 'Colombia is 83.8% numbered streets. What does that say about planning?'],
-  ['The age of cities', 'tag-green', 'Ancient cities invent; 19th-century cities copy; new cities invent again.'],
-] as const;
-
-export function Stories() {
-  return (
-    <main>
-      <PageHead eyebrow="Stories" title="Chapters from the atlas">
-        Short, visual essays built on live data. Full chapters arrive in phase 3;
-        the findings below are already computed and verified.
-      </PageHead>
-      <div class="wrap" style={{ paddingTop: 28 }}>
-        <div class="card-grid">
-          {STORIES.map(([title, cls, body]) => (
-            <a class="card" key={title} href="#/lab">
-              <div class={`tag ${cls}`}>Chapter</div>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </a>
-          ))}
-        </div>
       </div>
     </main>
   );

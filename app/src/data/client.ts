@@ -214,3 +214,83 @@ export async function loadFootprint(key: string): Promise<[number, number][]> {
   for (let i = 0; i + 1 < flat.length; i += 2) points.push([flat[i], flat[i + 1]]);
   return points;
 }
+
+/* ---------- stories (phase 3 chapters; computed in build-indexes) ---------- */
+export interface StoryCity {
+  name: string; cc: string; slug: string; streets: number;
+  rarity: number; exclusive: number; numbered: number;
+  [k: string]: string | number | null;
+}
+export interface Canon { cc: string; country: string; key: string; name: string;
+  n: number; total: number; pct: number }
+export interface NameStat { key: string; display: string; cities: number;
+  countries: number; top: [string, number][] }
+export interface PrestigeName { label: string; local: string; category: string;
+  len_m: number; width_m: number; width_delta_m: number; art_pct: number; cities: number }
+export interface StoriesData {
+  cliches: {
+    canons: Canon[]; birch: Canon[];
+    park: NameStat & { us: Canon; us_median_rarity: number; us_exclusive: number };
+    country_rarity: { least: { cc: string; name: string; cities: number;
+      median_rarity: number; exclusive: number }[];
+      most: { cc: string; name: string; cities: number;
+      median_rarity: number; exclusive: number }[] };
+    least_original: StoryCity[]; most_original: StoryCity[];
+    bangkok: StoryCity & { commonest_n: number }; hoffman: StoryCity;
+  };
+  exported: {
+    concepts: { id: string; label: string; countries: number; cities: number;
+      variants: { cc: string; display: string; key: string; n: number }[] }[];
+    people: { label: string; gender: string | null; countries: number; cities: number }[];
+    women_top: { label: string; countries: number; cities: number }[];
+    people_total: number; starter_pack: NameStat[]; place_exports: NameStat[];
+    herzl: NameStat; herzl_latin: NameStat;
+    dna: { cc: string; name: string; theme: string; share: number; classified_pct: number }[];
+    themes_meta: { id: string; label: string; color: string }[];
+  };
+  prestige: {
+    il_categories: { label: string; color: string; sample_names: number;
+      med_len_m: number; med_width_m: number; width_delta_m: number; art_pct: number }[];
+    il_names: PrestigeName[]; by_names: PrestigeName[]; it_names: PrestigeName[];
+    divide: { cc: string; country: string; cities: number; ratio_gap: number;
+      low_label: string; high_label: string }[];
+    gender: { cc: string; name: string; n_humans: number; n_female: number;
+      female_pct: number; weighted_female_pct: number;
+      top_women: GenderPerson[]; top_men: GenderPerson[] }[];
+    gender_coverage: { evaluated: number; classified: number; classified_pct: number };
+  };
+  geometry: {
+    gap_countries_pos: { cc: string; name: string; gap: number; pct: number }[];
+    gap_countries_neg: { cc: string; name: string; gap: number; pct: number }[];
+    gap_cities_pos: StoryCity[]; gap_cities_neg: StoryCity[];
+    width_cities_wide: StoryCity[]; width_cities_narrow: StoryCity[];
+    width_countries: { cc: string; name: string; median_width: number }[];
+    length_cities_long: StoryCity[]; length_cities_short: StoryCity[];
+    scaling: { cc: string; name: string; cities: number; exponent: number; r: number }[];
+  };
+  numbered: {
+    countries: { cc: string; name: string; cities: number; numbered: number;
+      median_rarity: number }[];
+    turkey: { cc: string; name: string; numbered: number };
+    baghdad: StoryCity; colombia_top: Canon; cities_top: StoryCity[];
+  };
+  age: {
+    eras: { label: string; n: number; median_rarity: number; median_width: number }[];
+    coverage_pct: number; dated: number; total: number;
+    oldest: StoryCity[]; newest: StoryCity[]; jericho: StoryCity;
+  };
+  ilps: {
+    il: { cities: number; median_rarity: number; mean_exclusive: number;
+      top_shared: { key: string; name: string; n: number; pct: number }[] };
+    ps: { cities: number; median_rarity: number; mean_exclusive: number;
+      top_shared: { key: string; name: string; n: number; pct: number }[] };
+    groups: { group: string; n: number; median_rarity: number;
+      median_within_group: number | null; median_il_pool: number;
+      median_he_script: number; median_ar_script: number;
+      median_il_overlap: number; median_streets: number }[];
+    ps_cities: { name: string; slug: string; group: string; streets: number;
+      rarity: number; within_group: number | null; il_pool: number;
+      he_script: number; ar_script: number; il_overlap: number }[];
+  };
+}
+export const loadStories = () => load<StoriesData>('stories.json');

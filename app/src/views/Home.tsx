@@ -117,7 +117,7 @@ export function Home() {
       ],
     },
     {
-      tag: 'Prestige, in metres', cls: 'tag-coral', href: '#/stories',
+      tag: 'Prestige, in metres', cls: 'tag-coral', href: '#/stories/prestige-gender',
       big: `${fmt(f.prestige.founders_len)}m vs ${fmt(f.prestige.women_len)}m`,
       title: 'Founders get boulevards, women get lanes',
       body: `In Israel, streets honouring prime ministers & founders run a median ${fmt(f.prestige.founders_len)} m; streets honouring women, ${fmt(f.prestige.women_len)} m.`,
@@ -218,17 +218,18 @@ export function Home() {
           <div class="section-head">
             <div>
               <h2>Chapters from the atlas</h2>
-              <p>Short, visual essays. Full chapters land in phase 3; the findings are already live.</p>
+              <p>Seven short, visual essays on live data — clichés, exported names, prestige, geometry, numbers, age, and a methodological chapter on Israel/Palestine.</p>
             </div>
           </div>
           <div class="card-grid">
             {[
-              ['The clichés', 'tag-gold', f ? `Church Road in ${f.church.gb[0]} of ${f.church.gb[1]} British cities, Via Roma, and the Scandinavian birch belt.` : 'Church Road, Via Roma, and the Scandinavian birch belt.', '#/name/church'],
-              ['Exported names', 'tag-teal', f ? `Freedom in ${f.freedom.countries} countries; Pasteur beats Columbus; Lenin still owns Belarus’s widest roads.` : 'Freedom across languages; Pasteur beats Columbus.', '#/concept/freedom'],
-              ['Prestige & gender', 'tag-violet', 'Founders get boulevards, women get lanes — measured in metres.', '#/stories'],
-              ['Urban geometry', 'tag-sky', 'Tiny lanes in Sicily, endless avenues in Brazil; Finland is narrow, Saudi Arabia is wide.', '#/lab'],
-              ['Numbered nations', 'tag-green', f ? `Colombia is ${fmt(f.numbered.colombia, 1)}% numbered streets. What does that say about planning?` : 'When streets are numbers, not names.', '#/country/CO'],
-              ['The age of cities', 'tag-coral', 'Ancient cities invent; 19th-century cities copy; new cities invent again.', '#/stories'],
+              ['The clichés', 'tag-gold', f ? `Church Road in ${f.church.gb[0]} of ${f.church.gb[1]} British cities, Via Roma, and the Scandinavian birch belt.` : 'Church Road, Via Roma, and the Scandinavian birch belt.', '#/stories/cliches'],
+              ['Exported names', 'tag-teal', f ? `Freedom in ${f.freedom.countries} countries; Pasteur beats Columbus; Lenin still owns Belarus’s widest roads.` : 'Freedom across languages; Pasteur beats Columbus.', '#/stories/exported-names'],
+              ['Prestige & gender', 'tag-violet', 'Founders get boulevards, women get lanes — measured in metres.', '#/stories/prestige-gender'],
+              ['Urban geometry', 'tag-sky', 'Tiny lanes in Sicily, endless avenues in Brazil; Finland is narrow, Saudi Arabia is wide.', '#/stories/urban-geometry'],
+              ['Numbered nations', 'tag-green', f ? `Colombia is ${fmt(f.numbered.colombia, 1)}% numbered streets. What does that say about planning?` : 'When streets are numbers, not names.', '#/stories/numbered-nations'],
+              ['The age of cities', 'tag-coral', 'Ancient cities invent; 19th-century cities copy; new cities invent again.', '#/stories/age-of-cities'],
+              ['Israel / Palestine', 'tag-gold', 'Two naming systems, one dataset — a methodological chapter on script groups and pools.', '#/stories/israel-palestine'],
             ].map(([title, cls, body, href]) => (
               <a class="card" key={title} href={href}>
                 <div class={`tag ${cls}`}>Chapter</div>

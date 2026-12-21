@@ -1,4 +1,4 @@
-# World Street Rarity — redesigned app (Phase 2: Atlas + Research Lab)
+# World Street Rarity — redesigned app (Phase 3: Story chapters)
 
 The new atlas + research-lab frontend. It lives beside the current site
 (`../index.html` + `../assets/`) and does not modify it. Deployment is not
@@ -6,9 +6,9 @@ wired yet; the build is static and GitHub-Pages-compatible (relative base).
 
 Phase 1 delivered: full editorial Home, production global search (⌘K),
 rich City / Country / Name / Concept profiles, compare tray.
-Phase 2 delivers: the MapLibre GL **Atlas** and the full **Research Lab**
-(scatter, distributions, compare, table) — see below. Stories chapters
-remain shells until phase 3.
+Phase 2 delivered: the MapLibre GL **Atlas** and the full **Research Lab**
+(scatter, distributions, compare, table). Phase 3 delivers the seven
+**Story chapters** — see below.
 
 ## Run / build
 
@@ -18,7 +18,7 @@ npm install
 npm run dev        # builds data indexes, then Vite dev server
 npm run build      # builds indexes + typechecks + production build to dist/
 npm run preview    # serve dist/ locally
-npm test           # vitest: URL state + logic + lab stats (47 tests)
+npm test           # vitest: URL state + logic + lab stats + stories (53 tests)
 npm run indexes    # regenerate data indexes only
 ```
 
@@ -39,8 +39,8 @@ app/
     data/client.ts           lazy data client, in-memory cache, no cache-busting
     components/              Header/Footer, SearchBox (⌘K), CompareTray
     views/                   Home, Atlas (MapLibre, lazy), Lab (lazy),
-                             Sections (Names/Cities/Stories/Method),
-                             Profiles (city/country/name/concept), Compare
+                             Stories (7 chapters, lazy), Sections
+                             (Names/Cities/Method), Profiles, Compare
     views/lab/               Scatter, Distributions, Table, ComparePanel, state
     lib/metrics.ts           metric registry (labels, domains, explanations)
     lib/stats.ts             correlation / OLS / brush / percentiles
@@ -50,7 +50,7 @@ app/
 ```
 
 Routes: `#/` home · `#/atlas` · `#/names` · `#/cities` · `#/lab` ·
-`#/stories` · `#/method` · `#/city/:cc/:slug` · `#/country/:cc` ·
+`#/stories` · `#/stories/:slug` · `#/method` · `#/city/:cc/:slug` · `#/country/:cc` ·
 `#/name/:key` · `#/concept/:id` · `#/compare?cities=CC/slug,...`.
 Filter state lives in the query string, e.g. `#/lab?x=founded&y=rarity&min=500`,
 `#/atlas?name=church&metric=width&min=1000`, so every
@@ -72,6 +72,7 @@ headline number on Home comes from the computed `findings` object in
 | `cities-lab.json` | full columnar city index: all numeric fields, macro-region, PS fields (Atlas/Lab, lazy) | 1,606 KB |
 | `concept-footprints/<id>.json` | per-concept city coordinates, union of variant forms (Atlas, lazy) | largest 28 KB |
 | `compare-presets.json` | old site's 12 compare presets resolved to city ids | 0.6 KB |
+| `stories.json` | phase-3 chapter data: canons, concepts, prestige, geometry, numbered, eras, IL/PS groups (lazy, stories route only) | 9.5 KB |
 | `city-files/<CC>.json` | full city records per country, percentiles + name samples (lazy; IL 13 KB, TH 24 KB, US 594 KB worst) | per country |
 | `countries-full.json` | country profile data: DNA inputs, scaling, correlations, extremes, top clichés | 89 KB |
 | `concepts.json` | 354 concepts + variants, country theme DNA, gender balance, global people | 132 KB |
@@ -178,8 +179,44 @@ CSV/PS fields; macro-regions and historical eras verbatim.
 - Globe projection (MapLibre globe is available; mercator chosen for
   point legibility — revisit in phase 4 polish).
 
-## Phase 3 next steps (per approved plan)
+## Phase 3 contents
 
-1. Story chapters (6–7) with live visuals linked into Atlas/Lab/profiles.
-2. Then phase 4: accessibility/mobile/perf polish, SEO/OG, full
-   feature-checklist pass, cutover replacing the live site (with approval).
+**Stories (`#/stories`, `#/stories/:slug`)** — seven chapters, each with
+editorial text, 3–5 live visuals from `stories.json` (computed at
+index-build time; lookups throw on missing data), explore-yourself deep
+links into Atlas/Lab/profiles with preset URL state, caveats at point of
+use, share-link copy, prev/next navigation. Home chapter cards and the
+findings wall link into real chapters.
+
+1. **The clichés** — national canons (Church Road 188/191 GB, Via Roma
+   1,015 IT), birch belt DK/SE/FI, Park in 2,337 US cities, least/most
+   original big cities, country rarity extremes.
+2. **Exported names** — Freedom concept 98 countries / 6,224 cities with
+   local forms, Pasteur vs Columbus vs JFK, the 3 women in the top 60,
+   developer starter pack, place-name exports (Jerusalem 311 cities),
+   country theme DNA.
+3. **Prestige & gender** — IL category medians (founders 693 m vs women
+   193 m), individual honours IL/BY/IT, international divide (IL 8.6×),
+   gender balance IT/NL/IL with top-250 caveat.
+4. **Urban geometry** — boulevard cliché gap diverging charts (Georgia
+   +7.0/96% vs Greece −14.2), city gap extremes, width extremes
+   (Putrajaya 16.79 m vs Alta 6.02 m), length extremes (Bronte 62 m vs
+   Casa Nova 3.1 km), scaling exponents in plain language.
+5. **Numbered nations** — Colombia 83.8%, Baghdad 93.4%, Turkey 30.1%,
+   most-numbered cities, methodology note on length inflation.
+6. **The age of cities** — era rarity curve (pre-0 CE 65.5 → 1800–1900
+   30.0 → 2000+ 47.6, cities ≥100 streets), width by era, oldest/newest,
+   founding-coverage caveat (42.5%).
+7. **Israel / Palestine** — neutral methodological chapter: script-group
+   medians (native / within-group / IL-pool rarity, overlap), top shared
+   names both files, full PS locality table, Jerusalem mixed/disputed,
+   coverage caveats. Existing IL/PS scores untouched.
+
+Payload: Stories JS chunk 9.8 KB gzip + stories.json 9.5 KB gzip, both
+lazy; initial payload unchanged (~53 KB gzip).
+
+## Phase 4 next steps (per approved plan)
+
+Accessibility/mobile/perf polish, SEO/OG share pages, methodology
+long-form, full old-site feature-checklist pass, then cutover replacing
+the live site (only with approval).

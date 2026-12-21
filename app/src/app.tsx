@@ -5,7 +5,7 @@ import { parseRoute, type Route } from './router';
 import { loadSummary } from './data/client';
 import { Footer, Header, PageHead } from './components/ui';
 import { Home } from './views/Home';
-import { Cities, Method, Names, Stories } from './views/Sections';
+import { Cities, Method, Names } from './views/Sections';
 import { CityProfile, CountryProfile, NameProfile, ConceptProfile } from './views/Profiles';
 
 /* Atlas (MapLibre), Lab and Compare are code-split: first paint stays lean. */
@@ -21,6 +21,17 @@ function lazyView(load: () => Promise<{ default: ComponentType<{ query: string }
 const Atlas = lazyView(() => import('./views/Atlas').then((m) => ({ default: m.Atlas })));
 const Lab = lazyView(() => import('./views/Lab').then((m) => ({ default: m.Lab })));
 const Compare = lazyView(() => import('./views/Compare').then((m) => ({ default: m.Compare })));
+/* Stories chunk carries all 7 chapters; data (stories.json) lazy-loads too. */
+function LazyStories({ slug }: { slug?: string }) {
+  const [Comp, setComp] = useState<ComponentType<{ slug?: string }> | null>(null);
+  useEffect(() => {
+    import('./views/Stories').then((m) => setComp(() => (props: { slug?: string }) =>
+      props.slug ? <m.StoryChapter slug={props.slug} /> : <m.StoriesIndex />)).catch(() => {});
+  }, []);
+  return Comp ? <Comp slug={slug} /> : (
+    <main><div class="wrap" style={{ paddingTop: 48 }}><Skeleton lines={8} /></div></main>
+  );
+}
 import { CompareTray } from './components/CompareTray';
 
 export function App() {
@@ -44,7 +55,8 @@ export function App() {
     case 'names': view = <Names />; break;
     case 'cities': view = <Cities query={route.query} />; break;
     case 'lab': view = <Lab query={route.query} />; break;
-    case 'stories': view = <Stories />; break;
+    case 'stories': view = <LazyStories />; break;
+    case 'story': view = <LazyStories slug={route.params.slug} />; break;
     case 'method': view = <Method />; break;
     case 'city': view = <CityProfile cc={route.params.cc} slug={route.params.slug} />; break;
     case 'country': view = <CountryProfile cc={route.params.cc} />; break;
@@ -63,7 +75,7 @@ export function App() {
 
   return (
     <>
-      <Header route={route.name} />
+      <Header route={route.name === 'story' ? 'stories' : route.name} />
       {view}
       <Footer updated={updated} />
       <CompareTray />

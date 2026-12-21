@@ -588,6 +588,246 @@ emit('compare-presets.json', CMP_PRESETS.map(([id, label, picks]) => ({
   }),
 })));
 
+/* ---------- stories (phase 3 chapters; every number computed, must() on
+   lookups so a data change fails the build instead of silently drifting) --- */
+const median = (vals) => {
+  const s = vals.filter((v) => v != null).sort((a, b) => a - b);
+  if (!s.length) return null;
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const cityRef = (c, extra = {}) => ({
+  name: c.name, cc: c.cc, slug: c.slug, streets: c.streets,
+  rarity: c.rarity, exclusive: c.exclusive, numbered: c.numbered, ...extra,
+});
+const findCity = (cc, name) =>
+  must(cities.find((c) => c.cc === cc && c.name === name), `story city ${cc}/${name}`);
+const canon = (cc, key) => {
+  const c = summaryCountry(cc); const t = topShared(cc, key);
+  return { cc, country: c.name, key, name: t.name, n: t.n_cities,
+    total: c.cities_count, pct: r1(t.pct_cities) };
+};
+const nameStat = (key) => {
+  // Exclude NY/SG benchmarks so story counts match the 163-country pool.
+  const agg = must(nameAgg.get(key), `story name key ${key}`);
+  const entries = [...agg.countries.entries()].filter(([cc]) => !benchmarkCodes.has(cc));
+  return { key, display: agg.display,
+    cities: entries.reduce((a, [, n]) => a + n, 0),
+    countries: entries.length,
+    top: entries.sort((a, b) => b[1] - a[1]).slice(0, 4) };
+};
+const bigCities = mainCities.filter((c) => c.streets >= 500);
+const hugeCities = mainCities.filter((c) => c.streets >= 1000);
+const midCities = mainCities.filter((c) => c.streets >= 300);
+
+const prestigeItems = (cc) => must(anomalies.prestige_countries[cc], `prestige ${cc}`).items;
+const prestigeName = (cc, match) => {
+  const it = must(prestigeItems(cc).find((i) =>
+    (i.en_name ?? '').toLowerCase().includes(match)), `prestige ${cc}/${match}`);
+  return { label: it.en_name, local: it.name, category: it.cat ?? null,
+    len_m: it.len_m, width_m: r2(it.width_m), width_delta_m: r2(it.width_delta_m),
+    art_pct: it.art_pct ?? null, cities: it.n ?? null };
+};
+const genderOf = (cc) => {
+  const g = must(themes.gender_balance.find((x) => x.code === cc), `gender ${cc}`);
+  return { cc, name: summaryCountry(cc).name, n_humans: g.n_humans,
+    n_female: g.n_female, female_pct: r1(g.female_pct),
+    weighted_female_pct: r1(g.weighted_female_pct),
+    top_women: (g.top_women ?? []).slice(0, 3), top_men: (g.top_men ?? []).slice(0, 3) };
+};
+
+/* Era buckets for the age chapter (cities ≥100 streets, as in the audit). */
+const ERAS = [
+  ['Before 0 CE', -Infinity, 0], ['0–1000', 0, 1000], ['1000–1500', 1000, 1500],
+  ['1500–1800', 1500, 1800], ['1800–1900', 1800, 1900], ['1900–1950', 1900, 1950],
+  ['1950–2000', 1950, 2000], ['2000+', 2000, Infinity],
+];
+const datedCities = mainCities.filter((c) => c.founded != null && c.streets >= 100);
+const eras = ERAS.map(([label, from, to]) => {
+  const inEra = datedCities.filter((c) => c.founded >= from && c.founded < to);
+  return { label, n: inEra.length,
+    median_rarity: r1(median(inEra.map((c) => c.rarity))),
+    median_width: r2(median(inEra.map((c) => c.mean_width))) };
+});
+
+/* IL/PS: raw files carry the settlement-group fields the slim indexes drop. */
+const psRaw = read(join(dataDir, 'countries', 'PS.json'));
+const psGroups = [...new Set(psRaw.map((c) => c.settlement_group))].map((group) => {
+  const rows = psRaw.filter((c) => c.settlement_group === group);
+  return { group, n: rows.length,
+    median_rarity: r1(median(rows.map((c) => c.rarity_mean_sqrt))),
+    median_within_group: r1(median(rows.map((c) => c.within_group_rarity_sqrt))),
+    median_il_pool: r1(median(rows.map((c) => c.il_pool_rarity_sqrt))),
+    median_he_script: r1(median(rows.map((c) => c.he_script_pct))),
+    median_ar_script: r1(median(rows.map((c) => c.ar_script_pct))),
+    median_il_overlap: r1(median(rows.map((c) => c.il_overlap_pct))),
+    median_streets: Math.round(median(rows.map((c) => c.streets))) };
+}).sort((a, b) => b.n - a.n);
+const psSlug = (name) => must(cities.find((c) => c.cc === 'PS' && c.name === name),
+  `PS slug ${name}`).slug;
+
+const stories = {
+  cliches: {
+    canons: [canon('ZA', 'church'), canon('GB', 'church'), canon('IT', 'roma'),
+      canon('HU', 'arany janos'), canon('PL', 'sloneczna'), canon('DE', 'garten'),
+      canon('RU', 'sovetskaja'), canon('MX', 'emiliano zapata')],
+    birch: [canon('DK', 'birke'), canon('SE', 'bjork'), canon('FI', 'koivu')],
+    park: { ...nameStat('park'), us: canon('US', 'park'),
+      us_median_rarity: r1(summaryCountry('US').median_rarity_sqrt),
+      us_exclusive: r1(summaryCountry('US').mean_exclusive_pct) },
+    country_rarity: {
+      least: summary.countries.filter((c) => !c.is_benchmark && c.cities_count >= 20)
+        .sort((a, b) => a.median_rarity_sqrt - b.median_rarity_sqrt).slice(0, 6)
+        .map((c) => ({ cc: c.code, name: c.name, cities: c.cities_count,
+          median_rarity: r1(c.median_rarity_sqrt), exclusive: r1(c.mean_exclusive_pct) })),
+      most: summary.countries.filter((c) => !c.is_benchmark && c.cities_count >= 20)
+        .sort((a, b) => b.median_rarity_sqrt - a.median_rarity_sqrt).slice(0, 6)
+        .map((c) => ({ cc: c.code, name: c.name, cities: c.cities_count,
+          median_rarity: r1(c.median_rarity_sqrt), exclusive: r1(c.mean_exclusive_pct) })),
+    },
+    least_original: [...bigCities].sort((a, b) => a.rarity - b.rarity).slice(0, 8)
+      .map((c) => cityRef(c)),
+    most_original: [...hugeCities].sort((a, b) => b.rarity - a.rarity).slice(0, 8)
+      .map((c) => cityRef(c)),
+    bangkok: cityRef(findCity('TH', 'Bangkok'),
+      { commonest_n: findings.bangkok.commonest_n }),
+    hoffman: cityRef(findCity('US', 'Hoffman Estates')),
+  },
+  exported: {
+    concepts: ['freedom', 'peace', 'school', 'victory', 'church', 'main_central']
+      .map((id) => { const c = concept(id); return { id, label: c.label,
+        countries: c.n_countries, cities: c.total_cities,
+        variants: Object.entries(c.by_country)
+          .map(([cc, [display, key, n]]) => ({ cc, display, key, n }))
+          .sort((a, b) => b.n - a.n).slice(0, 6) }; }),
+    people: ['Louis Pasteur', 'Christopher Columbus', 'John F. Kennedy',
+      'Victor Hugo', 'Abraham Lincoln', 'Marie Curie'].map((label) => {
+      const p = person(label);
+      return { label, gender: p.gender, countries: p.n_countries, cities: p.total_cities };
+    }),
+    women_top: themes.global_people.filter((p) => p.gender === 'female')
+      .map((p) => ({ label: p.label, countries: p.n_countries, cities: p.total_cities })),
+    people_total: themes.global_people.length,
+    starter_pack: ['iris', 'jupiter', 'venus', 'panorama', 'golf', 'hibiscus', 'orion']
+      .map(nameStat).sort((a, b) => b.countries - a.countries),
+    place_exports: ['jerusalem', 'israel', 'paris', 'roma', 'canada'].map(nameStat),
+    herzl: nameStat('הרצל'),
+    herzl_latin: nameStat('herzl'),
+    dna: themes.country_profiles
+      .filter((p) => p.classified_pct >= 40)
+      .sort((a, b) => Math.max(...Object.values(b.theme_shares))
+        - Math.max(...Object.values(a.theme_shares))).slice(0, 8)
+      .map((p) => ({ cc: p.code, name: summaryCountry(p.code).name,
+        theme: p.dominant_theme, share: r1(p.theme_shares[p.dominant_theme]),
+        classified_pct: r1(p.classified_pct) })),
+    themes_meta: themes.themes_meta.map((t) => ({ id: t.id, label: t.label, color: t.color })),
+  },
+  prestige: {
+    il_categories: anomalies.il_category_summary.map((c) => ({
+      label: c.label, color: c.color, sample_names: c.sample_names,
+      med_len_m: c.med_len_m, med_width_m: r2(c.med_width_m),
+      width_delta_m: r2(c.med_width_delta_m), art_pct: c.art_pct })),
+    il_names: ['rabin', 'ben-gurion', 'herzl', 'hannah szenes', 'nili']
+      .map((m) => prestigeName('IL', m)),
+    by_names: ['lenin', 'soviet', 'marx', 'chekhov', 'lomonosov']
+      .map((m) => prestigeName('BY', m)),
+    it_names: ['roma', 'nazionale', 'jfk', 'anselmi']
+      .map((m) => prestigeName('IT', m)),
+    divide: anomalies.international_divide.map((d) => ({
+      cc: d.code, country: d.country, cities: d.cities, ratio_gap: d.ratio_gap,
+      low_label: d.low_label, high_label: d.high_label })),
+    gender: ['IT', 'NL', 'IL', 'DE', 'ES', 'DO'].map(genderOf),
+    gender_coverage: {
+      evaluated: themes.coverage_stats.top_streets_evaluated,
+      classified: themes.coverage_stats.top_streets_classified,
+      classified_pct: r1(themes.coverage_stats.classified_pct),
+    },
+  },
+  geometry: {
+    gap_countries_pos: summary.countries.filter((c) => !c.is_benchmark && c.cities_count >= 20)
+      .sort((a, b) => b.median_cliche_gap - a.median_cliche_gap).slice(0, 6)
+      .map((c) => ({ cc: c.code, name: c.name, gap: r1(c.median_cliche_gap),
+        pct: r1(c.pct_longer_more_generic) })),
+    gap_countries_neg: summary.countries.filter((c) => !c.is_benchmark && c.cities_count >= 20)
+      .sort((a, b) => a.median_cliche_gap - b.median_cliche_gap).slice(0, 6)
+      .map((c) => ({ cc: c.code, name: c.name, gap: r1(c.median_cliche_gap),
+        pct: r1(c.pct_longer_more_generic) })),
+    gap_cities_pos: [...bigCities].filter((c) => c.cliche_gap != null)
+      .sort((a, b) => b.cliche_gap - a.cliche_gap).slice(0, 5)
+      .map((c) => cityRef(c, { cliche_gap: c.cliche_gap })),
+    gap_cities_neg: [...bigCities].filter((c) => c.cliche_gap != null)
+      .sort((a, b) => a.cliche_gap - b.cliche_gap).slice(0, 5)
+      .map((c) => cityRef(c, { cliche_gap: c.cliche_gap })),
+    width_cities_wide: [...midCities].filter((c) => c.mean_width != null)
+      .sort((a, b) => b.mean_width - a.mean_width).slice(0, 6)
+      .map((c) => cityRef(c, { mean_width: c.mean_width, wide_pct: c.wide_pct })),
+    width_cities_narrow: [...midCities].filter((c) => c.mean_width != null)
+      .sort((a, b) => a.mean_width - b.mean_width).slice(0, 6)
+      .map((c) => cityRef(c, { mean_width: c.mean_width, wide_pct: c.wide_pct })),
+    width_countries: ['SA', 'MY', 'IL', 'FI', 'NO', 'SE', 'DK'].map((cc) => {
+      const c = summaryCountry(cc);
+      return { cc, name: c.name, median_width: r2(c.median_mean_width_m) };
+    }),
+    length_cities_long: [...midCities].sort((a, b) => b.median_street_m - a.median_street_m)
+      .slice(0, 5).map((c) => cityRef(c, { median_street_m: c.median_street_m })),
+    length_cities_short: [...midCities].sort((a, b) => a.median_street_m - b.median_street_m)
+      .slice(0, 5).map((c) => cityRef(c, { median_street_m: c.median_street_m })),
+    scaling: ['TH', 'MY', 'PH', 'DK', 'CO', 'GB', 'DE', 'US'].map((cc) => {
+      const c = summaryCountry(cc);
+      const s = must(c.scaling?.streets_vs_built_area, `scaling ${cc}`);
+      return { cc, name: c.name, cities: c.cities_count,
+        exponent: r3(s.exponent), r: r3(s.r) };
+    }),
+  },
+  numbered: {
+    countries: summary.countries.filter((c) => !c.is_benchmark && c.cities_count >= 20)
+      .sort((a, b) => b.mean_numbered_pct - a.mean_numbered_pct).slice(0, 10)
+      .map((c) => ({ cc: c.code, name: c.name, cities: c.cities_count,
+        numbered: r1(c.mean_numbered_pct), median_rarity: r1(c.median_rarity_sqrt) })),
+    turkey: { cc: 'TR', name: summaryCountry('TR').name,
+      numbered: r1(summaryCountry('TR').mean_numbered_pct) },
+    baghdad: cityRef(findCity('IQ', 'Baghdad')),
+    colombia_top: canon('CO', 'aeropuerto'),
+    cities_top: [...bigCities].sort((a, b) => b.numbered - a.numbered).slice(0, 6)
+      .map((c) => cityRef(c)),
+  },
+  age: {
+    eras,
+    coverage_pct: r1((summary.total_with_founded_year / summary.total_cities) * 100),
+    dated: summary.total_with_founded_year, total: summary.total_cities,
+    oldest: [...mainCities].filter((c) => c.founded != null)
+      .sort((a, b) => a.founded - b.founded).slice(0, 6)
+      .map((c) => cityRef(c, { founded: c.founded })),
+    newest: [...mainCities].filter((c) => c.founded != null)
+      .sort((a, b) => b.founded - a.founded).slice(0, 6)
+      .map((c) => cityRef(c, { founded: c.founded })),
+    jericho: cityRef(findCity('PS', 'Jericho'),
+      { founded: findCity('PS', 'Jericho').founded }),
+  },
+  ilps: {
+    il: { cities: summaryCountry('IL').cities_count,
+      median_rarity: r1(summaryCountry('IL').median_rarity_sqrt),
+      mean_exclusive: r1(summaryCountry('IL').mean_exclusive_pct),
+      top_shared: summaryCountry('IL').top_shared.slice(0, 8)
+        .map((t) => ({ key: t.key, name: t.name, n: t.n_cities, pct: r1(t.pct_cities) })) },
+    ps: { cities: summaryCountry('PS').cities_count,
+      median_rarity: r1(summaryCountry('PS').median_rarity_sqrt),
+      mean_exclusive: r1(summaryCountry('PS').mean_exclusive_pct),
+      top_shared: summaryCountry('PS').top_shared.slice(0, 8)
+        .map((t) => ({ key: t.key, name: t.name, n: t.n_cities, pct: r1(t.pct_cities) })) },
+    groups: psGroups,
+    ps_cities: psRaw.map((c) => ({
+      name: c.name, slug: psSlug(c.name), group: c.settlement_group,
+      streets: c.streets, rarity: r1(c.rarity_mean_sqrt),
+      within_group: r1(c.within_group_rarity_sqrt),
+      il_pool: r1(c.il_pool_rarity_sqrt),
+      he_script: r1(c.he_script_pct), ar_script: r1(c.ar_script_pct),
+      il_overlap: r1(c.il_overlap_pct),
+    })).sort((a, b) => b.streets - a.streets),
+  },
+};
+emit('stories.json', stories);
+
 /* ---------- meta + report ---------- */
 const meta = {
   generated_from: { updated_at: summary.updated_at, overture_release: summary.overture_release },
