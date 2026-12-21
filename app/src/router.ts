@@ -24,7 +24,26 @@ const PATTERNS: { name: string; re: RegExp; keys: string[] }[] = [
   { name: 'compare', re: /^\/compare$/, keys: [] },
 ];
 
+/** Old-site tab/section hashes (#atlas, #names-sec-cliches, …) mapped to
+ *  their nearest new route, so pre-cutover deep links keep working. */
+export const LEGACY_HASHES: Record<string, string> = {
+  overview: '/', atlas: '/atlas', names: '/names', dimensions: '/lab',
+  urban: '/stories/urban-geometry', history: '/stories/age-of-cities',
+  anomalies: '/stories/prestige-gender', cities: '/lab',
+};
+export function legacyRedirect(hash: string): string | null {
+  const raw = hash.replace(/^#/, '').toLowerCase();
+  if (raw.startsWith('/')) return null; // new-style route
+  const tab = raw.split('-sec-')[0].replace(/^sec-/, '');
+  const bySection: Record<string, string> = {
+    map: '/atlas', search: '/names', rank: '/names', urban: '/stories/urban-geometry',
+  };
+  return LEGACY_HASHES[tab] ?? bySection[tab] ?? null;
+}
+
 export function parseRoute(hash: string): Route {
+  const legacy = legacyRedirect(hash);
+  if (legacy) return parseRoute(`#${legacy}`);
   const raw = hash.replace(/^#/, '') || '/';
   const [pathPart, query = ''] = raw.split('?');
   const path = decodeURI(pathPart);

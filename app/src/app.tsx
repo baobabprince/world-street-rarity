@@ -41,7 +41,17 @@ export function App() {
   useEffect(() => {
     const onHash = () => {
       const next = parseRoute(location.hash);
-      setRoute((prev) => { if (prev.path !== next.path) scrollTo({ top: 0 }); return next; });
+      setRoute((prev) => {
+        if (prev.path !== next.path) {
+          scrollTo({ top: 0 });
+          const label = next.name === 'home' ? 'An Atlas of Street Names'
+            : next.name.charAt(0).toUpperCase() + next.name.slice(1);
+          document.title = `World Street Rarity — ${label}`;
+          requestAnimationFrame(() =>
+            document.getElementById('main')?.focus({ preventScroll: true }));
+        }
+        return next;
+      });
     };
     addEventListener('hashchange', onHash);
     loadSummary().then((s) => setUpdated(s.updated_at)).catch(() => {});
@@ -76,7 +86,7 @@ export function App() {
   return (
     <>
       <Header route={route.name === 'story' ? 'stories' : route.name} />
-      {view}
+      <div id="main" tabIndex={-1}>{view}</div>
       <Footer updated={updated} />
       <CompareTray />
     </>

@@ -645,7 +645,7 @@ function IlPs({ d }: { d: StoriesData }) {
         ['IL profile', '#/country/IL'],
         ['PS profile', '#/country/PS'],
         ['PS & IL compare preset', '#/compare?cities=PS/ramallah,PS/gaza,PS/ariel,IL/tel-aviv'],
-        ['Lab table filtered to PS', '#/lab?view=table&cc=PS&min=0'],
+        ['Lab table filtered to PS', '#/lab?view=table&cc=PS&min=20'],
       ]} />
     </ChapterShell>
   );

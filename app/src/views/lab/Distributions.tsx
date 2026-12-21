@@ -90,7 +90,7 @@ export function Distributions({ cities, summary, state, setState }: {
               return (
                 <g key={t}>
                   <line x1={x(v)} x2={x(v)} y1={8} y2={H - 34} stroke="#22303f" strokeDasharray="3 5" />
-                  <text x={x(v)} y={H - 14} fill="#64788c" fontSize="12" textAnchor="middle">
+                  <text x={x(v)} y={H - 14} fill="#7a90a5" fontSize="12" textAnchor="middle">
                     {fmt(v, metric.digits)}{metric.unit}
                   </text>
                 </g>
@@ -106,7 +106,7 @@ export function Distributions({ cities, summary, state, setState }: {
                   <text x={padL - 12} y={y0 + 20} fill="#e8eef4" fontSize="13" textAnchor="end">
                     {g.label}
                   </text>
-                  <text x={padL - 12} y={y0 + 38} fill="#64788c" fontSize="11" textAnchor="end">
+                  <text x={padL - 12} y={y0 + 38} fill="#7a90a5" fontSize="11" textAnchor="end">
                     n={fmt(s.n)} · median {fmt(s.median, metric.digits)}{metric.unit}
                   </text>
                   {bins.map((b, bi) => {

@@ -32,4 +32,11 @@ describe('router', () => {
     expect(parseRoute('#/').name).toBe('home');
     expect(parseRoute('#/nope').name).toBe('notfound');
   });
+  it('redirects old-site tab hashes to nearest new route', () => {
+    expect(parseRoute('#atlas').name).toBe('atlas');
+    expect(parseRoute('#names-sec-cliches').name).toBe('names');
+    expect(parseRoute('#history').params.slug).toBe('age-of-cities');
+    expect(parseRoute('#cities-sec-table').name).toBe('lab');
+    expect(parseRoute('#overview').name).toBe('home');
+  });
 });

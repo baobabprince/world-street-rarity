@@ -40,18 +40,14 @@ function WorldTeaser({ summary }: { summary: SlimSummary }) {
           <line key={lat} x1={0} x2={W} y1={y(lat)} y2={y(lat)} stroke="#1a2634" strokeDasharray="2 6" />
         ))}
         {countries.map((c) => (
-          <a key={c.code} href={`#/country/${c.code}`}>
-            <circle cx={x(c.center[1])} cy={y(c.center[0])}
-                    r={3 + Math.sqrt(c.cities) / 6}
-                    fill={rarityColor(c.median_rarity)} opacity="0.85">
-              <title>{c.name}: median rarity {c.median_rarity}, {fmt(c.cities)} cities</title>
-            </circle>
-          </a>
+          <circle key={c.code} cx={x(c.center[1])} cy={y(c.center[0])}
+                  r={3 + Math.sqrt(c.cities) / 6}
+                  fill={rarityColor(c.median_rarity)} opacity="0.85" />
         ))}
       </svg>
       <figcaption>
         <span>Median rarity by country — <span style={{ color: '#fb7185' }}>copy-pasted</span> to{' '}
-        <span style={{ color: '#2dd4bf' }}>original</span>. Dot size = cities measured. Click a country.</span>
+        <span style={{ color: '#2dd4bf' }}>original</span>. Dot size = cities measured.</span>
         <a href="#/atlas">Open the Atlas →</a>
       </figcaption>
     </figure>

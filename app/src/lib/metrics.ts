@@ -28,7 +28,7 @@ export const METRICS: Metric[] = [
   M({ id: 'rarity_len', label: 'Length-weighted rarity', short: 'Len-wtd rarity', unit: '', digits: 1, domain: [0, 100],
     explain: 'Rarity weighted by street length — do the long, prominent streets carry original names?' }),
   M({ id: 'cliche_gap', label: 'Boulevard cliché gap', short: 'Blvd gap', unit: '', digits: 1, domain: [-30, 30],
-    explain: 'Length-weighted minus plain rarity. Negative: the long boulevards are more generic than the side streets. Positive: the grand streets are the original ones.' }),
+    explain: 'Plain rarity minus length-weighted rarity. Positive: the long boulevards are more generic than the side streets. Negative: the grand streets are the original ones.' }),
   M({ id: 'exclusive', label: 'Exclusive names', short: 'Exclusive %', unit: '%', digits: 1, domain: [0, 100],
     explain: 'Share of the city’s street names found in no other city in the country.' }),
   M({ id: 'numbered', label: 'Numbered names', short: 'Numbered %', unit: '%', digits: 1, domain: [0, 100],
@@ -63,6 +63,10 @@ export const METRICS: Metric[] = [
     explain: 'Population divided by named streets — how many people each street name serves.' }),
   M({ id: 'founded', label: 'Founded year', short: 'Founded', unit: '', digits: 0, domain: [-500, 2025],
     explain: 'Founding year (Wikidata P571) or earliest written record (P1249). Known for ~42.5% of cities, unevenly by country.' }),
+  M({ id: 'lat', label: 'Latitude', short: 'Latitude', unit: '°', digits: 2, domain: [-60, 75],
+    explain: 'City centre latitude — for north–south gradient questions (the old Atlas lat/lon scatters).' }),
+  M({ id: 'lon', label: 'Longitude', short: 'Longitude', unit: '°', digits: 2, domain: [-180, 180],
+    explain: 'City centre longitude — for east–west gradient questions.' }),
 ];
 
 export const metricById = (id: string): Metric =>
@@ -86,7 +90,7 @@ export const COUNTRY_METRICS: CountryMetric[] = [
   { id: 'median_width', label: 'Median street width (ML)', unit: 'm', digits: 1, domain: [5, 15],
     explain: 'Median of city mean widths, Microsoft ML detections.' },
   { id: 'median_cliche_gap', label: 'Median boulevard cliché gap', unit: '', digits: 1, domain: [-25, 25],
-    explain: 'Negative: long streets carry more generic names than side streets.' },
+    explain: 'Positive: long streets carry more generic names than side streets.' },
   { id: 'median_street_m', label: 'Median street length', unit: 'm', digits: 0, domain: [50, 700],
     explain: 'Median of city median street lengths.' },
 ];

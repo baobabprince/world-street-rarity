@@ -1,4 +1,4 @@
-# World Street Rarity — redesigned app (Phase 3: Story chapters)
+# World Street Rarity — redesigned app (Phase 4: polish + cutover prep)
 
 The new atlas + research-lab frontend. It lives beside the current site
 (`../index.html` + `../assets/`) and does not modify it. Deployment is not
@@ -7,8 +7,15 @@ wired yet; the build is static and GitHub-Pages-compatible (relative base).
 Phase 1 delivered: full editorial Home, production global search (⌘K),
 rich City / Country / Name / Concept profiles, compare tray.
 Phase 2 delivered: the MapLibre GL **Atlas** and the full **Research Lab**
-(scatter, distributions, compare, table). Phase 3 delivers the seven
-**Story chapters** — see below.
+(scatter, distributions, compare, table). Phase 3 delivered the seven
+**Story chapters**. Phase 4 (this state): feature-checklist pass
+(`FEATURE-CHECKLIST.md`), long-form Method page with per-country coverage
+table, accessibility/mobile fixes (mobile nav, contrast, skip link,
+focus/title on route change, touch targets), SEO/OG + per-chapter share
+stubs (`public/share/stories/`, generated), legacy old-site hash redirects,
+Umami ported, and cutover preparation — see **`CUTOVER.md`** and
+`deploy/deploy.yml`. The live site is NOT replaced yet; cutover is one
+approved sequence in CUTOVER.md.
 
 ## Run / build
 
@@ -215,8 +222,15 @@ findings wall link into real chapters.
 Payload: Stories JS chunk 9.8 KB gzip + stories.json 9.5 KB gzip, both
 lazy; initial payload unchanged (~53 KB gzip).
 
-## Phase 4 next steps (per approved plan)
+## Phase 4 status
 
-Accessibility/mobile/perf polish, SEO/OG share pages, methodology
-long-form, full old-site feature-checklist pass, then cutover replacing
-the live site (only with approval).
+Done: checklist pass with gaps documented in `FEATURE-CHECKLIST.md`
+(blockers fixed: cliché-gap sign explanations, broken PS deep link, stale
+phase copy; remaining partials are country-level analytical long-tail,
+listed with severities for owner sign-off), Method long-form + coverage
+table, a11y/mobile fixes, SEO/OG/share stubs, legacy-hash redirects,
+clean-clone CI simulation (npm ci + test + build ≈ 57 s, dist 173 MB /
+9,339 files, smoke-tested). Final initial payload ≈ 57 KB gzip
+(HTML 1.2 + CSS 5.6 + JS 29.4 + summary-slim ~21; fonts separate).
+Not done by design: replacing the live site, pushing, merging — see
+`CUTOVER.md` for the exact approved-step sequence and rollback.

@@ -53,7 +53,7 @@ export interface CountryFull {
   median_built_area: number; median_built_share: number; median_density: number;
   median_street_m: number; mean_street_m: number;
   median_width: number | null; median_wide_pct: number | null;
-  founded_coverage: number; median_founded: number | null;
+  founded_coverage: number; width_coverage: number; median_founded: number | null;
   scaling: Record<string, { exponent: number; r: number } | null>;
   correlations: {
     built_area_rarity: number | null; muni_area_rarity: number | null;

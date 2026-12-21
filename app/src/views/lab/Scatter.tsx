@@ -131,7 +131,7 @@ export function Scatter({ cities, allCities, summary, state, setState }: {
     };
     ctx.font = '12px Inter, system-ui, sans-serif';
     ctx.strokeStyle = '#22303f';
-    ctx.fillStyle = '#64788c';
+    ctx.fillStyle = '#7a90a5';
     ctx.setLineDash([3, 5]);
     for (let i = 0; i <= 4; i++) {
       const tx = scale.xd[0] + (i / 4) * (scale.xd[1] - scale.xd[0]);

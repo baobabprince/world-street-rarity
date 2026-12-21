@@ -123,6 +123,17 @@ for (const file of countryFiles) {
       total_street_km: r1(c.total_street_km),
       density: Math.round(c.pop_density ?? 0) || null,
       founded: c.founded_year ?? null, cliche_gap: r1(c.cliche_gap),
+      mean_street_m: r1(c.mean_street_m), street_km_per_km2: r2(c.street_km_per_km2),
+      p25_width: r2(c.p25_width_m), p90_width: r2(c.p90_width_m),
+      ms_segs: c.ms_road_segs ?? null, muni_area: r2(c.muni_area_km2),
+      muni_density: Math.round(c.muni_pop_density ?? 0) || null,
+      pop_per_street: r1(c.pop_per_street), pop_per_street_km: r1(c.pop_per_street_km),
+      founded_type: c.founded_type ?? null,
+      settlement_group: c.settlement_group ?? null,
+      he_script_pct: r1(c.he_script_pct), ar_script_pct: r1(c.ar_script_pct),
+      il_overlap_pct: r1(c.il_overlap_pct),
+      within_group_rarity: r1(c.within_group_rarity_sqrt),
+      il_pool_rarity: r1(c.il_pool_rarity_sqrt),
       sample_unique: (c.sample_unique ?? []).slice(0, 8),
       sample_common: (c.sample_common ?? []).slice(0, 8)
         .map((e) => [e.name, e.key, e.n]),
@@ -196,6 +207,11 @@ const LAB_FIELDS = ['slug', 'cc', 'name', 'local', 'region', 'macro', 'benchmark
   'pop_per_street', 'pop_per_street_km', 'founded', 'founded_type',
   'settlement_group', 'he_script_pct', 'ar_script_pct', 'il_overlap_pct',
   'within_group_rarity', 'il_pool_rarity'];
+for (const f of LAB_FIELDS) {
+  if (!cities.some((c) => c[f] != null)) {
+    throw new Error(`cities-lab field ${f} is 100% null — field mapping broken`);
+  }
+}
 emit('cities-lab.json', {
   fields: LAB_FIELDS,
   rows: cities.map((c) => LAB_FIELDS.map((f) => c[f] ?? null)),
@@ -486,6 +502,7 @@ emit('countries-full.json', summary.countries.map((c) => ({
   median_width: r2(c.median_mean_width_m),
   median_wide_pct: r2(c.median_wide_road_pct),
   founded_coverage: r1(c.founded_coverage_pct),
+  width_coverage: r1(c.width_coverage_pct),
   median_founded: c.median_founded_year ?? null,
   scaling: roundObj(c.scaling, (v) => (v == null ? null
     : { exponent: r3(v.exponent), r: r3(v.r) })),

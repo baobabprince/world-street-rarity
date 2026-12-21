@@ -9,6 +9,7 @@ const NAV = [
 export function Header({ route }: { route: string }) {
   return (
     <header class="site-header">
+      <a class="skip-link" href="#main">Skip to content</a>
       <div class="wrap header-inner">
         <a class="brand" href="#/">
           <span class="brand-mark">World Street <em>Rarity</em></span>
@@ -16,7 +17,7 @@ export function Header({ route }: { route: string }) {
         </a>
         <nav class="main-nav" aria-label="Main">
           {NAV.map(([name, label]) => (
-            <a key={name} href={`#/${name}`} class={route === name ? 'active' : ''}>{label}</a>
+            <a key={name} href={`#/${name}`} class={route === name ? 'active' : ''} aria-current={route === name ? 'page' : undefined}>{label}</a>
           ))}
         </nav>
         <SearchBox />

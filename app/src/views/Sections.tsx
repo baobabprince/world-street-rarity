@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import {
-  loadCitiesMid, loadSummary, loadTopNames, loadConcepts, type ConceptsData,
+  loadCitiesMid, loadSummary, loadTopNames, loadConcepts, loadCountriesFull,
+  type ConceptsData, type CountryFull,
   type CityRow, type NameRow, type SlimSummary,
 } from '../data/client';
 import { fmt, PageHead, Skeleton } from '../components/ui';
@@ -119,23 +120,106 @@ export function Cities({ query }: { query: string }) {
   );
 }
 
+const METHOD_SECTIONS: [string, string][] = [
+  ['What a “city” is here',
+   'Cities are Overture Maps locality places with population ≥ 10,000, at least 20 streets and at least 5 named streets, matched to the street segments inside their boundary. That yields 23,059 cities in 163 countries, plus two single-city benchmarks (New York, Singapore) kept separate and excluded from rankings unless you opt in. Boundaries are administrative, so a “city” can be a dense core or a sprawling municipality — built-up area and density are shown alongside every score so you can judge.'],
+  ['Where the streets come from',
+   'Street names and geometry come from Overture Maps (release shown in the footer of the data table below), which is built largely on OpenStreetMap. Names are normalized before counting: road-type words (Street, Rue, Straße, רחוב…) are stripped across 67 language configurations, accents and scripts are folded for matching, and the original display name is always preserved. “Park Avenue”, “Park Street” and “Park Road” therefore count as one name form, Park. Numbered streets (Calle 45, 5th Avenue) are detected and reported separately rather than treated as names.'],
+  ['The rarity score',
+   'Rarity is computed within each country. A name found in n cities of the country contributes 1/√n to a city that has it; a city’s score is the mean over its named streets, scaled 0–100. A city whose every name is unique scores 100; a city built entirely from the national canon scores low. Two variants are available in the Lab: an IDF (log) weighting that punishes clichés harder, and a length-weighted score that asks whether a city’s long, important streets are more generic than its side streets (the cliché gap).'],
+  ['Why small and isolated countries score ~100',
+   'Because rarity is within-country, a country with few cities, or a language spoken in one country, produces near-100 scores by construction — there is simply nobody to share names with. Singapore, a single-city benchmark, is trivially 100. Cross-country rarity comparisons are therefore about naming culture and repetition inside a country, not absolute originality. City rankings default to ≥500 streets for the same reason: tiny places are unique by default.'],
+  ['Coverage follows OpenStreetMap — unevenly',
+   'OSM completeness varies enormously. Bangkok contributes 19,047 named streets; Lagos, a far larger city, contributes 139 in this data. Absence of a name is not proof it does not exist, and low-coverage cities can look artificially original or artificially generic. The per-country table below shows exactly how much data stands behind each country; treat thin rows as sketches, not verdicts.'],
+  ['Road widths are machine-detected',
+   'Widths come from Microsoft’s ML road detections from aerial imagery (ODbL), aggregated per street and city, with an audited artifact filter (snow-covered and misdetected segments are dropped; a few known artifacts, e.g. in Kajaani and Basel, are documented in the repo). Width covers ~99.7% of cities, but single-city extremes are estimates — medians and percentiles are the reliable reading.'],
+  ['Founding years, themes and gender are partial',
+   'About 42% of cities have a founding year (from Wikidata/OSM), unevenly by country — ten countries have none. Age analyses state their coverage and filter. Theme classification and gender balance cover only each country’s top-250 street names (median ~46% of name incidences classified), unified across languages through Wikidata concepts; a person counts toward gender statistics only when Wikidata records it. Prestige lengths/widths per honoree are curated for Israel, Italy and Belarus only.'],
+  ['Israel / Palestine',
+   'Israeli and Palestinian localities come from the same Overture pipeline with the same thresholds. For the settlement-group comparison, localities are grouped by the dominant script of their street names (Hebrew / Arabic / mixed) — a street-script proxy, explicitly not a population or political classification. Jerusalem, mixed and disputed, is kept separate. Country scores for IL and PS are computed exactly as for every other country and are never adjusted. See the Israel/Palestine story chapter for the full table and caveats.'],
+  ['What is not in the index yet',
+   'Names that occur in exactly one city of a country (the majority of distinct names) are not yet searchable — city profiles show samples of them, unlinked. There are no street geometries or city polygons in the shipped data, so maps show city points, not street lines. There is no time series: this is a snapshot of the Overture release below, not a history of renaming.'],
+];
+
 export function Method() {
+  const [summary, setSummary] = useState<SlimSummary | null>(null);
+  const [countries, setCountries] = useState<CountryFull[] | null>(null);
+  const [sortKey, setSortKey] = useState<'cities' | 'streets' | 'founded' | 'width'>('cities');
+  useEffect(() => {
+    loadSummary().then(setSummary).catch(() => {});
+    loadCountriesFull().then(setCountries).catch(() => {});
+  }, []);
+  const rows = useMemo(() => {
+    const val = (c: CountryFull) => sortKey === 'cities' ? c.cities
+      : sortKey === 'streets' ? c.total_city_streets
+      : sortKey === 'founded' ? c.founded_coverage : c.width_coverage;
+    return [...(countries ?? [])].sort((a, b) => val(b) - val(a));
+  }, [countries, sortKey]);
+  const sortBtn = (key: typeof sortKey, label: string) => (
+    <button type="button" class={sortKey === key ? 'chip chip-active' : 'chip'}
+      aria-pressed={sortKey === key} onClick={() => setSortKey(key)}>{label}</button>
+  );
   return (
     <main>
       <PageHead eyebrow="Method & data" title="How this is measured — and its limits">
-        Transparency is part of the exhibit. The short version; the full methodology
-        carries over from the current site in phase 4.
+        Transparency is part of the exhibit. Every score on this site can be traced to the
+        definitions below; where the data is thin, the site says so at the point of use.
       </PageHead>
       <div class="wrap" style={{ paddingTop: 28, display: 'grid', gap: 16 }}>
-        {[
-          ['Rarity is within-country', 'A name scores by how many cities in the same country share it (default: 1/√n). Small or linguistically isolated countries therefore score near 100 by construction — compare with care, and prefer the ≥500-street filter for city rankings.'],
-          ['Coverage follows OpenStreetMap', 'Street-name coverage varies enormously (Lagos: 139 named streets in the data; Bangkok: 19,047). Absence of a name is not proof it does not exist.'],
-          ['Widths are machine-detected', 'Road widths come from Microsoft ML aerial detections (ODbL), with an audited artifact filter. Treat single-city width extremes as estimates.'],
-          ['Founding years are partial', 'About 42.5% of cities have a founding year, unevenly distributed by country. Age analyses state their coverage.'],
-          ['Names are normalized, respectfully', 'Road-type words are stripped across 67 language configs; accents and scripts are folded for matching while original display names are preserved. Unique (single-city) names are not yet in the search index.'],
-        ].map(([h, b]) => (
-          <div class="panel" key={h}><h3 style={{ marginBottom: 8 }}>{h}</h3><p class="muted" style={{ margin: 0 }}>{b}</p></div>
+        {METHOD_SECTIONS.map(([h, b]) => (
+          <section class="panel" key={h}><h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>{h}</h2>
+            <p class="muted" style={{ margin: 0 }}>{b}</p></section>
         ))}
+        <section class="panel">
+          <h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>Cite this dataset</h2>
+          <p class="muted" style={{ marginTop: 0 }}>
+            Street-name rarity computed within-country (1/√n) over Overture Maps
+            {summary ? ` release ${summary.overture_release}` : ''} / OpenStreetMap street names
+            for {summary ? fmt(summary.totals.cities) : '…'} cities in{' '}
+            {summary ? fmt(summary.totals.countries) : '…'} countries; road widths from Microsoft
+            ML detections (ODbL); concepts and founding years via Wikidata.
+            Data snapshot {summary?.updated_at ?? '…'}. Source and pipeline:{' '}
+            <a href="https://github.com/baobabprince/world-street-rarity">github.com/baobabprince/world-street-rarity</a>.
+          </p>
+          <p class="muted" style={{ margin: 0 }}>
+            Attribution: © OpenStreetMap contributors (ODbL), Overture Maps Foundation,
+            Microsoft road detections (ODbL), Wikidata (CC0). Derived indexes on this site
+            inherit ODbL share-alike where applicable.
+          </p>
+        </section>
+        <section>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: 6 }}>Coverage by country</h2>
+          <p class="muted" style={{ marginTop: 0 }}>
+            How much data stands behind each country: cities included, named-street
+            incidences, and the share of cities with a founding year / road width.
+            Sort by:
+          </p>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }} role="group" aria-label="Sort coverage table">
+            {sortBtn('cities', 'Cities')}{sortBtn('streets', 'Streets')}
+            {sortBtn('founded', 'Founded %')}{sortBtn('width', 'Width %')}
+          </div>
+          {!countries ? <Skeleton lines={10} /> : (
+            <div class="panel table-scroll" style={{ padding: 8 }}>
+              <table class="data">
+                <caption class="sr-only">Per-country dataset coverage</caption>
+                <thead><tr><th>Country</th><th class="n">Cities</th><th class="n">Street incidences</th>
+                  <th class="n">Distinct names</th><th class="n">Founded %</th><th class="n">Width %</th></tr></thead>
+                <tbody>
+                  {rows.map((c) => (
+                    <tr key={c.code}>
+                      <td><a href={`#/country/${c.code}`}>{c.name}</a> <span class="muted">{c.code}</span></td>
+                      <td class="n num">{fmt(c.cities)}</td>
+                      <td class="n num">{fmt(c.total_city_streets)}</td>
+                      <td class="n num">{fmt(c.unique_norm_streets)}</td>
+                      <td class="n num">{fmt(c.founded_coverage, 1)}</td>
+                      <td class="n num">{fmt(c.width_coverage, 1)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       </div>
     </main>
   );

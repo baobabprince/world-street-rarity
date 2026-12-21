@@ -208,7 +208,7 @@ export function CityProfile({ cc, slug }: { cc: string; slug: string }) {
             ) : <Skeleton lines={3} />}
             <p class="muted small">
               {fmt(num(city.lat), 2)}°, {fmt(num(city.lon), 2)}° · dots are measured cities in {country?.name ?? cc}.
-              Full map in the <a href="#/atlas">Atlas</a> (phase 2).
+              See it on the <a href="#/atlas">Atlas</a>.
             </p>
           </div>
           <div class="panel actions">
@@ -512,7 +512,7 @@ export function NameProfile({ nameKey }: { nameKey: string }) {
         <div class="profile-main">
           <div class="panel">
             <h3>Footprint</h3>
-            <p class="muted small">Every measured city with this name ({fmt(points.length)} dots). Full interactive map in phase 2.</p>
+            <p class="muted small">Every measured city with this name ({fmt(points.length)} dots). Open the Atlas footprint mode to explore it interactively.</p>
             {points.length ? <WorldDots points={points} label={`Map of cities with a ${display} street`} /> : <Skeleton lines={4} />}
           </div>
           <div class="panel">
