@@ -1,0 +1,24 @@
+{
+  "name": "world-street-rarity-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "indexes": "node scripts/build-indexes.mjs",
+    "dev": "npm run indexes && node scripts/build-share-pages.mjs && vite",
+    "prebuild": "npm run indexes && node scripts/build-share-pages.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "maplibre-gl": "^5.24.2",
+    "preact": "^10.26.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,61 @@
+# Owner: paste this file as .github/workflows/deploy.yml on main.
+# (Muse's GitHub app lacks the workflows permission, so it cannot push it.)
+# Then: repo Settings -> Pages -> Source = "GitHub Actions", and run this
+# workflow once via "Run workflow" immediately after switching the source.
+name: Deploy World Street Rarity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "data/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install
+        working-directory: app
+        run: npm ci
+      - name: Test
+        working-directory: app
+        run: npm test
+      # prebuild hook runs scripts/build-indexes.mjs against ../data
+      # and scripts/build-share-pages.mjs for OG stubs.
+      - name: Build (indexes + share pages + Vite)
+        working-directory: app
+        run: npm run build
+      - name: Report dist size
+        run: du -sh app/dist && find app/dist -type f | wc -l
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

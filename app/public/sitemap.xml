@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hash routes are not separately indexable; share/ stub pages are. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://baobabprince.github.io/world-street-rarity/</loc></url>
+  <url><loc>https://baobabprince.github.io/world-street-rarity/share/stories/cliches.html</loc></url>
+  <url><loc>https://baobabprince.github.io/world-street-rarity/share/stories/exported-names.html</loc></url>
+  <url><loc>https://baobabprince.github.io/world-street-rarity/share/stories/prestige-gender.html</loc></url>
+  <url><loc>https://baobabprince.github.io/world-street-rarity/share/stories/urban-geometry.html</loc></url>
+  <url><loc>https://baobabprince.github.io/world-street-rarity/share/stories/numbered-nations.html</loc></url>
+  <url><loc>https://baobabprince.github.io/world-street-rarity/share/stories/age-of-cities.html</loc></url>
+  <url><loc>https://baobabprince.github.io/world-street-rarity/share/stories/israel-palestine.html</loc></url>
+</urlset>

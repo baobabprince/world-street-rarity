@@ -1,0 +1,226 @@
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import {
+  loadCitiesMid, loadSummary, loadTopNames, loadConcepts, loadCountriesFull,
+  type ConceptsData, type CountryFull,
+  type CityRow, type NameRow, type SlimSummary,
+} from '../data/client';
+import { fmt, PageHead, Skeleton } from '../components/ui';
+import { parseQuery, globalFilterSchema } from '../urlstate';
+
+/* Section views: Names / Cities / Method. Atlas, Lab (phase 2) and
+   Stories chapters (phase 3) are full lazy views of their own. */
+
+export function Names() {
+  const [top, setTop] = useState<NameRow[] | null>(null);
+  const [concepts, setConcepts] = useState<ConceptsData | null>(null);
+  const [summary, setSummary] = useState<SlimSummary | null>(null);
+  useEffect(() => {
+    loadTopNames().then(setTop).catch(() => {});
+    loadConcepts().then(setConcepts).catch(() => {});
+    loadSummary().then(setSummary).catch(() => {});
+  }, []);
+  const topConcepts = [...(concepts?.concepts ?? [])].sort((a, b) => b.n_countries - a.n_countries).slice(0, 24);
+  return (
+    <main>
+      <PageHead eyebrow="Names & clichés" title="The names the world repeats">
+        Two lenses: single name forms (Church, Park, Via Roma) and cross-language concepts
+        (Freedom in {summary ? fmt(summary.findings.freedom.countries) : '…'} countries, however each
+        language spells it). Use search (⌘K) to follow any of{' '}
+        {summary ? fmt(summary.totals.distinct_names) : '…'} names.
+      </PageHead>
+      <div class="wrap" style={{ paddingTop: 28, display: 'grid', gap: 26 }}>
+        <section>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: 6 }}>Concepts that crossed borders</h2>
+          <p class="muted" style={{ marginTop: 0 }}>Universal concepts unified across languages via Wikidata, ranked by countries reached.</p>
+          {!concepts ? <Skeleton lines={4} /> : (
+            <div class="card-grid">
+              {topConcepts.map((c) => (
+                <a class="card" key={c.id} href={`#/concept/${c.id}`}>
+                  <div class="tag tag-teal">{concepts.themes_meta.find((t) => t.id === c.theme)?.label ?? c.theme}</div>
+                  <div class="big num">{fmt(c.n_countries)} <span style={{ fontSize: '1rem' }}>countries</span></div>
+                  <h3>{c.label}</h3>
+                  <p>{fmt(c.total_cities)} cities · strongest form: <span dir="auto">{c.variants[0]?.[1]}</span> ({c.variants[0]?.[0]})</p>
+                </a>
+              ))}
+            </div>
+          )}
+        </section>
+        <section>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: 12 }}>Most repeated name forms</h2>
+        {!top ? <Skeleton lines={8} /> : (
+          <div class="panel" style={{ padding: 8 }}>
+            <table class="data">
+              <thead><tr><th>#</th><th>Street name</th><th class="n">Cities</th><th class="n">Countries</th><th>Strongest in</th></tr></thead>
+              <tbody>
+                {top.slice(0, 50).map((r, i) => (
+                  <tr key={r[0]}>
+                    <td class="num muted">{i + 1}</td>
+                    <td><a dir="auto" href={`#/name/${encodeURIComponent(r[0])}`}>{r[1]}</a></td>
+                    <td class="n num">{fmt(r[2])}</td>
+                    <td class="n num">{fmt(r[3])}</td>
+                    <td>{r[4].map(([cc, n]) => `${cc} (${fmt(n)})`).join(' · ')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        </section>
+      </div>
+    </main>
+  );
+}
+
+function CityTable({ cities, title }: { cities: CityRow[]; title: string }) {
+  return (
+    <div class="panel" style={{ padding: 8 }}>
+      <h3 style={{ padding: '14px 14px 6px', fontSize: '1.2rem' }}>{title}</h3>
+      <table class="data">
+        <thead><tr><th>City</th><th class="n">Streets</th><th class="n">Rarity</th><th class="n">Exclusive %</th></tr></thead>
+        <tbody>
+          {cities.map((c) => (
+            <tr key={`${c.cc}/${c.slug}`}>
+              <td><a href={`#/city/${c.cc}/${c.slug}`}>{String(c.name)}</a> <span class="muted">{String(c.cc)}</span></td>
+              <td class="n num">{fmt(Number(c.streets))}</td>
+              <td class="n num">{fmt(Number(c.rarity), 1)}</td>
+              <td class="n num">{fmt(Number(c.exclusive), 1)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function Cities({ query }: { query: string }) {
+  const [cities, setCities] = useState<CityRow[] | null>(null);
+  useEffect(() => { loadCitiesMid().then(setCities).catch(() => {}); }, []);
+  const filters = parseQuery(query, globalFilterSchema);
+  const big = useMemo(
+    () => (cities ?? []).filter((c) => Number(c.streets) >= Math.max(500, filters.min)),
+    [cities, filters.min],
+  );
+  const original = useMemo(() => [...big].sort((a, b) => Number(b.rarity) - Number(a.rarity)).slice(0, 15), [big]);
+  const generic = useMemo(() => [...big].sort((a, b) => Number(a.rarity) - Number(b.rarity)).slice(0, 15), [big]);
+  return (
+    <main>
+      <PageHead eyebrow="Cities & countries" title="Most original, most copy-pasted">
+        Among cities with at least {fmt(Math.max(500, filters.min))} streets — small places score
+        near 100 by construction, so rankings start where the data is dense.
+      </PageHead>
+      <div class="wrap" style={{ paddingTop: 28, display: 'grid', gap: 18, gridTemplateColumns: 'repeat(auto-fit,minmax(340px,1fr))' }}>
+        {!cities ? <Skeleton lines={8} /> : (
+          <>
+            <CityTable cities={original} title="Most original" />
+            <CityTable cities={generic} title="Least original" />
+          </>
+        )}
+      </div>
+    </main>
+  );
+}
+
+const METHOD_SECTIONS: [string, string][] = [
+  ['What a “city” is here',
+   'Cities are Overture Maps locality places with population ≥ 10,000, at least 20 streets and at least 5 named streets, matched to the street segments inside their boundary. That yields 23,059 cities in 163 countries, plus two single-city benchmarks (New York, Singapore) kept separate and excluded from rankings unless you opt in. Boundaries are administrative, so a “city” can be a dense core or a sprawling municipality — built-up area and density are shown alongside every score so you can judge.'],
+  ['Where the streets come from',
+   'Street names and geometry come from Overture Maps (release shown in the footer of the data table below), which is built largely on OpenStreetMap. Names are normalized before counting: road-type words (Street, Rue, Straße, רחוב…) are stripped across 67 language configurations, accents and scripts are folded for matching, and the original display name is always preserved. “Park Avenue”, “Park Street” and “Park Road” therefore count as one name form, Park. Numbered streets (Calle 45, 5th Avenue) are detected and reported separately rather than treated as names.'],
+  ['The rarity score',
+   'Rarity is computed within each country. A name found in n cities of the country contributes 1/√n to a city that has it; a city’s score is the mean over its named streets, scaled 0–100. A city whose every name is unique scores 100; a city built entirely from the national canon scores low. Two variants are available in the Lab: an IDF (log) weighting that punishes clichés harder, and a length-weighted score that asks whether a city’s long, important streets are more generic than its side streets (the cliché gap).'],
+  ['Why small and isolated countries score ~100',
+   'Because rarity is within-country, a country with few cities, or a language spoken in one country, produces near-100 scores by construction — there is simply nobody to share names with. Singapore, a single-city benchmark, is trivially 100. Cross-country rarity comparisons are therefore about naming culture and repetition inside a country, not absolute originality. City rankings default to ≥500 streets for the same reason: tiny places are unique by default.'],
+  ['Coverage follows OpenStreetMap — unevenly',
+   'OSM completeness varies enormously. Bangkok contributes 19,047 named streets; Lagos, a far larger city, contributes 139 in this data. Absence of a name is not proof it does not exist, and low-coverage cities can look artificially original or artificially generic. The per-country table below shows exactly how much data stands behind each country; treat thin rows as sketches, not verdicts.'],
+  ['Road widths are machine-detected',
+   'Widths come from Microsoft’s ML road detections from aerial imagery (ODbL), aggregated per street and city, with an audited artifact filter (snow-covered and misdetected segments are dropped; a few known artifacts, e.g. in Kajaani and Basel, are documented in the repo). Width covers ~99.7% of cities, but single-city extremes are estimates — medians and percentiles are the reliable reading.'],
+  ['Founding years, themes and gender are partial',
+   'About 42% of cities have a founding year (from Wikidata/OSM), unevenly by country — ten countries have none. Age analyses state their coverage and filter. Theme classification and gender balance cover only each country’s top-250 street names (median ~46% of name incidences classified), unified across languages through Wikidata concepts; a person counts toward gender statistics only when Wikidata records it. Prestige lengths/widths per honoree are curated for Israel, Italy and Belarus only.'],
+  ['Israel / Palestine',
+   'Israeli and Palestinian localities come from the same Overture pipeline with the same thresholds. For the settlement-group comparison, localities are grouped by the dominant script of their street names (Hebrew / Arabic / mixed) — a street-script proxy, explicitly not a population or political classification. Jerusalem, mixed and disputed, is kept separate. Country scores for IL and PS are computed exactly as for every other country and are never adjusted. See the Israel/Palestine story chapter for the full table and caveats.'],
+  ['What is not in the index yet',
+   'Names that occur in exactly one city of a country (the majority of distinct names) are not yet searchable — city profiles show samples of them, unlinked. There are no street geometries or city polygons in the shipped data, so maps show city points, not street lines. There is no time series: this is a snapshot of the Overture release below, not a history of renaming.'],
+];
+
+export function Method() {
+  const [summary, setSummary] = useState<SlimSummary | null>(null);
+  const [countries, setCountries] = useState<CountryFull[] | null>(null);
+  const [sortKey, setSortKey] = useState<'cities' | 'streets' | 'founded' | 'width'>('cities');
+  useEffect(() => {
+    loadSummary().then(setSummary).catch(() => {});
+    loadCountriesFull().then(setCountries).catch(() => {});
+  }, []);
+  const rows = useMemo(() => {
+    const val = (c: CountryFull) => sortKey === 'cities' ? c.cities
+      : sortKey === 'streets' ? c.total_city_streets
+      : sortKey === 'founded' ? c.founded_coverage : c.width_coverage;
+    return [...(countries ?? [])].sort((a, b) => val(b) - val(a));
+  }, [countries, sortKey]);
+  const sortBtn = (key: typeof sortKey, label: string) => (
+    <button type="button" class={sortKey === key ? 'chip chip-active' : 'chip'}
+      aria-pressed={sortKey === key} onClick={() => setSortKey(key)}>{label}</button>
+  );
+  return (
+    <main>
+      <PageHead eyebrow="Method & data" title="How this is measured — and its limits">
+        Transparency is part of the exhibit. Every score on this site can be traced to the
+        definitions below; where the data is thin, the site says so at the point of use.
+      </PageHead>
+      <div class="wrap" style={{ paddingTop: 28, display: 'grid', gap: 16 }}>
+        {METHOD_SECTIONS.map(([h, b]) => (
+          <section class="panel" key={h}><h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>{h}</h2>
+            <p class="muted" style={{ margin: 0 }}>{b}</p></section>
+        ))}
+        <section class="panel">
+          <h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>Cite this dataset</h2>
+          <p class="muted" style={{ marginTop: 0 }}>
+            Street-name rarity computed within-country (1/√n) over Overture Maps
+            {summary ? ` release ${summary.overture_release}` : ''} / OpenStreetMap street names
+            for {summary ? fmt(summary.totals.cities) : '…'} cities in{' '}
+            {summary ? fmt(summary.totals.countries) : '…'} countries; road widths from Microsoft
+            ML detections (ODbL); concepts and founding years via Wikidata.
+            Data snapshot {summary?.updated_at ?? '…'}. Source and pipeline:{' '}
+            <a href="https://github.com/baobabprince/world-street-rarity">github.com/baobabprince/world-street-rarity</a>.
+          </p>
+          <p class="muted" style={{ margin: 0 }}>
+            Attribution: © OpenStreetMap contributors (ODbL), Overture Maps Foundation,
+            Microsoft road detections (ODbL), Wikidata (CC0). Derived indexes on this site
+            inherit ODbL share-alike where applicable.
+          </p>
+        </section>
+        <section>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: 6 }}>Coverage by country</h2>
+          <p class="muted" style={{ marginTop: 0 }}>
+            How much data stands behind each country: cities included, named-street
+            incidences, and the share of cities with a founding year / road width.
+            Sort by:
+          </p>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }} role="group" aria-label="Sort coverage table">
+            {sortBtn('cities', 'Cities')}{sortBtn('streets', 'Streets')}
+            {sortBtn('founded', 'Founded %')}{sortBtn('width', 'Width %')}
+          </div>
+          {!countries ? <Skeleton lines={10} /> : (
+            <div class="panel table-scroll" style={{ padding: 8 }}>
+              <table class="data">
+                <caption class="sr-only">Per-country dataset coverage</caption>
+                <thead><tr><th>Country</th><th class="n">Cities</th><th class="n">Street incidences</th>
+                  <th class="n">Distinct names</th><th class="n">Founded %</th><th class="n">Width %</th></tr></thead>
+                <tbody>
+                  {rows.map((c) => (
+                    <tr key={c.code}>
+                      <td><a href={`#/country/${c.code}`}>{c.name}</a> <span class="muted">{c.code}</span></td>
+                      <td class="n num">{fmt(c.cities)}</td>
+                      <td class="n num">{fmt(c.total_city_streets)}</td>
+                      <td class="n num">{fmt(c.unique_norm_streets)}</td>
+                      <td class="n num">{fmt(c.founded_coverage, 1)}</td>
+                      <td class="n num">{fmt(c.width_coverage, 1)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}
