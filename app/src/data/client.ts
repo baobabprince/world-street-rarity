@@ -63,8 +63,8 @@ export interface CountryFull {
   length_by_tier: { tier: string; count: number; median_m: number; mean_m: number }[];
   most_unique_city: { name: string; score_sqrt: number; streets: number };
   most_generic_city: { name: string; score_sqrt: number; streets: number };
-  widest_city: { name: string; mean_width_m: number; median_street_m: number };
-  narrowest_city: { name: string; mean_width_m: number; median_street_m: number };
+  widest_city: { name: string; mean_width_m: number; median_street_m: number } | null;
+  narrowest_city: { name: string; mean_width_m: number; median_street_m: number } | null;
   top_shared: { key: string; name: string; n_cities: number; pct_cities: number }[];
   benchmark: boolean;
 }

@@ -306,7 +306,7 @@ export function ComparePanel({ allCities, countriesFull, summary, state, setStat
       <div class="panel">
         <h3>Countries</h3>
         <p class="muted small" style={{ marginTop: 0 }}>
-          Up to four countries on the same percentile logic (among 163 countries).
+          Up to four countries on the same percentile logic (among 172 countries).
         </p>
         {!countriesFull ? <Skeleton lines={3} /> : (
           <>

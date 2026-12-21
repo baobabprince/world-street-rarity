@@ -524,14 +524,14 @@ emit('countries-full.json', summary.countries.map((c) => ({
     name: c.most_generic_city.name, score_sqrt: r1(c.most_generic_city.score_sqrt),
     streets: c.most_generic_city.streets,
   },
-  widest_city: {
+  widest_city: c.widest_city ? {
     name: c.widest_city.name, mean_width_m: r2(c.widest_city.mean_width_m),
     median_street_m: r1(c.widest_city.median_street_m),
-  },
-  narrowest_city: {
+  } : null,
+  narrowest_city: c.narrowest_city ? {
     name: c.narrowest_city.name, mean_width_m: r2(c.narrowest_city.mean_width_m),
     median_street_m: r1(c.narrowest_city.median_street_m),
-  },
+  } : null,
   top_shared: (c.top_shared ?? []).map((t) => ({
     key: t.key, name: t.name, n_cities: t.n_cities, pct_cities: r1(t.pct_cities),
   })),

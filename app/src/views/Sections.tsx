@@ -122,7 +122,7 @@ export function Cities({ query }: { query: string }) {
 
 const METHOD_SECTIONS: [string, string][] = [
   ['What a “city” is here',
-   'Cities are Overture Maps locality places with population ≥ 10,000, at least 20 streets and at least 5 named streets, matched to the street segments inside their boundary. That yields 23,059 cities in 163 countries, plus two single-city benchmarks (New York, Singapore) kept separate and excluded from rankings unless you opt in. Boundaries are administrative, so a “city” can be a dense core or a sprawling municipality — built-up area and density are shown alongside every score so you can judge.'],
+   'Cities are Overture Maps locality places with population ≥ 10,000, at least 20 streets and at least 5 named streets, matched to the street segments inside their boundary. That yields 24,477 cities in 172 countries, plus two single-city benchmarks (New York, Singapore) kept separate and excluded from rankings unless you opt in. Boundaries are administrative, so a “city” can be a dense core or a sprawling municipality — built-up area and density are shown alongside every score so you can judge.'],
   ['Where the streets come from',
    'Street names and geometry come from Overture Maps (release shown in the footer of the data table below), which is built largely on OpenStreetMap. Names are normalized before counting: road-type words (Street, Rue, Straße, רחוב…) are stripped across 67 language configurations, accents and scripts are folded for matching, and the original display name is always preserved. “Park Avenue”, “Park Street” and “Park Road” therefore count as one name form, Park. Numbered streets (Calle 45, 5th Avenue) are detected and reported separately rather than treated as names.'],
   ['The rarity score',
