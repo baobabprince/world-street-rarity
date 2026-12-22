@@ -365,7 +365,34 @@ table.data.mini th, table.data.mini td { padding: 6px 8px; }
 .region-legend { display: flex; gap: 8px 16px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 .region-key { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: .85rem; }
 .region-key i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex: none; }
-.dist-svg { width: 100%; height: auto; display: block; }
+/* distributions: label column | plot | outlier counts — text never over bars */
+.dist-panel { padding: 16px 18px; }
+.dist-rows { display: grid; gap: 6px; }
+.dist-row { display: grid; grid-template-columns: 196px minmax(0, 1fr) 104px;
+  gap: 14px; align-items: center; }
+.dist-label { display: grid; gap: 1px; min-width: 0; }
+.dist-name { display: inline-flex; align-items: center; gap: 7px; font-weight: 650;
+  color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dist-name i { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+.dist-meta { color: var(--muted); font-size: .84rem; white-space: nowrap; }
+.dist-meta strong { color: var(--text); }
+.dist-plot { width: 100%; height: auto; display: block; }
+.dist-outliers { display: grid; gap: 1px; color: var(--gold); font-size: .84rem;
+  font-weight: 600; white-space: nowrap; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px;
+  overflow: hidden; }
+.seg-btn { background: var(--surface); border: 0; color: var(--muted); font: inherit;
+  font-weight: 600; padding: 8px 16px; cursor: pointer; }
+.seg-btn.active { background: var(--gold); color: #0a0e13; }
+.seg-btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 720px) {
+  .dist-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
+  .dist-label { grid-column: 1; display: flex; flex-wrap: wrap; gap: 2px 10px;
+    align-items: baseline; }
+  .dist-plot { grid-column: 1 / -1; }
+  .dist-outliers { grid-column: 2; grid-row: 1; text-align: right; }
+  .dist-axis-row .dist-label, .dist-axis-row .dist-outliers { display: none; }
+}
 .compare-grid { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0,1fr); gap: 18px; align-items: start; }
 .compare-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
 .cc-dot { width: 10px; height: 10px; border-radius: 99px; display: inline-block; }

@@ -18,6 +18,7 @@ export type LabState = {
   bench: boolean;      // include NY/SG benchmarks
   dm: string;          // distribution metric
   split: string;       // region | countries
+  dscale: string;      // distribution x scale: auto | linear | log
   countries: string[]; // country-compare selection
   preset: string;      // table column preset
   cols: string[];      // explicit table columns (overrides preset)
@@ -42,6 +43,7 @@ export const labSchema: QuerySchema<LabState> = {
   bench: { default: false },
   dm: { default: 'rarity', parse: (r) => (isMetricId(r) ? r : undefined) },
   split: { default: 'region', parse: (r) => (['region', 'countries'].includes(r) ? r : undefined) },
+  dscale: { default: 'auto', parse: (r) => (['auto', 'linear', 'log'].includes(r) ? r : undefined) },
   countries: { default: [] as string[] },
   preset: { default: 'overview' },
   cols: { default: [] as string[] },
