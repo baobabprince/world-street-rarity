@@ -6,7 +6,7 @@
   "scripts": {
     "indexes": "node scripts/build-indexes.mjs",
     "dev": "npm run indexes && node scripts/build-share-pages.mjs && vite",
-    "prebuild": "npm run indexes && node scripts/build-share-pages.mjs",
+    "prebuild": "npm run indexes && node scripts/build-share-pages.mjs && node scripts/build-og.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run"
