@@ -8,7 +8,7 @@ const CMP_PRESETS = [
   { id: 'mega', label: 'Megacities', picks: ['BR:São Paulo', 'RU:Moscow', 'FR:Paris', 'NY:Brooklyn'] },
   { id: 'af_tr', label: 'Africa & Turkey', picks: ['EG:Cairo', 'ZA:Cape Town', 'MA:Casablanca', 'TR:Fatih'] },
   { id: 'middleeast', label: 'Middle East', picks: ['IR:Tehran', 'SA:Riyadh governorate', 'AE:Dubai Emirate', 'IQ:Baghdad'] },
-  { id: 'ps_il', label: 'PS & IL', picks: ['PS:Ramallah', 'PS:Gaza', 'PS:Ariel', 'IL:Tel-Aviv'] },
+  { id: 'ps_il', label: 'PS & IL', picks: ['PS:Ramallah', 'PS:Gaza', 'IL:Jerusalem', 'IL:Tel-Aviv'] },
   { id: 'india', label: 'India Metros', picks: ['IN:Delhi', 'IN:Bengaluru', 'IN:Chennai', 'IN:Kolkata'] },
   { id: 'southasia', label: 'South Asia', picks: ['PK:Lahore', 'PK:Islamabad', 'BD:Dhaka', 'NP:Kathmandu'] },
   { id: 'seasia', label: 'SE Asia', picks: ['SG:Singapore', 'ID:Jakarta', 'TH:Bangkok', 'VN:Ho Chi Minh City'] },
@@ -383,9 +383,9 @@ function applyComparePreset(presetId) {
     };
 
     const cols = [
-      { title: 'Israel (IL)', sub: 'All qualifying IL cities', color: '#06b6d4', st: summarize(ilCities, true), isIl: true },
-      { title: 'PS — Jewish Localities', sub: 'Hebrew-script majority', color: '#38bdf8', st: summarize(psJewish, false), isIl: false },
-      { title: 'PS — Arab Localities', sub: 'Arabic-script majority (standalone)', color: '#10b981', st: summarize(psArab, false), isIl: false }
+      { title: 'Israel (IL)', sub: 'IL cities incl. Hebrew-script majority from XW', color: '#06b6d4', st: summarize(ilCities, true), isIl: true },
+      ...(psJewish.length ? [{ title: 'PS — Jewish Localities', sub: 'Hebrew-script majority', color: '#38bdf8', st: summarize(psJewish, false), isIl: false }] : []),
+      { title: 'Palestine (PS)', sub: 'Palestinian Arab-script localities', color: '#10b981', st: summarize(psArab, false), isIl: false }
     ];
     const fmtVal = (v, sfx = '', dec = 1) => v == null || isNaN(v) ? '—' : Number(v).toFixed(dec) + sfx;
     const chipList = list => list.map(c => `<button type="button" class="chip btn-chip" data-ps-city-id="${esc(c.id)}" data-ps-cc="${esc(c.country)}">${esc(c.name)}</button>`).join('');
@@ -411,7 +411,7 @@ function applyComparePreset(presetId) {
           <span>Palestine (PS) Settlement Groups vs. Israel (IL)</span>
           <span class="badge other">Street-script proxy comparison</span>
         </h2>
-        <p class="muted" style="margin:.15rem 0 .75rem">Non-destructive comparison of street-naming and urban-geometry patterns under identical filters (≥${fmt(MIN_STREETS)} streets). Existing <code>IL</code> and <code>PS</code> country scores are unchanged. <code>IL</code> overlap is measured against <code>data/search/IL.json</code> (shared Israeli streets appearing in ≥2 IL cities).</p>
+        <p class="muted" style="margin:.15rem 0 .75rem">Comparison of street-naming and urban-geometry patterns under identical filters (≥${fmt(MIN_STREETS)} streets). <code>IL</code> includes Hebrew-script-majority localities from Overture <code>XW</code>; <code>PS</code> contains Palestinian Arab-script localities from <code>XW</code>/<code>XG</code>. <code>IL</code> overlap is measured against <code>data/search/IL.json</code> (shared Israeli streets appearing in ≥2 IL cities).</p>
         <div class="table-wrap">
           <table class="compare-table">
             <thead><tr>
@@ -428,7 +428,7 @@ function applyComparePreset(presetId) {
           </table>
         </div>
         ${psMixed.length ? `<div class="muted" style="margin-top:.6rem;font-size:.82rem"><span class="badge amber">Mixed / Disputed</span> Excluded from both comparative groups: ${chipList(psMixed)} (Overture <code>XW</code> polygon 70.3 km² · <code>disputed_status_override</code> — shared city, distinct from single-script localities).</div>` : ''}
-        <p class="muted" style="margin:.55rem 0 0;font-size:.78rem"><strong>Classification rule:</strong> Localities are grouped by Overture street-name script majority (<code>he_script_pct ≥ 60%</code> &amp; ≥75% of Semitic-script streets → Jewish/Hebrew-script; <code>ar_streets &gt; he_streets</code> &amp; <code>he_script_pct ≤ 15%</code> → Arab/Arabic-script; Jerusalem explicitly separated as Mixed/Disputed). This proxy classifies street-naming scripts rather than ranking populations.</p>
+        <p class="muted" style="margin:.55rem 0 0;font-size:.78rem"><strong>Classification rule:</strong> Localities from Overture <code>XW</code>/<code>XG</code> with &gt;50% Hebrew-script street names (and more Hebrew than Arabic) are routed to <code>IL</code>; Palestinian Arab cities remain in <code>PS</code>. Arab and Druze cities inside <code>IL</code> stay in <code>IL</code>.</p>
       </section>`;
     el.querySelectorAll('[data-ps-city-id]').forEach(btn => {
       btn.onclick = () => {

@@ -65,6 +65,7 @@
     {
       "code": "IL",
       "name": "Israel",
+      "absorb_hebrew_majority_from": "PS",
       "languages": ["he", "ar"],
       "bbox": [34.2, 29.4, 35.9, 33.4],
       "center": [31.65, 34.95],
@@ -1492,8 +1493,8 @@
       "name": "Palestine",
       "overture_country": ["XW", "XG"],
       "include_null_pop": true,
+      "exclude_hebrew_majority": true,
       "classify_street_script": true,
-      "disputed_mixed_ids": ["28028b9d-b794-4dab-96b5-cc1618387174"],
       "exclude_names": [
         "מועצה אזורית מטה בנימין",
         "מועצה אזורית גוש עציון",

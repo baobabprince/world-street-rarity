@@ -297,7 +297,7 @@ export function LabTable({ cities, summary, state, setState }: {
       <Caveat>
         Virtualized table over the filtered pool; CSV exports every filtered row, not just the
         visible window. Widths are Microsoft ML detections; founding years cover ~42.5% of cities.
-        {isPs && ' Settlement group classifies street-name scripts (Hebrew/Arabic share), not populations; IL and PS country scores are unchanged.'}
+        {isPs && ' PS contains Palestinian Arab-script localities from Overture XW/XG; Hebrew-script-majority localities from XW (including Jerusalem) are classified under IL.'}
       </Caveat>
     </div>
   );

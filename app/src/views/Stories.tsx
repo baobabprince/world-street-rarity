@@ -551,6 +551,7 @@ function Age({ d }: { d: StoriesData }) {
 /* ---------------- 7. Israel / Palestine ---------------- */
 function IlPs({ d }: { d: StoriesData }) {
   const { il, ps, groups, ps_cities } = d.ilps;
+  const psArab = groups.find((g) => g.group === 'arab') ?? groups[0];
   const groupLabel: Record<string, string> = {
     arab: 'Arabic-script majority', jewish: 'Hebrew-script majority',
     mixed: 'Mixed / disputed',
@@ -565,13 +566,16 @@ function IlPs({ d }: { d: StoriesData }) {
         PS {fmt(ps.median_rarity, 1)} — mostly reflect pool size ({il.cities} vs {ps.cities}{' '}
         localities) and script separation, not a ranking of places. The interesting question is
         narrower: how do naming patterns compare when the pool is held constant?</P>
-      <P>PS localities carry a <code>settlement_group</code> classified by street-name script
-        majority in the source data — Hebrew-script majority, Arabic-script majority, and
-        Jerusalem explicitly marked mixed/disputed. It is a transparent street-script proxy for
-        naming patterns, not a population ranking, and it leaves the existing IL and PS country
-        scores untouched.</P>
-      <Figure title="PS groups: script shares and rarity under three pools"
-        caption="Medians per group. Within-group rarity scores names against the same script group; IL-pool rarity scores them against shared IL street names. Jerusalem (mixed) has no within-group score.">
+      <P>Overture Maps splits West Bank (<code>XW</code>) and Gaza Strip (<code>XG</code>)
+        divisions separately from <code>IL</code>. Under our routing rule, Palestinian Arab
+        localities are classified under <code>PS</code> ({ps.cities} localities), while
+        Hebrew-script-majority localities (&gt;50% Hebrew script, more Hebrew than Arabic:
+        Jerusalem, Ariel, Maale Adumim, Beitar Ilit, Giv&apos;at Ze&apos;ev, Beit Aryeh - Ofarim,
+        Modi&apos;in Illit, and Efrat) are classified under <code>IL</code> ({il.cities} localities
+        total). Arab and Druze cities inside Israel (such as Nazareth, Sakhnin, and Rahat) remain
+        in <code>IL</code>.</P>
+      <Figure title="PS Arab localities: script shares and rarity under three pools"
+        caption="Medians for PS. Within-group rarity scores names inside PS; IL-pool rarity scores them against shared IL street names.">
         <table class="data">
           <thead><tr>
             <th>Group</th><th class="n">Localities</th><th class="n">Hebrew script</th>
@@ -595,12 +599,10 @@ function IlPs({ d }: { d: StoriesData }) {
           </tbody>
         </table>
       </Figure>
-      <P>Read plainly: Arabic-script-majority localities share almost no street names with the IL
-        shared pool (median overlap {fmt(groups[0].median_il_overlap, 1)}%), so against that pool
-        they score near-maximal rarity. Hebrew-script-majority localities overlap substantially
-        (median {fmt(groups[1].median_il_overlap, 1)}%) and score lower against the IL pool —
-        the same naming canon, measured in a different file. Within their own groups, both are
-        highly exclusive; small pools inflate exclusivity for everyone.</P>
+      <P>Read plainly: Palestinian Arab localities in PS share almost no street names with the IL
+        shared pool (median overlap {fmt(psArab.median_il_overlap, 1)}%), so against that pool
+        they score near-maximal rarity ({fmt(psArab.median_il_pool, 1)}). Inside PS itself, the
+        small pool ({ps.cities} localities) inflates exclusivity for every city.</P>
       <div class="two-col">
         <Figure title={`Most shared names in IL (of ${il.cities} localities)`}>
           <Bars max={100} rows={il.top_shared.map((t) => ({
@@ -616,7 +618,7 @@ function IlPs({ d }: { d: StoriesData }) {
         </Figure>
       </div>
       <Figure title="All PS localities in the dataset"
-        caption="Street counts follow OpenStreetMap coverage and vary widely; several localities lack usable polygons in the source and are absent. Jerusalem is listed under PS per the existing pipeline and marked mixed/disputed.">
+        caption="Street counts follow OpenStreetMap coverage and vary widely; several localities lack usable polygons in the source and are absent. Hebrew-script-majority localities from Overture XW (including Jerusalem) are classified under IL.">
         <table class="data">
           <thead><tr>
             <th>Locality</th><th>Script group</th><th class="n">Streets</th>
@@ -644,7 +646,7 @@ function IlPs({ d }: { d: StoriesData }) {
       <Explore links={[
         ['IL profile', '#/country/IL'],
         ['PS profile', '#/country/PS'],
-        ['PS & IL compare preset', '#/compare?cities=PS/ramallah,PS/gaza,PS/ariel,IL/tel-aviv'],
+        ['PS & IL compare preset', '#/compare?cities=PS/ramallah,PS/gaza,IL/jerusalem,IL/tel-aviv'],
         ['Lab table filtered to PS', '#/lab?view=table&cc=PS&min=20'],
       ]} />
     </ChapterShell>

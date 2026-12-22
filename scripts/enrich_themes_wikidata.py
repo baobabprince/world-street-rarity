@@ -346,7 +346,7 @@ COUNTRY_DEMONYMS: dict[str, tuple[str, ...]] = {
     "SY": ("syrian", "arab"),
     "IQ": ("iraqi", "kurdish", "arab"),
     "IR": ("iranian", "persian"),
-    "PS": ("palestinian", "arab", "israeli"),
+    "PS": ("palestinian", "arab"),
     "ID": ("indonesian", "javanese"),
     "TH": ("thai", "siamese"),
     "VN": ("vietnamese",),

@@ -342,6 +342,25 @@ def _s3_to_https_overture(s3_url: str) -> str:
     return s3_url
 
 
+def _effective_overture_countries(
+    c_cfg: dict[str, Any],
+    cfg_by_cc: dict[str, dict[str, Any]],
+) -> list[str]:
+    """Return deduplicated Overture country codes for a country, including absorbed sources."""
+    out: list[str] = []
+    ov = c_cfg.get("overture_country", c_cfg["code"])
+    for oc in (ov if isinstance(ov, list) else [ov]):
+        if oc not in out:
+            out.append(oc)
+    src_cc = c_cfg.get("absorb_hebrew_majority_from")
+    if src_cc and src_cc in cfg_by_cc:
+        src_ov = cfg_by_cc[src_cc].get("overture_country", src_cc)
+        for oc in (src_ov if isinstance(src_ov, list) else [src_ov]):
+            if oc not in out:
+                out.append(oc)
+    return out
+
+
 def fetch_city_polygons(
     cfg: dict[str, Any],
     cities_by_cc: dict[str, list[dict[str, Any]]],
@@ -352,6 +371,7 @@ def fetch_city_polygons(
     release = cfg["overture_release"]
     polygons_pq = CACHE_DIR / f"city_polygons_{release}_v1.parquet"
 
+    cfg_by_cc = {c["code"]: c for c in cfg["countries"]}
     wanted_rows: list[dict[str, Any]] = []
     wanted_pairs: set[tuple[str, str]] = set()
     for c_cfg in cfg["countries"]:
@@ -359,8 +379,7 @@ def fetch_city_polygons(
         clist = cities_by_cc.get(code, [])
         if not clist:
             continue
-        overture_country = c_cfg.get("overture_country", code)
-        ov_list = overture_country if isinstance(overture_country, list) else [overture_country]
+        ov_list = _effective_overture_countries(c_cfg, cfg_by_cc)
         area_mode = c_cfg.get("area_mode", "locality")
         if area_mode == "country_union":
             continue

@@ -953,31 +953,72 @@ def test_generated_outputs_integrity():
         "GE": 25, "AM": 25, "AZ": 65,
         "ID": 230, "TH": 90, "VN": 130, "PH": 370, "MY": 95, "MM": 35, "KH": 5, "LA": 4, "BN": 7,
         "AU": 135, "NZ": 55, "PG": 14, "FJ": 5, "NC": 9, "PF": 3, "VU": 2,
-        "PS": 15,
+        "PS": 10,
+        "IL": 75,
         "PK": 65, "BD": 40, "NP": 20, "LK": 25, "BT": 2,
         "CN": 330, "JP": 650, "KR": 85, "TW": 150,
     }
     for cc, floor in new_floors.items():
         assert by_cc[cc]["cities_count"] >= floor, f"{cc}: {by_cc[cc]['cities_count']} < {floor}"
 
-    # Palestine (PS) settlement-group classification & IL comparison integrity
+    # Palestine (PS) & Israel (IL) street-script routing integrity (Issue #27)
+    he_moved = {
+        "Jerusalem",
+        "Ariel",
+        "Maale Adumim",
+        "Beitar Ilit",
+        "Giv'at Ze'ev",
+        "Beit Aryeh - Ofarim",
+        "Modi'in Illit",
+        "Efrat",
+    }
+    ps_arab_expected = {
+        "Ramallah",
+        "Gaza",
+        "Nablus",
+        "Hebron",
+        "Jenin",
+        "Bethlehem",
+        "Jericho",
+        "Jabalia",
+        "Beit Sahur",
+        "Tulkarm",
+    }
+    bad_councils = (
+        "Mateh Binyamin Regional Council",
+        "Gush Etzion Regional Council",
+        "Har Hevron Regional Council",
+        "Shomron Regional Council",
+    )
     ps_cities = json.loads((ROOT / "data" / "countries" / "PS.json").read_text(encoding="utf-8"))
     ps_names = {c["name"] for c in ps_cities}
-    for bad in ("Mateh Binyamin Regional Council", "Gush Etzion Regional Council", "Har Hevron Regional Council", "Shomron Regional Council"):
+    il_cities = json.loads((ROOT / "data" / "countries" / "IL.json").read_text(encoding="utf-8"))
+    il_names = {c["name"] for c in il_cities}
+
+    assert len(ps_cities) == 10
+    assert ps_names == ps_arab_expected
+    assert not (ps_names & he_moved)
+    for bad in bad_councils:
         assert bad not in ps_names, f"Regional council leaked into PS: {bad}"
+        assert bad not in il_names, f"Regional council leaked into IL: {bad}"
     for c in ps_cities:
-        assert c["settlement_group"] in ("jewish", "arab", "mixed"), c["name"]
-        assert c["settlement_group_source"] in ("overture_street_script_majority", "disputed_status_override")
-        assert 0.0 <= c["he_script_pct"] <= 100.0
+        assert c["settlement_group"] == "arab", c["name"]
+        assert c["settlement_group_source"] == "overture_street_script_majority"
+        assert 0.0 <= c["he_script_pct"] <= 15.0
         assert 0.0 <= c["ar_script_pct"] <= 100.0
         assert c["il_overlap_pct"] is not None and 0.0 <= c["il_overlap_pct"] <= 100.0
         assert c["il_pool_rarity_sqrt"] is not None and 0.0 <= c["il_pool_rarity_sqrt"] <= 100.0
-    jer = next(c for c in ps_cities if c["name"] == "Jerusalem")
-    assert jer["settlement_group"] == "mixed" and jer["settlement_group_source"] == "disputed_status_override"
-    ps_jewish = [c for c in ps_cities if c["settlement_group"] == "jewish"]
-    ps_arab = [c for c in ps_cities if c["settlement_group"] == "arab"]
-    assert len(ps_jewish) >= 5 and all(c["within_group_rarity_sqrt"] is not None for c in ps_jewish)
-    assert len(ps_arab) >= 8 and all(c["within_group_rarity_sqrt"] is not None for c in ps_arab)
+        assert c["within_group_rarity_sqrt"] is not None
+        assert c["mean_width_m"] is not None, c["name"]
+
+    assert len(il_cities) == 75
+    assert he_moved.issubset(il_names)
+    assert not (il_names & ps_arab_expected)
+    for c in il_cities:
+        if c["name"] in he_moved:
+            assert c["mean_width_m"] is not None, f"Missing width on moved IL city: {c['name']}"
+    jer = next(c for c in il_cities if c["name"] == "Jerusalem")
+    assert jer["founded_year"] == -4000
 
     assert by_cc["IR"]["cities_count"] >= 400
     assert by_cc["IQ"]["cities_count"] >= 40
@@ -1486,11 +1527,17 @@ def test_asia_oceania_multilingual_normalization():
 
 
 def test_ps_settlement_script_classification_and_overture_filter():
-    from build_data import classify_settlement_group
+    from build_data import classify_settlement_group, is_hebrew_majority_city
     from extract_overture import _overture_country_sql
 
     assert _overture_country_sql("d.country", "IL") == "d.country = 'IL'"
     assert _overture_country_sql("d.country", ["XW", "XG"]) == "d.country IN ('XW', 'XG')"
+
+    assert is_hebrew_majority_city(["רחוב הרצל", "שדרות בן גוריון", "Main St"]) is True
+    assert is_hebrew_majority_city(["רחוב הרצל", "Main St"]) is False
+    assert is_hebrew_majority_city(["רחוב / شارع א", "רחוב / شارع ب"]) is False
+    assert is_hebrew_majority_city(["شارع فلسطين", "شارع صلاح الدين", "Main St"]) is False
+    assert is_hebrew_majority_city([]) is False
 
     grp, src, he_p, ar_p = classify_settlement_group("c1", ["רחוב הרצל", "שדרות בן גוריון", "רחוב ז'בוטינסקי", "Main St"])
     assert (grp, src) == ("jewish", "overture_street_script_majority") and he_p == 75.0 and ar_p == 0.0

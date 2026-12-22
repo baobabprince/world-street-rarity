@@ -589,7 +589,7 @@ const CMP_PRESETS = [
   ['mega', 'Megacities', ['BR:S\u00e3o Paulo', 'RU:Moscow', 'FR:Paris', 'NY:Brooklyn']],
   ['af_tr', 'Africa & Turkey', ['EG:Cairo', 'ZA:Cape Town', 'MA:Casablanca', 'TR:Fatih']],
   ['middleeast', 'Middle East', ['IR:Tehran', 'SA:Riyadh governorate', 'AE:Dubai Emirate', 'IQ:Baghdad']],
-  ['ps_il', 'PS & IL', ['PS:Ramallah', 'PS:Gaza', 'PS:Ariel', 'IL:Tel-Aviv']],
+  ['ps_il', 'PS & IL', ['PS:Ramallah', 'PS:Gaza', 'IL:Jerusalem', 'IL:Tel-Aviv']],
   ['india', 'India Metros', ['IN:Delhi', 'IN:Bengaluru', 'IN:Chennai', 'IN:Kolkata']],
   ['seasia', 'SE Asia', ['SG:Singapore', 'ID:Jakarta', 'TH:Bangkok', 'VN:Ho Chi Minh City']],
   ['centasia', 'Central Asia & Caucasus', ['KZ:Almaty', 'UZ:Tashkent', 'GE:Tbilisi', 'AZ:Baku']],

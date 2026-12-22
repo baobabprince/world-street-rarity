@@ -54,6 +54,16 @@ _HE_SCRIPT_RE = re.compile(r"[\u0590-\u05FF]")
 _AR_SCRIPT_RE = re.compile(r"[\u0600-\u06FF]")
 
 
+def is_hebrew_majority_city(raw_street_names: list[str] | set[str]) -> bool:
+    """Return True when >50% of unique raw street names contain Hebrew script and Hebrew > Arabic."""
+    uniq = {str(s) for s in raw_street_names if isinstance(s, str) and s.strip()}
+    if not uniq:
+        return False
+    he_n = sum(1 for s in uniq if _HE_SCRIPT_RE.search(s))
+    ar_n = sum(1 for s in uniq if _AR_SCRIPT_RE.search(s))
+    return (100.0 * he_n / len(uniq)) > 50.0 and he_n > ar_n
+
+
 def classify_settlement_group(
     city_id: str,
     raw_street_names: list[str] | set[str],
@@ -208,16 +218,26 @@ def _preserve_founded_metadata(
     cities_out: list[dict[str, Any]],
     cs: dict[str, Any],
     old_cpath: Path,
+    extra_old_cpaths: list[Path] | None = None,
 ) -> int:
     """Re-attach existing Wikidata founding metadata onto rebuilt cities; return delta in count."""
-    if not old_cpath.exists():
-        return 0
-    old_cities = json.loads(old_cpath.read_text(encoding="utf-8"))
-    if not any("founded_year" in c for c in old_cities):
+    old_cities: list[dict[str, Any]] = []
+    if old_cpath.exists():
+        old_cities = json.loads(old_cpath.read_text(encoding="utf-8"))
+    extra_lists: list[list[dict[str, Any]]] = [
+        json.loads(p.read_text(encoding="utf-8"))
+        for p in (extra_old_cpaths or [])
+        if p.exists()
+    ]
+    if not any("founded_year" in c for lst in (*extra_lists, old_cities) for c in lst):
         return 0
 
     old_count = sum(1 for c in old_cities if c.get("founded_year") is not None)
-    founded_map = {c["id"]: (c.get("founded_year"), c.get("founded_type")) for c in old_cities}
+    founded_map: dict[Any, tuple[Any, Any]] = {}
+    for lst in (*extra_lists, old_cities):
+        for c in lst:
+            if "founded_year" in c:
+                founded_map[c["id"]] = (c.get("founded_year"), c.get("founded_type"))
     yrs: list[int] = []
     xs: list[float] = []
     ys: list[float] = []
@@ -240,19 +260,26 @@ def _preserve_width_metadata(
     cities_out: list[dict[str, Any]],
     cs: dict[str, Any],
     old_cpath: Path,
+    extra_old_cpaths: list[Path] | None = None,
 ) -> int:
     """Re-attach existing Microsoft ML road width metadata onto rebuilt cities; return delta in count."""
-    if not old_cpath.exists():
-        return 0
-    old_cities = json.loads(old_cpath.read_text(encoding="utf-8"))
-    if not any("mean_width_m" in c for c in old_cities):
+    old_cities: list[dict[str, Any]] = []
+    if old_cpath.exists():
+        old_cities = json.loads(old_cpath.read_text(encoding="utf-8"))
+    extra_lists: list[list[dict[str, Any]]] = [
+        json.loads(p.read_text(encoding="utf-8"))
+        for p in (extra_old_cpaths or [])
+        if p.exists()
+    ]
+    if not any("mean_width_m" in c for lst in (*extra_lists, old_cities) for c in lst):
         return 0
 
     old_count = sum(1 for c in old_cities if c.get("mean_width_m") is not None)
-    width_map = {
-        c["id"]: {f: c.get(f) for f in WIDTH_FIELDS}
-        for c in old_cities
-    }
+    width_map: dict[Any, dict[str, Any]] = {}
+    for lst in (*extra_lists, old_cities):
+        for c in lst:
+            if "mean_width_m" in c:
+                width_map[c["id"]] = {f: c.get(f) for f in WIDTH_FIELDS}
     for city in cities_out:
         w = width_map.get(city["id"])
         for f in WIDTH_FIELDS:
@@ -271,6 +298,7 @@ def process_country(
     force_extract: bool = False,
     min_named_streets: int = 5,
     fallback_min_streets_no_pop: int = 50,
+    all_country_cfgs: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any], dict[str, tuple[str, int]]]:
     """Process one country end-to-end and return (country_summary, cities_list, search_index, street_prevalence)."""
     code = country_cfg["code"]
@@ -287,6 +315,48 @@ def process_country(
     cities_df["name"] = cities_df["name"].map(lambda n: clean_city_display_name(str(n), country_cfg))
     streets_df = pd.read_parquet(streets_pq)
     streets_df["len_m"] = pd.to_numeric(streets_df.get("len_m", 0.0), errors="coerce").fillna(0.0).clip(lower=0.0)
+
+    absorbed_streets_df: pd.DataFrame | None = None
+    src_code = country_cfg.get("absorb_hebrew_majority_from")
+    if src_code:
+        if not all_country_cfgs or src_code not in all_country_cfgs:
+            raise KeyError(f"[{code}] absorb_hebrew_majority_from references unknown country {src_code!r}")
+        src_cfg = all_country_cfgs[src_code]
+        src_cities_pq, src_streets_pq = extract_country(
+            src_cfg,
+            release=release,
+            min_population=min_population,
+            force=force_extract,
+        )
+        src_cities_df = pd.read_parquet(src_cities_pq)
+        src_cities_df["name"] = src_cities_df["name"].map(lambda n: clean_city_display_name(str(n), src_cfg))
+        src_streets_df = pd.read_parquet(src_streets_pq)
+        src_streets_df["len_m"] = pd.to_numeric(src_streets_df.get("len_m", 0.0), errors="coerce").fillna(0.0).clip(lower=0.0)
+        src_raw_by_cid = src_streets_df.groupby("city_id")["street_name"].apply(set).to_dict()
+        he_maj_ids = {cid for cid, sset in src_raw_by_cid.items() if is_hebrew_majority_city(sset)} - set(cities_df["city_id"])
+        abs_cities = src_cities_df[src_cities_df["city_id"].isin(he_maj_ids)].copy()
+        abs_streets = src_streets_df[src_streets_df["city_id"].isin(he_maj_ids)].copy()
+        for col in streets_df.columns:
+            if col not in abs_streets.columns:
+                abs_streets[col] = None
+        abs_streets = abs_streets[list(streets_df.columns)]
+        cities_df = pd.concat([cities_df, abs_cities], ignore_index=True)
+        streets_df = pd.concat([streets_df, abs_streets], ignore_index=True)
+        absorbed_streets_df = abs_streets
+        print(
+            f"[{code}] Absorbed {len(abs_cities)} Hebrew-script-majority candidate localities from {src_code}",
+            flush=True,
+        )
+
+    if country_cfg.get("exclude_hebrew_majority"):
+        raw_by_cid = streets_df.groupby("city_id")["street_name"].apply(set).to_dict()
+        he_maj_ids = {cid for cid, sset in raw_by_cid.items() if is_hebrew_majority_city(sset)}
+        cities_df = cities_df[~cities_df["city_id"].isin(he_maj_ids)].copy()
+        streets_df = streets_df[~streets_df["city_id"].isin(he_maj_ids)].copy()
+        print(
+            f"[{code}] Excluded {len(he_maj_ids)} Hebrew-script-majority candidate localities",
+            flush=True,
+        )
 
     # Normalize every raw street name using per-language Overture tags when available
     tag_rule_pairs = resolve_country_lang_tags(country_cfg)
@@ -305,6 +375,10 @@ def process_country(
             pairs_df = pd.read_parquet(pairs_pq)
             pair_tag_cols = [lg for lg in lang_tags if f"name_{lg}" in pairs_df.columns]
             lang_tuples = [d for d in _extract_lang_tag_dicts(pairs_df, pair_tag_cols) if len(d) >= 2]
+            if absorbed_streets_df is not None and len(absorbed_streets_df) > 0 and tag_cols:
+                lang_tuples.extend(
+                    d for d in _extract_lang_tag_dicts(absorbed_streets_df, tag_cols) if len(d) >= 2
+                )
         else:
             lang_tuples = [d for d in street_tag_dicts if len(d) >= 2]
 
@@ -775,14 +849,22 @@ def main() -> None:
             old_ms_drop = str(old["ms_road_detections_drop"])
 
     # Pre-extract any uncached countries concurrently via ThreadPoolExecutor (each uses its own DuckDB connection)
+    all_cfgs_by_code = {c["code"]: c for c in cfg["countries"]}
     use_pool_extract = args.workers > 1 and len(country_cfgs) > 1
     if use_pool_extract:
+        extract_targets: dict[str, dict[str, Any]] = {}
+        for c_cfg in country_cfgs:
+            extract_targets[c_cfg["code"]] = c_cfg
+            src_cc = c_cfg.get("absorb_hebrew_majority_from")
+            if src_cc and src_cc in all_cfgs_by_code:
+                extract_targets[src_cc] = all_cfgs_by_code[src_cc]
+
         def _extract_one(c_cfg: dict[str, Any]) -> str:
             extract_country(c_cfg, release=release, min_population=min_pop, force=args.force_extract)
             return c_cfg["code"]
 
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futs = [pool.submit(_extract_one, c_cfg) for c_cfg in country_cfgs]
+            futs = [pool.submit(_extract_one, c_cfg) for c_cfg in extract_targets.values()]
             for fut in as_completed(futs):
                 fut.result()
 
@@ -798,11 +880,14 @@ def main() -> None:
             force_extract=args.force_extract and not use_pool_extract,
             min_named_streets=min_named_streets,
             fallback_min_streets_no_pop=fallback_min_streets_no_pop,
+            all_country_cfgs=all_cfgs_by_code,
         )
         code = c_cfg["code"]
         cpath = DATA_DIR / "countries" / f"{code}.json"
-        _preserve_founded_metadata(cities_out, cs, cpath)
-        _preserve_width_metadata(cities_out, cs, cpath)
+        src_cc = c_cfg.get("absorb_hebrew_majority_from")
+        extra_old_cpaths = [DATA_DIR / "countries" / f"{src_cc}.json"] if src_cc else None
+        _preserve_founded_metadata(cities_out, cs, cpath, extra_old_cpaths=extra_old_cpaths)
+        _preserve_width_metadata(cities_out, cs, cpath, extra_old_cpaths=extra_old_cpaths)
         rebuilt_with_width += sum(1 for c in cities_out if c.get("mean_width_m") is not None)
         existing_summaries[code] = cs
         all_prevalence[code] = prev
