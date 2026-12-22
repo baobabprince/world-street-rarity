@@ -306,7 +306,7 @@ export function ComparePanel({ allCities, countriesFull, summary, state, setStat
       <div class="panel">
         <h3>Countries</h3>
         <p class="muted small" style={{ marginTop: 0 }}>
-          Up to four countries on the same percentile logic (among 172 countries).
+          Up to four countries on the same percentile logic (among {summary ? fmt(summary.totals.countries) : 'all'} countries &amp; territories).
         </p>
         {!countriesFull ? <Skeleton lines={3} /> : (
           <>
@@ -393,8 +393,7 @@ export function ComparePanel({ allCities, countriesFull, summary, state, setStat
       </div>
       <Caveat>
         Rarity is measured within each country, so cross-country gaps partly reflect country
-        size and language isolation. Presets are the old site’s twelve, unchanged — including
-        NY/SG benchmark cities. Widths are Microsoft ML detections.
+        size and language isolation. Widths are Microsoft ML detections.
       </Caveat>
     </div>
   );

@@ -793,16 +793,49 @@ _FA_ORDINAL_WORDS_RE = re.compile(
     r"يازدهم|دوازدهم|سيزدهم|چهاردهم|پانزدهم|شانزدهم|هفدهم|هجدهم|نوزدهم|بيستم"
     r"|\d+\s+(?:شرقي|غربي|شمالي|جنوبي)"
     r"|(?:فرعي|كوچه|خيابان|بلوك|فاز|سرك|سڑك)\s+\d+"
-    r"|(?:\d+|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|دوازده|پانزده|بيست|سي|چهل)\s*متري(?:\s+(?:\d+|اول|يكم|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|يازدهم|دوازدهم|سيزدهم|چهاردهم|پانزدهم|شانزدهم|هفدهم|هجدهم|نوزدهم|بيستم|شرقي|غربي|شمالي|جنوبي))*"
+    r"|(?:\d+|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|دوازده|پانزده|بيست|سي|چهل|پنجاه|شصت|هشتاد|صد)\s*متر[يه](?:\s+(?:\d+|اول|يكم|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|يازدهم|دوازدهم|سيزدهم|چهاردهم|پانزدهم|شانزدهم|هفدهم|هجدهم|نوزدهم|بيستم|شرقي|غربي|شمالي|جنوبي))*"
     r")$",
     re.IGNORECASE,
 )
 _FA_METRI_PREF_RE = re.compile(
-    r"^(?:\d+|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|دوازده|پانزده|بيست|سي|چهل)\s*متري\s+",
+    r"^(?:\d+|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|دوازده|پانزده|بيست|سي|چهل|پنجاه|شصت|هشتاد|صد)\s*متر[يه]\s+",
     re.IGNORECASE,
 )
 _FA_SUB_ALLEY_RE = re.compile(
     r"\s+(?:\d+[a-z]?|يكم|اول|دوم|سوم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|يازدهم|دوازدهم)$",
+    re.IGNORECASE,
+)
+_AF_PROJECT_RE = re.compile(
+    r"(?:"
+    r"\b\d+(?:\.\d+)?\s*k?m\b"
+    r"|\b(?:asphalt|asphalr|gravel|gravelling|graveling|concrete|drainage|rehabilitation|rehab|maintenance|periodic|construction|surfacing|surfaced|paved|paving|dbs\s+road|structure|culvert|upgrading|project)\b"
+    r"|\bfrom\b.+\bto\b"
+    r"|\bto\b\s+[a-z]"
+    r"|(?:^|\s)از\s*\S.+\s*(?:الي|به)(?:\s|$)"
+    r"|\s+الي(?:\s|$)"
+    r"|=\s*\d+"
+    r"|\s+تا\s+"
+    r"|څخه\s+(?:بيا\s+)?تر\s+"
+    r")",
+    re.IGNORECASE,
+)
+_AF_NUMERIC_RE = re.compile(
+    r"^(?:"
+    r"(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|1st|2nd|3rd|\d+(?:st|nd|rd|th))(?:\s+(?:street|st|alley|lane|road|rd|avenue|ave))?"
+    r"|(?:لومړ[يۍ]|دويمه?|دوهمه?|دريمه?|درېيمه?|څلورمه?|پنځمه?|شپږمه?|اوومه?|اتمه?|نهمه?|لسمه?)(?:\s+(?:كوڅه|سړك|سرك|كوچه|واټ))?"
+    r"|(?:سرك|سړك|كوچه|كوڅه|جاده|گلي|اسٹريٹ|street|st|road|rd|alley|lane|sarak|kocha|kucha)\s*(?:نمبر|شماره|no|#)?\s*\d+[a-z\u0600-\u06FF]?(?:\s+(?:الف|ب|ج|د|شرقي|غربي|شمالي|جنوبي|[a-z]))?"
+    r"|road\s*#?\s*\d+(?:\s+سړك\s*\d+)?"
+    r"|\d+\s+(?:الف|ب|ج|د|شرقي|غربي|شمالي|جنوبي)"
+    r")$",
+    re.IGNORECASE,
+)
+_AF_SUB_ALLEY_RE = re.compile(
+    r"(?:"
+    r"(?:\s+(?:سرك|سړك|كوچه|كوڅه))?\s*(?:نمبر|شماره)\s*\d+[a-z\u0600-\u06FF]?"
+    r"|\s+(?:سرك|سړك|كوچه|كوڅه)\s*\d+(?:\s+(?:الف|ب|ج|د))?"
+    r"|\s+بلاك(?:هاي)?\s*[\d\sوa-z]+"
+    r"|(?<=[\u0600-\u06FF])\d+"
+    r")$",
     re.IGNORECASE,
 )
 
@@ -1646,6 +1679,7 @@ def normalize_street(
     is_ko = "ko" in languages
     is_me_ar = "ar" in languages or "ku" in languages
     is_fa = "fa" in languages
+    is_af = "ps" in languages or "en_af" in languages
     is_id_ms = "id" in languages or "ms" in languages
     is_vi = "vi" in languages
     is_th = "th" in languages or "en_th" in languages
@@ -1705,6 +1739,12 @@ def normalize_street(
         if _FA_NOISE_RE.match(key):
             return "", "", False
         if _FA_ORDINAL_WORDS_RE.match(key) or _ME_AR_GRID_RE.match(key):
+            return "", clean_display(chosen), True
+    if is_af:
+        key = re.sub(r"\s+", " ", key.replace("،", " ")).strip()
+        if not key or _AF_PROJECT_RE.search(key):
+            return "", "", False
+        if _AF_NUMERIC_RE.match(key):
             return "", clean_display(chosen), True
     if is_in:
         if _IN_HIGHWAY_RE.match(key) or _IN_NOISE_RE.match(key):
@@ -1916,6 +1956,22 @@ def normalize_street(
         if _FA_NOISE_RE.match(key):
             return "", "", False
         if _FA_ORDINAL_WORDS_RE.match(key) or _ME_AR_GRID_RE.match(key):
+            return "", clean_display(chosen), True
+
+    if is_af:
+        if _AF_PROJECT_RE.search(key):
+            return "", "", False
+        if _AF_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+        cand_af = _AF_SUB_ALLEY_RE.sub("", key).strip()
+        if cand_af != key and len(cand_af.replace(" ", "")) >= 2:
+            key = _strip_affixes(cand_af, prefixes, connectors, suffixes, directionals, fused_suffixes, fused_prefixes)
+            key = re.sub(r"\s+", " ", key).strip()
+            if not key:
+                return "", "", False
+        if _FA_NOISE_RE.match(key) or _AF_PROJECT_RE.search(key):
+            return "", "", False
+        if _FA_ORDINAL_WORDS_RE.match(key) or _AF_NUMERIC_RE.match(key):
             return "", clean_display(chosen), True
 
     if is_id_ms:

@@ -148,11 +148,11 @@ export function Home() {
     <main>
       <div class="hero">
         <div class="wrap">
-          <div class="eyebrow">{t ? `${fmt(t.countries)} countries` : '172 countries'} · one question</div>
+          <div class="eyebrow">{t ? `${fmt(t.countries)} countries & territories` : 'Global coverage'} · one question</div>
           <h1>Every city tells you who it admires — <em>in street signs.</em></h1>
           <p class="lede">
             How original are street names, really? We measured rarity, clichés, street length and width,
-            and urban form across {t ? fmt(t.cities) : '24,475'} cities — then asked who gets the boulevard,
+            and urban form across {t ? fmt(t.cities) : '24,000+'} cities — then asked who gets the boulevard,
             and who gets the lane.
           </p>
           <div class="hero-search"><SearchBox large /></div>

@@ -1,11 +1,11 @@
 /* Tab 7: Explorer & Compare — Side-by-Side City Comparator, 5-View Data Explorer, CSV Export & Methodology */
 
 const CMP_PRESETS = [
-  { id: 'icons', label: 'Global Icons', picks: ['IL:Tel-Aviv', 'NY:Manhattan', 'IT:Rome', 'NL:Amsterdam'] },
+  { id: 'icons', label: 'Global Icons', picks: ['IL:Tel-Aviv', 'US:New York', 'IT:Rome', 'NL:Amsterdam'] },
   { id: 'capitals', label: 'European Capitals', picks: ['FR:Paris', 'ES:Madrid', 'PL:Warsaw', 'GR:Athens'] },
-  { id: 'planned', label: 'Planned vs Historic', picks: ['BR:Brasília', 'NY:Manhattan', 'IT:Naples', 'PL:Krakow'] },
+  { id: 'planned', label: 'Planned vs Historic', picks: ['BR:Brasília', 'US:New York', 'IT:Naples', 'PL:Krakow'] },
   { id: 'israel', label: 'Israel Cities', picks: ['IL:Tel-Aviv', 'IL:Haifa', 'IL:Ashdod', 'IL:Rishon LeZion'] },
-  { id: 'mega', label: 'Megacities', picks: ['BR:São Paulo', 'RU:Moscow', 'FR:Paris', 'NY:Brooklyn'] },
+  { id: 'mega', label: 'Megacities', picks: ['BR:São Paulo', 'RU:Moscow', 'FR:Paris', 'US:New York'] },
   { id: 'af_tr', label: 'Africa & Turkey', picks: ['EG:Cairo', 'ZA:Cape Town', 'MA:Casablanca', 'TR:Fatih'] },
   { id: 'middleeast', label: 'Middle East', picks: ['IR:Tehran', 'SA:Riyadh governorate', 'AE:Dubai Emirate', 'IQ:Baghdad'] },
   { id: 'ps_il', label: 'PS & IL', picks: ['PS:Ramallah', 'PS:Gaza', 'IL:Jerusalem', 'IL:Tel-Aviv'] },

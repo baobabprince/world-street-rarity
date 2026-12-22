@@ -119,6 +119,14 @@ def clean_city_display_name(name: str, country_cfg: dict[str, Any]) -> str:
     return s
 
 
+def _safe_median(series: pd.Series, ndigits: int = 1) -> float | None:
+    vals = series.dropna()
+    if len(vals) == 0:
+        return None
+    med = float(vals.median())
+    return round(med, ndigits) if math.isfinite(med) else None
+
+
 def _power_law_fit(x: pd.Series, y: pd.Series) -> dict[str, float] | None:
     """Fit log10(y) = a + exp * log10(x) on positive finite pairs; return exponent and Pearson r."""
     mask = (x > 0) & (y > 0) & x.notna() & y.notna()
@@ -303,11 +311,21 @@ def process_country(
     """Process one country end-to-end and return (country_summary, cities_list, search_index, street_prevalence)."""
     code = country_cfg["code"]
     langs = country_cfg["languages"]
+    c_min_pop = int(country_cfg.get("min_population", min_population))
+    c_min_streets = int(country_cfg.get("min_streets", min_streets))
+    c_min_named = int(country_cfg.get("min_named_streets", min_named_streets))
+    default_no_pop = (
+        c_min_streets
+        if country_cfg.get("area_mode") in ("country_polygon", "country_union", "region_direct", "county_direct")
+        or "min_streets" in country_cfg
+        else fallback_min_streets_no_pop
+    )
+    c_fallback_no_pop = int(country_cfg.get("fallback_min_streets_no_pop", default_no_pop))
 
     cities_pq, streets_pq = extract_country(
         country_cfg,
         release=release,
-        min_population=min_population,
+        min_population=c_min_pop,
         force=force_extract,
     )
 
@@ -446,7 +464,7 @@ def process_country(
         .agg(len_m=("len_m", "sum"), display=("display", "first"), orig_key=("orig_key", "first"))
     )
 
-    # Keep cities with >= min_streets total (or fallback_min_streets_no_pop when pop metadata is missing)
+    # Keep cities with >= c_min_streets total (or c_fallback_no_pop when pop metadata is missing)
     pop_by_cid = cities_df.set_index("city_id")["population"].to_dict()
     city_counts = dedup.groupby("city_id")["norm_key"].count()
     kept_ids = set()
@@ -454,8 +472,8 @@ def process_country(
         tot_n = int(named_n) + int(numbered_per_city.get(cid, 0))
         pop_val = pop_by_cid.get(cid)
         has_pop = pd.notna(pop_val) and float(pop_val) > 0
-        req_total = min_streets if has_pop else max(min_streets, fallback_min_streets_no_pop)
-        if int(named_n) >= min_named_streets and tot_n >= req_total:
+        req_total = c_min_streets if has_pop else max(c_min_streets, c_fallback_no_pop)
+        if int(named_n) >= c_min_named and tot_n >= req_total:
             kept_ids.add(cid)
     dedup = dedup[dedup["city_id"].isin(kept_ids)].copy()
     cities_df = cities_df[cities_df["city_id"].isin(kept_ids)].copy()
@@ -773,15 +791,15 @@ def process_country(
         "median_rarity_log": round(float(cdf["rarity_mean_log"].median()), 1),
         "mean_exclusive_pct": round(float(cdf["exclusive_pct"].mean()), 1),
         "mean_numbered_pct": round(float(cdf["numbered_pct"].mean()), 2),
-        "median_built_area_km2": round(float(cdf["built_area_km2"].dropna().median()), 1),
-        "median_muni_area_km2": round(float(cdf["muni_area_km2"].dropna().median()), 1),
-        "median_built_share_pct": round(float(cdf["built_share_pct"].dropna().median()), 1),
-        "median_pop_density": round(float(cdf["pop_density"].dropna().median()), 1),
-        "median_street_km_per_km2": round(float(cdf["street_km_per_km2"].dropna().median()), 2),
-        "median_pop_per_street": round(float(cdf["pop_per_street"].dropna().median()), 1),
-        "median_pop_per_street_km": round(float(cdf["pop_per_street_km"].dropna().median()), 1),
-        "median_street_m": round(float(cdf["median_street_m"].median()), 1),
-        "mean_street_m": round(float(cdf["mean_street_m"].median()), 1),
+        "median_built_area_km2": _safe_median(cdf["built_area_km2"], 1),
+        "median_muni_area_km2": _safe_median(cdf["muni_area_km2"], 1),
+        "median_built_share_pct": _safe_median(cdf["built_share_pct"], 1),
+        "median_pop_density": _safe_median(cdf["pop_density"], 1),
+        "median_street_km_per_km2": _safe_median(cdf["street_km_per_km2"], 2),
+        "median_pop_per_street": _safe_median(cdf["pop_per_street"], 1),
+        "median_pop_per_street_km": _safe_median(cdf["pop_per_street_km"], 1),
+        "median_street_m": _safe_median(cdf["median_street_m"], 1),
+        "mean_street_m": _safe_median(cdf["mean_street_m"], 1),
         "spearman_built_area_rarity": _spearman(cdf["built_area_km2"], cdf["rarity_mean_sqrt"]),
         "spearman_muni_area_rarity": _spearman(cdf["muni_area_km2"], cdf["rarity_mean_sqrt"]),
         "scaling": scaling,
@@ -860,7 +878,8 @@ def main() -> None:
                 extract_targets[src_cc] = all_cfgs_by_code[src_cc]
 
         def _extract_one(c_cfg: dict[str, Any]) -> str:
-            extract_country(c_cfg, release=release, min_population=min_pop, force=args.force_extract)
+            c_min_p = int(c_cfg.get("min_population", min_pop))
+            extract_country(c_cfg, release=release, min_population=c_min_p, force=args.force_extract)
             return c_cfg["code"]
 
         with ThreadPoolExecutor(max_workers=args.workers) as pool:

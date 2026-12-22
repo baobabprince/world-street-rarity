@@ -50,27 +50,27 @@ const must = (v, what) => { if (v == null) throw new Error(`findings lookup fail
 
 /* Macro-regions preserved verbatim from the old site (assets/core.js). */
 const MACRO_REGIONS = [
-  { id: 'west', name: 'Western Europe', color: '#3b82f6', codes: ['GB', 'IE', 'FR', 'NL', 'BE', 'LU', 'DE', 'CH', 'AT'] },
-  { id: 'south', name: 'Southern Europe', color: '#10b981', codes: ['ES', 'PT', 'IT', 'GR', 'MT', 'CY'] },
-  { id: 'north', name: 'Northern Europe', color: '#38bdf8', codes: ['DK', 'SE', 'NO', 'FI', 'IS', 'EE', 'LV', 'LT'] },
+  { id: 'west', name: 'Western Europe', color: '#3b82f6', codes: ['GB', 'IE', 'FR', 'NL', 'BE', 'LU', 'DE', 'CH', 'AT', 'LI', 'MC', 'JE', 'GG', 'IM'] },
+  { id: 'south', name: 'Southern Europe', color: '#10b981', codes: ['ES', 'PT', 'IT', 'GR', 'MT', 'CY', 'AD', 'SM', 'VA', 'GI'] },
+  { id: 'north', name: 'Northern Europe', color: '#38bdf8', codes: ['DK', 'SE', 'NO', 'FI', 'IS', 'EE', 'LV', 'LT', 'FO', 'GL', 'AX', 'SJ'] },
   { id: 'east', name: 'Central & Eastern Europe', color: '#f59e0b', codes: ['PL', 'CZ', 'SK', 'HU', 'RO', 'BG', 'UA', 'BY', 'MD', 'RU'] },
   { id: 'balkans', name: 'Balkans', color: '#f97316', codes: ['SI', 'HR', 'RS', 'BA', 'ME', 'MK', 'AL', 'XK'] },
   { id: 'tr', name: 'Turkey', color: '#e11d48', codes: ['TR'] },
-  { id: 'middleeast', name: 'Middle East', color: '#ec4899', codes: ['SA', 'AE', 'QA', 'BH', 'KW', 'OM', 'YE', 'JO', 'LB', 'SY', 'IQ', 'IR', 'PS'] },
+  { id: 'middleeast', name: 'Middle East', color: '#ec4899', codes: ['IL', 'SA', 'AE', 'QA', 'BH', 'KW', 'OM', 'YE', 'JO', 'LB', 'SY', 'IQ', 'IR', 'PS'] },
   { id: 'northaf', name: 'North Africa', color: '#d97706', codes: ['MA', 'DZ', 'TN', 'LY', 'EG', 'SD'] },
-  { id: 'westaf', name: 'West Africa', color: '#eab308', codes: ['ML', 'SN', 'GM', 'GN', 'SL', 'LR', 'CI', 'BF', 'GH', 'TG', 'BJ', 'NG', 'CV'] },
-  { id: 'centaf', name: 'Central Africa', color: '#14b8a6', codes: ['CM', 'GQ', 'GA', 'CG', 'CD', 'AO'] },
-  { id: 'eastaf', name: 'East Africa & Indian Ocean', color: '#22c55e', codes: ['SS', 'DJ', 'ET', 'SO', 'KE', 'UG', 'BI', 'TZ', 'MW', 'MZ', 'ZM', 'ZW', 'MG', 'MU', 'RE', 'YT'] },
-  { id: 'southaf', name: 'Southern Africa', color: '#8b5cf6', codes: ['NA', 'BW', 'ZA', 'LS', 'SZ'] },
-  { id: 'southasia', name: 'South Asia', color: '#ea580c', codes: ['IN'] },
-  { id: 'seasia', name: 'Southeast Asia', color: '#0ea5e9', codes: ['ID', 'TH', 'VN', 'PH', 'MY', 'MM', 'KH', 'LA', 'BN'] },
+  { id: 'westaf', name: 'West Africa', color: '#eab308', codes: ['ML', 'SN', 'GM', 'GN', 'SL', 'LR', 'CI', 'BF', 'GH', 'TG', 'BJ', 'NG', 'CV', 'MR', 'NE', 'GW'] },
+  { id: 'centaf', name: 'Central Africa', color: '#14b8a6', codes: ['CM', 'GQ', 'GA', 'CG', 'CD', 'AO', 'TD', 'CF', 'ST'] },
+  { id: 'eastaf', name: 'East Africa & Indian Ocean', color: '#22c55e', codes: ['SS', 'DJ', 'ET', 'SO', 'KE', 'UG', 'BI', 'TZ', 'MW', 'MZ', 'ZM', 'ZW', 'MG', 'MU', 'RE', 'YT', 'ER', 'RW', 'KM', 'SC'] },
+  { id: 'southaf', name: 'Southern Africa', color: '#8b5cf6', codes: ['NA', 'BW', 'ZA', 'LS', 'SZ', 'SH'] },
+  { id: 'southasia', name: 'South Asia', color: '#ea580c', codes: ['IN', 'PK', 'BD', 'NP', 'LK', 'BT', 'MV'] },
+  { id: 'seasia', name: 'Southeast Asia', color: '#0ea5e9', codes: ['ID', 'TH', 'VN', 'PH', 'MY', 'SG', 'MM', 'KH', 'LA', 'BN', 'TL', 'CX', 'CC'] },
+  { id: 'eastasia', name: 'East Asia', color: '#e11d48', codes: ['CN', 'JP', 'KR', 'TW', 'HK', 'MO', 'KP'] },
   { id: 'caucasus', name: 'South Caucasus', color: '#f43f5e', codes: ['GE', 'AM', 'AZ'] },
   { id: 'centasia', name: 'Central Asia', color: '#d946ef', codes: ['KZ', 'UZ', 'KG', 'TJ', 'TM', 'AF', 'MN'] },
-  { id: 'oceania', name: 'Oceania', color: '#0284c7', codes: ['AU', 'NZ', 'PG', 'FJ', 'NC', 'PF', 'VU'] },
-  { id: 'southam', name: 'South America', color: '#16a34a', codes: ['BR', 'AR', 'CO', 'PE', 'VE', 'CL', 'EC', 'BO', 'PY', 'UY', 'GY', 'SR', 'GF'] },
-  { id: 'northam', name: 'North America', color: '#6366f1', codes: ['US', 'CA', 'MX'] },
-  { id: 'centam', name: 'Central America & Caribbean', color: '#06b6d4', codes: ['BZ', 'GT', 'HN', 'SV', 'NI', 'CR', 'PA', 'CU', 'DO', 'HT', 'PR', 'GP', 'MQ', 'JM', 'TT', 'BS', 'LC', 'KY'] },
-  { id: 'bench', name: 'Benchmarks (IL \u00b7 NY \u00b7 SG)', color: '#a855f7', codes: ['IL', 'NY', 'SG'] },
+  { id: 'oceania', name: 'Oceania', color: '#0284c7', codes: ['AU', 'NZ', 'PG', 'FJ', 'NC', 'PF', 'VU', 'KI', 'MH', 'SB', 'WS', 'TO', 'FM', 'PW', 'TV', 'GU', 'AS', 'MP', 'CK', 'NF', 'NU', 'PN'] },
+  { id: 'southam', name: 'South America', color: '#16a34a', codes: ['BR', 'AR', 'CO', 'PE', 'VE', 'CL', 'EC', 'BO', 'PY', 'UY', 'GY', 'SR', 'GF', 'FK'] },
+  { id: 'northam', name: 'North America', color: '#6366f1', codes: ['US', 'CA', 'MX', 'BM', 'PM'] },
+  { id: 'centam', name: 'Central America & Caribbean', color: '#06b6d4', codes: ['BZ', 'GT', 'HN', 'SV', 'NI', 'CR', 'PA', 'CU', 'DO', 'HT', 'PR', 'GP', 'MQ', 'JM', 'TT', 'BS', 'LC', 'KY', 'BB', 'AG', 'GD', 'DM', 'KN', 'VC', 'AW', 'CW', 'SX', 'VI', 'VG', 'TC', 'AI', 'BL', 'BQ', 'MF', 'MS'] },
 ];
 const regionOf = (cc) => MACRO_REGIONS.find((m) => m.codes.includes(cc))?.id ?? null;
 
@@ -582,11 +582,11 @@ emit('percentiles.json', {
 
 /* ---------- compare presets (old site's 12, resolved to CC/slug ids) ---------- */
 const CMP_PRESETS = [
-  ['icons', 'Global Icons', ['IL:Tel-Aviv', 'NY:Manhattan', 'IT:Rome', 'NL:Amsterdam']],
+  ['icons', 'Global Icons', ['IL:Tel-Aviv', 'US:New York', 'IT:Rome', 'NL:Amsterdam']],
   ['capitals', 'European Capitals', ['FR:Paris', 'ES:Madrid', 'PL:Warsaw', 'GR:Athens']],
-  ['planned', 'Planned vs Historic', ['BR:Bras\u00edlia', 'NY:Manhattan', 'IT:Naples', 'PL:Krakow']],
+  ['planned', 'Planned vs Historic', ['BR:Bras\u00edlia', 'US:New York', 'IT:Naples', 'PL:Krakow']],
   ['israel', 'Israel Cities', ['IL:Tel-Aviv', 'IL:Haifa', 'IL:Ashdod', 'IL:Rishon LeZion']],
-  ['mega', 'Megacities', ['BR:S\u00e3o Paulo', 'RU:Moscow', 'FR:Paris', 'NY:Brooklyn']],
+  ['mega', 'Megacities', ['BR:S\u00e3o Paulo', 'RU:Moscow', 'FR:Paris', 'US:New York']],
   ['af_tr', 'Africa & Turkey', ['EG:Cairo', 'ZA:Cape Town', 'MA:Casablanca', 'TR:Fatih']],
   ['middleeast', 'Middle East', ['IR:Tehran', 'SA:Riyadh governorate', 'AE:Dubai Emirate', 'IQ:Baghdad']],
   ['ps_il', 'PS & IL', ['PS:Ramallah', 'PS:Gaza', 'IL:Jerusalem', 'IL:Tel-Aviv']],

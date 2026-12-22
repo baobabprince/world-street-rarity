@@ -42,7 +42,7 @@ let ATLAS_SELECTED_CITY = null;
     { id: 'oceania', label: 'Oceania', center: [-22.0, 145.0], zoom: 3 },
     { id: 'au', label: 'Australia', center: [-26.5, 134.0], zoom: 4 },
     { id: 'nz', label: 'New Zealand', center: [-41.5, 173.0], zoom: 5 },
-    { id: 'ny', label: 'New York', center: [42.2, -75.0], zoom: 7 },
+    { id: 'ny', label: 'New York City', center: [40.71, -74.0], zoom: 10 },
     { id: 'us', label: 'USA', center: [39.5, -98.35], zoom: 4 },
     { id: 'ca', label: 'Canada', center: [54.0, -98.0], zoom: 3 },
     { id: 'mx', label: 'Mexico', center: [23.6, -102.5], zoom: 5 },

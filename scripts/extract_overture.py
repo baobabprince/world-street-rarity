@@ -386,6 +386,120 @@ def _build_cities_sql(
         "region_spatial": "region",
     }
 
+    if area_mode == "country_polygon":
+        uc = country_cfg.get("unify_country") or {}
+        uname = uc.get("name")
+        ulocal = uc.get("local_name")
+        upop = uc.get("population")
+        name_expr = (
+            "'" + str(uname).replace("'", "''") + "'"
+            if uname
+            else "COALESCE(ANY_VALUE(d.names.common['en']), ANY_VALUE(d.names.primary), '" + str(country_cfg["name"]).replace("'", "''") + "')"
+        )
+        local_expr = (
+            "'" + str(ulocal).replace("'", "''") + "'"
+            if ulocal
+            else "COALESCE(ANY_VALUE(d.names.primary), '" + str(country_cfg["name"]).replace("'", "''") + "')"
+        )
+        pop_expr = (
+            f"{int(upop)}"
+            if upop is not None
+            else (
+                f"COALESCE(MAX(d.population), ("
+                f"SELECT MAX(l2.population) FROM read_parquet('{div_url}') l2 "
+                f"WHERE {_overture_country_sql('l2.country', overture_country)} "
+                f"AND l2.subtype = 'locality' "
+                f"AND l2.bbox.xmin >= {px1} AND l2.bbox.xmax <= {px2} "
+                f"AND l2.bbox.ymin >= {py1} AND l2.bbox.ymax <= {py2}))"
+            )
+        )
+        return f"""
+            CREATE TEMP TABLE cities_geom AS
+            SELECT
+                d.id AS city_id,
+                {name_expr} AS name,
+                {local_expr} AS local_name,
+                CAST(NULL AS VARCHAR) AS region,
+                {pop_expr} AS population,
+                ROUND(SUM(ST_Area_Spheroid(a.geometry)) / 1e6, 2) AS muni_area_km2,
+                ROUND(ST_Y(ST_Centroid(ST_Union_Agg(a.geometry))), 5) AS lat,
+                ROUND(ST_X(ST_Centroid(ST_Union_Agg(a.geometry))), 5) AS lon,
+                ST_Union_Agg(a.geometry) AS geom,
+                {{'xmin': CAST(ST_XMin(ST_Envelope(ST_Union_Agg(a.geometry))) AS FLOAT), 'xmax': CAST(ST_XMax(ST_Envelope(ST_Union_Agg(a.geometry))) AS FLOAT), 'ymin': CAST(ST_YMin(ST_Envelope(ST_Union_Agg(a.geometry))) AS FLOAT), 'ymax': CAST(ST_YMax(ST_Envelope(ST_Union_Agg(a.geometry))) AS FLOAT)}} AS bbox
+            FROM read_parquet('{div_url}') d
+            JOIN read_parquet('{area_url}') a
+              ON a.division_id = d.id
+             AND {_overture_country_sql('a.country', overture_country)}
+             AND a.subtype IN ('country', 'dependency')
+             AND a.is_land = true
+             {area_bbox_filter}
+            WHERE {_overture_country_sql('d.country', overture_country)}
+              AND d.subtype IN ('country', 'dependency')
+              {div_bbox_filter}
+            GROUP BY d.id
+            """
+
+    if area_mode in ("region_direct", "county_direct"):
+        direct_subtype = "region" if area_mode == "region_direct" else "county"
+        return f"""
+            CREATE TEMP TABLE cities_geom AS
+            WITH admins AS (
+                SELECT
+                    d.id AS city_id,
+                    COALESCE(ANY_VALUE(d.names.common['en']), ANY_VALUE(a.names.common['en']), ANY_VALUE(d.names.primary), ANY_VALUE(a.names.primary)) AS name,
+                    COALESCE(ANY_VALUE(d.names.primary), ANY_VALUE(a.names.primary)) AS local_name,
+                    COALESCE(ANY_VALUE(d.region), ANY_VALUE(a.region)) AS region,
+                    MAX(d.population) AS div_pop,
+                    ROUND(SUM(ST_Area_Spheroid(a.geometry)) / 1e6, 2) AS muni_area_km2,
+                    ST_Union_Agg(a.geometry) AS geom,
+                    ST_Envelope(ST_Union_Agg(a.geometry)) AS env
+                FROM read_parquet('{div_url}') d
+                JOIN read_parquet('{area_url}') a
+                  ON a.division_id = d.id
+                 AND {_overture_country_sql('a.country', overture_country)}
+                 {region_filter_a}
+                 {unify_exclude_a}
+                 AND a.subtype = '{direct_subtype}'
+                 AND a.is_land = true
+                 {area_bbox_filter}
+                WHERE {_overture_country_sql('d.country', overture_country)}
+                  {region_filter_d}
+                  {exclude_filter_d}
+                  {unify_exclude_d}
+                  AND d.subtype = '{direct_subtype}'
+                  {div_bbox_filter}
+                GROUP BY d.id
+            ),
+            loc_pops AS (
+                SELECT
+                    ad.city_id,
+                    MAX(l.population) AS max_loc_pop
+                FROM admins ad
+                JOIN read_parquet('{div_url}') l
+                  ON {_overture_country_sql('l.country', overture_country)}
+                 AND l.subtype = 'locality'
+                 AND l.population IS NOT NULL
+                 AND l.bbox.xmin >= ST_XMin(ad.env) AND l.bbox.xmax <= ST_XMax(ad.env)
+                 AND l.bbox.ymin >= ST_YMin(ad.env) AND l.bbox.ymax <= ST_YMax(ad.env)
+                 AND ST_Within(l.geometry, ad.geom)
+                GROUP BY ad.city_id
+            )
+            SELECT
+                ad.city_id,
+                ad.name,
+                ad.local_name,
+                ad.region,
+                COALESCE(ad.div_pop, lp.max_loc_pop) AS population,
+                ad.muni_area_km2,
+                ROUND(ST_Y(ST_Centroid(ad.geom)), 5) AS lat,
+                ROUND(ST_X(ST_Centroid(ad.geom)), 5) AS lon,
+                ad.geom,
+                {{'xmin': CAST(ST_XMin(ad.env) AS FLOAT), 'xmax': CAST(ST_XMax(ad.env) AS FLOAT), 'ymin': CAST(ST_YMin(ad.env) AS FLOAT), 'ymax': CAST(ST_YMax(ad.env) AS FLOAT)}} AS bbox
+            FROM admins ad
+            LEFT JOIN loc_pops lp ON lp.city_id = ad.city_id
+            {unify_sql}
+            """
+
     if area_mode == "country_union":
         uc = country_cfg.get("unify_country") or {}
         uname = uc.get("name")
@@ -676,7 +790,12 @@ def extract_country(
 
     area_mode = country_cfg.get("area_mode", "locality")
     overture_country = country_cfg.get("overture_country", code)
-    local_divs = local_division_cache_paths(release, overture_country)
+    req_subtypes = (
+        {"country", "dependency", "locality"}
+        if area_mode == "country_polygon"
+        else {"locality", "localadmin", "county", "region"}
+    )
+    local_divs = local_division_cache_paths(release, overture_country, required_subtypes=req_subtypes)
     div_src = local_divs[0].as_posix() if local_divs else None
     area_src = local_divs[1].as_posix() if local_divs else None
 

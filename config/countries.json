@@ -10,55 +10,121 @@
     {
       "code": "IT",
       "name": "Italy",
-      "languages": ["it", "de"],
-      "bbox": [6.6, 35.4, 18.6, 47.2],
-      "center": [42.5, 12.6],
+      "languages": [
+        "it",
+        "de"
+      ],
+      "bbox": [
+        6.6,
+        35.4,
+        18.6,
+        47.2
+      ],
+      "center": [
+        42.5,
+        12.6
+      ],
       "zoom": 6,
       "color": "#10b981"
     },
     {
       "code": "FR",
       "name": "France",
-      "languages": ["fr"],
-      "bbox": [-5.2, 41.3, 9.6, 51.2],
-      "center": [46.6, 2.3],
+      "languages": [
+        "fr"
+      ],
+      "bbox": [
+        -5.2,
+        41.3,
+        9.6,
+        51.2
+      ],
+      "center": [
+        46.6,
+        2.3
+      ],
       "zoom": 6,
       "color": "#3b82f6"
     },
     {
       "code": "DE",
       "name": "Germany",
-      "languages": ["de"],
-      "bbox": [5.8, 47.2, 15.1, 55.1],
-      "center": [51.2, 10.4],
+      "languages": [
+        "de"
+      ],
+      "bbox": [
+        5.8,
+        47.2,
+        15.1,
+        55.1
+      ],
+      "center": [
+        51.2,
+        10.4
+      ],
       "zoom": 6,
       "color": "#f59e0b"
     },
     {
       "code": "ES",
       "name": "Spain",
-      "languages": ["es", "ca", "eu", "gl"],
-      "bbox": [-9.4, 35.9, 4.4, 43.9],
-      "center": [40.2, -3.5],
+      "languages": [
+        "es",
+        "ca",
+        "eu",
+        "gl"
+      ],
+      "bbox": [
+        -9.4,
+        35.9,
+        4.4,
+        43.9
+      ],
+      "center": [
+        40.2,
+        -3.5
+      ],
       "zoom": 6,
       "color": "#ec4899"
     },
     {
       "code": "CH",
       "name": "Switzerland",
-      "languages": ["de", "fr", "it"],
+      "languages": [
+        "de",
+        "fr",
+        "it"
+      ],
       "area_mode": "localadmin_spatial",
-      "bbox": [5.9, 45.8, 10.6, 47.9],
-      "center": [46.8, 8.2],
+      "bbox": [
+        5.9,
+        45.8,
+        10.6,
+        47.9
+      ],
+      "center": [
+        46.8,
+        8.2
+      ],
       "zoom": 8,
       "color": "#ef4444"
     },
     {
       "code": "PL",
       "name": "Poland",
-      "languages": ["pl"],
-      "bbox": [14.1, 49.0, 24.2, 54.9],
-      "center": [52.0, 19.3],
+      "languages": [
+        "pl"
+      ],
+      "bbox": [
+        14.1,
+        49.0,
+        24.2,
+        54.9
+      ],
+      "center": [
+        52.0,
+        19.3
+      ],
       "zoom": 6,
       "color": "#a855f7"
     },
@@ -66,370 +132,775 @@
       "code": "IL",
       "name": "Israel",
       "absorb_hebrew_majority_from": "PS",
-      "languages": ["he", "ar"],
-      "bbox": [34.2, 29.4, 35.9, 33.4],
-      "center": [31.65, 34.95],
+      "languages": [
+        "he",
+        "ar"
+      ],
+      "bbox": [
+        34.2,
+        29.4,
+        35.9,
+        33.4
+      ],
+      "center": [
+        31.65,
+        34.95
+      ],
       "zoom": 8,
       "color": "#06b6d4"
     },
     {
       "code": "RS",
       "name": "Serbia",
-      "languages": ["sr"],
-      "bbox": [18.8, 42.2, 23.05, 46.25],
-      "center": [44.1, 20.9],
+      "languages": [
+        "sr"
+      ],
+      "bbox": [
+        18.8,
+        42.2,
+        23.05,
+        46.25
+      ],
+      "center": [
+        44.1,
+        20.9
+      ],
       "zoom": 7,
       "color": "#f97316"
     },
     {
       "code": "HR",
       "name": "Croatia",
-      "languages": ["sr"],
-      "lang_tags": {"hr": "sr"},
-      "bbox": [13.4, 42.3, 19.5, 46.6],
-      "center": [45.1, 16.0],
+      "languages": [
+        "sr"
+      ],
+      "lang_tags": {
+        "hr": "sr"
+      },
+      "bbox": [
+        13.4,
+        42.3,
+        19.5,
+        46.6
+      ],
+      "center": [
+        45.1,
+        16.0
+      ],
       "zoom": 7,
       "color": "#14b8a6"
     },
     {
       "code": "BA",
       "name": "Bosnia & Herzegovina",
-      "languages": ["sr"],
-      "lang_tags": {"bs": "sr", "hr": "sr", "sr": "sr"},
-      "bbox": [15.7, 42.5, 19.7, 45.3],
-      "center": [44.0, 17.7],
+      "languages": [
+        "sr"
+      ],
+      "lang_tags": {
+        "bs": "sr",
+        "hr": "sr",
+        "sr": "sr"
+      },
+      "bbox": [
+        15.7,
+        42.5,
+        19.7,
+        45.3
+      ],
+      "center": [
+        44.0,
+        17.7
+      ],
       "zoom": 7,
       "color": "#eab308"
     },
     {
       "code": "ME",
       "name": "Montenegro",
-      "languages": ["sr"],
-      "lang_tags": {"sr": "sr"},
-      "bbox": [18.4, 41.8, 20.4, 43.6],
-      "center": [42.7, 19.3],
+      "languages": [
+        "sr"
+      ],
+      "lang_tags": {
+        "sr": "sr"
+      },
+      "bbox": [
+        18.4,
+        41.8,
+        20.4,
+        43.6
+      ],
+      "center": [
+        42.7,
+        19.3
+      ],
       "zoom": 8,
       "color": "#84cc16"
     },
     {
       "code": "MK",
       "name": "North Macedonia",
-      "languages": ["mk", "sr"],
-      "bbox": [20.4, 40.8, 23.1, 42.4],
-      "center": [41.6, 21.7],
+      "languages": [
+        "mk",
+        "sr"
+      ],
+      "bbox": [
+        20.4,
+        40.8,
+        23.1,
+        42.4
+      ],
+      "center": [
+        41.6,
+        21.7
+      ],
       "zoom": 8,
       "color": "#e11d48"
     },
     {
-      "code": "NY",
-      "name": "New York (US)",
-      "is_benchmark": true,
-      "overture_country": "US",
-      "overture_region": "US-NY",
-      "exclude_names": ["New York"],
-      "languages": ["en"],
-      "bbox": [-79.8, 40.45, -71.8, 45.05],
-      "center": [42.2, -75.0],
-      "zoom": 7,
-      "color": "#6366f1"
-    },
-    {
       "code": "GB",
       "name": "United Kingdom",
-      "languages": ["en", "cy"],
+      "languages": [
+        "en",
+        "cy"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-8.7, 49.8, 1.9, 60.9],
-      "center": [54.2, -2.5],
+      "bbox": [
+        -8.7,
+        49.8,
+        1.9,
+        60.9
+      ],
+      "center": [
+        54.2,
+        -2.5
+      ],
       "zoom": 6,
       "color": "#2563eb"
     },
     {
       "code": "IE",
       "name": "Ireland",
-      "languages": ["en", "ga"],
-      "bbox": [-10.6, 51.3, -5.9, 55.5],
-      "center": [53.3, -8.0],
+      "languages": [
+        "en",
+        "ga"
+      ],
+      "bbox": [
+        -10.6,
+        51.3,
+        -5.9,
+        55.5
+      ],
+      "center": [
+        53.3,
+        -8.0
+      ],
       "zoom": 7,
       "color": "#16a34a"
     },
     {
       "code": "PT",
       "name": "Portugal",
-      "languages": ["pt"],
-      "bbox": [-9.6, 36.9, -6.1, 42.2],
-      "center": [39.6, -8.0],
+      "languages": [
+        "pt"
+      ],
+      "bbox": [
+        -9.6,
+        36.9,
+        -6.1,
+        42.2
+      ],
+      "center": [
+        39.6,
+        -8.0
+      ],
       "zoom": 7,
       "color": "#059669"
     },
     {
       "code": "NL",
       "name": "Netherlands",
-      "languages": ["nl"],
-      "bbox": [3.3, 50.7, 7.3, 53.6],
-      "center": [52.1, 5.3],
+      "languages": [
+        "nl"
+      ],
+      "bbox": [
+        3.3,
+        50.7,
+        7.3,
+        53.6
+      ],
+      "center": [
+        52.1,
+        5.3
+      ],
       "zoom": 7,
       "color": "#ea580c"
     },
     {
       "code": "BE",
       "name": "Belgium",
-      "languages": ["nl", "fr", "de"],
-      "bbox": [2.5, 49.4, 6.5, 51.6],
-      "center": [50.6, 4.5],
+      "languages": [
+        "nl",
+        "fr",
+        "de"
+      ],
+      "bbox": [
+        2.5,
+        49.4,
+        6.5,
+        51.6
+      ],
+      "center": [
+        50.6,
+        4.5
+      ],
       "zoom": 8,
       "color": "#d97706"
     },
     {
       "code": "LU",
       "name": "Luxembourg",
-      "languages": ["fr", "de"],
-      "lang_tags": {"fr": "fr", "de": "de", "lb": "de"},
+      "languages": [
+        "fr",
+        "de"
+      ],
+      "lang_tags": {
+        "fr": "fr",
+        "de": "de",
+        "lb": "de"
+      },
       "area_mode": "county_spatial",
-      "bbox": [5.7, 49.4, 6.6, 50.2],
-      "center": [49.8, 6.1],
+      "bbox": [
+        5.7,
+        49.4,
+        6.6,
+        50.2
+      ],
+      "center": [
+        49.8,
+        6.1
+      ],
       "zoom": 9,
       "color": "#0284c7"
     },
     {
       "code": "AT",
       "name": "Austria",
-      "languages": ["de"],
-      "bbox": [9.5, 46.3, 17.2, 49.1],
-      "center": [47.6, 13.4],
+      "languages": [
+        "de"
+      ],
+      "bbox": [
+        9.5,
+        46.3,
+        17.2,
+        49.1
+      ],
+      "center": [
+        47.6,
+        13.4
+      ],
       "zoom": 7,
       "color": "#dc2626"
     },
     {
       "code": "CZ",
       "name": "Czechia",
-      "languages": ["cs"],
+      "languages": [
+        "cs"
+      ],
       "area_mode": "localadmin_spatial",
-      "bbox": [12.0, 48.5, 18.9, 51.1],
-      "center": [49.8, 15.5],
+      "bbox": [
+        12.0,
+        48.5,
+        18.9,
+        51.1
+      ],
+      "center": [
+        49.8,
+        15.5
+      ],
       "zoom": 7,
       "color": "#0d9488"
     },
     {
       "code": "SK",
       "name": "Slovakia",
-      "languages": ["cs"],
-      "lang_tags": {"sk": "cs"},
+      "languages": [
+        "cs"
+      ],
+      "lang_tags": {
+        "sk": "cs"
+      },
       "area_mode": "localadmin_spatial",
-      "bbox": [16.8, 47.7, 22.6, 49.7],
-      "center": [48.7, 19.7],
+      "bbox": [
+        16.8,
+        47.7,
+        22.6,
+        49.7
+      ],
+      "center": [
+        48.7,
+        19.7
+      ],
       "zoom": 7,
       "color": "#0ea5e9"
     },
     {
       "code": "HU",
       "name": "Hungary",
-      "languages": ["hu"],
-      "bbox": [16.1, 45.7, 22.9, 48.6],
-      "center": [47.2, 19.5],
+      "languages": [
+        "hu"
+      ],
+      "bbox": [
+        16.1,
+        45.7,
+        22.9,
+        48.6
+      ],
+      "center": [
+        47.2,
+        19.5
+      ],
       "zoom": 7,
       "color": "#65a30d"
     },
     {
       "code": "SI",
       "name": "Slovenia",
-      "languages": ["sl", "it"],
+      "languages": [
+        "sl",
+        "it"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [13.3, 45.4, 16.7, 46.9],
-      "center": [46.1, 14.9],
+      "bbox": [
+        13.3,
+        45.4,
+        16.7,
+        46.9
+      ],
+      "center": [
+        46.1,
+        14.9
+      ],
       "zoom": 8,
       "color": "#10b981"
     },
     {
       "code": "DK",
       "name": "Denmark",
-      "languages": ["da"],
+      "languages": [
+        "da"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [8.0, 54.5, 15.3, 57.8],
-      "center": [56.1, 10.5],
+      "bbox": [
+        8.0,
+        54.5,
+        15.3,
+        57.8
+      ],
+      "center": [
+        56.1,
+        10.5
+      ],
       "zoom": 7,
       "color": "#e11d48"
     },
     {
       "code": "SE",
       "name": "Sweden",
-      "languages": ["sv"],
+      "languages": [
+        "sv"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [10.9, 55.2, 24.3, 69.2],
-      "center": [62.0, 16.0],
+      "bbox": [
+        10.9,
+        55.2,
+        24.3,
+        69.2
+      ],
+      "center": [
+        62.0,
+        16.0
+      ],
       "zoom": 5,
       "color": "#facc15"
     },
     {
       "code": "NO",
       "name": "Norway",
-      "languages": ["no"],
-      "lang_tags": {"nb": "no", "nn": "no", "no": "no"},
+      "languages": [
+        "no"
+      ],
+      "lang_tags": {
+        "nb": "no",
+        "nn": "no",
+        "no": "no"
+      },
       "area_mode": "county_spatial",
-      "bbox": [4.5, 57.9, 31.3, 71.3],
-      "center": [64.0, 12.0],
+      "bbox": [
+        4.5,
+        57.9,
+        31.3,
+        71.3
+      ],
+      "center": [
+        64.0,
+        12.0
+      ],
       "zoom": 5,
       "color": "#ef4444"
     },
     {
       "code": "FI",
       "name": "Finland",
-      "languages": ["fi", "sv"],
-      "bbox": [19.4, 59.7, 31.6, 70.2],
-      "center": [64.0, 26.0],
+      "languages": [
+        "fi",
+        "sv"
+      ],
+      "bbox": [
+        19.4,
+        59.7,
+        31.6,
+        70.2
+      ],
+      "center": [
+        64.0,
+        26.0
+      ],
       "zoom": 5,
       "color": "#38bdf8"
     },
     {
       "code": "IS",
       "name": "Iceland",
-      "languages": ["is"],
+      "languages": [
+        "is"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-24.6, 63.3, -13.4, 66.6],
-      "center": [64.9, -18.5],
+      "bbox": [
+        -24.6,
+        63.3,
+        -13.4,
+        66.6
+      ],
+      "center": [
+        64.9,
+        -18.5
+      ],
       "zoom": 6,
       "color": "#60a5fa"
     },
     {
       "code": "EE",
       "name": "Estonia",
-      "languages": ["et"],
-      "bbox": [21.7, 57.5, 28.3, 59.8],
-      "center": [58.6, 25.0],
+      "languages": [
+        "et"
+      ],
+      "bbox": [
+        21.7,
+        57.5,
+        28.3,
+        59.8
+      ],
+      "center": [
+        58.6,
+        25.0
+      ],
       "zoom": 7,
       "color": "#3b82f6"
     },
     {
       "code": "LV",
       "name": "Latvia",
-      "languages": ["lv"],
-      "bbox": [20.9, 55.6, 28.3, 58.1],
-      "center": [56.9, 24.6],
+      "languages": [
+        "lv"
+      ],
+      "bbox": [
+        20.9,
+        55.6,
+        28.3,
+        58.1
+      ],
+      "center": [
+        56.9,
+        24.6
+      ],
       "zoom": 7,
       "color": "#be123c"
     },
     {
       "code": "LT",
       "name": "Lithuania",
-      "languages": ["lt"],
-      "bbox": [20.9, 53.8, 26.9, 56.5],
-      "center": [55.2, 23.9],
+      "languages": [
+        "lt"
+      ],
+      "bbox": [
+        20.9,
+        53.8,
+        26.9,
+        56.5
+      ],
+      "center": [
+        55.2,
+        23.9
+      ],
       "zoom": 7,
       "color": "#ca8a04"
     },
     {
       "code": "RO",
       "name": "Romania",
-      "languages": ["ro"],
+      "languages": [
+        "ro"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [20.2, 43.6, 29.8, 48.3],
-      "center": [45.9, 25.0],
+      "bbox": [
+        20.2,
+        43.6,
+        29.8,
+        48.3
+      ],
+      "center": [
+        45.9,
+        25.0
+      ],
       "zoom": 6,
       "color": "#f59e0b"
     },
     {
       "code": "BG",
       "name": "Bulgaria",
-      "languages": ["bg"],
+      "languages": [
+        "bg"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [22.3, 41.2, 28.7, 44.3],
-      "center": [42.7, 25.5],
+      "bbox": [
+        22.3,
+        41.2,
+        28.7,
+        44.3
+      ],
+      "center": [
+        42.7,
+        25.5
+      ],
       "zoom": 7,
       "color": "#22c55e"
     },
     {
       "code": "GR",
       "name": "Greece",
-      "languages": ["el"],
+      "languages": [
+        "el"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [19.3, 34.7, 29.7, 41.8],
-      "center": [38.4, 23.7],
+      "bbox": [
+        19.3,
+        34.7,
+        29.7,
+        41.8
+      ],
+      "center": [
+        38.4,
+        23.7
+      ],
       "zoom": 6,
       "color": "#0284c7"
     },
     {
       "code": "CY",
       "name": "Cyprus",
-      "languages": ["el", "en"],
-      "bbox": [32.2, 34.5, 34.7, 35.8],
-      "center": [35.1, 33.4],
+      "languages": [
+        "el",
+        "en"
+      ],
+      "bbox": [
+        32.2,
+        34.5,
+        34.7,
+        35.8
+      ],
+      "center": [
+        35.1,
+        33.4
+      ],
       "zoom": 9,
       "color": "#fb923c"
     },
     {
       "code": "MT",
       "name": "Malta",
-      "languages": ["mt", "en"],
+      "languages": [
+        "mt",
+        "en"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [14.1, 35.75, 14.65, 36.15],
-      "center": [35.9, 14.43],
+      "bbox": [
+        14.1,
+        35.75,
+        14.65,
+        36.15
+      ],
+      "center": [
+        35.9,
+        14.43
+      ],
       "zoom": 11,
       "color": "#f43f5e"
     },
     {
       "code": "AL",
       "name": "Albania",
-      "languages": ["sq"],
-      "bbox": [19.2, 39.6, 21.1, 42.7],
-      "center": [41.1, 20.1],
+      "languages": [
+        "sq"
+      ],
+      "bbox": [
+        19.2,
+        39.6,
+        21.1,
+        42.7
+      ],
+      "center": [
+        41.1,
+        20.1
+      ],
       "zoom": 7,
       "color": "#dc2626"
     },
     {
       "code": "XK",
       "name": "Kosovo",
-      "languages": ["sq", "sr"],
-      "bbox": [19.95, 41.8, 21.85, 43.3],
-      "center": [42.6, 20.9],
+      "languages": [
+        "sq",
+        "sr"
+      ],
+      "bbox": [
+        19.95,
+        41.8,
+        21.85,
+        43.3
+      ],
+      "center": [
+        42.6,
+        20.9
+      ],
       "zoom": 8,
       "color": "#6366f1"
     },
     {
       "code": "UA",
       "name": "Ukraine",
-      "languages": ["uk"],
-      "bbox": [22.1, 44.3, 40.3, 52.4],
-      "center": [48.7, 31.2],
+      "languages": [
+        "uk"
+      ],
+      "bbox": [
+        22.1,
+        44.3,
+        40.3,
+        52.4
+      ],
+      "center": [
+        48.7,
+        31.2
+      ],
       "zoom": 6,
       "color": "#eab308"
     },
     {
       "code": "BY",
       "name": "Belarus",
-      "languages": ["uk"],
-      "lang_tags": {"be": "uk", "ru": "ru"},
-      "bbox": [23.1, 51.2, 32.8, 56.2],
-      "center": [53.7, 28.0],
+      "languages": [
+        "uk"
+      ],
+      "lang_tags": {
+        "be": "uk",
+        "ru": "ru"
+      },
+      "bbox": [
+        23.1,
+        51.2,
+        32.8,
+        56.2
+      ],
+      "center": [
+        53.7,
+        28.0
+      ],
       "zoom": 6,
       "color": "#16a34a"
     },
     {
       "code": "MD",
       "name": "Moldova",
-      "languages": ["ro", "ru", "uk"],
-      "bbox": [26.6, 45.4, 30.2, 48.5],
-      "center": [47.2, 28.6],
+      "languages": [
+        "ro",
+        "ru",
+        "uk"
+      ],
+      "bbox": [
+        26.6,
+        45.4,
+        30.2,
+        48.5
+      ],
+      "center": [
+        47.2,
+        28.6
+      ],
       "zoom": 7,
       "color": "#8b5cf6"
     },
     {
       "code": "RU",
       "name": "Russia",
-      "languages": ["ru"],
-      "bbox": [19.5, 41.2, 178.0, 71.8],
-      "road_bboxes": [
-        [19.5, 41.2, 60.0, 69.8],
-        [60.0, 50.5, 95.0, 71.5],
-        [95.0, 49.4, 130.0, 66.8],
-        [130.0, 42.6, 178.0, 65.0]
+      "languages": [
+        "ru"
       ],
-      "center": [57.0, 62.0],
+      "bbox": [
+        19.5,
+        41.2,
+        178.0,
+        71.8
+      ],
+      "road_bboxes": [
+        [
+          19.5,
+          41.2,
+          60.0,
+          69.8
+        ],
+        [
+          60.0,
+          50.5,
+          95.0,
+          71.5
+        ],
+        [
+          95.0,
+          49.4,
+          130.0,
+          66.8
+        ],
+        [
+          130.0,
+          42.6,
+          178.0,
+          65.0
+        ]
+      ],
+      "center": [
+        57.0,
+        62.0
+      ],
       "zoom": 3,
       "color": "#e11d48"
     },
     {
       "code": "BR",
       "name": "Brazil",
-      "languages": ["pt", "pt_br"],
+      "languages": [
+        "pt",
+        "pt_br"
+      ],
       "unify_regions": [
         {
           "overture_region": "BR-DF",
@@ -437,120 +908,279 @@
           "local_name": "Brasília"
         }
       ],
-      "bbox": [-74.2, -33.9, -28.7, 5.4],
-      "road_bboxes": [
-        [-74.2, -33.9, -54.0, 5.4],
-        [-54.0, -33.9, -48.0, 5.4],
-        [-48.0, -30.0, -43.0, 2.0],
-        [-43.0, -24.5, -38.0, -1.0],
-        [-38.0, -16.0, -32.0, -2.0]
+      "bbox": [
+        -74.2,
+        -33.9,
+        -28.7,
+        5.4
       ],
-      "center": [-14.2, -51.9],
+      "road_bboxes": [
+        [
+          -74.2,
+          -33.9,
+          -54.0,
+          5.4
+        ],
+        [
+          -54.0,
+          -33.9,
+          -48.0,
+          5.4
+        ],
+        [
+          -48.0,
+          -30.0,
+          -43.0,
+          2.0
+        ],
+        [
+          -43.0,
+          -24.5,
+          -38.0,
+          -1.0
+        ],
+        [
+          -38.0,
+          -16.0,
+          -32.0,
+          -2.0
+        ]
+      ],
+      "center": [
+        -14.2,
+        -51.9
+      ],
       "zoom": 4,
       "color": "#16a34a"
     },
     {
       "code": "AR",
       "name": "Argentina",
-      "languages": ["es", "es_latam"],
-      "bbox": [-73.6, -55.2, -53.5, -21.7],
-      "road_bboxes": [
-        [-73.6, -55.2, -65.0, -21.7],
-        [-65.0, -45.0, -58.0, -21.7],
-        [-58.0, -41.0, -53.5, -24.0]
+      "languages": [
+        "es",
+        "es_latam"
       ],
-      "center": [-34.6, -64.0],
+      "bbox": [
+        -73.6,
+        -55.2,
+        -53.5,
+        -21.7
+      ],
+      "road_bboxes": [
+        [
+          -73.6,
+          -55.2,
+          -65.0,
+          -21.7
+        ],
+        [
+          -65.0,
+          -45.0,
+          -58.0,
+          -21.7
+        ],
+        [
+          -58.0,
+          -41.0,
+          -53.5,
+          -24.0
+        ]
+      ],
+      "center": [
+        -34.6,
+        -64.0
+      ],
       "zoom": 4,
       "color": "#38bdf8"
     },
     {
       "code": "CO",
       "name": "Colombia",
-      "languages": ["es", "es_latam"],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-79.1, -4.3, -66.8, 12.6],
-      "center": [4.6, -74.1],
+      "bbox": [
+        -79.1,
+        -4.3,
+        -66.8,
+        12.6
+      ],
+      "center": [
+        4.6,
+        -74.1
+      ],
       "zoom": 5,
       "color": "#eab308"
     },
     {
       "code": "PE",
       "name": "Peru",
-      "languages": ["es", "es_latam"],
-      "bbox": [-81.4, -18.4, -68.6, 0.1],
-      "center": [-9.2, -75.0],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
+      "bbox": [
+        -81.4,
+        -18.4,
+        -68.6,
+        0.1
+      ],
+      "center": [
+        -9.2,
+        -75.0
+      ],
       "zoom": 5,
       "color": "#ef4444"
     },
     {
       "code": "VE",
       "name": "Venezuela",
-      "languages": ["es", "es_latam"],
-      "bbox": [-73.4, 0.6, -59.7, 12.3],
-      "center": [7.1, -66.2],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
+      "bbox": [
+        -73.4,
+        0.6,
+        -59.7,
+        12.3
+      ],
+      "center": [
+        7.1,
+        -66.2
+      ],
       "zoom": 5,
       "color": "#f97316"
     },
     {
       "code": "CL",
       "name": "Chile",
-      "languages": ["es", "es_latam"],
-      "bbox": [-75.7, -56.0, -66.4, -17.4],
-      "center": [-33.5, -70.6],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
+      "bbox": [
+        -75.7,
+        -56.0,
+        -66.4,
+        -17.4
+      ],
+      "center": [
+        -33.5,
+        -70.6
+      ],
       "zoom": 4,
       "color": "#2563eb"
     },
     {
       "code": "EC",
       "name": "Ecuador",
-      "languages": ["es", "es_latam"],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-92.0, -5.1, -75.1, 1.5],
-      "center": [-1.8, -78.2],
+      "bbox": [
+        -92.0,
+        -5.1,
+        -75.1,
+        1.5
+      ],
+      "center": [
+        -1.8,
+        -78.2
+      ],
       "zoom": 6,
       "color": "#f59e0b"
     },
     {
       "code": "BO",
       "name": "Bolivia",
-      "languages": ["es", "es_latam"],
-      "bbox": [-69.7, -22.9, -57.4, -9.6],
-      "center": [-16.5, -64.7],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
+      "bbox": [
+        -69.7,
+        -22.9,
+        -57.4,
+        -9.6
+      ],
+      "center": [
+        -16.5,
+        -64.7
+      ],
       "zoom": 5,
       "color": "#22c55e"
     },
     {
       "code": "PY",
       "name": "Paraguay",
-      "languages": ["es", "es_latam"],
-      "bbox": [-62.7, -27.6, -54.2, -19.2],
-      "center": [-23.4, -58.4],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
+      "bbox": [
+        -62.7,
+        -27.6,
+        -54.2,
+        -19.2
+      ],
+      "center": [
+        -23.4,
+        -58.4
+      ],
       "zoom": 6,
       "color": "#e11d48"
     },
     {
       "code": "UY",
       "name": "Uruguay",
-      "languages": ["es", "es_latam"],
-      "bbox": [-58.5, -35.0, -53.0, -30.0],
-      "center": [-32.5, -55.8],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
+      "bbox": [
+        -58.5,
+        -35.0,
+        -53.0,
+        -30.0
+      ],
+      "center": [
+        -32.5,
+        -55.8
+      ],
       "zoom": 6,
       "color": "#0ea5e9"
     },
     {
       "code": "GY",
       "name": "Guyana",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-61.5, 1.1, -56.4, 8.6],
-      "center": [4.9, -58.9],
+      "bbox": [
+        -61.5,
+        1.1,
+        -56.4,
+        8.6
+      ],
+      "center": [
+        4.9,
+        -58.9
+      ],
       "zoom": 6,
       "color": "#10b981"
     },
     {
       "code": "SR",
       "name": "Suriname",
-      "languages": ["nl"],
+      "languages": [
+        "nl"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -559,46 +1189,91 @@
           "local_name": "Paramaribo"
         }
       ],
-      "bbox": [-58.1, 1.8, -53.9, 6.1],
-      "center": [3.9, -56.0],
+      "bbox": [
+        -58.1,
+        1.8,
+        -53.9,
+        6.1
+      ],
+      "center": [
+        3.9,
+        -56.0
+      ],
       "zoom": 7,
       "color": "#14b8a6"
     },
     {
       "code": "GF",
       "name": "French Guiana",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-54.7, 2.0, -51.5, 5.8],
-      "center": [3.9, -53.1],
+      "bbox": [
+        -54.7,
+        2.0,
+        -51.5,
+        5.8
+      ],
+      "center": [
+        3.9,
+        -53.1
+      ],
       "zoom": 6,
       "color": "#6366f1"
     },
     {
       "code": "US",
       "name": "United States",
-      "exclude_names": ["New York"],
-      "languages": ["en", "en_us"],
-      "bbox": [-167.0, 18.8, -66.8, 71.5],
-      "center": [39.5, -98.35],
+      "languages": [
+        "en",
+        "en_us"
+      ],
+      "bbox": [
+        -167.0,
+        18.8,
+        -66.8,
+        71.5
+      ],
+      "center": [
+        39.5,
+        -98.35
+      ],
       "zoom": 4,
       "color": "#3b82f6"
     },
     {
       "code": "CA",
       "name": "Canada",
-      "exclude_names": ["Sudbury", "Beloeil"],
-      "languages": ["en", "fr"],
+      "exclude_names": [
+        "Sudbury",
+        "Beloeil"
+      ],
+      "languages": [
+        "en",
+        "fr"
+      ],
       "area_mode": "locality_or_county_spatial",
-      "bbox": [-141.0, 41.6, -52.6, 83.2],
-      "center": [56.1, -106.3],
+      "bbox": [
+        -141.0,
+        41.6,
+        -52.6,
+        83.2
+      ],
+      "center": [
+        56.1,
+        -106.3
+      ],
       "zoom": 3,
       "color": "#ef4444"
     },
     {
       "code": "MX",
       "name": "Mexico",
-      "languages": ["es", "es_latam"],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -607,253 +1282,558 @@
           "local_name": "Ciudad de México"
         }
       ],
-      "bbox": [-118.5, 14.5, -86.7, 32.8],
-      "center": [23.6, -102.5],
+      "bbox": [
+        -118.5,
+        14.5,
+        -86.7,
+        32.8
+      ],
+      "center": [
+        23.6,
+        -102.5
+      ],
       "zoom": 5,
       "color": "#10b981"
     },
     {
       "code": "BZ",
       "name": "Belize",
-      "languages": ["en", "es", "es_latam"],
-      "bbox": [-89.3, 15.8, -87.4, 18.5],
-      "center": [17.2, -88.5],
+      "languages": [
+        "en",
+        "es",
+        "es_latam"
+      ],
+      "bbox": [
+        -89.3,
+        15.8,
+        -87.4,
+        18.5
+      ],
+      "center": [
+        17.2,
+        -88.5
+      ],
       "zoom": 7,
       "color": "#06b6d4"
     },
     {
       "code": "GT",
       "name": "Guatemala",
-      "languages": ["es", "es_latam"],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-92.3, 13.7, -88.2, 17.9],
-      "center": [15.7, -90.2],
+      "bbox": [
+        -92.3,
+        13.7,
+        -88.2,
+        17.9
+      ],
+      "center": [
+        15.7,
+        -90.2
+      ],
       "zoom": 7,
       "color": "#3b82f6"
     },
     {
       "code": "HN",
       "name": "Honduras",
-      "languages": ["es", "es_latam"],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-89.4, 12.9, -83.1, 16.6],
-      "center": [15.0, -86.5],
+      "bbox": [
+        -89.4,
+        12.9,
+        -83.1,
+        16.6
+      ],
+      "center": [
+        15.0,
+        -86.5
+      ],
       "zoom": 7,
       "color": "#0ea5e9"
     },
     {
       "code": "SV",
       "name": "El Salvador",
-      "languages": ["es", "es_latam"],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-90.2, 13.1, -87.6, 14.5],
-      "center": [13.8, -88.9],
+      "bbox": [
+        -90.2,
+        13.1,
+        -87.6,
+        14.5
+      ],
+      "center": [
+        13.8,
+        -88.9
+      ],
       "zoom": 8,
       "color": "#6366f1"
     },
     {
       "code": "NI",
       "name": "Nicaragua",
-      "languages": ["es", "es_latam"],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-87.7, 10.7, -82.7, 15.1],
-      "center": [12.9, -85.2],
+      "bbox": [
+        -87.7,
+        10.7,
+        -82.7,
+        15.1
+      ],
+      "center": [
+        12.9,
+        -85.2
+      ],
       "zoom": 7,
       "color": "#8b5cf6"
     },
     {
       "code": "CR",
       "name": "Costa Rica",
-      "languages": ["es", "es_latam"],
-      "bbox": [-86.0, 8.0, -82.5, 11.3],
-      "center": [9.7, -84.0],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
+      "bbox": [
+        -86.0,
+        8.0,
+        -82.5,
+        11.3
+      ],
+      "center": [
+        9.7,
+        -84.0
+      ],
       "zoom": 7,
       "color": "#14b8a6"
     },
     {
       "code": "PA",
       "name": "Panama",
-      "languages": ["es", "es_latam"],
-      "bbox": [-83.1, 7.2, -77.1, 9.7],
-      "center": [8.5, -80.1],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
+      "bbox": [
+        -83.1,
+        7.2,
+        -77.1,
+        9.7
+      ],
+      "center": [
+        8.5,
+        -80.1
+      ],
       "zoom": 7,
       "color": "#ec4899"
     },
     {
       "code": "CU",
       "name": "Cuba",
-      "languages": ["es", "es_latam"],
-      "bbox": [-85.0, 19.8, -74.1, 23.3],
-      "center": [21.5, -79.5],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
+      "bbox": [
+        -85.0,
+        19.8,
+        -74.1,
+        23.3
+      ],
+      "center": [
+        21.5,
+        -79.5
+      ],
       "zoom": 6,
       "color": "#ef4444"
     },
     {
       "code": "DO",
       "name": "Dominican Republic",
-      "languages": ["es", "es_latam"],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-72.1, 17.4, -68.3, 20.0],
-      "center": [18.9, -70.2],
+      "bbox": [
+        -72.1,
+        17.4,
+        -68.3,
+        20.0
+      ],
+      "center": [
+        18.9,
+        -70.2
+      ],
       "zoom": 7,
       "color": "#f59e0b"
     },
     {
       "code": "HT",
       "name": "Haiti",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "localadmin_spatial",
-      "bbox": [-74.5, 18.0, -71.6, 20.1],
-      "center": [19.0, -72.8],
+      "bbox": [
+        -74.5,
+        18.0,
+        -71.6,
+        20.1
+      ],
+      "center": [
+        19.0,
+        -72.8
+      ],
       "zoom": 7,
       "color": "#3b82f6"
     },
     {
       "code": "PR",
       "name": "Puerto Rico",
-      "languages": ["es", "es_latam"],
+      "languages": [
+        "es",
+        "es_latam"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [-67.3, 17.9, -65.2, 18.6],
-      "center": [18.22, -66.59],
+      "bbox": [
+        -67.3,
+        17.9,
+        -65.2,
+        18.6
+      ],
+      "center": [
+        18.22,
+        -66.59
+      ],
       "zoom": 8,
       "color": "#0ea5e9"
     },
     {
       "code": "GP",
       "name": "Guadeloupe",
-      "languages": ["fr"],
-      "bbox": [-61.9, 15.8, -61.0, 16.55],
-      "center": [16.25, -61.55],
+      "languages": [
+        "fr"
+      ],
+      "bbox": [
+        -61.9,
+        15.8,
+        -61.0,
+        16.55
+      ],
+      "center": [
+        16.25,
+        -61.55
+      ],
       "zoom": 9,
       "color": "#3b82f6"
     },
     {
       "code": "MQ",
       "name": "Martinique",
-      "languages": ["fr"],
-      "bbox": [-61.25, 14.35, -60.8, 14.9],
-      "center": [14.64, -61.02],
+      "languages": [
+        "fr"
+      ],
+      "bbox": [
+        -61.25,
+        14.35,
+        -60.8,
+        14.9
+      ],
+      "center": [
+        14.64,
+        -61.02
+      ],
       "zoom": 9,
       "color": "#f97316"
     },
     {
       "code": "JM",
       "name": "Jamaica",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [-78.4, 17.7, -76.1, 18.6],
-      "center": [18.1, -77.3],
+      "bbox": [
+        -78.4,
+        17.7,
+        -76.1,
+        18.6
+      ],
+      "center": [
+        18.1,
+        -77.3
+      ],
       "zoom": 8,
       "color": "#22c55e"
     },
     {
       "code": "TT",
       "name": "Trinidad and Tobago",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [-62.0, 10.0, -60.5, 11.4],
-      "center": [10.69, -61.22],
+      "bbox": [
+        -62.0,
+        10.0,
+        -60.5,
+        11.4
+      ],
+      "center": [
+        10.69,
+        -61.22
+      ],
       "zoom": 8,
       "color": "#ef4444"
     },
     {
       "code": "BS",
       "name": "Bahamas",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [-79.3, 20.9, -72.7, 27.3],
-      "center": [24.2, -76.0],
+      "bbox": [
+        -79.3,
+        20.9,
+        -72.7,
+        27.3
+      ],
+      "center": [
+        24.2,
+        -76.0
+      ],
       "zoom": 6,
       "color": "#38bdf8"
     },
     {
       "code": "LC",
       "name": "Saint Lucia",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [-61.1, 13.7, -60.8, 14.15],
-      "center": [13.91, -60.98],
+      "bbox": [
+        -61.1,
+        13.7,
+        -60.8,
+        14.15
+      ],
+      "center": [
+        13.91,
+        -60.98
+      ],
       "zoom": 10,
       "color": "#0284c7"
     },
     {
       "code": "KY",
       "name": "Cayman Islands",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [-81.5, 19.2, -79.7, 19.8],
-      "center": [19.32, -81.15],
+      "bbox": [
+        -81.5,
+        19.2,
+        -79.7,
+        19.8
+      ],
+      "center": [
+        19.32,
+        -81.15
+      ],
       "zoom": 9,
       "color": "#6366f1"
     },
     {
       "code": "TR",
       "name": "Turkey",
-      "languages": ["tr"],
+      "languages": [
+        "tr"
+      ],
       "area_mode": "county_spatial",
       "exclude_names": [
-        "Adana", "Ankara", "Antalya", "Aydın", "Balıkesir", "Bursa", "Denizli",
-        "Diyarbakır", "Erzurum", "Eskişehir", "Gaziantep", "Hatay", "Mersin",
-        "İstanbul", "İzmir", "Kayseri", "Kocaeli", "Konya", "Malatya", "Manisa",
-        "Kahramanmaraş", "Mardin", "Muğla", "Ordu", "Sakarya", "Samsun",
-        "Tekirdağ", "Trabzon", "Şanlıurfa", "Van"
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Aydın",
+        "Balıkesir",
+        "Bursa",
+        "Denizli",
+        "Diyarbakır",
+        "Erzurum",
+        "Eskişehir",
+        "Gaziantep",
+        "Hatay",
+        "Mersin",
+        "İstanbul",
+        "İzmir",
+        "Kayseri",
+        "Kocaeli",
+        "Konya",
+        "Malatya",
+        "Manisa",
+        "Kahramanmaraş",
+        "Mardin",
+        "Muğla",
+        "Ordu",
+        "Sakarya",
+        "Samsun",
+        "Tekirdağ",
+        "Trabzon",
+        "Şanlıurfa",
+        "Van"
       ],
-      "bbox": [25.6, 35.8, 44.9, 42.2],
+      "bbox": [
+        25.6,
+        35.8,
+        44.9,
+        42.2
+      ],
       "road_bboxes": [
-        [25.6, 35.8, 32.5, 42.2],
-        [32.5, 35.8, 38.5, 42.2],
-        [38.5, 35.8, 44.9, 42.2]
+        [
+          25.6,
+          35.8,
+          32.5,
+          42.2
+        ],
+        [
+          32.5,
+          35.8,
+          38.5,
+          42.2
+        ],
+        [
+          38.5,
+          35.8,
+          44.9,
+          42.2
+        ]
       ],
-      "center": [39.0, 35.2],
+      "center": [
+        39.0,
+        35.2
+      ],
       "zoom": 6,
       "color": "#e11d48"
     },
     {
       "code": "MA",
       "name": "Morocco",
-      "languages": ["fr", "ar"],
-      "bbox": [-17.2, 20.7, -0.9, 36.0],
-      "center": [31.8, -7.1],
+      "languages": [
+        "fr",
+        "ar"
+      ],
+      "bbox": [
+        -17.2,
+        20.7,
+        -0.9,
+        36.0
+      ],
+      "center": [
+        31.8,
+        -7.1
+      ],
       "zoom": 6,
       "color": "#dc2626"
     },
     {
       "code": "DZ",
       "name": "Algeria",
-      "languages": ["fr", "ar"],
-      "bbox": [-8.7, 18.9, 12.0, 37.2],
-      "road_bboxes": [
-        [-8.7, 18.9, 3.0, 37.2],
-        [3.0, 18.9, 12.0, 37.2]
+      "languages": [
+        "fr",
+        "ar"
       ],
-      "center": [28.0, 2.6],
+      "bbox": [
+        -8.7,
+        18.9,
+        12.0,
+        37.2
+      ],
+      "road_bboxes": [
+        [
+          -8.7,
+          18.9,
+          3.0,
+          37.2
+        ],
+        [
+          3.0,
+          18.9,
+          12.0,
+          37.2
+        ]
+      ],
+      "center": [
+        28.0,
+        2.6
+      ],
       "zoom": 5,
       "color": "#16a34a"
     },
     {
       "code": "TN",
       "name": "Tunisia",
-      "languages": ["ar", "fr"],
+      "languages": [
+        "ar",
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [7.5, 30.2, 11.7, 37.6],
-      "center": [34.0, 9.5],
+      "bbox": [
+        7.5,
+        30.2,
+        11.7,
+        37.6
+      ],
+      "center": [
+        34.0,
+        9.5
+      ],
       "zoom": 6,
       "color": "#ef4444"
     },
     {
       "code": "LY",
       "name": "Libya",
-      "languages": ["ar"],
+      "languages": [
+        "ar"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [9.3, 19.5, 25.2, 33.2],
-      "center": [27.0, 17.2],
+      "bbox": [
+        9.3,
+        19.5,
+        25.2,
+        33.2
+      ],
+      "center": [
+        27.0,
+        17.2
+      ],
       "zoom": 5,
       "color": "#22c55e"
     },
     {
       "code": "EG",
       "name": "Egypt",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -867,85 +1847,166 @@
           "local_name": "الإسكندرية"
         }
       ],
-      "bbox": [24.7, 22.0, 36.9, 31.7],
-      "center": [26.8, 30.8],
+      "bbox": [
+        24.7,
+        22.0,
+        36.9,
+        31.7
+      ],
+      "center": [
+        26.8,
+        30.8
+      ],
       "zoom": 6,
       "color": "#f59e0b"
     },
     {
       "code": "SD",
       "name": "Sudan",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [21.8, 8.6, 38.6, 22.3],
-      "center": [15.6, 30.2],
+      "bbox": [
+        21.8,
+        8.6,
+        38.6,
+        22.3
+      ],
+      "center": [
+        15.6,
+        30.2
+      ],
       "zoom": 5,
       "color": "#d97706"
     },
     {
       "code": "ML",
       "name": "Mali",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-12.3, 10.1, 4.3, 25.0],
-      "center": [17.6, -4.0],
+      "bbox": [
+        -12.3,
+        10.1,
+        4.3,
+        25.0
+      ],
+      "center": [
+        17.6,
+        -4.0
+      ],
       "zoom": 5,
       "color": "#eab308"
     },
     {
       "code": "SN",
       "name": "Senegal",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-17.6, 12.3, -11.3, 16.7],
-      "center": [14.5, -14.5],
+      "bbox": [
+        -17.6,
+        12.3,
+        -11.3,
+        16.7
+      ],
+      "center": [
+        14.5,
+        -14.5
+      ],
       "zoom": 6,
       "color": "#059669"
     },
     {
       "code": "GM",
       "name": "Gambia",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-16.9, 13.0, -13.7, 13.9],
-      "center": [13.45, -15.3],
+      "bbox": [
+        -16.9,
+        13.0,
+        -13.7,
+        13.9
+      ],
+      "center": [
+        13.45,
+        -15.3
+      ],
       "zoom": 8,
       "color": "#3b82f6"
     },
     {
       "code": "GN",
       "name": "Guinea",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-15.1, 7.1, -7.6, 12.7],
-      "center": [9.9, -10.9],
+      "bbox": [
+        -15.1,
+        7.1,
+        -7.6,
+        12.7
+      ],
+      "center": [
+        9.9,
+        -10.9
+      ],
       "zoom": 6,
       "color": "#dc2626"
     },
     {
       "code": "SL",
       "name": "Sierra Leone",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-13.4, 6.9, -10.2, 10.0],
-      "center": [8.5, -11.8],
+      "bbox": [
+        -13.4,
+        6.9,
+        -10.2,
+        10.0
+      ],
+      "center": [
+        8.5,
+        -11.8
+      ],
       "zoom": 7,
       "color": "#0284c7"
     },
     {
       "code": "LR",
       "name": "Liberia",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-11.5, 4.3, -7.3, 8.6],
-      "center": [6.4, -9.4],
+      "bbox": [
+        -11.5,
+        4.3,
+        -7.3,
+        8.6
+      ],
+      "center": [
+        6.4,
+        -9.4
+      ],
       "zoom": 7,
       "color": "#2563eb"
     },
     {
       "code": "CI",
       "name": "Ivory Coast",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -959,158 +2020,322 @@
           "local_name": "Yamoussoukro"
         }
       ],
-      "bbox": [-8.6, 4.3, -2.4, 10.8],
-      "center": [7.5, -5.5],
+      "bbox": [
+        -8.6,
+        4.3,
+        -2.4,
+        10.8
+      ],
+      "center": [
+        7.5,
+        -5.5
+      ],
       "zoom": 6,
       "color": "#f97316"
     },
     {
       "code": "BF",
       "name": "Burkina Faso",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-5.6, 9.4, 2.5, 15.1],
-      "center": [12.2, -1.6],
+      "bbox": [
+        -5.6,
+        9.4,
+        2.5,
+        15.1
+      ],
+      "center": [
+        12.2,
+        -1.6
+      ],
       "zoom": 6,
       "color": "#65a30d"
     },
     {
       "code": "GH",
       "name": "Ghana",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-3.3, 4.7, 1.3, 11.2],
-      "center": [7.9, -1.0],
+      "bbox": [
+        -3.3,
+        4.7,
+        1.3,
+        11.2
+      ],
+      "center": [
+        7.9,
+        -1.0
+      ],
       "zoom": 6,
       "color": "#eab308"
     },
     {
       "code": "TG",
       "name": "Togo",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-0.2, 6.0, 1.9, 11.2],
-      "center": [8.6, 0.8],
+      "bbox": [
+        -0.2,
+        6.0,
+        1.9,
+        11.2
+      ],
+      "center": [
+        8.6,
+        0.8
+      ],
       "zoom": 7,
       "color": "#10b981"
     },
     {
       "code": "BJ",
       "name": "Benin",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [0.7, 6.2, 3.9, 12.5],
-      "center": [9.3, 2.3],
+      "bbox": [
+        0.7,
+        6.2,
+        3.9,
+        12.5
+      ],
+      "center": [
+        9.3,
+        2.3
+      ],
       "zoom": 6,
       "color": "#84cc16"
     },
     {
       "code": "NG",
       "name": "Nigeria",
-      "languages": ["en"],
-      "area_mode": "county_spatial",
-      "bbox": [2.6, 4.2, 14.7, 14.0],
-      "road_bboxes": [
-        [2.6, 4.2, 8.0, 14.0],
-        [8.0, 4.2, 14.7, 14.0]
+      "languages": [
+        "en"
       ],
-      "center": [9.1, 8.7],
+      "area_mode": "county_spatial",
+      "bbox": [
+        2.6,
+        4.2,
+        14.7,
+        14.0
+      ],
+      "road_bboxes": [
+        [
+          2.6,
+          4.2,
+          8.0,
+          14.0
+        ],
+        [
+          8.0,
+          4.2,
+          14.7,
+          14.0
+        ]
+      ],
+      "center": [
+        9.1,
+        8.7
+      ],
       "zoom": 6,
       "color": "#16a34a"
     },
     {
       "code": "CV",
       "name": "Cape Verde",
-      "languages": ["pt"],
+      "languages": [
+        "pt"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-25.4, 14.7, -22.6, 17.3],
-      "center": [16.0, -24.0],
+      "bbox": [
+        -25.4,
+        14.7,
+        -22.6,
+        17.3
+      ],
+      "center": [
+        16.0,
+        -24.0
+      ],
       "zoom": 7,
       "color": "#0ea5e9"
     },
     {
       "code": "CM",
       "name": "Cameroon",
-      "languages": ["fr", "en"],
-      "bbox": [8.4, 1.6, 16.2, 13.1],
-      "center": [7.4, 12.4],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "bbox": [
+        8.4,
+        1.6,
+        16.2,
+        13.1
+      ],
+      "center": [
+        7.4,
+        12.4
+      ],
       "zoom": 6,
       "color": "#059669"
     },
     {
       "code": "GQ",
       "name": "Equatorial Guinea",
-      "languages": ["es", "fr"],
+      "languages": [
+        "es",
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [5.5, -1.5, 11.4, 3.9],
-      "center": [1.65, 10.27],
+      "bbox": [
+        5.5,
+        -1.5,
+        11.4,
+        3.9
+      ],
+      "center": [
+        1.65,
+        10.27
+      ],
       "zoom": 7,
       "color": "#22c55e"
     },
     {
       "code": "GA",
       "name": "Gabon",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [8.6, -4.0, 14.6, 2.4],
-      "center": [-0.8, 11.6],
+      "bbox": [
+        8.6,
+        -4.0,
+        14.6,
+        2.4
+      ],
+      "center": [
+        -0.8,
+        11.6
+      ],
       "zoom": 6,
       "color": "#14b8a6"
     },
     {
       "code": "CG",
       "name": "Republic of the Congo",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [11.1, -5.1, 18.7, 3.8],
-      "center": [-0.2, 15.8],
+      "bbox": [
+        11.1,
+        -5.1,
+        18.7,
+        3.8
+      ],
+      "center": [
+        -0.2,
+        15.8
+      ],
       "zoom": 6,
       "color": "#10b981"
     },
     {
       "code": "CD",
       "name": "DR Congo",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [12.1, -13.5, 31.3, 5.4],
-      "center": [-4.0, 21.8],
+      "bbox": [
+        12.1,
+        -13.5,
+        31.3,
+        5.4
+      ],
+      "center": [
+        -4.0,
+        21.8
+      ],
       "zoom": 5,
       "color": "#3b82f6"
     },
     {
       "code": "AO",
       "name": "Angola",
-      "languages": ["pt"],
+      "languages": [
+        "pt"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [11.6, -18.1, 24.1, -4.3],
-      "center": [-11.2, 17.9],
+      "bbox": [
+        11.6,
+        -18.1,
+        24.1,
+        -4.3
+      ],
+      "center": [
+        -11.2,
+        17.9
+      ],
       "zoom": 5,
       "color": "#ef4444"
     },
     {
       "code": "SS",
       "name": "South Sudan",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [23.4, 3.4, 36.0, 12.3],
-      "center": [6.9, 31.3],
+      "bbox": [
+        23.4,
+        3.4,
+        36.0,
+        12.3
+      ],
+      "center": [
+        6.9,
+        31.3
+      ],
       "zoom": 6,
       "color": "#06b6d4"
     },
     {
       "code": "DJ",
       "name": "Djibouti",
-      "languages": ["fr", "ar"],
+      "languages": [
+        "fr",
+        "ar"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [41.7, 10.9, 43.5, 12.8],
-      "center": [11.8, 42.6],
+      "bbox": [
+        41.7,
+        10.9,
+        43.5,
+        12.8
+      ],
+      "center": [
+        11.8,
+        42.6
+      ],
       "zoom": 8,
       "color": "#0ea5e9"
     },
     {
       "code": "ET",
       "name": "Ethiopia",
-      "languages": ["en", "am"],
+      "languages": [
+        "en",
+        "am"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -1119,75 +2344,149 @@
           "local_name": "አዲስ አበባ"
         }
       ],
-      "bbox": [32.9, 3.3, 48.0, 14.9],
-      "center": [9.1, 40.5],
+      "bbox": [
+        32.9,
+        3.3,
+        48.0,
+        14.9
+      ],
+      "center": [
+        9.1,
+        40.5
+      ],
       "zoom": 5,
       "color": "#22c55e"
     },
     {
       "code": "SO",
       "name": "Somalia",
-      "languages": ["so", "en"],
+      "languages": [
+        "so",
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [40.9, -1.7, 51.5, 12.0],
-      "center": [5.2, 46.2],
+      "bbox": [
+        40.9,
+        -1.7,
+        51.5,
+        12.0
+      ],
+      "center": [
+        5.2,
+        46.2
+      ],
       "zoom": 5,
       "color": "#38bdf8"
     },
     {
       "code": "KE",
       "name": "Kenya",
-      "languages": ["en", "sw"],
+      "languages": [
+        "en",
+        "sw"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [33.9, -4.7, 42.0, 5.1],
-      "center": [-0.02, 37.9],
+      "bbox": [
+        33.9,
+        -4.7,
+        42.0,
+        5.1
+      ],
+      "center": [
+        -0.02,
+        37.9
+      ],
       "zoom": 6,
       "color": "#dc2626"
     },
     {
       "code": "UG",
       "name": "Uganda",
-      "languages": ["en", "sw"],
+      "languages": [
+        "en",
+        "sw"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [29.5, -1.5, 35.1, 4.3],
-      "center": [1.4, 32.3],
+      "bbox": [
+        29.5,
+        -1.5,
+        35.1,
+        4.3
+      ],
+      "center": [
+        1.4,
+        32.3
+      ],
       "zoom": 6,
       "color": "#facc15"
     },
     {
       "code": "BI",
       "name": "Burundi",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [29.0, -4.5, 30.9, -2.3],
-      "center": [-3.37, 29.92],
+      "bbox": [
+        29.0,
+        -4.5,
+        30.9,
+        -2.3
+      ],
+      "center": [
+        -3.37,
+        29.92
+      ],
       "zoom": 8,
       "color": "#16a34a"
     },
     {
       "code": "TZ",
       "name": "Tanzania",
-      "languages": ["en", "sw"],
+      "languages": [
+        "en",
+        "sw"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [29.3, -11.8, 40.5, -0.9],
-      "center": [-6.4, 34.9],
+      "bbox": [
+        29.3,
+        -11.8,
+        40.5,
+        -0.9
+      ],
+      "center": [
+        -6.4,
+        34.9
+      ],
       "zoom": 5,
       "color": "#14b8a6"
     },
     {
       "code": "MW",
       "name": "Malawi",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [32.6, -17.2, 36.0, -9.3],
-      "center": [-13.3, 34.3],
+      "bbox": [
+        32.6,
+        -17.2,
+        36.0,
+        -9.3
+      ],
+      "center": [
+        -13.3,
+        34.3
+      ],
       "zoom": 6,
       "color": "#e11d48"
     },
     {
       "code": "MZ",
       "name": "Mozambique",
-      "languages": ["pt"],
+      "languages": [
+        "pt"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -1196,131 +2495,269 @@
           "local_name": "Cidade de Maputo"
         }
       ],
-      "bbox": [30.2, -26.9, 40.9, -10.4],
-      "center": [-18.7, 35.5],
+      "bbox": [
+        30.2,
+        -26.9,
+        40.9,
+        -10.4
+      ],
+      "center": [
+        -18.7,
+        35.5
+      ],
       "zoom": 5,
       "color": "#0d9488"
     },
     {
       "code": "ZM",
       "name": "Zambia",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [21.9, -18.1, 33.8, -8.2],
-      "center": [-13.1, 27.8],
+      "bbox": [
+        21.9,
+        -18.1,
+        33.8,
+        -8.2
+      ],
+      "center": [
+        -13.1,
+        27.8
+      ],
       "zoom": 6,
       "color": "#65a30d"
     },
     {
       "code": "ZW",
       "name": "Zimbabwe",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [25.2, -22.5, 33.1, -15.6],
-      "center": [-19.0, 29.2],
+      "bbox": [
+        25.2,
+        -22.5,
+        33.1,
+        -15.6
+      ],
+      "center": [
+        -19.0,
+        29.2
+      ],
       "zoom": 6,
       "color": "#eab308"
     },
     {
       "code": "MG",
       "name": "Madagascar",
-      "languages": ["mg", "fr"],
+      "languages": [
+        "mg",
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [43.1, -25.7, 50.5, -11.9],
-      "center": [-18.8, 46.9],
+      "bbox": [
+        43.1,
+        -25.7,
+        50.5,
+        -11.9
+      ],
+      "center": [
+        -18.8,
+        46.9
+      ],
       "zoom": 5,
       "color": "#f97316"
     },
     {
       "code": "MU",
       "name": "Mauritius",
-      "languages": ["en", "fr"],
+      "languages": [
+        "en",
+        "fr"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [57.2, -20.6, 63.6, -10.3],
-      "center": [-20.25, 57.55],
+      "bbox": [
+        57.2,
+        -20.6,
+        63.6,
+        -10.3
+      ],
+      "center": [
+        -20.25,
+        57.55
+      ],
       "zoom": 9,
       "color": "#3b82f6"
     },
     {
       "code": "RE",
       "name": "Réunion",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [55.2, -21.4, 55.9, -20.85],
-      "center": [-21.11, 55.54],
+      "bbox": [
+        55.2,
+        -21.4,
+        55.9,
+        -20.85
+      ],
+      "center": [
+        -21.11,
+        55.54
+      ],
       "zoom": 9,
       "color": "#2563eb"
     },
     {
       "code": "YT",
       "name": "Mayotte",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [45.0, -13.05, 45.35, -12.6],
-      "center": [-12.83, 45.17],
+      "bbox": [
+        45.0,
+        -13.05,
+        45.35,
+        -12.6
+      ],
+      "center": [
+        -12.83,
+        45.17
+      ],
       "zoom": 10,
       "color": "#6366f1"
     },
     {
       "code": "NA",
       "name": "Namibia",
-      "languages": ["en", "af", "de"],
+      "languages": [
+        "en",
+        "af",
+        "de"
+      ],
       "area_mode": "locality",
-      "bbox": [11.7, -29.0, 25.3, -16.9],
-      "center": [-22.9, 18.5],
+      "bbox": [
+        11.7,
+        -29.0,
+        25.3,
+        -16.9
+      ],
+      "center": [
+        -22.9,
+        18.5
+      ],
       "zoom": 5,
       "color": "#0284c7"
     },
     {
       "code": "BW",
       "name": "Botswana",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [19.9, -26.9, 29.4, -17.7],
-      "center": [-22.3, 24.7],
+      "bbox": [
+        19.9,
+        -26.9,
+        29.4,
+        -17.7
+      ],
+      "center": [
+        -22.3,
+        24.7
+      ],
       "zoom": 6,
       "color": "#38bdf8"
     },
     {
       "code": "ZA",
       "name": "South Africa",
-      "languages": ["en", "af"],
-      "area_mode": "county_spatial",
-      "bbox": [16.3, -35.0, 33.1, -22.0],
-      "road_bboxes": [
-        [16.3, -35.0, 25.5, -22.0],
-        [25.5, -35.0, 33.1, -22.0]
+      "languages": [
+        "en",
+        "af"
       ],
-      "center": [-30.6, 22.9],
+      "area_mode": "county_spatial",
+      "bbox": [
+        16.3,
+        -35.0,
+        33.1,
+        -22.0
+      ],
+      "road_bboxes": [
+        [
+          16.3,
+          -35.0,
+          25.5,
+          -22.0
+        ],
+        [
+          25.5,
+          -35.0,
+          33.1,
+          -22.0
+        ]
+      ],
+      "center": [
+        -30.6,
+        22.9
+      ],
       "zoom": 5,
       "color": "#8b5cf6"
     },
     {
       "code": "LS",
       "name": "Lesotho",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [27.0, -30.7, 29.5, -28.5],
-      "center": [-29.6, 28.2],
+      "bbox": [
+        27.0,
+        -30.7,
+        29.5,
+        -28.5
+      ],
+      "center": [
+        -29.6,
+        28.2
+      ],
       "zoom": 7,
       "color": "#6366f1"
     },
     {
       "code": "SZ",
       "name": "Eswatini",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [30.7, -27.4, 32.2, -25.7],
-      "center": [-26.5, 31.5],
+      "bbox": [
+        30.7,
+        -27.4,
+        32.2,
+        -25.7
+      ],
+      "center": [
+        -26.5,
+        31.5
+      ],
       "zoom": 8,
       "color": "#a855f7"
     },
     {
       "code": "IN",
       "name": "India",
-      "languages": ["en", "en_in"],
+      "languages": [
+        "en",
+        "en_in"
+      ],
       "area_mode": "county_spatial",
-      "exclude_names": ["Chennai Metropolitan Area"],
+      "exclude_names": [
+        "Chennai Metropolitan Area"
+      ],
       "unify_regions": [
         {
           "overture_region": "IN-DL",
@@ -1328,89 +2765,187 @@
           "local_name": "Delhi"
         }
       ],
-      "bbox": [68.0, 6.7, 97.5, 37.1],
-      "center": [22.0, 79.0],
+      "bbox": [
+        68.0,
+        6.7,
+        97.5,
+        37.1
+      ],
+      "center": [
+        22.0,
+        79.0
+      ],
       "zoom": 4,
       "color": "#ea580c"
     },
     {
       "code": "SA",
       "name": "Saudi Arabia",
-      "languages": ["ar", "en"],
-      "area_mode": "county_spatial",
-      "bbox": [34.45, 16.3, 55.7, 32.2],
-      "road_bboxes": [
-        [34.45, 16.3, 45.0, 32.2],
-        [45.0, 16.3, 55.7, 32.2]
+      "languages": [
+        "ar",
+        "en"
       ],
-      "center": [24.0, 45.0],
+      "area_mode": "county_spatial",
+      "bbox": [
+        34.45,
+        16.3,
+        55.7,
+        32.2
+      ],
+      "road_bboxes": [
+        [
+          34.45,
+          16.3,
+          45.0,
+          32.2
+        ],
+        [
+          45.0,
+          16.3,
+          55.7,
+          32.2
+        ]
+      ],
+      "center": [
+        24.0,
+        45.0
+      ],
       "zoom": 5,
       "color": "#16a34a"
     },
     {
       "code": "AE",
       "name": "United Arab Emirates",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [51.45, 22.6, 56.45, 26.15],
-      "center": [24.3, 54.4],
+      "bbox": [
+        51.45,
+        22.6,
+        56.45,
+        26.15
+      ],
+      "center": [
+        24.3,
+        54.4
+      ],
       "zoom": 7,
       "color": "#10b981"
     },
     {
       "code": "QA",
       "name": "Qatar",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [50.7, 24.4, 52.45, 26.2],
-      "center": [25.3, 51.2],
+      "bbox": [
+        50.7,
+        24.4,
+        52.45,
+        26.2
+      ],
+      "center": [
+        25.3,
+        51.2
+      ],
       "zoom": 8,
       "color": "#be123c"
     },
     {
       "code": "BH",
       "name": "Bahrain",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [50.3, 25.55, 50.85, 26.45],
-      "center": [26.05, 50.55],
+      "bbox": [
+        50.3,
+        25.55,
+        50.85,
+        26.45
+      ],
+      "center": [
+        26.05,
+        50.55
+      ],
       "zoom": 10,
       "color": "#dc2626"
     },
     {
       "code": "KW",
       "name": "Kuwait",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [46.5, 28.5, 48.7, 30.15],
-      "center": [29.35, 47.65],
+      "bbox": [
+        46.5,
+        28.5,
+        48.7,
+        30.15
+      ],
+      "center": [
+        29.35,
+        47.65
+      ],
       "zoom": 8,
       "color": "#0284c7"
     },
     {
       "code": "OM",
       "name": "Oman",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [51.95, 16.6, 59.9, 26.55],
-      "center": [21.5, 56.0],
+      "bbox": [
+        51.95,
+        16.6,
+        59.9,
+        26.55
+      ],
+      "center": [
+        21.5,
+        56.0
+      ],
       "zoom": 6,
       "color": "#ef4444"
     },
     {
       "code": "YE",
       "name": "Yemen",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "area_mode": "region_spatial",
-      "bbox": [41.55, 11.9, 54.8, 19.05],
-      "center": [15.5, 48.0],
+      "bbox": [
+        41.55,
+        11.9,
+        54.8,
+        19.05
+      ],
+      "center": [
+        15.5,
+        48.0
+      ],
       "zoom": 6,
       "color": "#f97316"
     },
     {
       "code": "JO",
       "name": "Jordan",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -1419,15 +2954,27 @@
           "local_name": "عمان"
         }
       ],
-      "bbox": [34.9, 29.15, 39.35, 33.4],
-      "center": [31.2, 36.5],
+      "bbox": [
+        34.9,
+        29.15,
+        39.35,
+        33.4
+      ],
+      "center": [
+        31.2,
+        36.5
+      ],
       "zoom": 7,
       "color": "#059669"
     },
     {
       "code": "LB",
       "name": "Lebanon",
-      "languages": ["ar", "fr", "en"],
+      "languages": [
+        "ar",
+        "fr",
+        "en"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -1436,26 +2983,53 @@
           "local_name": "بيروت"
         }
       ],
-      "bbox": [35.05, 33.05, 36.65, 34.72],
-      "center": [33.85, 35.85],
+      "bbox": [
+        35.05,
+        33.05,
+        36.65,
+        34.72
+      ],
+      "center": [
+        33.85,
+        35.85
+      ],
       "zoom": 8,
       "color": "#e11d48"
     },
     {
       "code": "SY",
       "name": "Syria",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [35.7, 32.3, 42.4, 37.35],
-      "center": [35.0, 38.5],
+      "bbox": [
+        35.7,
+        32.3,
+        42.4,
+        37.35
+      ],
+      "center": [
+        35.0,
+        38.5
+      ],
       "zoom": 6,
       "color": "#eab308"
     },
     {
       "code": "IQ",
       "name": "Iraq",
-      "languages": ["ar", "en", "ku"],
-      "lang_tags": {"ar": "ar", "en": "en", "ckb": "ku"},
+      "languages": [
+        "ar",
+        "en",
+        "ku"
+      ],
+      "lang_tags": {
+        "ar": "ar",
+        "en": "en",
+        "ckb": "ku"
+      },
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -1464,34 +3038,81 @@
           "local_name": "بغداد"
         }
       ],
-      "bbox": [38.75, 29.0, 48.65, 37.4],
-      "road_bboxes": [
-        [38.75, 29.0, 44.5, 37.4],
-        [44.5, 29.0, 48.65, 37.4]
+      "bbox": [
+        38.75,
+        29.0,
+        48.65,
+        37.4
       ],
-      "center": [33.2, 43.7],
+      "road_bboxes": [
+        [
+          38.75,
+          29.0,
+          44.5,
+          37.4
+        ],
+        [
+          44.5,
+          29.0,
+          48.65,
+          37.4
+        ]
+      ],
+      "center": [
+        33.2,
+        43.7
+      ],
       "zoom": 6,
       "color": "#0ea5e9"
     },
     {
       "code": "IR",
       "name": "Iran",
-      "languages": ["fa", "en"],
-      "area_mode": "locality_or_county_spatial",
-      "bbox": [44.0, 24.8, 63.4, 39.8],
-      "road_bboxes": [
-        [44.0, 24.8, 50.0, 39.8],
-        [50.0, 24.8, 55.0, 39.8],
-        [55.0, 24.8, 63.4, 39.8]
+      "languages": [
+        "fa",
+        "en"
       ],
-      "center": [32.4, 53.7],
+      "area_mode": "locality_or_county_spatial",
+      "bbox": [
+        44.0,
+        24.8,
+        63.4,
+        39.8
+      ],
+      "road_bboxes": [
+        [
+          44.0,
+          24.8,
+          50.0,
+          39.8
+        ],
+        [
+          50.0,
+          24.8,
+          55.0,
+          39.8
+        ],
+        [
+          55.0,
+          24.8,
+          63.4,
+          39.8
+        ]
+      ],
+      "center": [
+        32.4,
+        53.7
+      ],
       "zoom": 5,
       "color": "#22c55e"
     },
     {
       "code": "PS",
       "name": "Palestine",
-      "overture_country": ["XW", "XG"],
+      "overture_country": [
+        "XW",
+        "XG"
+      ],
       "include_null_pop": true,
       "exclude_hebrew_majority": true,
       "classify_street_script": true,
@@ -1502,16 +3123,31 @@
         "מועצה אזורית שומרון",
         "מזרח ירושלים"
       ],
-      "languages": ["ar", "he", "en"],
-      "bbox": [34.2, 31.2, 35.6, 32.6],
-      "center": [31.9, 35.1],
+      "languages": [
+        "ar",
+        "he",
+        "en"
+      ],
+      "bbox": [
+        34.2,
+        31.2,
+        35.6,
+        32.6
+      ],
+      "center": [
+        31.9,
+        35.1
+      ],
       "zoom": 8,
       "color": "#16a34a"
     },
     {
       "code": "KZ",
       "name": "Kazakhstan",
-      "languages": ["kk", "ru"],
+      "languages": [
+        "kk",
+        "ru"
+      ],
       "area_mode": "locality_or_county_spatial",
       "unify_regions": [
         {
@@ -1525,19 +3161,40 @@
           "local_name": "Шымкент"
         }
       ],
-      "bbox": [46.4, 40.5, 87.4, 55.5],
-      "road_bboxes": [
-        [46.4, 40.5, 68.0, 55.5],
-        [68.0, 40.5, 87.4, 55.5]
+      "bbox": [
+        46.4,
+        40.5,
+        87.4,
+        55.5
       ],
-      "center": [48.0, 67.0],
+      "road_bboxes": [
+        [
+          46.4,
+          40.5,
+          68.0,
+          55.5
+        ],
+        [
+          68.0,
+          40.5,
+          87.4,
+          55.5
+        ]
+      ],
+      "center": [
+        48.0,
+        67.0
+      ],
       "zoom": 4,
       "color": "#06b6d4"
     },
     {
       "code": "UZ",
       "name": "Uzbekistan",
-      "languages": ["uz", "ru"],
+      "languages": [
+        "uz",
+        "ru"
+      ],
       "area_mode": "locality_or_county_spatial",
       "unify_regions": [
         {
@@ -1546,15 +3203,26 @@
           "local_name": "Toshkent"
         }
       ],
-      "bbox": [55.9, 37.1, 73.2, 45.6],
-      "center": [41.4, 64.6],
+      "bbox": [
+        55.9,
+        37.1,
+        73.2,
+        45.6
+      ],
+      "center": [
+        41.4,
+        64.6
+      ],
       "zoom": 5,
       "color": "#0ea5e9"
     },
     {
       "code": "KG",
       "name": "Kyrgyzstan",
-      "languages": ["ky", "ru"],
+      "languages": [
+        "ky",
+        "ru"
+      ],
       "area_mode": "locality_or_county_spatial",
       "unify_regions": [
         {
@@ -1563,45 +3231,105 @@
           "local_name": "Бишкек"
         }
       ],
-      "bbox": [69.2, 39.1, 80.3, 43.3],
-      "center": [41.2, 74.8],
+      "bbox": [
+        69.2,
+        39.1,
+        80.3,
+        43.3
+      ],
+      "center": [
+        41.2,
+        74.8
+      ],
       "zoom": 6,
       "color": "#ef4444"
     },
     {
       "code": "TJ",
       "name": "Tajikistan",
-      "languages": ["tg", "ru"],
+      "languages": [
+        "tg",
+        "ru"
+      ],
       "area_mode": "locality_or_county_spatial",
-      "bbox": [67.3, 36.6, 75.2, 41.1],
-      "center": [38.9, 71.3],
+      "bbox": [
+        67.3,
+        36.6,
+        75.2,
+        41.1
+      ],
+      "center": [
+        38.9,
+        71.3
+      ],
       "zoom": 6,
       "color": "#10b981"
     },
     {
       "code": "TM",
       "name": "Turkmenistan",
-      "languages": ["tk", "ru"],
+      "languages": [
+        "tk",
+        "ru"
+      ],
       "area_mode": "locality_or_county_spatial",
-      "bbox": [52.4, 35.1, 66.7, 42.8],
-      "center": [38.9, 59.6],
+      "bbox": [
+        52.4,
+        35.1,
+        66.7,
+        42.8
+      ],
+      "center": [
+        38.9,
+        59.6
+      ],
       "zoom": 5,
       "color": "#22c55e"
     },
     {
       "code": "AF",
       "name": "Afghanistan",
-      "languages": ["fa", "ps", "en"],
+      "languages": [
+        "fa",
+        "ps",
+        "en",
+        "en_af"
+      ],
+      "lang_tags": {
+        "fa": [
+          "fa",
+          "en_af"
+        ],
+        "ps": [
+          "ps",
+          "fa"
+        ],
+        "en": [
+          "en",
+          "en_af"
+        ]
+      },
       "area_mode": "county_spatial",
-      "bbox": [60.4, 29.3, 75.0, 38.5],
-      "center": [33.9, 67.7],
+      "bbox": [
+        60.4,
+        29.3,
+        75.0,
+        38.5
+      ],
+      "center": [
+        33.9,
+        67.7
+      ],
       "zoom": 5,
       "color": "#d97706"
     },
     {
       "code": "MN",
       "name": "Mongolia",
-      "languages": ["mn", "en"],
+      "languages": [
+        "mn",
+        "en"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -1610,15 +3338,27 @@
           "local_name": "Улаанбаатар"
         }
       ],
-      "bbox": [87.7, 41.5, 120.0, 52.2],
-      "center": [46.9, 103.8],
+      "bbox": [
+        87.7,
+        41.5,
+        120.0,
+        52.2
+      ],
+      "center": [
+        46.9,
+        103.8
+      ],
       "zoom": 4,
       "color": "#3b82f6"
     },
     {
       "code": "GE",
       "name": "Georgia",
-      "languages": ["ka", "en", "ru"],
+      "languages": [
+        "ka",
+        "en",
+        "ru"
+      ],
       "area_mode": "locality_or_county_spatial",
       "unify_regions": [
         {
@@ -1627,15 +3367,27 @@
           "local_name": "თბილისი"
         }
       ],
-      "bbox": [39.9, 41.0, 46.8, 43.6],
-      "center": [42.3, 43.4],
+      "bbox": [
+        39.9,
+        41.0,
+        46.8,
+        43.6
+      ],
+      "center": [
+        42.3,
+        43.4
+      ],
       "zoom": 7,
       "color": "#dc2626"
     },
     {
       "code": "AM",
       "name": "Armenia",
-      "languages": ["hy", "ru", "en"],
+      "languages": [
+        "hy",
+        "ru",
+        "en"
+      ],
       "area_mode": "locality_or_county_spatial",
       "unify_regions": [
         {
@@ -1644,15 +3396,26 @@
           "local_name": "Երևան"
         }
       ],
-      "bbox": [43.4, 38.8, 46.7, 41.3],
-      "center": [40.1, 45.0],
+      "bbox": [
+        43.4,
+        38.8,
+        46.7,
+        41.3
+      ],
+      "center": [
+        40.1,
+        45.0
+      ],
       "zoom": 7,
       "color": "#f97316"
     },
     {
       "code": "AZ",
       "name": "Azerbaijan",
-      "languages": ["az", "ru"],
+      "languages": [
+        "az",
+        "ru"
+      ],
       "area_mode": "locality",
       "unify_regions": [
         {
@@ -1662,15 +3425,26 @@
           "population": 2300500
         }
       ],
-      "bbox": [44.7, 38.3, 50.6, 42.0],
-      "center": [40.2, 47.6],
+      "bbox": [
+        44.7,
+        38.3,
+        50.6,
+        42.0
+      ],
+      "center": [
+        40.2,
+        47.6
+      ],
       "zoom": 7,
       "color": "#0284c7"
     },
     {
       "code": "ID",
       "name": "Indonesia",
-      "languages": ["id", "en"],
+      "languages": [
+        "id",
+        "en"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -1679,21 +3453,54 @@
           "local_name": "Jakarta"
         }
       ],
-      "bbox": [94.9, -11.1, 141.1, 6.2],
-      "road_bboxes": [
-        [94.9, -11.1, 111.0, 6.2],
-        [111.0, -11.1, 122.0, 6.2],
-        [122.0, -11.1, 141.1, 6.2]
+      "bbox": [
+        94.9,
+        -11.1,
+        141.1,
+        6.2
       ],
-      "center": [-2.5, 118.0],
+      "road_bboxes": [
+        [
+          94.9,
+          -11.1,
+          111.0,
+          6.2
+        ],
+        [
+          111.0,
+          -11.1,
+          122.0,
+          6.2
+        ],
+        [
+          122.0,
+          -11.1,
+          141.1,
+          6.2
+        ]
+      ],
+      "center": [
+        -2.5,
+        118.0
+      ],
       "zoom": 4,
       "color": "#ef4444"
     },
     {
       "code": "TH",
       "name": "Thailand",
-      "languages": ["th", "en", "en_th"],
-      "lang_tags": {"th": "th", "en": ["en", "en_th"]},
+      "languages": [
+        "th",
+        "en",
+        "en_th"
+      ],
+      "lang_tags": {
+        "th": "th",
+        "en": [
+          "en",
+          "en_th"
+        ]
+      },
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -1702,15 +3509,26 @@
           "local_name": "กรุงเทพมหานคร"
         }
       ],
-      "bbox": [97.3, 5.5, 105.7, 20.5],
-      "center": [13.8, 100.5],
+      "bbox": [
+        97.3,
+        5.5,
+        105.7,
+        20.5
+      ],
+      "center": [
+        13.8,
+        100.5
+      ],
       "zoom": 5,
       "color": "#6366f1"
     },
     {
       "code": "VN",
       "name": "Vietnam",
-      "languages": ["vi", "en"],
+      "languages": [
+        "vi",
+        "en"
+      ],
       "area_mode": "locality",
       "unify_regions": [
         {
@@ -1744,29 +3562,62 @@
           "local_name": "Thành phố Huế"
         }
       ],
-      "bbox": [102.1, 8.4, 109.6, 23.4],
-      "center": [16.0, 106.3],
+      "bbox": [
+        102.1,
+        8.4,
+        109.6,
+        23.4
+      ],
+      "center": [
+        16.0,
+        106.3
+      ],
       "zoom": 5,
       "color": "#e11d48"
     },
     {
       "code": "PH",
       "name": "Philippines",
-      "languages": ["en", "tl", "es"],
-      "area_mode": "locality",
-      "bbox": [116.8, 4.5, 126.7, 21.2],
-      "road_bboxes": [
-        [116.8, 4.5, 122.5, 21.2],
-        [122.5, 4.5, 126.7, 21.2]
+      "languages": [
+        "en",
+        "tl",
+        "es"
       ],
-      "center": [12.9, 121.8],
+      "area_mode": "locality",
+      "bbox": [
+        116.8,
+        4.5,
+        126.7,
+        21.2
+      ],
+      "road_bboxes": [
+        [
+          116.8,
+          4.5,
+          122.5,
+          21.2
+        ],
+        [
+          122.5,
+          4.5,
+          126.7,
+          21.2
+        ]
+      ],
+      "center": [
+        12.9,
+        121.8
+      ],
       "zoom": 5,
       "color": "#3b82f6"
     },
     {
       "code": "MY",
       "name": "Malaysia",
-      "languages": ["ms", "en"],
+      "languages": [
+        "ms",
+        "en"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -1785,40 +3636,83 @@
           "local_name": "Putrajaya"
         }
       ],
-      "bbox": [99.6, 0.8, 119.3, 7.4],
-      "road_bboxes": [
-        [99.6, 0.8, 105.0, 7.4],
-        [108.5, 0.8, 119.3, 7.4]
+      "bbox": [
+        99.6,
+        0.8,
+        119.3,
+        7.4
       ],
-      "center": [4.2, 109.0],
+      "road_bboxes": [
+        [
+          99.6,
+          0.8,
+          105.0,
+          7.4
+        ],
+        [
+          108.5,
+          0.8,
+          119.3,
+          7.4
+        ]
+      ],
+      "center": [
+        4.2,
+        109.0
+      ],
       "zoom": 5,
       "color": "#f59e0b"
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "is_benchmark": true,
-      "languages": ["en", "ms"],
+      "languages": [
+        "en",
+        "ms"
+      ],
       "area_mode": "locality",
-      "bbox": [103.58, 1.15, 104.12, 1.5],
-      "center": [1.352, 103.82],
+      "bbox": [
+        103.58,
+        1.15,
+        104.12,
+        1.5
+      ],
+      "center": [
+        1.352,
+        103.82
+      ],
       "zoom": 11,
       "color": "#ec4899"
     },
     {
       "code": "MM",
       "name": "Myanmar",
-      "languages": ["my", "en"],
+      "languages": [
+        "my",
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [92.1, 9.7, 101.2, 28.6],
-      "center": [19.8, 96.1],
+      "bbox": [
+        92.1,
+        9.7,
+        101.2,
+        28.6
+      ],
+      "center": [
+        19.8,
+        96.1
+      ],
       "zoom": 5,
       "color": "#eab308"
     },
     {
       "code": "KH",
       "name": "Cambodia",
-      "languages": ["km", "en", "fr"],
+      "languages": [
+        "km",
+        "en",
+        "fr"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
         {
@@ -1827,35 +3721,69 @@
           "local_name": "រាជធានីភ្នំពេញ"
         }
       ],
-      "bbox": [102.3, 10.3, 107.7, 14.7],
-      "center": [12.6, 104.9],
+      "bbox": [
+        102.3,
+        10.3,
+        107.7,
+        14.7
+      ],
+      "center": [
+        12.6,
+        104.9
+      ],
       "zoom": 6,
       "color": "#0ea5e9"
     },
     {
       "code": "LA",
       "name": "Laos",
-      "languages": ["lo", "en", "fr"],
+      "languages": [
+        "lo",
+        "en",
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [100.0, 13.9, 107.7, 22.5],
-      "center": [18.2, 103.9],
+      "bbox": [
+        100.0,
+        13.9,
+        107.7,
+        22.5
+      ],
+      "center": [
+        18.2,
+        103.9
+      ],
       "zoom": 6,
       "color": "#14b8a6"
     },
     {
       "code": "BN",
       "name": "Brunei",
-      "languages": ["ms", "en"],
+      "languages": [
+        "ms",
+        "en"
+      ],
       "area_mode": "locality_or_county_spatial",
-      "bbox": [114.0, 4.0, 115.4, 5.1],
-      "center": [4.6, 114.7],
+      "bbox": [
+        114.0,
+        4.0,
+        115.4,
+        5.1
+      ],
+      "center": [
+        4.6,
+        114.7
+      ],
       "zoom": 9,
       "color": "#84cc16"
     },
     {
       "code": "AU",
       "name": "Australia",
-      "languages": ["en", "en_au"],
+      "languages": [
+        "en",
+        "en_au"
+      ],
       "area_mode": "locality_or_county_spatial",
       "unify_regions": [
         {
@@ -1864,81 +3792,177 @@
           "local_name": "Canberra"
         }
       ],
-      "bbox": [112.9, -43.8, 153.7, -10.6],
-      "road_bboxes": [
-        [112.9, -43.8, 132.0, -10.6],
-        [132.0, -43.8, 146.5, -10.6],
-        [146.5, -43.8, 153.7, -10.6]
+      "bbox": [
+        112.9,
+        -43.8,
+        153.7,
+        -10.6
       ],
-      "center": [-25.3, 133.8],
+      "road_bboxes": [
+        [
+          112.9,
+          -43.8,
+          132.0,
+          -10.6
+        ],
+        [
+          132.0,
+          -43.8,
+          146.5,
+          -10.6
+        ],
+        [
+          146.5,
+          -43.8,
+          153.7,
+          -10.6
+        ]
+      ],
+      "center": [
+        -25.3,
+        133.8
+      ],
       "zoom": 4,
       "color": "#2563eb"
     },
     {
       "code": "NZ",
       "name": "New Zealand",
-      "languages": ["en", "en_au", "mi"],
+      "languages": [
+        "en",
+        "en_au",
+        "mi"
+      ],
       "area_mode": "locality",
-      "bbox": [166.4, -47.4, 178.6, -34.3],
-      "center": [-41.3, 173.2],
+      "bbox": [
+        166.4,
+        -47.4,
+        178.6,
+        -34.3
+      ],
+      "center": [
+        -41.3,
+        173.2
+      ],
       "zoom": 5,
       "color": "#059669"
     },
     {
       "code": "PG",
       "name": "Papua New Guinea",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [140.8, -11.7, 156.1, -1.3],
-      "center": [-6.3, 144.0],
+      "bbox": [
+        140.8,
+        -11.7,
+        156.1,
+        -1.3
+      ],
+      "center": [
+        -6.3,
+        144.0
+      ],
       "zoom": 5,
       "color": "#eab308"
     },
     {
       "code": "FJ",
       "name": "Fiji",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [176.8, -21.0, 179.99, -15.7],
-      "center": [-17.8, 178.0],
+      "bbox": [
+        176.8,
+        -21.0,
+        179.99,
+        -15.7
+      ],
+      "center": [
+        -17.8,
+        178.0
+      ],
       "zoom": 7,
       "color": "#38bdf8"
     },
     {
       "code": "NC",
       "name": "New Caledonia",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [163.5, -22.8, 168.2, -19.5],
-      "center": [-21.2, 165.5],
+      "bbox": [
+        163.5,
+        -22.8,
+        168.2,
+        -19.5
+      ],
+      "center": [
+        -21.2,
+        165.5
+      ],
       "zoom": 7,
       "color": "#a855f7"
     },
     {
       "code": "PF",
       "name": "French Polynesia",
-      "languages": ["fr"],
+      "languages": [
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [-155.0, -28.0, -134.0, -7.8],
-      "center": [-17.6, -149.4],
+      "bbox": [
+        -155.0,
+        -28.0,
+        -134.0,
+        -7.8
+      ],
+      "center": [
+        -17.6,
+        -149.4
+      ],
       "zoom": 8,
       "color": "#06b6d4"
     },
     {
       "code": "VU",
       "name": "Vanuatu",
-      "languages": ["en", "fr"],
+      "languages": [
+        "en",
+        "fr"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [166.4, -20.3, 170.3, -13.0],
-      "center": [-16.5, 167.5],
+      "bbox": [
+        166.4,
+        -20.3,
+        170.3,
+        -13.0
+      ],
+      "center": [
+        -16.5,
+        167.5
+      ],
       "zoom": 6,
       "color": "#16a34a"
     },
     {
       "code": "PK",
       "name": "Pakistan",
-      "languages": ["ur", "en", "en_pk"],
-      "lang_tags": {"ur": "ur", "en": ["en", "en_pk"]},
+      "languages": [
+        "ur",
+        "en",
+        "en_pk"
+      ],
+      "lang_tags": {
+        "ur": "ur",
+        "en": [
+          "en",
+          "en_pk"
+        ]
+      },
       "area_mode": "locality",
       "include_null_pop": true,
       "unify_regions": [
@@ -1949,113 +3973,289 @@
           "population": 1108872
         }
       ],
-      "bbox": [60.8, 23.6, 77.9, 37.2],
-      "road_bboxes": [
-        [60.8, 23.6, 71.0, 37.2],
-        [71.0, 23.6, 77.9, 37.2]
+      "bbox": [
+        60.8,
+        23.6,
+        77.9,
+        37.2
       ],
-      "center": [30.4, 69.3],
+      "road_bboxes": [
+        [
+          60.8,
+          23.6,
+          71.0,
+          37.2
+        ],
+        [
+          71.0,
+          23.6,
+          77.9,
+          37.2
+        ]
+      ],
+      "center": [
+        30.4,
+        69.3
+      ],
       "zoom": 5,
       "color": "#16a34a"
     },
     {
       "code": "BD",
       "name": "Bangladesh",
-      "languages": ["bn", "en", "en_bd"],
-      "lang_tags": {"bn": "bn", "en": ["en", "en_bd"]},
+      "languages": [
+        "bn",
+        "en",
+        "en_bd"
+      ],
+      "lang_tags": {
+        "bn": "bn",
+        "en": [
+          "en",
+          "en_bd"
+        ]
+      },
       "area_mode": "county_spatial",
       "exclude_names": [
         "বাংলাদেশে রোহিঙ্গা শরণার্থী শিবির",
         "Rohingya Refugee Camp in Bangladesh"
       ],
-      "bbox": [88.0, 20.6, 92.7, 26.7],
-      "center": [23.7, 90.4],
+      "bbox": [
+        88.0,
+        20.6,
+        92.7,
+        26.7
+      ],
+      "center": [
+        23.7,
+        90.4
+      ],
       "zoom": 7,
       "color": "#059669"
     },
     {
       "code": "NP",
       "name": "Nepal",
-      "languages": ["ne", "en"],
+      "languages": [
+        "ne",
+        "en"
+      ],
       "area_mode": "locality_or_county_spatial",
       "include_null_pop": true,
-      "bbox": [80.0, 26.3, 88.3, 30.5],
-      "center": [28.4, 84.1],
+      "bbox": [
+        80.0,
+        26.3,
+        88.3,
+        30.5
+      ],
+      "center": [
+        28.4,
+        84.1
+      ],
       "zoom": 7,
       "color": "#dc2626"
     },
     {
       "code": "LK",
       "name": "Sri Lanka",
-      "languages": ["en", "si", "ta"],
+      "languages": [
+        "en",
+        "si",
+        "ta"
+      ],
       "area_mode": "county_spatial",
-      "bbox": [79.5, 5.8, 82.0, 9.9],
-      "center": [7.87, 80.77],
+      "bbox": [
+        79.5,
+        5.8,
+        82.0,
+        9.9
+      ],
+      "center": [
+        7.87,
+        80.77
+      ],
       "zoom": 7,
       "color": "#f59e0b"
     },
     {
       "code": "BT",
       "name": "Bhutan",
-      "languages": ["dz", "en"],
+      "languages": [
+        "dz",
+        "en"
+      ],
       "area_mode": "locality",
       "include_null_pop": true,
-      "bbox": [88.7, 26.6, 92.2, 28.4],
-      "center": [27.45, 90.4],
+      "bbox": [
+        88.7,
+        26.6,
+        92.2,
+        28.4
+      ],
+      "center": [
+        27.45,
+        90.4
+      ],
       "zoom": 8,
       "color": "#d97706"
     },
     {
       "code": "CN",
       "name": "China",
-      "languages": ["zh"],
+      "languages": [
+        "zh"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
-        {"overture_region": "CN-BJ", "name": "Beijing", "local_name": "北京市"},
-        {"overture_region": "CN-SH", "name": "Shanghai", "local_name": "上海市"},
-        {"overture_region": "CN-TJ", "name": "Tianjin", "local_name": "天津市"},
-        {"overture_region": "CN-CQ", "name": "Chongqing", "local_name": "重庆市"}
+        {
+          "overture_region": "CN-BJ",
+          "name": "Beijing",
+          "local_name": "北京市"
+        },
+        {
+          "overture_region": "CN-SH",
+          "name": "Shanghai",
+          "local_name": "上海市"
+        },
+        {
+          "overture_region": "CN-TJ",
+          "name": "Tianjin",
+          "local_name": "天津市"
+        },
+        {
+          "overture_region": "CN-CQ",
+          "name": "Chongqing",
+          "local_name": "重庆市"
+        }
       ],
-      "bbox": [73.4, 18.0, 135.2, 53.7],
+      "bbox": [
+        73.4,
+        18.0,
+        135.2,
+        53.7
+      ],
       "road_bboxes": [
-        [73.4, 18.0, 100.0, 53.7],
-        [100.0, 18.0, 110.0, 53.7],
-        [110.0, 18.0, 116.0, 53.7],
-        [116.0, 18.0, 121.5, 53.7],
-        [121.5, 18.0, 135.2, 53.7]
+        [
+          73.4,
+          18.0,
+          100.0,
+          53.7
+        ],
+        [
+          100.0,
+          18.0,
+          110.0,
+          53.7
+        ],
+        [
+          110.0,
+          18.0,
+          116.0,
+          53.7
+        ],
+        [
+          116.0,
+          18.0,
+          121.5,
+          53.7
+        ],
+        [
+          121.5,
+          18.0,
+          135.2,
+          53.7
+        ]
       ],
-      "center": [35.0, 105.0],
+      "center": [
+        35.0,
+        105.0
+      ],
       "zoom": 4,
       "color": "#dc2626"
     },
     {
       "code": "JP",
       "name": "Japan",
-      "languages": ["ja"],
-      "area_mode": "locality",
-      "bbox": [122.8, 24.0, 146.0, 45.6],
-      "road_bboxes": [
-        [122.8, 24.0, 134.0, 45.6],
-        [134.0, 24.0, 139.0, 45.6],
-        [139.0, 24.0, 146.0, 45.6]
+      "languages": [
+        "ja"
       ],
-      "center": [36.2, 138.25],
+      "area_mode": "locality",
+      "bbox": [
+        122.8,
+        24.0,
+        146.0,
+        45.6
+      ],
+      "road_bboxes": [
+        [
+          122.8,
+          24.0,
+          134.0,
+          45.6
+        ],
+        [
+          134.0,
+          24.0,
+          139.0,
+          45.6
+        ],
+        [
+          139.0,
+          24.0,
+          146.0,
+          45.6
+        ]
+      ],
+      "center": [
+        36.2,
+        138.25
+      ],
       "zoom": 5,
       "color": "#e11d48"
     },
     {
       "code": "KR",
       "name": "South Korea",
-      "languages": ["ko"],
+      "languages": [
+        "ko"
+      ],
       "area_mode": "county_spatial",
       "unify_regions": [
-        {"overture_region": "KR-11", "name": "Seoul", "local_name": "서울특별시"},
-        {"overture_region": "KR-26", "name": "Busan", "local_name": "부산광역시"},
-        {"overture_region": "KR-27", "name": "Daegu", "local_name": "대구광역시"},
-        {"overture_region": "KR-28", "name": "Incheon", "local_name": "인천광역시"},
-        {"overture_region": "KR-30", "name": "Daejeon", "local_name": "대전광역시"},
-        {"overture_region": "KR-31", "name": "Ulsan", "local_name": "울산광역시"},
-        {"overture_region": "KR-50", "name": "Sejong", "local_name": "세종특별자치시"},
+        {
+          "overture_region": "KR-11",
+          "name": "Seoul",
+          "local_name": "서울특별시"
+        },
+        {
+          "overture_region": "KR-26",
+          "name": "Busan",
+          "local_name": "부산광역시"
+        },
+        {
+          "overture_region": "KR-27",
+          "name": "Daegu",
+          "local_name": "대구광역시"
+        },
+        {
+          "overture_region": "KR-28",
+          "name": "Incheon",
+          "local_name": "인천광역시"
+        },
+        {
+          "overture_region": "KR-30",
+          "name": "Daejeon",
+          "local_name": "대전광역시"
+        },
+        {
+          "overture_region": "KR-31",
+          "name": "Ulsan",
+          "local_name": "울산광역시"
+        },
+        {
+          "overture_region": "KR-50",
+          "name": "Sejong",
+          "local_name": "세종특별자치시"
+        },
         {
           "city_id": "76c77c98-05aa-4c13-b1b2-6fb946f5751b",
           "name": "Gwangju",
@@ -2071,66 +4271,1646 @@
           ]
         }
       ],
-      "bbox": [124.5, 33.0, 131.0, 38.7],
-      "center": [36.3, 127.8],
+      "bbox": [
+        124.5,
+        33.0,
+        131.0,
+        38.7
+      ],
+      "center": [
+        36.3,
+        127.8
+      ],
       "zoom": 7,
       "color": "#2563eb"
     },
     {
       "code": "TW",
       "name": "Taiwan",
-      "languages": ["zh"],
+      "languages": [
+        "zh"
+      ],
       "area_mode": "locality",
       "unify_regions": [
-        {"overture_region": "TW-TPE", "name": "Taipei", "local_name": "臺北市"},
-        {"overture_region": "TW-NWT", "name": "New Taipei", "local_name": "新北市", "population": 4041120},
-        {"overture_region": "TW-TAO", "name": "Taoyuan", "local_name": "桃園市", "population": 2317445},
-        {"overture_region": "TW-TXG", "name": "Taichung", "local_name": "臺中市", "population": 2845909},
-        {"overture_region": "TW-TNN", "name": "Tainan", "local_name": "臺南市", "population": 1859946},
-        {"overture_region": "TW-KHH", "name": "Kaohsiung", "local_name": "高雄市"},
-        {"overture_region": "TW-KEE", "name": "Keelung", "local_name": "基隆市", "population": 362255},
-        {"overture_region": "TW-HSZ", "name": "Hsinchu", "local_name": "新竹市", "population": 456475},
-        {"overture_region": "TW-CYI", "name": "Chiayi", "local_name": "嘉義市", "population": 263584}
+        {
+          "overture_region": "TW-TPE",
+          "name": "Taipei",
+          "local_name": "臺北市"
+        },
+        {
+          "overture_region": "TW-NWT",
+          "name": "New Taipei",
+          "local_name": "新北市",
+          "population": 4041120
+        },
+        {
+          "overture_region": "TW-TAO",
+          "name": "Taoyuan",
+          "local_name": "桃園市",
+          "population": 2317445
+        },
+        {
+          "overture_region": "TW-TXG",
+          "name": "Taichung",
+          "local_name": "臺中市",
+          "population": 2845909
+        },
+        {
+          "overture_region": "TW-TNN",
+          "name": "Tainan",
+          "local_name": "臺南市",
+          "population": 1859946
+        },
+        {
+          "overture_region": "TW-KHH",
+          "name": "Kaohsiung",
+          "local_name": "高雄市"
+        },
+        {
+          "overture_region": "TW-KEE",
+          "name": "Keelung",
+          "local_name": "基隆市",
+          "population": 362255
+        },
+        {
+          "overture_region": "TW-HSZ",
+          "name": "Hsinchu",
+          "local_name": "新竹市",
+          "population": 456475
+        },
+        {
+          "overture_region": "TW-CYI",
+          "name": "Chiayi",
+          "local_name": "嘉義市",
+          "population": 263584
+        }
       ],
-      "bbox": [114.0, 10.0, 122.3, 26.5],
-      "road_bboxes": [[118.1, 21.8, 122.2, 26.5]],
-      "center": [23.7, 121.0],
+      "bbox": [
+        114.0,
+        10.0,
+        122.3,
+        26.5
+      ],
+      "road_bboxes": [
+        [
+          118.1,
+          21.8,
+          122.2,
+          26.5
+        ]
+      ],
+      "center": [
+        23.7,
+        121.0
+      ],
       "zoom": 7,
       "color": "#0ea5e9"
     },
     {
       "code": "HK",
       "name": "Hong Kong",
-      "is_benchmark": true,
-      "languages": ["zh", "en"],
-      "lang_tags": {"zh": "zh", "en": "en"},
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "lang_tags": {
+        "zh": "zh",
+        "en": "en"
+      },
       "area_mode": "country_union",
       "unify_country": {
         "name": "Hong Kong",
         "local_name": "香港",
         "population": 7534200
       },
-      "bbox": [113.8, 22.1, 114.5, 22.6],
-      "center": [22.32, 114.17],
+      "bbox": [
+        113.8,
+        22.1,
+        114.5,
+        22.6
+      ],
+      "center": [
+        22.32,
+        114.17
+      ],
       "zoom": 11,
       "color": "#f43f5e"
     },
     {
       "code": "MO",
       "name": "Macau",
-      "is_benchmark": true,
-      "languages": ["zh", "pt"],
-      "lang_tags": {"zh": "zh", "pt": "pt"},
+      "languages": [
+        "zh",
+        "pt"
+      ],
+      "lang_tags": {
+        "zh": "zh",
+        "pt": "pt"
+      },
       "area_mode": "country_union",
       "unify_country": {
         "name": "Macau",
         "local_name": "澳門",
         "population": 622567
       },
-      "bbox": [113.5, 22.08, 113.62, 22.25],
-      "center": [22.19, 113.55],
+      "bbox": [
+        113.5,
+        22.08,
+        113.62,
+        22.25
+      ],
+      "center": [
+        22.19,
+        113.55
+      ],
       "zoom": 12,
       "color": "#14b8a6"
+    },
+    {
+      "code": "MR",
+      "name": "Mauritania",
+      "languages": [
+        "ar",
+        "fr"
+      ],
+      "area_mode": "county_spatial",
+      "bbox": [
+        -17.1,
+        14.7,
+        -4.8,
+        27.35
+      ],
+      "center": [
+        20.3,
+        -10.9
+      ],
+      "zoom": 5,
+      "color": "#d97706",
+      "unify_regions": [
+        {
+          "overture_region": "MR-13",
+          "name": "Nouakchott",
+          "local_name": "نواكشوط",
+          "population": 958399
+        }
+      ]
+    },
+    {
+      "code": "NE",
+      "name": "Niger",
+      "languages": [
+        "fr"
+      ],
+      "area_mode": "county_spatial",
+      "bbox": [
+        0.1,
+        11.65,
+        16.05,
+        23.55
+      ],
+      "center": [
+        17.6,
+        8.1
+      ],
+      "zoom": 5,
+      "color": "#eab308"
+    },
+    {
+      "code": "TD",
+      "name": "Chad",
+      "languages": [
+        "fr",
+        "ar"
+      ],
+      "area_mode": "county_spatial",
+      "bbox": [
+        13.4,
+        7.4,
+        24.05,
+        23.5
+      ],
+      "center": [
+        15.4,
+        18.7
+      ],
+      "zoom": 5,
+      "color": "#14b8a6"
+    },
+    {
+      "code": "CF",
+      "name": "Central African Republic",
+      "languages": [
+        "fr"
+      ],
+      "area_mode": "county_spatial",
+      "bbox": [
+        14.35,
+        2.2,
+        27.5,
+        11.05
+      ],
+      "center": [
+        6.6,
+        20.9
+      ],
+      "zoom": 5,
+      "color": "#0ea5e9"
+    },
+    {
+      "code": "ST",
+      "name": "São Tomé and Príncipe",
+      "languages": [
+        "pt"
+      ],
+      "area_mode": "locality",
+      "bbox": [
+        6.4,
+        -0.05,
+        7.5,
+        1.75
+      ],
+      "center": [
+        0.25,
+        6.7
+      ],
+      "zoom": 9,
+      "color": "#22c55e"
+    },
+    {
+      "code": "ER",
+      "name": "Eritrea",
+      "languages": [
+        "ar",
+        "en",
+        "it"
+      ],
+      "area_mode": "county_spatial",
+      "bbox": [
+        36.4,
+        12.3,
+        43.2,
+        18.05
+      ],
+      "center": [
+        15.2,
+        39.8
+      ],
+      "zoom": 6,
+      "color": "#f97316",
+      "unify_regions": [
+        {
+          "overture_region": "ER-MA",
+          "name": "Asmara",
+          "local_name": "ኣስመራ",
+          "population": 579000
+        }
+      ]
+    },
+    {
+      "code": "RW",
+      "name": "Rwanda",
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "area_mode": "county_spatial",
+      "bbox": [
+        28.8,
+        -2.9,
+        30.95,
+        -1.0
+      ],
+      "center": [
+        -1.95,
+        29.87
+      ],
+      "zoom": 8,
+      "color": "#16a34a",
+      "unify_regions": [
+        {
+          "overture_region": "RW-01",
+          "name": "Kigali",
+          "local_name": "Kigali",
+          "population": 1745555
+        }
+      ]
+    },
+    {
+      "code": "KM",
+      "name": "Comoros",
+      "languages": [
+        "fr",
+        "ar"
+      ],
+      "area_mode": "county_spatial",
+      "bbox": [
+        43.18,
+        -12.46,
+        44.58,
+        -11.32
+      ],
+      "center": [
+        -11.88,
+        43.87
+      ],
+      "zoom": 8,
+      "color": "#10b981"
+    },
+    {
+      "code": "SC",
+      "name": "Seychelles",
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        46.15,
+        -10.28,
+        56.35,
+        -3.66
+      ],
+      "center": [
+        -4.62,
+        55.45
+      ],
+      "zoom": 10,
+      "color": "#06b6d4"
+    },
+    {
+      "code": "GW",
+      "name": "Guinea-Bissau",
+      "languages": [
+        "pt"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -16.76,
+        10.82,
+        -13.6,
+        12.73
+      ],
+      "center": [
+        11.8,
+        -15.2
+      ],
+      "zoom": 7,
+      "color": "#f59e0b",
+      "unify_regions": [
+        {
+          "overture_region": "GW-BS",
+          "name": "Bissau",
+          "local_name": "Bissau",
+          "population": 395954
+        }
+      ]
+    },
+    {
+      "code": "KP",
+      "name": "North Korea",
+      "languages": [
+        "ko"
+      ],
+      "area_mode": "locality",
+      "bbox": [
+        124.15,
+        37.62,
+        130.75,
+        43.05
+      ],
+      "center": [
+        40.3,
+        127.5
+      ],
+      "zoom": 6,
+      "color": "#e11d48"
+    },
+    {
+      "code": "TL",
+      "name": "Timor-Leste",
+      "languages": [
+        "pt",
+        "en"
+      ],
+      "area_mode": "county_spatial",
+      "bbox": [
+        124.02,
+        -9.55,
+        127.39,
+        -8.08
+      ],
+      "center": [
+        -8.87,
+        125.73
+      ],
+      "zoom": 8,
+      "color": "#ea580c"
+    },
+    {
+      "code": "MV",
+      "name": "Maldives",
+      "languages": [
+        "dv",
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        72.65,
+        -0.75,
+        73.81,
+        7.15
+      ],
+      "center": [
+        4.17,
+        73.51
+      ],
+      "zoom": 7,
+      "color": "#0284c7"
+    },
+    {
+      "code": "AD",
+      "name": "Andorra",
+      "languages": [
+        "ca",
+        "es",
+        "fr"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        1.38,
+        42.4,
+        1.82,
+        42.68
+      ],
+      "center": [
+        42.54,
+        1.58
+      ],
+      "zoom": 11,
+      "color": "#10b981"
+    },
+    {
+      "code": "LI",
+      "name": "Liechtenstein",
+      "languages": [
+        "de"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        9.44,
+        47.02,
+        9.67,
+        47.3
+      ],
+      "center": [
+        47.16,
+        9.55
+      ],
+      "zoom": 11,
+      "color": "#3b82f6"
+    },
+    {
+      "code": "SM",
+      "name": "San Marino",
+      "languages": [
+        "it"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        12.38,
+        43.87,
+        12.54,
+        44.02
+      ],
+      "center": [
+        43.94,
+        12.46
+      ],
+      "zoom": 12,
+      "color": "#38bdf8"
+    },
+    {
+      "code": "FO",
+      "name": "Faroe Islands",
+      "languages": [
+        "fo",
+        "da"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -7.73,
+        61.35,
+        -6.22,
+        62.43
+      ],
+      "center": [
+        62.01,
+        -6.79
+      ],
+      "zoom": 8,
+      "color": "#0284c7"
+    },
+    {
+      "code": "GL",
+      "name": "Greenland",
+      "languages": [
+        "kl",
+        "da"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -73.5,
+        59.5,
+        -11.0,
+        84.0
+      ],
+      "road_bboxes": [
+        [
+          -73.5,
+          59.5,
+          -35.0,
+          82.0
+        ],
+        [
+          -35.0,
+          65.0,
+          -17.0,
+          82.0
+        ]
+      ],
+      "center": [
+        64.18,
+        -51.72
+      ],
+      "zoom": 4,
+      "color": "#38bdf8"
+    },
+    {
+      "code": "JE",
+      "name": "Jersey",
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -2.28,
+        49.14,
+        -1.98,
+        49.32
+      ],
+      "center": [
+        49.21,
+        -2.13
+      ],
+      "zoom": 11,
+      "color": "#f43f5e"
+    },
+    {
+      "code": "GG",
+      "name": "Guernsey",
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "area_mode": "county_direct",
+      "bbox": [
+        -2.7,
+        49.38,
+        -2.13,
+        49.76
+      ],
+      "center": [
+        49.46,
+        -2.54
+      ],
+      "zoom": 11,
+      "color": "#ec4899"
+    },
+    {
+      "code": "IM",
+      "name": "Isle of Man",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -4.86,
+        54.02,
+        -4.28,
+        54.44
+      ],
+      "center": [
+        54.23,
+        -4.55
+      ],
+      "zoom": 10,
+      "color": "#6366f1"
+    },
+    {
+      "code": "AX",
+      "name": "Åland Islands",
+      "languages": [
+        "sv",
+        "fi"
+      ],
+      "area_mode": "county_direct",
+      "bbox": [
+        19.26,
+        59.73,
+        21.3,
+        60.7
+      ],
+      "center": [
+        60.18,
+        19.95
+      ],
+      "zoom": 9,
+      "color": "#0ea5e9"
+    },
+    {
+      "code": "MC",
+      "name": "Monaco",
+      "languages": [
+        "fr"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Monaco",
+        "local_name": "Monaco",
+        "population": 38857
+      },
+      "bbox": [
+        7.4,
+        43.72,
+        7.45,
+        43.76
+      ],
+      "center": [
+        43.738,
+        7.425
+      ],
+      "zoom": 13,
+      "color": "#e11d48"
+    },
+    {
+      "code": "VA",
+      "name": "Vatican City",
+      "languages": [
+        "it"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Vatican City",
+        "local_name": "Città del Vaticano",
+        "population": 453
+      },
+      "bbox": [
+        12.44,
+        41.895,
+        12.465,
+        41.912
+      ],
+      "center": [
+        41.903,
+        12.453
+      ],
+      "zoom": 15,
+      "color": "#f59e0b"
+    },
+    {
+      "code": "GI",
+      "name": "Gibraltar",
+      "languages": [
+        "en",
+        "es"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Gibraltar",
+        "local_name": "Gibraltar",
+        "population": 32688
+      },
+      "bbox": [
+        -5.38,
+        36.1,
+        -5.32,
+        36.17
+      ],
+      "center": [
+        36.14,
+        -5.35
+      ],
+      "zoom": 13,
+      "color": "#ef4444"
+    },
+    {
+      "code": "SJ",
+      "name": "Svalbard and Jan Mayen",
+      "languages": [
+        "no"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Svalbard and Jan Mayen",
+        "local_name": "Svalbard og Jan Mayen",
+        "population": 2417
+      },
+      "bbox": [
+        10.4,
+        74.3,
+        33.6,
+        80.9
+      ],
+      "center": [
+        78.22,
+        15.65
+      ],
+      "zoom": 5,
+      "color": "#8b5cf6"
+    },
+    {
+      "code": "BB",
+      "name": "Barbados",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -59.68,
+        13.02,
+        -59.39,
+        13.36
+      ],
+      "center": [
+        13.19,
+        -59.54
+      ],
+      "zoom": 10,
+      "color": "#06b6d4"
+    },
+    {
+      "code": "AG",
+      "name": "Antigua and Barbuda",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -62.38,
+        16.9,
+        -61.62,
+        17.76
+      ],
+      "center": [
+        17.08,
+        -61.8
+      ],
+      "zoom": 9,
+      "color": "#0ea5e9"
+    },
+    {
+      "code": "GD",
+      "name": "Grenada",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -61.83,
+        11.96,
+        -61.35,
+        12.56
+      ],
+      "center": [
+        12.12,
+        -61.68
+      ],
+      "zoom": 10,
+      "color": "#14b8a6"
+    },
+    {
+      "code": "DM",
+      "name": "Dominica",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -61.51,
+        15.18,
+        -61.21,
+        15.67
+      ],
+      "center": [
+        15.41,
+        -61.37
+      ],
+      "zoom": 10,
+      "color": "#22c55e"
+    },
+    {
+      "code": "KN",
+      "name": "Saint Kitts and Nevis",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "county_direct",
+      "bbox": [
+        -62.89,
+        17.06,
+        -62.51,
+        17.45
+      ],
+      "center": [
+        17.26,
+        -62.7
+      ],
+      "zoom": 10,
+      "color": "#16a34a"
+    },
+    {
+      "code": "VC",
+      "name": "Saint Vincent and the Grenadines",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -61.49,
+        12.5,
+        -61.08,
+        13.41
+      ],
+      "center": [
+        13.25,
+        -61.2
+      ],
+      "zoom": 9,
+      "color": "#10b981"
+    },
+    {
+      "code": "BM",
+      "name": "Bermuda",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -64.92,
+        32.22,
+        -64.62,
+        32.42
+      ],
+      "center": [
+        32.3,
+        -64.75
+      ],
+      "zoom": 11,
+      "color": "#6366f1"
+    },
+    {
+      "code": "VI",
+      "name": "U.S. Virgin Islands",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -65.12,
+        17.64,
+        -64.53,
+        18.45
+      ],
+      "center": [
+        18.0,
+        -64.8
+      ],
+      "zoom": 9,
+      "color": "#3b82f6"
+    },
+    {
+      "code": "VG",
+      "name": "British Virgin Islands",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -64.88,
+        18.28,
+        -64.24,
+        18.78
+      ],
+      "center": [
+        18.42,
+        -64.62
+      ],
+      "zoom": 10,
+      "color": "#0284c7"
+    },
+    {
+      "code": "TC",
+      "name": "Turks and Caicos Islands",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -72.52,
+        21.15,
+        -71.05,
+        21.99
+      ],
+      "center": [
+        21.7,
+        -71.8
+      ],
+      "zoom": 9,
+      "color": "#38bdf8"
+    },
+    {
+      "code": "AW",
+      "name": "Aruba",
+      "languages": [
+        "pap",
+        "nl",
+        "en",
+        "es"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Aruba",
+        "local_name": "Aruba",
+        "population": 107000
+      },
+      "bbox": [
+        -70.1,
+        12.38,
+        -69.84,
+        12.66
+      ],
+      "center": [
+        12.52,
+        -69.97
+      ],
+      "zoom": 11,
+      "color": "#f59e0b"
+    },
+    {
+      "code": "CW",
+      "name": "Curaçao",
+      "languages": [
+        "pap",
+        "nl",
+        "en",
+        "es"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Curaçao",
+        "local_name": "Kòrsou",
+        "population": 155000
+      },
+      "bbox": [
+        -69.2,
+        11.95,
+        -68.6,
+        12.43
+      ],
+      "center": [
+        12.17,
+        -68.99
+      ],
+      "zoom": 10,
+      "color": "#d946ef"
+    },
+    {
+      "code": "SX",
+      "name": "Sint Maarten",
+      "languages": [
+        "nl",
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Sint Maarten",
+        "local_name": "Sint Maarten",
+        "population": 37429
+      },
+      "bbox": [
+        -63.17,
+        17.98,
+        -62.98,
+        18.09
+      ],
+      "center": [
+        18.04,
+        -63.06
+      ],
+      "zoom": 12,
+      "color": "#ec4899"
+    },
+    {
+      "code": "MF",
+      "name": "Saint Martin",
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Saint Martin",
+        "local_name": "Saint-Martin",
+        "population": 32489
+      },
+      "bbox": [
+        -63.18,
+        18.02,
+        -62.94,
+        18.15
+      ],
+      "center": [
+        18.08,
+        -63.05
+      ],
+      "zoom": 12,
+      "color": "#f43f5e"
+    },
+    {
+      "code": "BL",
+      "name": "Saint Barthélemy",
+      "languages": [
+        "fr"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Saint Barthélemy",
+        "local_name": "Saint-Barthélemy",
+        "population": 10289
+      },
+      "bbox": [
+        -62.94,
+        17.85,
+        -62.76,
+        17.99
+      ],
+      "center": [
+        17.9,
+        -62.83
+      ],
+      "zoom": 12,
+      "color": "#f97316"
+    },
+    {
+      "code": "AI",
+      "name": "Anguilla",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Anguilla",
+        "local_name": "Anguilla",
+        "population": 15423
+      },
+      "bbox": [
+        -63.46,
+        18.13,
+        -62.89,
+        18.63
+      ],
+      "center": [
+        18.22,
+        -63.07
+      ],
+      "zoom": 11,
+      "color": "#eab308"
+    },
+    {
+      "code": "BQ",
+      "name": "Caribbean Netherlands",
+      "languages": [
+        "pap",
+        "nl",
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Caribbean Netherlands",
+        "local_name": "Caribisch Nederland",
+        "population": 20915
+      },
+      "bbox": [
+        -68.46,
+        11.99,
+        -68.16,
+        12.35
+      ],
+      "center": [
+        12.18,
+        -68.26
+      ],
+      "zoom": 11,
+      "color": "#ea580c"
+    },
+    {
+      "code": "MS",
+      "name": "Montserrat",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Montserrat",
+        "local_name": "Montserrat",
+        "population": 4922
+      },
+      "bbox": [
+        -62.27,
+        16.65,
+        -62.12,
+        16.86
+      ],
+      "center": [
+        16.74,
+        -62.19
+      ],
+      "zoom": 11,
+      "color": "#8b5cf6"
+    },
+    {
+      "code": "PM",
+      "name": "Saint Pierre and Miquelon",
+      "languages": [
+        "fr"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Saint Pierre and Miquelon",
+        "local_name": "Saint-Pierre-et-Miquelon",
+        "population": 5974
+      },
+      "bbox": [
+        -56.44,
+        46.72,
+        -56.1,
+        47.18
+      ],
+      "center": [
+        46.9,
+        -56.3
+      ],
+      "zoom": 10,
+      "color": "#3b82f6"
+    },
+    {
+      "code": "FK",
+      "name": "Falkland Islands",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Falkland Islands",
+        "local_name": "Falkland Islands",
+        "population": 2955
+      },
+      "bbox": [
+        -61.5,
+        -52.96,
+        -57.68,
+        -50.96
+      ],
+      "center": [
+        -51.79,
+        -59.52
+      ],
+      "zoom": 7,
+      "color": "#16a34a"
+    },
+    {
+      "code": "SH",
+      "name": "Saint Helena, Ascension and Tristan da Cunha",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -14.5,
+        -40.42,
+        -5.6,
+        -7.85
+      ],
+      "road_bboxes": [
+        [
+          -5.85,
+          -16.05,
+          -5.6,
+          -15.88
+        ],
+        [
+          -14.45,
+          -8.02,
+          -14.28,
+          -7.88
+        ],
+        [
+          -12.75,
+          -40.4,
+          -9.85,
+          -37.02
+        ]
+      ],
+      "center": [
+        -15.96,
+        -5.7
+      ],
+      "zoom": 11,
+      "color": "#8b5cf6"
+    },
+    {
+      "code": "CX",
+      "name": "Christmas Island",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Christmas Island",
+        "local_name": "Christmas Island",
+        "population": 1889
+      },
+      "bbox": [
+        105.5,
+        -10.6,
+        105.75,
+        -10.38
+      ],
+      "center": [
+        -10.48,
+        105.63
+      ],
+      "zoom": 11,
+      "color": "#14b8a6"
+    },
+    {
+      "code": "CC",
+      "name": "Cocos (Keeling) Islands",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Cocos (Keeling) Islands",
+        "local_name": "Cocos (Keeling) Islands",
+        "population": 626
+      },
+      "bbox": [
+        96.78,
+        -12.24,
+        96.96,
+        -11.79
+      ],
+      "center": [
+        -12.13,
+        96.87
+      ],
+      "zoom": 11,
+      "color": "#0ea5e9"
+    },
+    {
+      "code": "GU",
+      "name": "Guam",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        144.58,
+        13.2,
+        144.99,
+        13.68
+      ],
+      "center": [
+        13.44,
+        144.79
+      ],
+      "zoom": 10,
+      "color": "#0284c7"
+    },
+    {
+      "code": "MP",
+      "name": "Northern Mariana Islands",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        144.85,
+        14.08,
+        146.1,
+        20.59
+      ],
+      "center": [
+        15.18,
+        145.75
+      ],
+      "zoom": 8,
+      "color": "#0ea5e9"
+    },
+    {
+      "code": "WS",
+      "name": "Samoa",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -172.84,
+        -14.11,
+        -171.37,
+        -13.4
+      ],
+      "center": [
+        -13.76,
+        -172.1
+      ],
+      "zoom": 8,
+      "color": "#3b82f6"
+    },
+    {
+      "code": "TO",
+      "name": "Tonga",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "county_direct",
+      "bbox": [
+        -176.25,
+        -22.38,
+        -173.7,
+        -15.53
+      ],
+      "center": [
+        -21.18,
+        -175.2
+      ],
+      "zoom": 7,
+      "color": "#e11d48"
+    },
+    {
+      "code": "SB",
+      "name": "Solomon Islands",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        155.47,
+        -12.35,
+        170.23,
+        -5.04
+      ],
+      "center": [
+        -9.65,
+        160.16
+      ],
+      "zoom": 6,
+      "color": "#10b981"
+    },
+    {
+      "code": "KI",
+      "name": "Kiribati",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        169.0,
+        -3.5,
+        177.5,
+        3.6
+      ],
+      "center": [
+        1.45,
+        173.0
+      ],
+      "zoom": 8,
+      "color": "#06b6d4"
+    },
+    {
+      "code": "AS",
+      "name": "American Samoa",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "county_direct",
+      "bbox": [
+        -171.12,
+        -14.41,
+        -169.38,
+        -11.01
+      ],
+      "center": [
+        -14.27,
+        -170.7
+      ],
+      "zoom": 10,
+      "color": "#6366f1"
+    },
+    {
+      "code": "CK",
+      "name": "Cook Islands",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        -165.92,
+        -22.0,
+        -157.28,
+        -8.88
+      ],
+      "center": [
+        -21.23,
+        -159.78
+      ],
+      "zoom": 10,
+      "color": "#38bdf8"
+    },
+    {
+      "code": "FM",
+      "name": "Micronesia",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "region_direct",
+      "bbox": [
+        137.44,
+        1.0,
+        163.08,
+        10.13
+      ],
+      "center": [
+        6.92,
+        158.16
+      ],
+      "zoom": 6,
+      "color": "#14b8a6"
+    },
+    {
+      "code": "MH",
+      "name": "Marshall Islands",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "bbox": [
+        160.9,
+        4.53,
+        172.21,
+        14.7
+      ],
+      "center": [
+        7.13,
+        171.18
+      ],
+      "zoom": 6,
+      "color": "#22c55e",
+      "unify_country": {
+        "name": "Marshall Islands",
+        "local_name": "M̧ajeļ",
+        "population": 42000
+      }
+    },
+    {
+      "code": "PW",
+      "name": "Palau",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "bbox": [
+        131.08,
+        2.96,
+        134.76,
+        8.13
+      ],
+      "center": [
+        7.51,
+        134.58
+      ],
+      "zoom": 9,
+      "color": "#f59e0b",
+      "unify_country": {
+        "name": "Palau",
+        "local_name": "Belau",
+        "population": 21680
+      }
+    },
+    {
+      "code": "NF",
+      "name": "Norfolk Island",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "unify_country": {
+        "name": "Norfolk Island",
+        "local_name": "Norfolk Island",
+        "population": 2193
+      },
+      "bbox": [
+        167.88,
+        -29.16,
+        168.03,
+        -28.97
+      ],
+      "center": [
+        -29.04,
+        167.95
+      ],
+      "zoom": 12,
+      "color": "#16a34a"
+    },
+    {
+      "code": "NU",
+      "name": "Niue",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "min_streets": 5,
+      "unify_country": {
+        "name": "Niue",
+        "local_name": "Niue",
+        "population": 1681
+      },
+      "bbox": [
+        -169.98,
+        -19.19,
+        -169.74,
+        -18.92
+      ],
+      "center": [
+        -19.05,
+        -169.86
+      ],
+      "zoom": 11,
+      "color": "#eab308"
+    },
+    {
+      "code": "PN",
+      "name": "Pitcairn Islands",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "min_streets": 5,
+      "unify_country": {
+        "name": "Pitcairn Islands",
+        "local_name": "Pitcairn Islands",
+        "population": 47
+      },
+      "bbox": [
+        -130.78,
+        -25.11,
+        -124.74,
+        -23.89
+      ],
+      "center": [
+        -25.07,
+        -130.1
+      ],
+      "zoom": 11,
+      "color": "#d97706"
+    },
+    {
+      "code": "TV",
+      "name": "Tuvalu",
+      "languages": [
+        "en"
+      ],
+      "area_mode": "country_polygon",
+      "min_streets": 5,
+      "unify_country": {
+        "name": "Tuvalu",
+        "local_name": "Tuvalu",
+        "population": 10000
+      },
+      "bbox": [
+        176.02,
+        -10.83,
+        179.91,
+        -5.6
+      ],
+      "center": [
+        -8.52,
+        179.2
+      ],
+      "zoom": 8,
+      "color": "#ec4899"
     }
   ]
 }

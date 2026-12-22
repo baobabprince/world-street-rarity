@@ -61,7 +61,7 @@ WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 WIKIDATA_LANGS = (
     "en|pt|es|fr|de|it|nl|da|sv|nb|no|sl|bg|el|sr|hr|bs|pl|ro|cs|sk|hu|fi|et|lv|lt|uk|ru|he|sq|ca|gl|eu|is|ga|cy|mt|"
     "tr|ar|af|sw|mg|so|am|hi|fa|id|ms|vi|th|tl|km|my|lo|kk|uz|ky|tg|tk|mn|ps|ka|hy|az|mi|"
-    "zh|ja|ko|ur|bn|ne|si|ta|dv|dz"
+    "zh|ja|ko|ur|bn|ne|si|ta|dv|dz|fo|kl|pap"
 )
 WIKIDATA_LANG_LIST = tuple(WIKIDATA_LANGS.split("|"))
 
@@ -578,7 +578,11 @@ def fetch_overture_qids(release: str, needed_ids: set[str], countries: list[str]
         return cached
 
     from overture_fast import local_division_cache_paths
-    local_divs = local_division_cache_paths(release, sorted(set(countries)))
+    local_divs = local_division_cache_paths(
+        release,
+        sorted(set(countries)),
+        required_subtypes={"locality", "localadmin", "county", "region", "country", "dependency"},
+    )
     div_url = (
         local_divs[0].as_posix()
         if local_divs is not None
@@ -599,7 +603,7 @@ def fetch_overture_qids(release: str, needed_ids: set[str], countries: list[str]
         SELECT id, wikidata
         FROM read_parquet('{div_url}')
         WHERE country IN ({cc_sql})
-          AND subtype IN ('locality', 'localadmin', 'county', 'region')
+          AND subtype IN ('locality', 'localadmin', 'county', 'region', 'country', 'dependency')
           AND wikidata IS NOT NULL
         """
     ).fetchall()

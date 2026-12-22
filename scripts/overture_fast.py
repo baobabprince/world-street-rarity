@@ -457,6 +457,7 @@ def ensure_region_division_cache(
     target_countries: Iterable[str] = TARGET_ASIA_COUNTRIES,
     cache_prefix: str = "asia",
     overall_bbox: tuple[float, float, float, float] = ASIA_OVERALL_BBOX,
+    wanted_subtypes: Iterable[str] = ("locality", "localadmin", "county", "region"),
     force: bool = False,
 ) -> tuple[Path, Path]:
     """Build single-pass local Parquet caches for division and division_area across target countries."""
@@ -465,16 +466,18 @@ def ensure_region_division_cache(
     area_out = CACHE_DIR / f"{cache_prefix}_division_areas_{release}.parquet"
     sidecar = CACHE_DIR / f"{cache_prefix}_divisions_{release}.countries.json"
     wanted_ccs = sorted(set(target_countries))
-    wanted_subtypes = ["locality", "localadmin", "county", "region"]
+    wanted_subtypes_list = sorted(set(wanted_subtypes))
 
     if not force and div_out.exists() and area_out.exists() and sidecar.exists():
-        have_ccs = set(json.loads(sidecar.read_text(encoding="utf-8")).get("countries", []))
-        if set(wanted_ccs).issubset(have_ccs):
+        meta_sc = json.loads(sidecar.read_text(encoding="utf-8"))
+        have_ccs = set(meta_sc.get("countries", []))
+        have_sts = set(meta_sc.get("subtypes", ["locality", "localadmin", "county", "region"]))
+        if set(wanted_ccs).issubset(have_ccs) and set(wanted_subtypes_list).issubset(have_sts):
             return div_out, area_out
 
     t0 = time.time()
     wanted_cc_set = pa.array(wanted_ccs, type=pa.string())
-    wanted_st_set = pa.array(wanted_subtypes, type=pa.string())
+    wanted_st_set = pa.array(wanted_subtypes_list, type=pa.string())
     total_dl = 0
 
     for kind, theme, type_, out_path, is_area in [
@@ -634,24 +637,42 @@ def ensure_region_division_cache(
         print(f"[{cache_prefix}:{kind}] Counts: {dict(counts)}", flush=True)
 
     sidecar.write_text(
-        json.dumps({"countries": wanted_ccs, "release": release}, separators=(",", ":")),
+        json.dumps({"countries": wanted_ccs, "subtypes": wanted_subtypes_list, "release": release}, separators=(",", ":")),
         encoding="utf-8",
     )
     print(f"[{cache_prefix}] Division cache ready in {time.time() - t0:.1f}s ({total_dl/1e6:.1f} MB downloaded)", flush=True)
     return div_out, area_out
 
 
-def local_division_cache_paths(release: str, overture_country: str | list[str], cache_prefix: str = "asia") -> tuple[Path, Path] | None:
-    """Return local (divisions, division_areas) cache paths when they cover overture_country."""
-    div_out = CACHE_DIR / f"{cache_prefix}_divisions_{release}.parquet"
-    area_out = CACHE_DIR / f"{cache_prefix}_division_areas_{release}.parquet"
-    sidecar = CACHE_DIR / f"{cache_prefix}_divisions_{release}.countries.json"
-    if not (div_out.exists() and area_out.exists() and sidecar.exists()):
-        return None
-    have = set(json.loads(sidecar.read_text(encoding="utf-8")).get("countries", []))
-    needed = set(overture_country) if isinstance(overture_country, list) else {str(overture_country)}
-    if needed.issubset(have):
-        return div_out, area_out
+def local_division_cache_paths(
+    release: str,
+    overture_country: str | list[str],
+    cache_prefix: str | None = None,
+    required_subtypes: Iterable[str] | None = None,
+) -> tuple[Path, Path] | None:
+    """Return local (divisions, division_areas) cache paths covering overture_country & subtypes."""
+    needed_ccs = set(overture_country) if isinstance(overture_country, list) else {str(overture_country)}
+    needed_sts = set(required_subtypes) if required_subtypes is not None else {"locality", "localadmin", "county", "region"}
+
+    if cache_prefix is not None:
+        sidecars = [CACHE_DIR / f"{cache_prefix}_divisions_{release}.countries.json"]
+    else:
+        sidecars = sorted(CACHE_DIR.glob(f"*_divisions_{release}.countries.json"))
+
+    suffix = f"_divisions_{release}.countries.json"
+    for sidecar in sidecars:
+        if not sidecar.exists() or not sidecar.name.endswith(suffix):
+            continue
+        pfx = sidecar.name[: -len(suffix)]
+        div_out = CACHE_DIR / f"{pfx}_divisions_{release}.parquet"
+        area_out = CACHE_DIR / f"{pfx}_division_areas_{release}.parquet"
+        if not (div_out.exists() and area_out.exists()):
+            continue
+        meta_sc = json.loads(sidecar.read_text(encoding="utf-8"))
+        have_ccs = set(meta_sc.get("countries", []))
+        have_sts = set(meta_sc.get("subtypes", ["locality", "localadmin", "county", "region"]))
+        if needed_ccs.issubset(have_ccs) and needed_sts.issubset(have_sts):
+            return div_out, area_out
     return None
 
 

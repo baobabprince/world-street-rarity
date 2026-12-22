@@ -913,6 +913,15 @@ def build_ms_coverage_gaps_audit(benchmark_codes: set[str] | None = None) -> lis
         "CN": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the CHN partition (HTTP 404 across all 235 country partitions).",
         "JP": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the JPN partition (HTTP 404 across all 235 country partitions).",
         "KR": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the KOR partition (HTTP 404 across all 235 country partitions).",
+        "HK": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the HKG partition (HTTP 404 across all 235 country partitions).",
+        "MO": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the MAC partition (HTTP 404 across all 235 country partitions).",
+        "KP": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the PRK partition (HTTP 404 across all 235 country partitions).",
+        "GL": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the GRL partition (HTTP 404 across all 235 country partitions).",
+        "BM": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the BMU partition (HTTP 404 across all 235 country partitions).",
+        "NF": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the NFK partition (HTTP 404 across all 235 country partitions).",
+        "PM": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the SPM partition (HTTP 404 across all 235 country partitions).",
+        "SJ": "Upstream Microsoft ML Road Detections 2025.04.28 on Source Cooperative omits the SJM partition (HTTP 404 across all 235 country partitions).",
+        "PN": "Pitcairn Islands (Adamstown) has 0 Microsoft ML Road Detections segments intersecting its urban core in PCN.parquet.",
     }
     rows: list[dict[str, Any]] = []
     for cs in summary.get("countries", []):

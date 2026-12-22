@@ -63,7 +63,6 @@ ISO2_TO_MS_CODES: dict[str, list[str]] = {
     "BA": ["BIH"],
     "ME": ["MNE"],
     "MK": ["MKD"],
-    "NY": ["USA"],
     "GB": ["GBR"],
     "IE": ["IRL"],
     "PT": ["PRT"],
@@ -227,6 +226,72 @@ ISO2_TO_MS_CODES: dict[str, list[str]] = {
     "KR": [],
     "HK": [],
     "MO": [],
+    # Issue #22 microstates, dependent territories & remaining global territories
+    "AD": ["AND", "ESP", "FRA"],
+    "LI": ["LIE", "CHE", "AUT"],
+    "SM": ["SMR", "ITA"],
+    "MC": ["MCO", "FRA"],
+    "VA": ["VAT", "ITA"],
+    "GI": ["GIB", "ESP"],
+    "AX": ["ALA", "FIN"],
+    "MF": ["MAF", "SXM"],
+    "SX": ["SXM", "MAF"],
+    "TL": ["TLS", "IDN"],
+    "AG": ["ATG"],
+    "AI": ["AIA"],
+    "AS": ["ASM"],
+    "AW": ["ABW"],
+    "BB": ["BRB"],
+    "BL": ["BLM"],
+    "BQ": ["BES"],
+    "CC": ["CCK"],
+    "CF": ["CAF"],
+    "CK": ["COK"],
+    "CW": ["CUW"],
+    "CX": ["CXR"],
+    "DM": ["DMA"],
+    "ER": ["ERI"],
+    "FK": ["FLK"],
+    "FM": ["FSM"],
+    "FO": ["FRO"],
+    "GD": ["GRD"],
+    "GG": ["GGY"],
+    "GU": ["GUM"],
+    "GW": ["GNB"],
+    "IM": ["IMN"],
+    "JE": ["JEY"],
+    "KI": ["KIR"],
+    "KM": ["COM"],
+    "KN": ["KNA"],
+    "MH": ["MHL"],
+    "MP": ["MNP"],
+    "MR": ["MRT"],
+    "MS": ["MSR"],
+    "MV": ["MDV"],
+    "NE": ["NER"],
+    "NU": ["NIU"],
+    "PN": ["PCN"],
+    "PW": ["PLW"],
+    "RW": ["RWA"],
+    "SB": ["SLB"],
+    "SC": ["SYC"],
+    "SH": ["SHN"],
+    "ST": ["STP"],
+    "TC": ["TCA"],
+    "TD": ["TCD"],
+    "TO": ["TON"],
+    "TV": ["TUV"],
+    "VC": ["VCT"],
+    "VG": ["VGB"],
+    "VI": ["VIR"],
+    "WS": ["WSM"],
+    # Verified HTTP 404 in Microsoft ML Road Detections 2025.04.28
+    "BM": [],
+    "GL": [],
+    "KP": [],
+    "NF": [],
+    "PM": [],
+    "SJ": [],
 }
 
 WIDTH_FIELDS = (
@@ -244,6 +309,9 @@ _AREA_MODE_TO_SUBTYPE = {
     "localadmin_spatial": "localadmin",
     "county_spatial": "county",
     "region_spatial": "region",
+    "county_direct": "county",
+    "region_direct": "region",
+    "country_polygon": "country",
 }
 
 
@@ -386,6 +454,7 @@ def fetch_city_polygons(
         subtype = _AREA_MODE_TO_SUBTYPE.get(area_mode, "locality")
         allow_county = area_mode == "locality_or_county_spatial"
         allow_region = bool(c_cfg.get("unify_regions"))
+        allow_dependency = area_mode == "country_polygon"
         for city in clist:
             wanted_pairs.add((code, city["id"]))
             for oc in ov_list:
@@ -396,6 +465,7 @@ def fetch_city_polygons(
                     "allowed_subtype": subtype,
                     "allow_county": allow_county,
                     "allow_region": allow_region,
+                    "allow_dependency": allow_dependency,
                     "lat": float(city["lat"]) if city.get("lat") is not None else None,
                     "lon": float(city["lon"]) if city.get("lon") is not None else None,
                 })
@@ -450,6 +520,8 @@ def fetch_city_polygons(
             st_set.add("county")
         if r["allow_region"]:
             st_set.add("region")
+        if r["allow_dependency"]:
+            st_set.add("dependency")
         if r["lat"] is not None and r["lon"] is not None:
             pts_by_ov.setdefault(oc, []).append((r["lon"], r["lat"]))
         else:
@@ -480,7 +552,8 @@ def fetch_city_polygons(
     ov_subtype_sql = " OR ".join(ov_subtype_clauses)
 
     from overture_fast import local_division_cache_paths
-    local_divs = local_division_cache_paths(release, ov_countries)
+    all_req_sts = {s for sts in subtypes_by_ov.values() for s in sts}
+    local_divs = local_division_cache_paths(release, ov_countries, required_subtypes=all_req_sts)
     if local_divs is not None:
         local_area_pq = local_divs[1]
         print(
@@ -516,6 +589,7 @@ def fetch_city_polygons(
                      a.subtype = w.allowed_subtype
                      OR (w.allow_county AND a.subtype = 'county')
                      OR (w.allow_region AND a.subtype = 'region')
+                     OR (w.allow_dependency AND a.subtype = 'dependency')
                  )
                  AND (
                      w.lat IS NULL OR w.lon IS NULL OR (
@@ -571,6 +645,7 @@ def fetch_city_polygons(
              a.subtype = w.allowed_subtype
              OR (w.allow_county AND a.subtype = 'county')
              OR (w.allow_region AND a.subtype = 'region')
+             OR (w.allow_dependency AND a.subtype = 'dependency')
          )
          AND (
              w.lat IS NULL OR w.lon IS NULL OR (

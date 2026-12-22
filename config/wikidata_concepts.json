@@ -193,15 +193,6 @@
         "en"
       ]
     },
-    "NY": {
-      "qid": "Q30",
-      "hist_qids": [
-        "Q1384"
-      ],
-      "search_langs": [
-        "en"
-      ]
-    },
     "GB": {
       "qid": "Q145",
       "hist_qids": [
@@ -1877,6 +1868,646 @@
       "search_langs": [
         "zh",
         "pt",
+        "en"
+      ]
+    },
+    "MR": {
+      "qid": "Q1025",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "ar",
+        "fr",
+        "en"
+      ]
+    },
+    "NE": {
+      "qid": "Q1032",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "TD": {
+      "qid": "Q657",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "ar",
+        "en"
+      ]
+    },
+    "CF": {
+      "qid": "Q929",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "ST": {
+      "qid": "Q1039",
+      "hist_qids": [
+        "Q200464",
+        "Q45"
+      ],
+      "search_langs": [
+        "pt",
+        "en"
+      ]
+    },
+    "ER": {
+      "qid": "Q986",
+      "hist_qids": [
+        "Q115",
+        "Q38"
+      ],
+      "search_langs": [
+        "ar",
+        "it",
+        "en"
+      ]
+    },
+    "RW": {
+      "qid": "Q1037",
+      "hist_qids": [
+        "Q31"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "KM": {
+      "qid": "Q970",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "ar",
+        "en"
+      ]
+    },
+    "SC": {
+      "qid": "Q1042",
+      "hist_qids": [
+        "Q8680",
+        "Q142"
+      ],
+      "search_langs": [
+        "en",
+        "fr"
+      ]
+    },
+    "GW": {
+      "qid": "Q1007",
+      "hist_qids": [
+        "Q200464",
+        "Q45"
+      ],
+      "search_langs": [
+        "pt",
+        "en"
+      ]
+    },
+    "KP": {
+      "qid": "Q423",
+      "hist_qids": [
+        "Q503585",
+        "Q28179"
+      ],
+      "search_langs": [
+        "ko",
+        "en"
+      ]
+    },
+    "TL": {
+      "qid": "Q574",
+      "hist_qids": [
+        "Q200464",
+        "Q45",
+        "Q252"
+      ],
+      "search_langs": [
+        "pt",
+        "en"
+      ]
+    },
+    "MV": {
+      "qid": "Q826",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "dv",
+        "en"
+      ]
+    },
+    "AD": {
+      "qid": "Q228",
+      "hist_qids": [],
+      "search_langs": [
+        "ca",
+        "es",
+        "fr",
+        "en"
+      ]
+    },
+    "LI": {
+      "qid": "Q347",
+      "hist_qids": [],
+      "search_langs": [
+        "de",
+        "en"
+      ]
+    },
+    "SM": {
+      "qid": "Q238",
+      "hist_qids": [],
+      "search_langs": [
+        "it",
+        "en"
+      ]
+    },
+    "FO": {
+      "qid": "Q4628",
+      "hist_qids": [
+        "Q35"
+      ],
+      "search_langs": [
+        "fo",
+        "da",
+        "en"
+      ]
+    },
+    "GL": {
+      "qid": "Q223",
+      "hist_qids": [
+        "Q35"
+      ],
+      "search_langs": [
+        "kl",
+        "da",
+        "en"
+      ]
+    },
+    "JE": {
+      "qid": "Q785",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en",
+        "fr"
+      ]
+    },
+    "GG": {
+      "qid": "Q25230",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en",
+        "fr"
+      ]
+    },
+    "IM": {
+      "qid": "Q9676",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "AX": {
+      "qid": "Q5689",
+      "hist_qids": [
+        "Q33",
+        "Q34"
+      ],
+      "search_langs": [
+        "sv",
+        "fi",
+        "en"
+      ]
+    },
+    "MC": {
+      "qid": "Q235",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "VA": {
+      "qid": "Q237",
+      "hist_qids": [],
+      "search_langs": [
+        "it",
+        "en"
+      ]
+    },
+    "GI": {
+      "qid": "Q1410",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en",
+        "es"
+      ]
+    },
+    "SJ": {
+      "qid": "Q842829",
+      "hist_qids": [
+        "Q20"
+      ],
+      "search_langs": [
+        "no",
+        "en"
+      ]
+    },
+    "BB": {
+      "qid": "Q244",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "AG": {
+      "qid": "Q781",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "GD": {
+      "qid": "Q769",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "DM": {
+      "qid": "Q784",
+      "hist_qids": [
+        "Q8680",
+        "Q142"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "KN": {
+      "qid": "Q763",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "VC": {
+      "qid": "Q757",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "BM": {
+      "qid": "Q23635",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "VI": {
+      "qid": "Q11703",
+      "hist_qids": [
+        "Q30",
+        "Q35"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "VG": {
+      "qid": "Q25305",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "TC": {
+      "qid": "Q18221",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "AW": {
+      "qid": "Q21203",
+      "hist_qids": [
+        "Q29999",
+        "Q55"
+      ],
+      "search_langs": [
+        "pap",
+        "nl",
+        "es",
+        "en"
+      ]
+    },
+    "CW": {
+      "qid": "Q25279",
+      "hist_qids": [
+        "Q29999",
+        "Q55"
+      ],
+      "search_langs": [
+        "pap",
+        "nl",
+        "es",
+        "en"
+      ]
+    },
+    "SX": {
+      "qid": "Q26273",
+      "hist_qids": [
+        "Q29999",
+        "Q55"
+      ],
+      "search_langs": [
+        "nl",
+        "en"
+      ]
+    },
+    "MF": {
+      "qid": "Q126125",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "BL": {
+      "qid": "Q25362",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "AI": {
+      "qid": "Q25228",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "BQ": {
+      "qid": "Q27561",
+      "hist_qids": [
+        "Q29999",
+        "Q55"
+      ],
+      "search_langs": [
+        "pap",
+        "nl",
+        "en"
+      ]
+    },
+    "MS": {
+      "qid": "Q13353",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "PM": {
+      "qid": "Q34617",
+      "hist_qids": [
+        "Q142"
+      ],
+      "search_langs": [
+        "fr",
+        "en"
+      ]
+    },
+    "FK": {
+      "qid": "Q9648",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "SH": {
+      "qid": "Q192184",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "CX": {
+      "qid": "Q31063",
+      "hist_qids": [
+        "Q408"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "CC": {
+      "qid": "Q36004",
+      "hist_qids": [
+        "Q408"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "GU": {
+      "qid": "Q16635",
+      "hist_qids": [
+        "Q30"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "MP": {
+      "qid": "Q16644",
+      "hist_qids": [
+        "Q30"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "WS": {
+      "qid": "Q683",
+      "hist_qids": [
+        "Q664"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "TO": {
+      "qid": "Q678",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "SB": {
+      "qid": "Q685",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "KI": {
+      "qid": "Q710",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "AS": {
+      "qid": "Q16641",
+      "hist_qids": [
+        "Q30"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "CK": {
+      "qid": "Q26988",
+      "hist_qids": [
+        "Q664"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "FM": {
+      "qid": "Q702",
+      "hist_qids": [
+        "Q30"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "MH": {
+      "qid": "Q709",
+      "hist_qids": [
+        "Q30"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "PW": {
+      "qid": "Q695",
+      "hist_qids": [
+        "Q30"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "NF": {
+      "qid": "Q31057",
+      "hist_qids": [
+        "Q408"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "NU": {
+      "qid": "Q34020",
+      "hist_qids": [
+        "Q664"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "PN": {
+      "qid": "Q35672",
+      "hist_qids": [
+        "Q8680",
+        "Q145"
+      ],
+      "search_langs": [
+        "en"
+      ]
+    },
+    "TV": {
+      "qid": "Q672",
+      "hist_qids": [
+        "Q8680"
+      ],
+      "search_langs": [
         "en"
       ]
     }
@@ -9409,134 +10040,241 @@
       "id": "sun_yat_sen",
       "label": "Sun Yat-sen",
       "theme": "leaders",
-      "qids": ["Q8573"],
+      "qids": [
+        "Q8573"
+      ],
       "is_person": true,
-      "match_surnames": ["sun yat sen", "zhongshan", "中山", "孫中山", "孙中山"]
+      "match_surnames": [
+        "sun yat sen",
+        "zhongshan",
+        "中山",
+        "孫中山",
+        "孙中山"
+      ]
     },
     {
       "id": "mao_zedong",
       "label": "Mao Zedong",
       "theme": "leaders",
-      "qids": ["Q5816"],
+      "qids": [
+        "Q5816"
+      ],
       "is_person": true,
-      "match_surnames": ["mao zedong", "毛泽东", "毛澤東"]
+      "match_surnames": [
+        "mao zedong",
+        "毛泽东",
+        "毛澤東"
+      ]
     },
     {
       "id": "chiang_kai_shek",
       "label": "Chiang Kai-shek",
       "theme": "leaders",
-      "qids": ["Q16574"],
+      "qids": [
+        "Q16574"
+      ],
       "is_person": true,
-      "match_surnames": ["chiang kai shek", "zhongzheng", "中正", "蒋介石", "蔣介石"]
+      "match_surnames": [
+        "chiang kai shek",
+        "zhongzheng",
+        "中正",
+        "蒋介石",
+        "蔣介石"
+      ]
     },
     {
       "id": "confucius",
       "label": "Confucius",
       "theme": "culture",
-      "qids": ["Q4604"],
+      "qids": [
+        "Q4604"
+      ],
       "is_person": true,
-      "match_surnames": ["confucius", "孔子", "孔夫子", "공자", "kongzi"]
+      "match_surnames": [
+        "confucius",
+        "孔子",
+        "孔夫子",
+        "공자",
+        "kongzi"
+      ]
     },
     {
       "id": "lu_xun",
       "label": "Lu Xun",
       "theme": "culture",
-      "qids": ["Q23114"],
+      "qids": [
+        "Q23114"
+      ],
       "is_person": true,
-      "match_surnames": ["lu xun", "鲁迅", "魯迅"]
+      "match_surnames": [
+        "lu xun",
+        "鲁迅",
+        "魯迅"
+      ]
     },
     {
       "id": "zhou_enlai",
       "label": "Zhou Enlai",
       "theme": "leaders",
-      "qids": ["Q17410"],
+      "qids": [
+        "Q17410"
+      ],
       "is_person": true,
-      "match_surnames": ["zhou enlai", "周恩来", "周恩來"]
+      "match_surnames": [
+        "zhou enlai",
+        "周恩来",
+        "周恩來"
+      ]
     },
     {
       "id": "deng_xiaoping",
       "label": "Deng Xiaoping",
       "theme": "leaders",
-      "qids": ["Q16977"],
+      "qids": [
+        "Q16977"
+      ],
       "is_person": true,
-      "match_surnames": ["deng xiaoping", "邓小平", "鄧小平"]
+      "match_surnames": [
+        "deng xiaoping",
+        "邓小平",
+        "鄧小平"
+      ]
     },
     {
       "id": "emperor_meiji",
       "label": "Emperor Meiji",
       "theme": "leaders",
-      "qids": ["Q174231"],
+      "qids": [
+        "Q174231"
+      ],
       "is_person": true,
-      "match_surnames": ["meiji", "明治"]
+      "match_surnames": [
+        "meiji",
+        "明治"
+      ]
     },
     {
       "id": "tokugawa_ieyasu",
       "label": "Tokugawa Ieyasu",
       "theme": "leaders",
-      "qids": ["Q171977"],
+      "qids": [
+        "Q171977"
+      ],
       "is_person": true,
-      "match_surnames": ["tokugawa ieyasu", "徳川家康"]
+      "match_surnames": [
+        "tokugawa ieyasu",
+        "徳川家康"
+      ]
     },
     {
       "id": "sakamoto_ryoma",
       "label": "Sakamoto Ryōma",
       "theme": "leaders",
-      "qids": ["Q378450"],
+      "qids": [
+        "Q378450"
+      ],
       "is_person": true,
-      "match_surnames": ["sakamoto ryoma", "坂本龍馬", "坂本竜馬"]
+      "match_surnames": [
+        "sakamoto ryoma",
+        "坂本龍馬",
+        "坂本竜馬"
+      ]
     },
     {
       "id": "sejong_the_great",
       "label": "Sejong the Great",
       "theme": "leaders",
-      "qids": ["Q37682"],
+      "qids": [
+        "Q37682"
+      ],
       "is_person": true,
-      "match_surnames": ["sejong", "세종", "세종대왕"]
+      "match_surnames": [
+        "sejong",
+        "세종",
+        "세종대왕"
+      ]
     },
     {
       "id": "yi_sun_sin",
       "label": "Yi Sun-sin",
       "theme": "leaders",
-      "qids": ["Q50184"],
+      "qids": [
+        "Q50184"
+      ],
       "is_person": true,
-      "match_surnames": ["yi sun sin", "충무공", "이순신"]
+      "match_surnames": [
+        "yi sun sin",
+        "충무공",
+        "이순신"
+      ]
     },
     {
       "id": "kim_gu",
       "label": "Kim Gu",
       "theme": "leaders",
-      "qids": ["Q215737"],
+      "qids": [
+        "Q215737"
+      ],
       "is_person": true,
-      "match_surnames": ["kim gu", "백범", "김구"]
+      "match_surnames": [
+        "kim gu",
+        "백범",
+        "김구"
+      ]
     },
     {
       "id": "kim_il_sung",
       "label": "Kim Il Sung",
       "theme": "leaders",
-      "qids": ["Q41117"],
+      "qids": [
+        "Q41117"
+      ],
       "is_person": true,
-      "match_surnames": ["kim il sung", "김일성"]
+      "match_surnames": [
+        "kim il sung",
+        "김일성"
+      ]
     },
     {
       "id": "plum_blossom",
       "label": "Plum Blossom",
       "theme": "flora",
-      "qids": ["Q157763"],
-      "extra_stems": ["ume", "梅", "매화"]
+      "qids": [
+        "Q157763"
+      ],
+      "extra_stems": [
+        "ume",
+        "梅",
+        "매화"
+      ]
     },
     {
       "id": "lotus",
       "label": "Lotus",
       "theme": "flora",
-      "qids": ["Q16528"],
-      "extra_stems": ["lotus", "莲花", "蓮花", "荷花", "연꽃"]
+      "qids": [
+        "Q16528"
+      ],
+      "extra_stems": [
+        "lotus",
+        "莲花",
+        "蓮花",
+        "荷花",
+        "연꽃"
+      ]
     },
     {
       "id": "bamboo",
       "label": "Bamboo",
       "theme": "flora",
-      "qids": ["Q670887"],
-      "extra_stems": ["bamboo", "竹", "대나무"]
+      "qids": [
+        "Q670887"
+      ],
+      "extra_stems": [
+        "bamboo",
+        "竹",
+        "대나무"
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@ import {
   type CityRow, type CountryFull, type SlimSummary,
 } from '../data/client';
 import { fmt, PageHead, Skeleton } from '../components/ui';
-import { Field, Select, Toggle, MinStreetsSelect } from '../components/controls';
+import { Field, Select, MinStreetsSelect } from '../components/controls';
 import { parseQuery, serializeQuery } from '../urlstate';
 import { MACRO_REGIONS } from '../lib/regions';
 import { spearman, summarize, corrLabel } from '../lib/stats';
@@ -132,8 +132,6 @@ export function Lab({ query }: { query: string }) {
               <button class="btn small" onClick={() => setState({ cc: [] })}>Clear</button>
             </span>
           )}
-          <Toggle label="Include NY/SG benchmarks" checked={state.bench}
-            onChange={(v) => setState({ bench: v })} />
           <span class="muted small" role="status">
             {cities ? `${fmt(filtered.length)} cities in scope` : 'Loading cities…'}
           </span>

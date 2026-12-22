@@ -3,7 +3,7 @@ import {
   pearson, spearman, ols, summarize, brushSelect, percentileRank, corrLabel,
 } from './stats';
 import { gradientColor, normOnDomain, metricById, isMetricId } from './metrics';
-import { eraOfYear, regionById } from './regions';
+import { eraOfYear, regionById, MACRO_REGIONS } from './regions';
 import { parseQuery, serializeQuery } from '../urlstate';
 import { labSchema, applyFilters, PRESET_QUESTIONS } from '../views/lab/state';
 import { COLUMNS, COLUMN_PRESETS } from '../views/lab/Table';
@@ -68,12 +68,16 @@ describe('metrics + regions', () => {
     expect(isMetricId('founded')).toBe(true);
     expect(isMetricId('nope')).toBe(false);
   });
-  it('eras and macro-regions preserved from old site', () => {
+  it('eras and macro-regions preserved and cover all regions without bench', () => {
     expect(eraOfYear(-800)?.id).toBe('antiquity');
     expect(eraOfYear(1850)?.id).toBe('industrial');
     expect(eraOfYear(null)).toBeNull();
-    expect(regionById('middleeast')?.codes).toContain('PS');
-    expect(regionById('bench')?.codes).toEqual(['IL', 'NY', 'SG']);
+    expect(regionById('middleeast')?.codes).toEqual(expect.arrayContaining(['IL', 'PS']));
+    expect(regionById('seasia')?.codes).toEqual(expect.arrayContaining(['SG', 'TL']));
+    expect(regionById('eastasia')?.codes).toEqual(expect.arrayContaining(['CN', 'JP', 'KR', 'TW', 'HK', 'MO', 'KP']));
+    expect(regionById('bench')).toBeNull();
+    const allCodes = MACRO_REGIONS.flatMap((m) => m.codes);
+    expect(new Set(allCodes).size).toBe(allCodes.length);
   });
 });
 

@@ -802,7 +802,7 @@ def test_resolve_country_lang_tags_and_universal_rules():
 
 def test_road_width_country_mapping():
     cfg = json.loads((ROOT / "config" / "countries.json").read_text(encoding="utf-8"))
-    upstream_absent_ms = {"CN", "JP", "KR", "HK", "MO"}
+    upstream_absent_ms = {"CN", "JP", "KR", "HK", "MO", "BM", "GL", "KP", "NF", "PM", "SJ"}
     for c in cfg["countries"]:
         code = c["code"]
         assert code in ISO2_TO_MS_CODES, f"Missing Microsoft Road Detections mapping for {code}"
@@ -810,10 +810,10 @@ def test_road_width_country_mapping():
             assert ISO2_TO_MS_CODES[code] == [], f"Expected empty MS mapping for upstream-absent {code}"
         else:
             assert ISO2_TO_MS_CODES[code], f"Empty Microsoft Road Detections mapping for {code}"
+    assert "NY" not in ISO2_TO_MS_CODES
     assert ISO2_TO_MS_CODES["XK"] == ["XKS"]
     assert ISO2_TO_MS_CODES["IL"] == ["ISR", "XXW", "XXH"]
     assert ISO2_TO_MS_CODES["FI"] == ["FIN", "ALA"]
-    assert ISO2_TO_MS_CODES["NY"] == ["USA"]
     assert ISO2_TO_MS_CODES["US"] == ["USA"]
     assert ISO2_TO_MS_CODES["CA"] == ["CAN"]
     assert ISO2_TO_MS_CODES["MX"] == ["MEX"]
@@ -841,7 +841,6 @@ def test_road_width_country_mapping():
         "AU", "NZ", "PG", "FJ", "NC", "PF", "VU",
     ):
         assert new_code in ISO2_TO_MS_CODES and ISO2_TO_MS_CODES[new_code]
-    assert "TL" not in ISO2_TO_MS_CODES
     assert ISO2_TO_MS_CODES["PS"] == ["XXW", "XXG", "ISR", "JOR", "EGY"]
 
 
@@ -854,8 +853,13 @@ def test_generated_outputs_integrity():
     assert len(countries) >= 1
     assert summary.get("total_with_road_width", 0) > 10000
 
+    cfg_by_cc = {
+        c["code"]: c
+        for c in json.loads((ROOT / "config" / "countries.json").read_text(encoding="utf-8"))["countries"]
+    }
     for c in countries:
         code = c["code"]
+        c_min = cfg_by_cc[code].get("min_streets", 20)
         cpath = ROOT / "data" / "countries" / f"{code}.json"
         spath = ROOT / "data" / "search" / f"{code}.json"
         assert cpath.exists(), f"Missing {cpath}"
@@ -868,10 +872,10 @@ def test_generated_outputs_integrity():
             assert c.get("scaling", {}).get("streets_vs_built_area"), f"Missing built-area scaling in {code}"
         for city in cities:
             assert city["streets"] >= 5, city["name"]
-            if city["streets"] < 20:
+            if city["streets"] < c_min:
                 assert city["numbered_pct"] > 0, city["name"]
                 if city["numbered_pct"] < 100.0:
-                    assert round(city["streets"] / (1.0 - city["numbered_pct"] / 100.0)) >= 20, city["name"]
+                    assert round(city["streets"] / (1.0 - city["numbered_pct"] / 100.0)) >= c_min, city["name"]
             assert 0 <= city["pure_exclusive"] <= city["streets"], city["name"]
             assert city["rarity_sum_sqrt"] <= city["streets"] + 0.2, city["name"]
             assert 0.0 <= city["rarity_mean_sqrt"] <= 100.0, city["name"]
@@ -927,29 +931,46 @@ def test_generated_outputs_integrity():
             and "stazione" in bahnhof_entry[3]
         )
 
-    # Stage 1: NY & SG benchmark exclusion & LatAm grid recovery checks
+    # Global coverage (Issue #22): zero benchmarks, NY removed & NYC unified in US
     by_cc = {c["code"]: c for c in countries}
-    assert "TL" not in by_cc
-    assert by_cc["NY"].get("is_benchmark") is True
-    assert by_cc["SG"].get("is_benchmark") is True
-    assert by_cc["HK"].get("is_benchmark") is True
-    assert by_cc["MO"].get("is_benchmark") is True
+    assert "NY" not in by_cc
+    assert not any(c.get("is_benchmark") for c in countries)
     assert by_cc["SG"]["cities_count"] == 1
     assert by_cc["HK"]["cities_count"] == 1
     assert by_cc["MO"]["cities_count"] == 1
-    non_bench = [c for c in countries if not c.get("is_benchmark")]
-    assert summary["total_countries"] == len(non_bench) == 172
-    assert summary["total_cities"] == sum(c["cities_count"] for c in non_bench)
-    assert summary["total_city_streets"] == sum(c["total_city_streets"] for c in non_bench)
+    assert summary["total_countries"] == len(countries) == 239
+    assert summary["total_cities"] == sum(c["cities_count"] for c in countries)
+    assert summary["total_city_streets"] == sum(c["total_city_streets"] for c in countries)
     assert summary["total_with_road_width"] <= summary["total_cities"]
     assert summary["total_with_founded_year"] <= summary["total_cities"]
     for cross in summary.get("cross_country_shared", []):
-        for bcode in ("NY", "SG", "HK", "MO"):
-            assert bcode not in cross.get("by_country", {}), cross["key"]
+        assert "NY" not in cross.get("by_country", {}), cross["key"]
+
+    us_cities = json.loads((ROOT / "data" / "countries" / "US.json").read_text(encoding="utf-8"))
+    nyc = [c for c in us_cities if c["name"] == "New York"]
+    assert len(nyc) == 1
+    assert nyc[0]["population"] > 8_000_000
+    assert nyc[0]["streets"] >= 4000
+    assert nyc[0]["mean_width_m"] is not None
+    assert nyc[0]["founded_year"] == 1624
+    for bname in ("Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island"):
+        assert not any(c["name"] == bname and c.get("region") == "New York" for c in us_cities), bname
+    assert any(c["name"] == "Manhattan" and c.get("region") == "Kansas" for c in us_cities)
+    assert any(c["name"] == "Brooklyn" and c.get("region") == "Ohio" for c in us_cities)
+
+    for cc in (
+        "AD", "LI", "SM", "MC", "VA", "BB", "FO", "GL", "AW", "CW", "GI",
+        "JE", "GG", "IM", "FK", "MV", "KP", "TL", "RW", "GW", "MR", "ER",
+        "GU", "WS", "AX", "TV", "NU", "PN",
+    ):
+        assert cc in by_cc and by_cc[cc]["cities_count"] >= 1, cc
+    for cc, cap in (("RW", "Kigali"), ("ER", "Asmara"), ("GW", "Bissau"), ("MR", "Nouakchott")):
+        cs = json.loads((ROOT / "data" / "countries" / f"{cc}.json").read_text(encoding="utf-8"))
+        assert any(c["name"] == cap for c in cs), f"Missing {cap} in {cc}"
 
     # Central Asia, South Caucasus, Southeast Asia & Oceania city floors
     new_floors = {
-        "KZ": 140, "UZ": 55, "KG": 35, "TJ": 10, "TM": 15, "AF": 20, "MN": 4,
+        "KZ": 140, "UZ": 55, "KG": 35, "TJ": 10, "TM": 15, "AF": 7, "MN": 4,
         "GE": 25, "AM": 25, "AZ": 65,
         "ID": 230, "TH": 90, "VN": 130, "PH": 370, "MY": 95, "MM": 35, "KH": 5, "LA": 4, "BN": 7,
         "AU": 135, "NZ": 55, "PG": 14, "FJ": 5, "NC": 9, "PF": 3, "VU": 2,
@@ -1053,7 +1074,7 @@ def test_generated_outputs_integrity():
     assert {c["name"] for c in bt_cities} == {"Thimphu", "Gelephu"}
 
     # East Asia (Issue #17): KR Gwangju unified separately from Gwangju-si, CN 4 municipalities, TW 9 cities
-    assert "KP" not in by_cc
+    assert by_cc["KP"]["cities_count"] >= 1
     kr_cities = json.loads((ROOT / "data" / "countries" / "KR.json").read_text(encoding="utf-8"))
     kr_names = {c["name"] for c in kr_cities}
     assert {"Seoul", "Busan", "Daegu", "Incheon", "Gwangju", "Daejeon", "Ulsan", "Sejong", "Gwangju-si"}.issubset(kr_names)
@@ -1088,8 +1109,7 @@ def test_anomalies_json_integrity():
     cross = data.get("cross_border_cliches", [])
     assert len(cross) >= 15 and cross[0]["n_countries"] >= 15
     for row in cross:
-        for bcode in ("NY", "SG", "HK", "MO"):
-            assert bcode not in row.get("countries", []), row["key"]
+        assert "NY" not in row.get("countries", []), row["key"]
     audit = data.get("ml_artifact_audit", [])
     assert len(audit) >= 4
     for row in audit:
@@ -1104,16 +1124,25 @@ def test_anomalies_json_integrity():
         assert row["cause"] in ("z17_low_lat_unpaved", "rural_polygon_sprawl", "extreme_wide_outlier")
 
     gaps_audit = data.get("ms_coverage_gaps_audit", [])
-    assert isinstance(gaps_audit, list) and len(gaps_audit) == 8
+    assert isinstance(gaps_audit, list) and len(gaps_audit) == 17
     assert {g["code"]: g["missing_count"] for g in gaps_audit} == {
         "JP": 675,
         "CN": 338,
         "KR": 89,
         "CH": 27,
         "RU": 19,
+        "BM": 11,
         "VN": 11,
+        "GL": 5,
         "UA": 4,
+        "HK": 1,
+        "KP": 1,
         "MD": 1,
+        "MO": 1,
+        "NF": 1,
+        "PM": 1,
+        "PN": 1,
+        "SJ": 1,
     }
 
 
@@ -1436,13 +1465,12 @@ def test_themes_json_integrity():
         assert "IN" not in kc["by_country"]
 
     for u in uni:
-        for bcode in ("NY", "SG", "HK", "MO"):
-            assert bcode not in u["by_country"], u["id"]
+        assert "NY" not in u["by_country"], u["id"]
         for cc, val in u["by_country"].items():
             assert 1 <= val[2] <= cities_by_cc[cc], f"{u['id']} {cc}: {val}"
 
     profiles = data.get("country_profiles", [])
-    assert len(profiles) == len(summary["countries"]) == 176
+    assert len(profiles) == len(summary["countries"]) == 239
     prof_by_cc = {p["code"]: p for p in profiles}
     for cc in ("US", "IN", "IL", "FR", "IT"):
         assert prof_by_cc[cc]["top_n_evaluated"] == 250
@@ -1484,8 +1512,7 @@ def test_themes_json_integrity():
     people = data.get("global_people", [])
     assert len(people) >= 25
     for p in people:
-        for bcode in ("NY", "SG", "HK", "MO"):
-            assert bcode not in {tc[0] for tc in p.get("top_countries", [])}, p["label"]
+        assert "NY" not in {tc[0] for tc in p.get("top_countries", [])}, p["label"]
 
 
 def test_asia_oceania_multilingual_normalization():
@@ -1766,5 +1793,75 @@ def test_thailand_normalization_and_data_regression():
     th_cities = json.loads((ROOT / "data" / "countries" / "TH.json").read_text(encoding="utf-8"))
     bangkok = next(c for c in th_cities if c["name"] == "Bangkok")
     assert bangkok["streets"] < 6000
+
+
+def test_afghanistan_normalization_and_data_regression():
+    af = ["fa", "ps", "en", "en_af"]
+    en_af = ["en", "en_af"]
+    assert resolve_country_lang_tags({
+        "code": "AF",
+        "languages": af,
+        "lang_tags": {"fa": ["fa", "en_af"], "ps": ["ps", "fa"], "en": ["en", "en_af"]},
+    }) == [("fa", ["fa", "en_af"]), ("ps", ["ps", "fa"]), ("en", ["en", "en_af"])]
+
+    # NGO / MRRD rural road-construction project descriptions dropped
+    for proj in (
+        "10km Asphalt road from Du Saraka Waleswaly Alishir to Waleswaly Alishir",
+        "0.133km concrete surfaced road and drainage structure in parwan University",
+        "11 km DBS Road From Beni Hisar to Qala-e-Khandar",
+        "Periodic Maintenance of Safidkhar to Keshata Malezo",
+        "سرک از پل غفار الی گرداب",
+        "سرک چوک ساعت تا قرارگاه جمعه اسک",
+        "د سوداګريزو خونو سړک د غره کلي څخه بيا تر بودلکه",
+    ):
+        assert normalize_street(proj, af) == ("", "", False), proj
+
+    # Ordinals & numbered streets flagged
+    for num_en in ("Third Alley", "First Alley", "Second Street"):
+        assert normalize_street(num_en, en_af) == ("", num_en, True), num_en
+    for num_af in (
+        "دویمه کوڅه",
+        "دریمه کوڅه",
+        "سرک چهل متره",
+        "سرک۱۷",
+        "سرک ۷ ب",
+        "Road#35—سړک۳۵",
+        "گلی نمبر 4",
+    ):
+        assert normalize_street(num_af, af)[2] is True, num_af
+
+    # Real urban streets preserved & normalized cleanly
+    assert normalize_street("د پوهنتون سړک", af)[0] == "پوهنتون"
+    assert normalize_street("Mohammad Jan Khan Watt", en_af)[0] == "mohammad jan khan"
+    assert normalize_street("کوچه ملک خیل2", af)[0] == "ملك خيل"
+    assert normalize_street("دمهاجرینودښارګوټی سرک نمبر011", af)[0] == "دمهاجرينودښارګوټي"
+    assert normalize_street("چهل متره حاجی چمن", af)[0] == "حاجي چمن"
+    assert normalize_street("جاده شهيد احمد شاه مسعود", af)[0] == "احمد شاه مسعود"
+
+    # Data regressions on rebuilt AF artifacts
+    af_cities = json.loads((ROOT / "data" / "countries" / "AF.json").read_text(encoding="utf-8"))
+    assert 7 <= len(af_cities) < 15
+    by_name = {c["name"]: c for c in af_cities}
+    assert by_name["Kabul"]["streets"] >= 180
+    assert by_name["Herat"]["streets"] >= 100
+    af_search = json.loads((ROOT / "data" / "search" / "AF.json").read_text(encoding="utf-8"))["streets"]
+    for bad in (
+        "third",
+        "first",
+        "دويمه",
+        "چهل متره",
+        "11 km dbs road from beni hisar to qala e khandar",
+        "د پوهنتون",
+    ):
+        assert bad not in af_search, bad
+
+
+def test_microterritory_language_normalization():
+    assert normalize_street("A.C. Evensens gøta", ["fo", "da"])[0] == "a c evensens"
+    assert normalize_street("Ánavegur", ["fo", "da"])[0] == "ana"
+    assert normalize_street("0rssivik Aqq.", ["kl", "da"])[0] == "0rssivik"
+    assert normalize_street("Kaya Grandi", ["pap", "nl", "en", "es"])[0] == "grandi"
+    assert normalize_street("Caya G. F. Betico Croes", ["pap", "nl", "en", "es"])[0] == "g f betico croes"
+
 
 

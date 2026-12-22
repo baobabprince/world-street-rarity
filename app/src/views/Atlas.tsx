@@ -8,7 +8,7 @@ import {
 } from '../data/client';
 import { fmt, PageHead, Skeleton } from '../components/ui';
 import {
-  Field, Select, Toggle, MinStreetsSelect, GradientLegend, ShareButtons, Caveat,
+  Field, Select, MinStreetsSelect, GradientLegend, ShareButtons, Caveat,
 } from '../components/controls';
 import { parseQuery, serializeQuery, type QuerySchema } from '../urlstate';
 import {
@@ -458,8 +458,6 @@ export function Atlas({ query }: { query: string }) {
                   onChange={(v) => setState({ base: v })}
                   options={[['dark', 'Dark (CARTO/OSM)'], ['none', 'None']]} />
               </Field>
-              <Toggle label="Include NY/SG benchmarks" checked={state.bench}
-                onChange={(v) => setState({ bench: v })} />
             </div>
 
             <div class="atlas-map-wrap">

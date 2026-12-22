@@ -1057,12 +1057,20 @@
     "titles_multi": ["жанжин", "маршал", "хаан", "их"]
   },
   "ps": {
-    "prefixes": ["سړک", "کوڅه", "واټ", "چوک", "سرک", "کوچه", "جاده", "لویه لار"],
-    "connectors": [],
-    "suffixes": ["سړک", "کوڅه", "واټ", "چوک", "سرک", "کوچه", "جاده"],
+    "prefixes": ["سړک", "کوڅه", "واټ", "چوک", "سرک", "کوچه", "جاده", "لویه لاره", "لویه لار", "د"],
+    "connectors": ["د"],
+    "suffixes": ["سړک", "کوڅه", "واټ", "چوک", "سرک", "کوچه", "جاده", "لویه لاره"],
     "fused_suffixes": [],
     "titles": ["ډاکټر", "استاد", "انجنیر"],
     "titles_multi": ["شهید", "غازی", "امیر", "پاچا", "مولانا"]
+  },
+  "en_af": {
+    "prefixes": ["sarak e", "sarak-e-", "sarak", "kocha", "kucha", "koche", "jadda", "jada", "jade", "wat", "watt"],
+    "connectors": ["e"],
+    "suffixes": ["watt", "wat", "sarak", "kocha", "kucha", "jadda", "jada", "chowk", "chawk", "chok"],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": []
   },
   "ka": {
     "prefixes": [
@@ -1262,6 +1270,44 @@
     "connectors": [],
     "suffixes": ["대로", "로", "길", "거리", "daero", "ro", "gil", "gyo", "bridge", "overpass", "road", "street", "avenue"],
     "fused_suffixes": ["중앙대로", "순환대로", "순환로", "대로", "큰길", "거리", "길", "로"],
+    "titles": [],
+    "titles_multi": []
+  },
+  "fo": {
+    "prefixes": [],
+    "connectors": [],
+    "suffixes": [
+      "gøta", "gota", "vegur", "vegurin", "brekka", "geil", "tún", "tun",
+      "vík", "vik", "trøð", "trod", "stíggjur", "stiggjur", "torg",
+      "pláss", "plass", "heyggjur", "garður", "gardur", "líð", "lid"
+    ],
+    "fused_suffixes": [
+      "gøta", "gota", "vegur", "vegurin", "brekka", "geil", "tún", "tun",
+      "vík", "vik", "trøð", "trod", "stíggjur", "stiggjur", "torg",
+      "pláss", "plass", "heyggjur", "garður", "gardur", "líð", "lid"
+    ],
+    "titles": [],
+    "titles_multi": []
+  },
+  "kl": {
+    "prefixes": [],
+    "connectors": [],
+    "suffixes": [
+      "aqqutaa", "aqqut", "aqq.", "aqq", "aqquserna", "aqquserngat",
+      "aqqusernata", "qussuk"
+    ],
+    "fused_suffixes": [],
+    "titles": [],
+    "titles_multi": []
+  },
+  "pap": {
+    "prefixes": [
+      "kaya", "caya", "kaminda", "caminda", "plasa", "plaza",
+      "bulevar", "avenida", "kale", "bario"
+    ],
+    "connectors": [],
+    "suffixes": [],
+    "fused_suffixes": [],
     "titles": [],
     "titles_multi": []
   }
