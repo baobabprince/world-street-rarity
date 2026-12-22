@@ -1,14 +1,14 @@
 {
   "updated_at": "2026-12-22",
-  "updated_at_iso": "2026-12-22 10:30 UTC",
+  "updated_at_iso": "2026-12-22 11:59 UTC",
   "overture_release": "2026-11-18.0",
   "default_metric": "sqrt",
   "min_population": 10000,
   "min_streets": 20,
   "min_named_streets": 5,
   "total_countries": 172,
-  "total_cities": 24477,
-  "total_city_streets": 9342790,
+  "total_cities": 24475,
+  "total_city_streets": 9310365,
   "countries": [
     {
       "code": "IT",
@@ -38285,246 +38285,247 @@
       ],
       "languages": [
         "th",
-        "en"
+        "en",
+        "en_th"
       ],
-      "cities_count": 95,
-      "total_city_streets": 44772,
-      "unique_norm_streets": 43113,
-      "pure_exclusive_streets": 41988,
-      "searchable_shared_streets": 1125,
-      "raw_valid_rows": 45788,
-      "mean_rarity_sqrt": 94.9,
-      "median_rarity_sqrt": 95.7,
-      "median_rarity_len_sqrt": 91.7,
-      "median_cliche_gap": 3.8,
-      "pct_longer_more_generic": 85.3,
-      "mean_rarity_idf": 97.0,
-      "median_rarity_idf": 97.5,
-      "mean_rarity_log": 94.0,
-      "median_rarity_log": 95.0,
-      "mean_exclusive_pct": 87.2,
-      "mean_numbered_pct": 5.34,
-      "median_built_area_km2": 10.9,
+      "cities_count": 93,
+      "total_city_streets": 12347,
+      "unique_norm_streets": 10872,
+      "pure_exclusive_streets": 10024,
+      "searchable_shared_streets": 848,
+      "raw_valid_rows": 45154,
+      "mean_rarity_sqrt": 90.5,
+      "median_rarity_sqrt": 90.4,
+      "median_rarity_len_sqrt": 86.9,
+      "median_cliche_gap": 2.9,
+      "pct_longer_more_generic": 77.4,
+      "mean_rarity_idf": 94.1,
+      "median_rarity_idf": 94.2,
+      "mean_rarity_log": 89.0,
+      "median_rarity_log": 88.9,
+      "mean_exclusive_pct": 77.5,
+      "mean_numbered_pct": 12.92,
+      "median_built_area_km2": 11.6,
       "median_muni_area_km2": 557.9,
       "median_built_share_pct": 1.8,
-      "median_pop_density": 3405.5,
-      "median_street_km_per_km2": 11.09,
-      "median_pop_per_street": 276.7,
-      "median_pop_per_street_km": 306.6,
-      "median_street_m": 310.8,
-      "mean_street_m": 909.1,
-      "spearman_built_area_rarity": 0.444,
-      "spearman_muni_area_rarity": -0.213,
+      "median_pop_density": 3404.6,
+      "median_street_km_per_km2": 10.89,
+      "median_pop_per_street": 569.2,
+      "median_pop_per_street_km": 326.6,
+      "median_street_m": 627.4,
+      "mean_street_m": 1813.8,
+      "spearman_built_area_rarity": 0.167,
+      "spearman_muni_area_rarity": -0.045,
       "scaling": {
         "streets_vs_built_area": {
-          "exponent": 1.315,
-          "r": 0.925
+          "exponent": 0.992,
+          "r": 0.892
         },
         "pop_vs_built_area": {
-          "exponent": 0.702,
-          "r": 0.688
+          "exponent": 0.73,
+          "r": 0.7
         },
         "streets_vs_muni_area": {
-          "exponent": -0.361,
-          "r": -0.262
+          "exponent": -0.194,
+          "r": -0.184
         },
         "streets_vs_pop": {
-          "exponent": 0.887,
-          "r": 0.637
+          "exponent": 0.629,
+          "r": 0.59
         },
         "street_km_vs_built_area": {
-          "exponent": 0.951,
-          "r": 0.987
+          "exponent": 0.989,
+          "r": 0.967
         }
       },
       "length_by_tier": [
         {
           "tier": "Unique (n=1)",
-          "count": 41988,
-          "median_m": 217.3,
-          "mean_m": 459.5
+          "count": 10024,
+          "median_m": 460.2,
+          "mean_m": 1536.0
         },
         {
           "tier": "Rare (2-5)",
-          "count": 2500,
-          "median_m": 394.6,
-          "mean_m": 1366.1
+          "count": 1937,
+          "median_m": 671.5,
+          "mean_m": 2890.9
         },
         {
           "tier": "Medium (6-20)",
-          "count": 284,
-          "median_m": 892.5,
-          "mean_m": 3076.3
+          "count": 386,
+          "median_m": 999.2,
+          "mean_m": 5508.2
         }
       ],
       "most_unique_city": {
-        "name": "San Sai",
-        "score_sqrt": 99.2,
-        "streets": 871
+        "name": "Ban Bueng",
+        "score_sqrt": 97.6,
+        "streets": 24
       },
       "most_generic_city": {
-        "name": "Bua Yai",
+        "name": "Thoen",
         "score_sqrt": 81.6,
-        "streets": 21
+        "streets": 24
       },
       "top_shared": [
         {
+          "key": "ราษฎร์อุทิศ",
+          "name": "ถนนราษฎร์อุทิศ",
+          "n_cities": 16,
+          "pct_cities": 17.2,
+          "weight_sqrt": 0.25,
+          "weight_idf": 0.388,
+          "weight_log": 0.245
+        },
+        {
+          "key": "ร่วมใจ",
+          "name": "ซอยร่วมใจ",
+          "n_cities": 15,
+          "pct_cities": 16.1,
+          "weight_sqrt": 0.258,
+          "weight_idf": 0.403,
+          "weight_log": 0.25
+        },
+        {
+          "key": "แสนสุข",
+          "name": "ซอยแสนสุข",
+          "n_cities": 15,
+          "pct_cities": 16.1,
+          "weight_sqrt": 0.258,
+          "weight_idf": 0.403,
+          "weight_log": 0.25
+        },
+        {
           "key": "สันติสุข",
-          "name": "ซอยสันติสุข",
-          "n_cities": 12,
-          "pct_cities": 12.6,
-          "weight_sqrt": 0.289,
-          "weight_idf": 0.454,
-          "weight_log": 0.27
+          "name": "ซอยสันติสุข / Santisuk 1",
+          "n_cities": 15,
+          "pct_cities": 16.1,
+          "weight_sqrt": 0.258,
+          "weight_idf": 0.403,
+          "weight_log": 0.25
+        },
+        {
+          "key": "มิตรภาพ",
+          "name": "ถนนมิตรภาพ",
+          "n_cities": 13,
+          "pct_cities": 14.0,
+          "weight_sqrt": 0.277,
+          "weight_idf": 0.434,
+          "weight_log": 0.263
+        },
+        {
+          "key": "ประชาอุทิศ",
+          "name": "ถนนประชาอุทิศ",
+          "n_cities": 13,
+          "pct_cities": 14.0,
+          "weight_sqrt": 0.277,
+          "weight_idf": 0.434,
+          "weight_log": 0.263
+        },
+        {
+          "key": "ร่มเย็น",
+          "name": "ซอยร่มเย็น",
+          "n_cities": 13,
+          "pct_cities": 14.0,
+          "weight_sqrt": 0.277,
+          "weight_idf": 0.434,
+          "weight_log": 0.263
         },
         {
           "key": "เจริญสุข",
           "name": "ซอยเจริญสุข",
           "n_cities": 12,
-          "pct_cities": 12.6,
+          "pct_cities": 12.9,
           "weight_sqrt": 0.289,
-          "weight_idf": 0.454,
+          "weight_idf": 0.452,
           "weight_log": 0.27
         },
         {
-          "key": "ร่วมใจ",
-          "name": "ซอยร่วมใจ",
-          "n_cities": 11,
-          "pct_cities": 11.6,
-          "weight_sqrt": 0.302,
-          "weight_idf": 0.473,
-          "weight_log": 0.279
-        },
-        {
-          "key": "ราษฎร์อุทิศ",
-          "name": "ถนนราษฎร์อุทิศ",
-          "n_cities": 11,
-          "pct_cities": 11.6,
-          "weight_sqrt": 0.302,
-          "weight_idf": 0.473,
-          "weight_log": 0.279
-        },
-        {
-          "key": "ประชาอุทิศ",
-          "name": "ถนนประชาอุทิศ",
-          "n_cities": 11,
-          "pct_cities": 11.6,
-          "weight_sqrt": 0.302,
-          "weight_idf": 0.473,
-          "weight_log": 0.279
+          "key": "สามัคคี",
+          "name": "ซอยสามัคคี",
+          "n_cities": 12,
+          "pct_cities": 12.9,
+          "weight_sqrt": 0.289,
+          "weight_idf": 0.452,
+          "weight_log": 0.27
         },
         {
           "key": "หลักเมือง",
           "name": "ถนนหลักเมือง",
           "n_cities": 11,
-          "pct_cities": 11.6,
+          "pct_cities": 11.8,
           "weight_sqrt": 0.302,
-          "weight_idf": 0.473,
+          "weight_idf": 0.471,
           "weight_log": 0.279
-        },
-        {
-          "key": "พหลโยธิน",
-          "name": "ถนนพหลโยธิน",
-          "n_cities": 9,
-          "pct_cities": 9.5,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.518,
-          "weight_log": 0.301
-        },
-        {
-          "key": "มิตรภาพ",
-          "name": "ถนนมิตรภาพ",
-          "n_cities": 9,
-          "pct_cities": 9.5,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.518,
-          "weight_log": 0.301
         },
         {
           "key": "เฉลิมพระเกียรติ",
           "name": "ถนนเฉลิมพระเกียรติ",
-          "n_cities": 9,
-          "pct_cities": 9.5,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.518,
-          "weight_log": 0.301
+          "n_cities": 11,
+          "pct_cities": 11.8,
+          "weight_sqrt": 0.302,
+          "weight_idf": 0.471,
+          "weight_log": 0.279
         },
         {
-          "key": "ประชาร่วมใจ",
-          "name": "ถนนประชาร่วมใจ",
-          "n_cities": 9,
-          "pct_cities": 9.5,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.518,
-          "weight_log": 0.301
+          "key": "เพชรเกษม",
+          "name": "ทางคู่ขนานถนนเพชรเกษม",
+          "n_cities": 10,
+          "pct_cities": 10.8,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.492,
+          "weight_log": 0.289
         },
         {
           "key": "ราชพฤกษ์",
           "name": "ถนนราชพฤกษ์",
-          "n_cities": 9,
-          "pct_cities": 9.5,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.518,
-          "weight_log": 0.301
-        },
-        {
-          "key": "สุขใจ",
-          "name": "ซอยสุขใจ",
-          "n_cities": 9,
-          "pct_cities": 9.5,
-          "weight_sqrt": 0.333,
-          "weight_idf": 0.518,
-          "weight_log": 0.301
+          "n_cities": 10,
+          "pct_cities": 10.8,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.492,
+          "weight_log": 0.289
         },
         {
           "key": "สุขสวัสดิ์",
           "name": "ซอยสุขสวัสดิ์",
-          "n_cities": 8,
-          "pct_cities": 8.4,
-          "weight_sqrt": 0.354,
-          "weight_idf": 0.543,
-          "weight_log": 0.315
+          "n_cities": 10,
+          "pct_cities": 10.8,
+          "weight_sqrt": 0.316,
+          "weight_idf": 0.492,
+          "weight_log": 0.289
         },
         {
-          "key": "ทางบริการด้านนอกของถนนกาญจนาภิเษก",
-          "name": "ทางบริการด้านนอกของถนนกาญจนาภิเษก",
-          "n_cities": 8,
-          "pct_cities": 8.4,
-          "weight_sqrt": 0.354,
-          "weight_idf": 0.543,
-          "weight_log": 0.315
-        },
-        {
-          "key": "ร่มเย็น",
-          "name": "ซอยร่มเย็น",
-          "n_cities": 8,
-          "pct_cities": 8.4,
-          "weight_sqrt": 0.354,
-          "weight_idf": 0.543,
-          "weight_log": 0.315
+          "key": "ราชดำเนิน",
+          "name": "ถนนราชดำเนิน",
+          "n_cities": 9,
+          "pct_cities": 9.7,
+          "weight_sqrt": 0.333,
+          "weight_idf": 0.515,
+          "weight_log": 0.301
         }
       ],
+      "founded_coverage_pct": 26.9,
+      "median_founded_year": 1936,
+      "spearman_founded_rarity": -0.08,
       "width_coverage_pct": 100.0,
-      "median_mean_width_m": 13.41,
-      "mean_width_m": 13.44,
+      "median_mean_width_m": 13.42,
+      "mean_width_m": 13.45,
       "median_p25_width_m": 10.48,
-      "median_p90_width_m": 17.31,
-      "median_wide_road_pct": 29.8,
-      "spearman_len_width": -0.101,
-      "spearman_width_rarity": 0.167,
+      "median_p90_width_m": 17.32,
+      "median_wide_road_pct": 30.0,
+      "spearman_len_width": 0.051,
+      "spearman_width_rarity": 0.073,
       "widest_city": {
         "name": "Mueang Samut Songkhram",
         "mean_width_m": 14.89,
-        "median_street_m": 469.0
+        "median_street_m": 1027.3
       },
       "narrowest_city": {
         "name": "Sawankhalok",
         "mean_width_m": 12.35,
-        "median_street_m": 405.7
-      },
-      "founded_coverage_pct": 26.3,
-      "median_founded_year": 1936,
-      "spearman_founded_rarity": -0.229
+        "median_street_m": 473.4
+      }
     },
     {
       "code": "VN",
@@ -45940,6 +45941,6 @@
     }
   ],
   "total_with_founded_year": 10665,
-  "total_with_road_width": 23313,
+  "total_with_road_width": 23311,
   "ms_road_detections_drop": "2025.04.28"
 }

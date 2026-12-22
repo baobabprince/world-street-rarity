@@ -789,7 +789,7 @@ const stories = {
       .slice(0, 5).map((c) => cityRef(c, { median_street_m: c.median_street_m })),
     length_cities_short: [...midCities].sort((a, b) => a.median_street_m - b.median_street_m)
       .slice(0, 5).map((c) => cityRef(c, { median_street_m: c.median_street_m })),
-    scaling: ['TH', 'MY', 'PH', 'DK', 'CO', 'GB', 'DE', 'US'].map((cc) => {
+    scaling: ['MY', 'PH', 'ID', 'DK', 'CO', 'GB', 'DE', 'US'].map((cc) => {
       const c = summaryCountry(cc);
       const s = must(c.scaling?.streets_vs_built_area, `scaling ${cc}`);
       return { cc, name: c.name, cities: c.cities_count,

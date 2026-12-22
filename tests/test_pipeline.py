@@ -1506,7 +1506,7 @@ def test_asia_oceania_multilingual_normalization():
     # Thai, Khmer, Lao & Burmese fused affixes, SEA digits & Mn marks
     assert normalize_street("ถนนสุขุมวิท", ["th"])[0] == "สุขุมวิท"
     assert normalize_street("ถนนเทศบาล 1", ["th"]) == ("", "ถนนเทศบาล 1", True)
-    assert normalize_street("ถนน๑", ["th"])[0] == "ถนน1"
+    assert normalize_street("ถนน๑", ["th"]) == ("", "ถนน๑", True)
     assert normalize_street("ផ្លូវ 271", ["km"]) == ("", "ផ្លូវ 271", True)
     assert normalize_street("ປະຕູໄຊ", ["lo"])[0] == "ປະຕູໄຊ"
     assert normalize_street("ပြည်လမ်း", ["my"])[0] == "ပြည်"
@@ -1702,4 +1702,69 @@ def test_east_asia_multilingual_normalization():
     assert normalize_street("만수대거리", ko)[0] == "만수대"
     assert normalize_street("123번길", ko)[2] is True
     assert normalize_street("국도1호선", ko) == ("", "", False)
+
+
+def test_thailand_normalization_and_data_regression():
+    th = ["th", "en", "en_th"]
+    en_th = ["en", "en_th"]
+    assert resolve_country_lang_tags({
+        "code": "TH",
+        "languages": th,
+        "lang_tags": {"th": "th", "en": ["en", "en_th"]},
+    }) == [("th", ["th"]), ("en", ["en", "en_th"])]
+
+    # Sub-soi / yaek collapsing & en_th bilingual prefixes
+    assert normalize_street("ซอยเพชรเกษม 67 แยก 3", th)[0] == "เพชรเกษม"
+    assert normalize_street("ซอยสยาม 3", th)[0] == "สยาม"
+    assert normalize_street("ซอยสุขสวัสดิ์ 14/2", th)[0] == "สุขสวัสดิ์"
+    assert normalize_street("ซอย 14 ชุมชนป่าขาม", th)[0] == "ชุมชนป่าขาม"
+    assert normalize_street("ซอย แสนสุข3", th)[0] == "แสนสุข"
+    assert normalize_street("Paknam Road Soi 2/2", en_th)[0] == "paknam"
+    assert normalize_street("Soi Suk Sawat 16", en_th)[0] == "suk sawat"
+    assert normalize_street("Thanon Tha Chang", en_th)[0] == "tha chang"
+
+    # Protected royal names, Thai dates & numbered routes
+    assert normalize_street("ซอยพระรามที่ 2 ซอย 90", th)[0] == "พระราม 2"
+    assert normalize_street("ถนนพระรามที่ 2", th)[0] == "พระราม 2"
+    assert normalize_street("พระราม2 ซอย71", th)[0] == "พระราม 2"
+    assert normalize_street("ซอยเฉลิมพระเกียรติ ร.9 ซอย 65 แยก 1-2", th)[0] == "เฉลิมพระเกียรติ ร 9"
+    assert normalize_street("ซอย 20 มิถุนา แยก 5", th)[0] == "20 มิถุนา"
+    assert normalize_street("ถนนพุทธมณฑลสาย 4", th)[0] == "พุทธมณฑลสาย 4"
+
+    # Thai sara am Unicode preservation & inverted tone normalization
+    rd = normalize_street("ถนนราชดำเนิน", th)[0]
+    assert rd == "ราชดำเนิน" and "\u0e33" in rd and "\u0e4d\u0e32" not in rd
+    assert normalize_street("ถนนปากนำ้ซอย1", th)[0] == "ปากน้ำ"
+
+    # Typos, service-road wrappers, noise, numbered streets & provincial routes
+    assert normalize_street("ซฮยกำนันแม้น 5", th)[0] == "กำนันแม้น"
+    assert normalize_street("ชอยประชาอุทิศ 75 แยก 12", th)[0] == "ประชาอุทิศ"
+    assert normalize_street("ถนนราษฏร์อุทิศ", th)[0] == "ราษฎร์อุทิศ"
+    assert normalize_street("ทางบริการด้านนอกของถนนกาญจนาภิเษก", th)[0] == "กาญจนาภิเษก"
+
+    assert normalize_street("Soi 6", en_th) == ("", "Soi 6", True)
+    assert normalize_street("Thetsaban 1 Road", en_th) == ("", "Thetsaban 1 Road", True)
+    assert normalize_street("ซอย B1", th) == ("", "ซอย B1", True)
+    assert normalize_street("ก5", th) == ("", "ก5", True)
+
+    for noise in (
+        "U-Turn",
+        "Frontage Road",
+        "Private road",
+        "ซอยตัน",
+        "บร.3048",
+        "กพ.ถ47-015",
+        "ทางบริการด้านซ้ายทาง ทางหลวงพิเศษหมายเลข 6",
+    ):
+        assert normalize_street(noise, th) == ("", "", False), noise
+
+    # Data regressions on rebuilt TH artifacts
+    th_search_txt = (ROOT / "data" / "search" / "TH.json").read_text(encoding="utf-8")
+    assert "\u0e4d\u0e32" not in th_search_txt
+    th_search_streets = json.loads(th_search_txt)["streets"]
+    assert "พระรา" not in th_search_streets and "เพชรเกษ" not in th_search_streets
+    th_cities = json.loads((ROOT / "data" / "countries" / "TH.json").read_text(encoding="utf-8"))
+    bangkok = next(c for c in th_cities if c["name"] == "Bangkok")
+    assert bangkok["streets"] < 6000
+
 

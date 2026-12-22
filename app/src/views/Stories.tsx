@@ -416,7 +416,7 @@ function Geometry({ d }: { d: StoriesData }) {
         }))} />
       </Figure>
       <P>Finally, growth has a shape. When a city's built area doubles, its street count grows by
-        a power law: in Thailand and Malaysia the exponent is above 1 — bigger cities invent names
+        a power law: in Malaysia and the Philippines the exponent is above 1 — bigger cities invent names
         faster than they grow — while in Denmark, Colombia and the UK it is well below 1, and
         growth mostly repeats the canon.</P>
       <Figure title="Scaling: streets ~ built area^α"

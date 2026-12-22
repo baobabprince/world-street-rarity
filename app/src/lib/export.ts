@@ -30,7 +30,7 @@ export const shareUrl = (): string => location.href;
 export function citationSnippet(updatedAt?: string): string {
   const when = updatedAt ? ` Data updated ${updatedAt}.` : '';
   return (
-    'World Street Rarity — street-name rarity across 172 countries and 24,477 cities. ' +
+    'World Street Rarity — street-name rarity across 172 countries and 24,475 cities. ' +
     'Sources: Overture Maps / OpenStreetMap street names; Microsoft Road Detections (ODbL) for ML road widths; ' +
     'Wikidata for founding years and cross-language name concepts. Rarity is measured within each country ' +
     '(default 1/√n per name); OpenStreetMap coverage varies by place, so city rankings use a ≥500-street ' +

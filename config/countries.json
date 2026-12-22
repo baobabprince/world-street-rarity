@@ -1692,7 +1692,8 @@
     {
       "code": "TH",
       "name": "Thailand",
-      "languages": ["th", "en"],
+      "languages": ["th", "en", "en_th"],
+      "lang_tags": {"th": "th", "en": ["en", "en_th"]},
       "area_mode": "county_spatial",
       "unify_regions": [
         {

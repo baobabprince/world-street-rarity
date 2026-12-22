@@ -659,21 +659,63 @@ _VI_NUMERIC_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Thai highway codes & numbered sois
+# Thai highway codes, rural routes, noise, numbered sois & sub-soi collapsing
+_TH_TYPO_PREFIX_RE = re.compile(r"^(?:ซฮย|ชอย)\s*")
+_TH_SERVICE_PREFIX_RE = re.compile(
+    r"^(?:ทางบริการ(?:ด้านนอก|ด้านใน|ด้านซ้าย|ด้านขวา)?(?:ทาง)?(?:ของ)?|ทางคู่ขนาน(?:สาย)?|ทางยกระดับ)\s*"
+)
+_TH_SERVICE_SUFFIX_RE = re.compile(
+    r"\s+(?:(?:outer|inner)\s+)?(?:service|frontage)(?:\s+(?:road|rd))?$",
+    re.IGNORECASE,
+)
 _TH_HIGHWAY_RE = re.compile(
-    r"^(?:(?:ทางหลวงแผ่นดินหมายเลข|ทางหลวงชนบท|ทางหลวงหมายเลข|ทางหลวง|ทล)\s*\d+[a-z]?|(?:route|hwy)\s*\d+[a-z]?)$",
+    r"^(?:"
+    r"(?:ทางหลวง(?:แผ่นดิน|ชนบท|พิเศษ)?(?:[\u0E00-\u0E7F]*)?(?:หมายเลข)?|ทล|ทช|อบจ|รพช|โยธาธิการ|ถนนหมายเลข|ถนนอบจ|ถนนรพช|หมายเลข)\s*[\u0E00-\u0E7Fa-z]{0,20}\s*\d+.*"
+    r"|ทางหลวง(?:ชนบท|พิเศษ)?"
+    r"|[ก-ฮ]{2,3}\s*(?:ถ)?\d{2,5}(?:\s+\d+)*"
+    r"|(?:route|hwy|highway)\s*\d+[a-z]?"
+    r")$",
     re.IGNORECASE,
 )
 _TH_NOISE_RE = re.compile(
-    r"^(?:ไม่มีชื่อ|ไม่ระบุชื่อ|ถนนไม่มีชื่อ|ถนน|ซอย|ตรอก|unnamed|unknown|no name)$",
+    r"^(?:ไม่มีชื่อ|ไม่ระบุชื่อ|ถนนไม่มีชื่อ|ถนน|ซอย|ตรอก|ซอยตัน|ตัน|ส่วนบุคคล|ถนนส่วนบุคคล|ทางส่วนบุคคล|"
+    r"ทางคู่ขนาน|ทางบริการ|ทางเข้า|ทางออก|ทางเชื่อม|ทางแยก|ทางยกระดับ|ทางด่วน|ยู เทิร์น|"
+    r"u turn|frontage(?:\s+road)?|private(?:\s+(?:road|way))?|service(?:\s+road)?|access(?:\s+road)?|"
+    r"dead end|unnamed|unknown|no name|รพช|ร พ ช|เทศบาล|thetsaban|tessaban|tesaban)$",
     re.IGNORECASE,
 )
 _TH_NUMERIC_RE = re.compile(
     r"^(?:"
-    r"(?:ซอย|แยก|หมู่ที่|หมู่|ตรอก|เทศบาล|soi|yaek|moo)\s*\d+[a-z]?(?:\s+\d+[a-z]?)*"
-    r"|\d+\s+(?:แยก|ซอย)\s*\d+[a-z]?"
-    r"|\d+\s+\d+(?:\s+\d+)?"
+    r"(?:(?:ถนน|ซอย|ตรอก|แยก|เทศบาล|หมู่ที่|หมู่|ม|สาย|ซ|ถ|soi|yaek|trok|moo|thetsaban|tessaban|tesaban|zone|โซน|ล็อก|ล็อค|lock|block|blk|phase|เฟส|อาคาร|road|rd|lane|alley)\s*)+(?:[a-zก-ฮ]?\s*\d+[a-zก-ฮ]?(?:\s+\d+[a-zก-ฮ]?)*(?:\s+(?:ซ้าย|ขวา|เหนือ|ใต้|แยก|ซอย|yaek|soi|left|right|north|south|\d+[a-zก-ฮ]?))*|[a-zก-ฮ]\d+[a-zก-ฮ]?)"
+    r"|(?:ซอย|soi)\s*[a-zก-ฮ]\s*\d+[a-zก-ฮ]?"
+    r"|(?:\d+[a-zก-ฮ]?(?:\s+\d+[a-zก-ฮ]?)*|[a-zก-ฮ]\d+[a-zก-ฮ]?)(?:\s+(?:แยก|ซอย|yaek|soi|ซ้าย|ขวา|เหนือ|ใต้|left|right|north|south|\d+[a-zก-ฮ]?))*"
+    r"|(?:เทศบาล|thetsaban|tessaban|tesaban)\s*(?:สาย|sai|ซอย|soi)?\s*\d+[a-zก-ฮ]?(?:\s+\d+[a-zก-ฮ]?)*"
     r")$",
+    re.IGNORECASE,
+)
+_TH_DATE_RE = re.compile(
+    r"^\d+\s*(?:มกรา|กุมภา|มีนา|เมษา|พฤษภา|มิถุนา|กรกฎา|สิงหา|กันยา|ตุลา|พฤศจิกา|ธันวา|ปี)"
+)
+_TH_PROTECTED_TRAIL_NUM_RE = re.compile(
+    r"(?:^(?:พระราม\s+\d+|rama\s+(?:\d+|i{1,3}|iv|vi{0,3}|ix|x))$|(?:ร\s*9|พรรษา|สาย\s*\d+|sai\s*\d+)$)",
+    re.IGNORECASE,
+)
+_TH_SUBSOI_TAIL_RE = re.compile(
+    r"(?:"
+    r"(?:\s+(?:road|rd|ถนน))?\s*(?:ซอย|แยก|หมู่ที่|หมู่|โครงการ|เฟส|โซน|ล็อก|ล็อค)"
+    r"|(?:\s+(?:road|rd|ถนน))?\s+(?:ม(?=\s*\d)|soi|yaek|phase|zone|lock|block|blk)"
+    r")\s*[a-zก-ฮ]?\s*\d+.*$",
+    re.IGNORECASE,
+)
+_TH_TRAIL_NUM_RE = re.compile(
+    r"\s+(?:[a-z]\d+[a-z]?|\d+[a-zก-ฮ]?)(?:\s+(?:\d+[a-zก-ฮ]?|ซ้าย|ขวา|เหนือ|ใต้|ก|ข|ค|ง|left|right|north|south|[a-z]))*$",
+    re.IGNORECASE,
+)
+_TH_FUSED_TRAIL_NUM_RE = re.compile(
+    r"(?<=[\u0E00-\u0E7F])\d+[a-zก-ฮ]?(?:\s+\d+[a-zก-ฮ]?)*$"
+)
+_TH_LEAD_NUM_RE = re.compile(
+    r"^(?:(?:ซอย|ตรอก|แยก|soi|trok|yaek)\s*)?\d+[a-zก-ฮ]?(?:\s+\d+[a-zก-ฮ]?)*\s+(?=(?:[\u0E00-\u0E7F]{2}|[a-z]{3}))",
     re.IGNORECASE,
 )
 
@@ -1038,6 +1080,8 @@ def fold_for_key(text: str) -> str:
     s = s.translate(_SEA_DIGIT_TRANSLIT)
     s = s.translate(_FULLWIDTH_ASCII_TRANSLIT)
     s = s.translate(_LATIN_TRANSLIT).lower()
+    if "\u0e33" in s:
+        s = re.sub("\u0e33([\u0e48-\u0e4b])", "\\1\u0e33", s)
     # Strip combining marks (accents) from Latin scripts while preserving Hebrew/Arabic/Indic/SEA/Thaana/Tibetan/Kana marks
     nfkd = unicodedata.normalize("NFKD", s)
     s = "".join(
@@ -1051,6 +1095,10 @@ def fold_for_key(text: str) -> str:
         or (0x3099 <= ord(ch) <= 0x309A)
     )
     s = unicodedata.normalize("NFC", s)
+    if "\u0e4d\u0e32" in s:
+        s = s.replace("\u0e4d\u0e32", "\u0e33")
+    if "\u0ecd\u0eb2" in s:
+        s = s.replace("\u0ecd\u0eb2", "\u0eb3")
     for ch in ("'", "`", "’", "‘", "´", "׳", "ʼ", "ʻ"):
         s = s.replace(ch, "'")
     for ch in ('"', "”", "“", "״"):
@@ -1600,7 +1648,7 @@ def normalize_street(
     is_fa = "fa" in languages
     is_id_ms = "id" in languages or "ms" in languages
     is_vi = "vi" in languages
-    is_th = "th" in languages
+    is_th = "th" in languages or "en_th" in languages
     is_km = "km" in languages
     is_tl = "tl" in languages
     is_au_nz = "en_au" in languages
@@ -1625,10 +1673,20 @@ def normalize_street(
         if not _VI_HIST_DATE_RE.match(key) and _VI_NUMERIC_RE.match(key):
             return "", clean_display(chosen), True
     if is_th:
+        key = _TH_TYPO_PREFIX_RE.sub("ซอย", key)
+        key = key.replace("ราษฏร์", "ราษฎร์")
         if _TH_HIGHWAY_RE.match(key) or _TH_NOISE_RE.match(key):
             return "", "", False
         if _TH_NUMERIC_RE.match(key):
             return "", clean_display(chosen), True
+        cand_sv = _TH_SERVICE_PREFIX_RE.sub("", key).strip()
+        cand_sv = _TH_SERVICE_SUFFIX_RE.sub("", cand_sv).strip()
+        if cand_sv != key and len(cand_sv) >= 2:
+            key = cand_sv
+            if _TH_HIGHWAY_RE.match(key) or _TH_NOISE_RE.match(key):
+                return "", "", False
+            if _TH_NUMERIC_RE.match(key):
+                return "", clean_display(chosen), True
     if is_km:
         if _KM_HIGHWAY_RE.match(key):
             return "", "", False
@@ -1871,10 +1929,41 @@ def normalize_street(
         if not _VI_HIST_DATE_RE.match(key) and _VI_NUMERIC_RE.match(key):
             return "", clean_display(chosen), True
     if is_th:
+        cand_sv = _TH_SERVICE_PREFIX_RE.sub("", key).strip()
+        cand_sv = _TH_SERVICE_SUFFIX_RE.sub("", cand_sv).strip()
+        if cand_sv != key and len(cand_sv) >= 2:
+            key = cand_sv
         if _TH_HIGHWAY_RE.match(key) or _TH_NOISE_RE.match(key):
             return "", "", False
         if _TH_NUMERIC_RE.match(key):
             return "", clean_display(chosen), True
+        key = re.sub(r"^พระราม(?:ที่)?\s*(\d+)", r"พระราม \1", key)
+        key = re.sub(r"เฉลิมพระเกียรติ\s*ร\s*(\d+)", r"เฉลิมพระเกียรติ ร \1", key)
+        cand_sub = _TH_SUBSOI_TAIL_RE.sub("", key).strip()
+        if cand_sub != key and len(cand_sub.replace(" ", "")) >= 2:
+            key = cand_sub
+        if not _TH_PROTECTED_TRAIL_NUM_RE.search(key) and not _TH_DATE_RE.match(key):
+            cand_tn = _TH_TRAIL_NUM_RE.sub("", key).strip()
+            if cand_tn != key and len(cand_tn.replace(" ", "")) >= 2:
+                key = cand_tn
+            cand_ft = _TH_FUSED_TRAIL_NUM_RE.sub("", key).strip()
+            if cand_ft != key and len(cand_ft.replace(" ", "")) >= 2:
+                key = cand_ft
+        if not _TH_DATE_RE.match(key):
+            for _ in range(2):
+                cand_ln = _TH_LEAD_NUM_RE.sub("", key).strip()
+                if cand_ln == key or len(cand_ln.replace(" ", "")) < 2:
+                    break
+                key = cand_ln
+        key = _strip_affixes(key, prefixes, connectors, suffixes, directionals, fused_suffixes, fused_prefixes)
+        key = re.sub(r"\s+", " ", key).strip()
+        if not key:
+            return "", "", False
+        if _TH_HIGHWAY_RE.match(key) or _TH_NOISE_RE.match(key):
+            return "", "", False
+        if _TH_NUMERIC_RE.match(key):
+            return "", clean_display(chosen), True
+        key = re.sub(r"(?<=[\u0E00-\u0E7F])\s+(?=[\u0E00-\u0E7F](?!\s*\d))", "", key)
     if is_km:
         if _KM_HIGHWAY_RE.match(key):
             return "", "", False
