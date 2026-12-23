@@ -4,6 +4,8 @@ import {
   type CityRow, type NameRow, type SlimSummary, type CountryFull, type ConceptsData,
 } from '../data/client';
 import { fmt, PageHead, Skeleton } from '../components/ui';
+import { MetricSource } from '../components/MetricSource';
+import { metricById, countryMetricById, formatMetricValue, NO_DATA } from '../lib/metrics';
 import { percentileLabel, similarCities, neighbors, histogram, toCsv } from '../lib/logic';
 import { addToCompare, isInCompare, removeFromCompare } from '../lib/compare';
 
@@ -25,10 +27,11 @@ function MetricCard({ k, v, note, pctWorld, pctCountry, countryName }: {
   k: string; v: string; note?: string;
   pctWorld?: number | null; pctCountry?: number | null; countryName?: string;
 }) {
+  const missing = v === NO_DATA;
   return (
     <div class="kv metric-card">
       <div class="k">{k}</div>
-      <div class="v num">{v}</div>
+      <div class={missing ? 'v no-data' : 'v num'}>{v}</div>
       {note && <div class="note">{note}</div>}
       <PctMeter label="Worldwide" pct={pctWorld} />
       {countryName && <PctMeter label={`In ${countryName}`} pct={pctCountry} />}
@@ -121,27 +124,30 @@ export function CityProfile({ cc, slug }: { cc: string; slug: string }) {
             <MetricCard k="Streets" v={fmt(num(city.streets))}
               note={`${fmt(num(city.exclusive), 1)}% exclusive to this city`}
               pctWorld={num(city.streets_pct_world)} pctCountry={num(city.streets_pct_country)} countryName={country?.name} />
-            <MetricCard k="Exclusive names" v={`${fmt(num(city.exclusive), 1)}%`}
+            <MetricCard k="Exclusive names" v={formatMetricValue(metricById('exclusive'), num(city.exclusive))}
               note="found in no other city in the country"
               pctWorld={num(city.exclusive_pct_world)} pctCountry={num(city.exclusive_pct_country)} countryName={country?.name} />
-            <MetricCard k="Numbered names" v={`${fmt(num(city.numbered), 1)}%`}
+            <MetricCard k="Numbered names" v={formatMetricValue(metricById('numbered'), num(city.numbered))}
               note="share of names that are numbers"
               pctWorld={num(city.numbered_pct_world)} pctCountry={num(city.numbered_pct_country)} countryName={country?.name} />
-            <MetricCard k="Median street length" v={`${fmt(num(city.median_street_m))} m`}
+            <MetricCard k="Median street length" v={formatMetricValue(metricById('median_street_m'), num(city.median_street_m))}
               note={country ? `${country.name} median: ${fmt(country.median_street_m)} m` : undefined}
               pctWorld={num(city.median_street_m_pct_world)} pctCountry={num(city.median_street_m_pct_country)} countryName={country?.name} />
-            <MetricCard k="Mean street width" v={city.mean_width == null ? '—' : `${fmt(num(city.mean_width), 1)} m`}
+            <MetricCard k="Mean street width" v={formatMetricValue(metricById('mean_width'), num(city.mean_width))}
               note={`Microsoft ML detections${city.wide_pct != null ? ` · ${fmt(num(city.wide_pct), 1)}% wide arterials (≥14 m)` : ''}`}
               pctWorld={num(city.mean_width_pct_world)} pctCountry={num(city.mean_width_pct_country)} countryName={country?.name} />
-            <MetricCard k="Population" v={fmt(num(city.pop))}
+            <MetricCard k="Population" v={formatMetricValue(metricById('pop'), num(city.pop))}
               note={city.density ? `${fmt(num(city.density))} people / km² of built-up area` : undefined}
               pctWorld={num(city.pop_pct_world)} pctCountry={num(city.pop_pct_country)} countryName={country?.name} />
-            <MetricCard k="Built-up area" v={`${fmt(num(city.built_area), 1)} km²`}
+            <MetricCard k="Built-up area" v={formatMetricValue(metricById('built_area'), num(city.built_area))}
               note={city.built_share != null ? `${fmt(num(city.built_share), 1)}% of the municipal area is actively built up` : undefined}
               pctWorld={num(city.built_area_pct_world)} pctCountry={num(city.built_area_pct_country)} countryName={country?.name} />
-            <MetricCard k="Founded" v={city.founded ? String(city.founded) : 'unknown'}
-              note={city.founded ? undefined : 'founding year known for ~42.5% of cities'} />
+            <MetricCard k="Founded" v={city.founded ? String(city.founded) : NO_DATA}
+              note={city.founded ? 'Wikidata inception / earliest record' : 'no founding year in Wikidata for this city'} />
           </div>
+          <MetricSource metric={metricById('rarity')} manifest={summary?.manifest} />
+          <MetricSource metric={metricById('mean_width')} manifest={summary?.manifest} />
+          <MetricSource metric={metricById('founded')} manifest={summary?.manifest} />
 
           <div class="two-col">
             <div class="panel">
@@ -303,10 +309,12 @@ export function CountryProfile({ cc }: { cc: string }) {
             <MetricCard k="Median rarity" v={fmt(country.median_rarity, 1)} note="within-country measure" />
             <MetricCard k="Numbered names" v={`${fmt(country.mean_numbered, 1)}%`} note="mean across cities" />
             <MetricCard k="Median street" v={`${fmt(country.median_street_m)} m`} note={cf ? `mean ${fmt(cf.mean_street_m)} m` : undefined} />
-            <MetricCard k="Median width" v={country.median_width == null ? '—' : `${fmt(country.median_width, 1)} m`} note="Microsoft ML detections" />
+            <MetricCard k="Median width" v={formatMetricValue(countryMetricById('median_width'), country.median_width)} note="Microsoft ML detections" />
             {cf && <MetricCard k="Distinct names" v={fmt(cf.unique_norm_streets)} note={`${fmt(cf.pure_exclusive_streets)} in exactly one city`} />}
             {cf && <MetricCard k="Founding years" v={`${fmt(cf.founded_coverage, 0)}%`} note={cf.median_founded ? `of cities · median founded ${cf.median_founded}` : 'of cities covered'} />}
           </div>
+          <MetricSource metric={countryMetricById('median_rarity')} manifest={summary.manifest} />
+          <MetricSource metric={countryMetricById('median_width')} manifest={summary.manifest} />
 
           <div class="panel">
             <h3>How rarity is distributed</h3>

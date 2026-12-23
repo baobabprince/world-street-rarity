@@ -14,6 +14,8 @@ import {
   MAX_COMPARE,
 } from '../../lib/compare';
 import { num, cityId, type LabState } from './state';
+import { metricById, formatMetricValue, NO_DATA } from '../../lib/metrics';
+import { MetricSource } from '../../components/MetricSource';
 
 /* Compare upgraded: up to 4 cities AND up to 4 countries, six-axis
    percentile radar + matrix, the old site's 12 presets preserved.
@@ -100,26 +102,26 @@ function Radar({ series, axes }: {
 
 const CITY_ROWS: { label: string; get: (c: CityRow) => string; raw?: (c: CityRow) => number | null }[] = [
   { label: 'Country / region', get: (c) => `${c.cc}${c.region ? ` · ${c.region}` : ''}` },
-  { label: 'Population', get: (c) => fmt(num(c.pop)), raw: (c) => num(c.pop) },
-  { label: 'Built-up area', get: (c) => `${fmt(num(c.built_area), 1)} km²`, raw: (c) => num(c.built_area) },
-  { label: 'Built share', get: (c) => `${fmt(num(c.built_share), 1)}%`, raw: (c) => num(c.built_share) },
-  { label: 'Density (built-up)', get: (c) => `${fmt(num(c.density))} /km²`, raw: (c) => num(c.density) },
+  { label: 'Population', get: (c) => formatMetricValue(metricById('pop'), num(c.pop)), raw: (c) => num(c.pop) },
+  { label: 'Built-up area', get: (c) => formatMetricValue(metricById('built_area'), num(c.built_area)), raw: (c) => num(c.built_area) },
+  { label: 'Built share', get: (c) => formatMetricValue(metricById('built_share'), num(c.built_share)), raw: (c) => num(c.built_share) },
+  { label: 'Density (built-up)', get: (c) => formatMetricValue(metricById('density'), num(c.density)), raw: (c) => num(c.density) },
   { label: 'Named streets', get: (c) => fmt(num(c.streets)), raw: (c) => num(c.streets) },
-  { label: 'Numbered share', get: (c) => `${fmt(num(c.numbered), 1)}%`, raw: (c) => num(c.numbered) },
-  { label: 'Exclusive share', get: (c) => `${fmt(num(c.exclusive), 1)}%`, raw: (c) => num(c.exclusive) },
+  { label: 'Numbered share', get: (c) => formatMetricValue(metricById('numbered'), num(c.numbered)), raw: (c) => num(c.numbered) },
+  { label: 'Exclusive share', get: (c) => formatMetricValue(metricById('exclusive'), num(c.exclusive)), raw: (c) => num(c.exclusive) },
   { label: 'Rarity (Sqrt)', get: (c) => fmt(num(c.rarity), 1), raw: (c) => num(c.rarity) },
   { label: 'Rarity (Norm-IDF)', get: (c) => fmt(num(c.rarity_idf), 1), raw: (c) => num(c.rarity_idf) },
   { label: 'Rarity (Log)', get: (c) => fmt(num(c.rarity_log), 1), raw: (c) => num(c.rarity_log) },
   { label: 'Length-weighted rarity', get: (c) => fmt(num(c.rarity_len), 1), raw: (c) => num(c.rarity_len) },
   { label: 'Boulevard cliché gap', get: (c) => fmt(num(c.cliche_gap), 1), raw: (c) => num(c.cliche_gap) },
-  { label: 'Median street length', get: (c) => `${fmt(num(c.median_street_m))} m`, raw: (c) => num(c.median_street_m) },
-  { label: 'Mean street length', get: (c) => `${fmt(num(c.mean_street_m))} m`, raw: (c) => num(c.mean_street_m) },
-  { label: 'Mean width (ML)', get: (c) => `${fmt(num(c.mean_width), 2)} m`, raw: (c) => num(c.mean_width) },
+  { label: 'Median street length', get: (c) => formatMetricValue(metricById('median_street_m'), num(c.median_street_m)), raw: (c) => num(c.median_street_m) },
+  { label: 'Mean street length', get: (c) => formatMetricValue(metricById('mean_street_m'), num(c.mean_street_m)), raw: (c) => num(c.mean_street_m) },
+  { label: 'Mean width (ML)', get: (c) => formatMetricValue({ ...metricById('mean_width'), digits: 2 }, num(c.mean_width)), raw: (c) => num(c.mean_width) },
   { label: 'Width p25–p90', get: (c) => (num(c.p25_width) != null
-    ? `${fmt(num(c.p25_width), 1)}–${fmt(num(c.p90_width), 1)} m` : '—') },
-  { label: 'Wide roads ≥14 m', get: (c) => `${fmt(num(c.wide_pct), 1)}%`, raw: (c) => num(c.wide_pct) },
-  { label: 'Network', get: (c) => `${fmt(num(c.total_street_km))} km`, raw: (c) => num(c.total_street_km) },
-  { label: 'Residents per street', get: (c) => fmt(num(c.pop_per_street)), raw: (c) => num(c.pop_per_street) },
+    ? `${fmt(num(c.p25_width), 1)}–${fmt(num(c.p90_width), 1)} m` : NO_DATA) },
+  { label: 'Wide roads ≥14 m', get: (c) => formatMetricValue(metricById('wide_pct'), num(c.wide_pct)), raw: (c) => num(c.wide_pct) },
+  { label: 'Network', get: (c) => formatMetricValue(metricById('total_street_km'), num(c.total_street_km)), raw: (c) => num(c.total_street_km) },
+  { label: 'Residents per street', get: (c) => formatMetricValue(metricById('pop_per_street'), num(c.pop_per_street)), raw: (c) => num(c.pop_per_street) },
   { label: 'Founded', get: (c) => fmtYear(num(c.founded)) },
 ];
 
@@ -254,6 +256,9 @@ export function ComparePanel({ allCities, countriesFull, summary, state, setStat
         <div class="compare-grid">
           <div class="panel">
             <h3>Percentile radar</h3>
+          <MetricSource metric={metricById('rarity')} manifest={summary?.manifest} />
+          <MetricSource metric={metricById('mean_width')} manifest={summary?.manifest} />
+          <MetricSource metric={metricById('founded')} manifest={summary?.manifest} />
             <p class="muted small" style={{ marginTop: 0 }}>
               Worldwide percentiles among non-benchmark cities. A missing value leaves a gap —
               it does not mean zero.
@@ -288,7 +293,7 @@ export function ComparePanel({ allCities, countriesFull, summary, state, setStat
                       <td class="muted">{row.label}</td>
                       {picked.map((c, i) => (
                         <td key={ids[i]} class={`num${raws[i] != null && raws[i] === best && picked.length > 1 ? ' best-val' : ''}`}>
-                          {c ? row.get(c) : 'not found'}
+                          {c ? (row.get(c) === NO_DATA ? <span class="no-data">{NO_DATA}</span> : row.get(c)) : 'not found'}
                         </td>
                       ))}
                     </tr>

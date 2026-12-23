@@ -504,3 +504,20 @@ button.chip { cursor: pointer; font: inherit; min-height: 36px; }
   .ctl-toggle { padding: 8px 0; }
   .maplibregl-ctrl-group button { width: 40px; height: 40px; }
 }
+
+/* #39 provenance: kind badges, point-of-use source lines, no-data */
+.metric-source { margin: 6px 0 0; line-height: 1.5; }
+.kind-badge {
+  display: inline-block; padding: 0 7px; border-radius: 999px;
+  border: 1px solid var(--border); font-size: .68rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px;
+}
+.kind-observed { color: var(--teal); border-color: var(--teal); }
+.kind-modeled { color: var(--coral); border-color: var(--coral); }
+.kind-derived { color: var(--gold); border-color: var(--gold); }
+/* Missing coverage must never look like a measured zero */
+.no-data {
+  color: var(--faint, var(--muted)); font-style: italic; font-weight: 400;
+  border-bottom: 1px dashed var(--border);
+}
+td.no-data, .kv .v.no-data { border-bottom: none; }

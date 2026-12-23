@@ -3,6 +3,7 @@ import type { CityRow, SlimSummary } from '../../data/client';
 import { fmt } from '../../components/ui';
 import { Field, Select, ShareButtons, Caveat } from '../../components/controls';
 import { METRICS, metricById } from '../../lib/metrics';
+import { MetricSource } from '../../components/MetricSource';
 import { MACRO_REGIONS, regionById } from '../../lib/regions';
 import { summarize } from '../../lib/stats';
 import {
@@ -106,6 +107,7 @@ export function Distributions({ cities, summary, state, setState }: {
           {state.split === 'countries' && state.cc.length === 0 &&
             ' Showing the six countries with most cities — pick countries in the filter bar to choose your own.'}
         </p>
+        <MetricSource metric={metric} />
       </div>
 
       <div class="panel dist-panel">

@@ -459,6 +459,10 @@ const slim = {
     schema_version: manifest.schema_version,
     metric_version: manifest.metric_version,
     code_revision: manifest.code_revision?.slice(0, 8) ?? null,
+    // #39: source versions + coverage for the metric provenance registry
+    snapshot_date: manifest.snapshot_date,
+    sources: manifest.sources,
+    coverage: manifest.coverage,
   },
   updated_at: summary.updated_at,
   overture_release: summary.overture_release,
