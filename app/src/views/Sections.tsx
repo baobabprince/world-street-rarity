@@ -5,6 +5,10 @@ import {
   type CityRow, type NameRow, type SlimSummary,
 } from '../data/client';
 import { fmt, PageHead, Skeleton } from '../components/ui';
+import {
+  METRICS, COUNTRY_METRICS, SOURCE_REGISTRY, KIND_LABEL,
+  coverageText, sourceVersion, type Metric, type CountryMetric,
+} from '../lib/metrics';
 import { parseQuery, globalFilterSchema } from '../urlstate';
 
 /* Section views: Names / Cities / Method. Atlas, Lab (phase 2) and
@@ -120,7 +124,7 @@ export function Cities({ query }: { query: string }) {
   );
 }
 
-const METHOD_SECTIONS: [string, string][] = [
+const methodSections = (widthPct: string, foundedPct: string): [string, string][] => [
   ['What a “city” is here',
    'Cities are Overture Maps locality places with population ≥ 10,000, at least 20 streets and at least 5 named streets, matched to the street segments inside their boundary (with regional/county/territory-polygon fallback for microstates and small islands where locality polygons or population metadata are absent). Every country and inhabited territory with mapped named streets is included by default — including New York City unified inside the US, Singapore, Hong Kong, Macau, and small island territories, with zero benchmark exclusions. Boundaries are administrative, so a “city” can be a dense core or a sprawling municipality — built-up area and density are shown alongside every score so you can judge.'],
   ['Where the streets come from',
@@ -132,16 +136,16 @@ const METHOD_SECTIONS: [string, string][] = [
   ['Coverage follows OpenStreetMap — unevenly',
    'OSM completeness varies enormously. Bangkok contributes 3,032 named streets; Lagos, a far larger city, contributes 139 in this data. Absence of a name is not proof it does not exist, and low-coverage cities can look artificially original or artificially generic. The per-country table below shows exactly how much data stands behind each country; treat thin rows as sketches, not verdicts.'],
   ['Road widths are machine-detected',
-   'Widths come from Microsoft’s ML road detections from aerial imagery (ODbL), aggregated per street and city, with an audited artifact filter (snow-covered and misdetected segments are dropped; a few known artifacts, e.g. in Kajaani and Basel, are documented in the repo). Width covers ~99.7% of cities, but single-city extremes are estimates — medians and percentiles are the reliable reading.'],
+   `Widths come from Microsoft’s ML road detections from aerial imagery (ODbL), aggregated per street and city, with an audited artifact filter (snow-covered and misdetected segments are dropped; a few known artifacts, e.g. in Kajaani and Basel, are documented in the repo). Width covers ${widthPct} of cities in this snapshot; cities without detections show no data, never zero. Single-city extremes are estimates — medians and percentiles are the reliable reading.`],
   ['Founding years, themes and gender are partial',
-   'About 42% of cities have a founding year (from Wikidata/OSM), unevenly by country — ten countries have none. Age analyses state their coverage and filter. Theme classification and gender balance cover only each country’s top-250 street names (median ~46% of name incidences classified), unified across languages through Wikidata concepts; a person counts toward gender statistics only when Wikidata records it. Prestige lengths/widths per honoree are curated for Israel, Italy and Belarus only.'],
+   `${foundedPct} of cities have a founding year (from Wikidata/OSM) in this snapshot, unevenly by country; missing years show as no data, never zero. Age analyses state their coverage and filter. Theme classification and gender balance cover only each country’s top-250 street names (median ~46% of name incidences classified), unified across languages through Wikidata concepts; a person counts toward gender statistics only when Wikidata records it. Prestige lengths/widths per honoree are curated for Israel, Italy and Belarus only.`],
   ['Israel / Palestine',
    'Israeli and Palestinian localities come from the same Overture pipeline with the same thresholds. Because Overture separates West Bank (XW) and Gaza Strip (XG) from IL, street-name script majority determines routing: Palestinian Arab cities are classified under PS, while Hebrew-script-majority localities from XW (>50% Hebrew script, more Hebrew than Arabic — including Jerusalem) are classified under IL. Arab and Druze cities inside Israel remain under IL. Country rarity scores are computed inside each resulting file. See the Israel/Palestine story chapter for the full table and caveats.'],
   ['What is not in the index yet',
    'Names that occur in exactly one city of a country (the majority of distinct names) are not yet searchable — city profiles show samples of them, unlinked. There are no street geometries or city polygons in the shipped data, so maps show city points, not street lines. There is no time series: this is a snapshot of the Overture release below, not a history of renaming.'],
 ];
 
-export function Method() {
+export function Method({ query = '' }: { query?: string }) {
   const [summary, setSummary] = useState<SlimSummary | null>(null);
   const [countries, setCountries] = useState<CountryFull[] | null>(null);
   const [sortKey, setSortKey] = useState<'cities' | 'streets' | 'founded' | 'width'>('cities');
@@ -149,6 +153,11 @@ export function Method() {
     loadSummary().then(setSummary).catch(() => {});
     loadCountriesFull().then(setCountries).catch(() => {});
   }, []);
+  useEffect(() => {
+    if (parseQuery(query, { section: { default: '', parse: (r) => r } }).section === 'sources') {
+      document.getElementById('sources')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [query, summary]);
   const rows = useMemo(() => {
     const val = (c: CountryFull) => sortKey === 'cities' ? c.cities
       : sortKey === 'streets' ? c.total_city_streets
@@ -166,10 +175,64 @@ export function Method() {
         definitions below; where the data is thin, the site says so at the point of use.
       </PageHead>
       <div class="wrap" style={{ paddingTop: 28, display: 'grid', gap: 16 }}>
-        {METHOD_SECTIONS.map(([h, b]) => (
+        {methodSections(
+          summary?.manifest?.coverage?.cities_with_road_width_pct != null
+            ? `${summary.manifest.coverage.cities_with_road_width_pct}%` : 'most',
+          summary?.manifest?.coverage?.cities_with_founded_year_pct != null
+            ? `${summary.manifest.coverage.cities_with_founded_year_pct}%` : 'A minority',
+        ).map(([h, b]) => (
           <section class="panel" key={h}><h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>{h}</h2>
             <p class="muted" style={{ margin: 0 }}>{b}</p></section>
         ))}
+        <section class="panel" id="sources">
+          <h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>Source registry — every metric, traced</h2>
+          <p class="muted" style={{ marginTop: 0 }}>
+            Each displayed metric is <strong>observed</strong> (recorded in a source),{' '}
+            <strong>modeled</strong> (ML estimate) or <strong>derived</strong> (computed by this
+            project’s pipeline). Versions and coverage below come from the dataset manifest
+            {summary?.manifest ? <> (<code>{summary.manifest.dataset_version}</code>, snapshot{' '}
+            {summary.manifest.snapshot_date ?? summary.updated_at})</> : ''}, so they always match
+            the data on screen. Missing coverage is shown as <span class="no-data">No data</span>,
+            never as zero.
+          </p>
+          <div class="table-scroll" style={{ padding: 0 }}>
+            <table class="data">
+              <caption class="sr-only">Upstream sources and versions</caption>
+              <thead><tr><th>Source</th><th>Version</th><th>License</th><th>What it supplies</th></tr></thead>
+              <tbody>
+                {Object.values(SOURCE_REGISTRY).map((src) => (
+                  <tr key={src.id}>
+                    <td>{src.name}</td>
+                    <td class="num">{sourceVersion(summary?.manifest, src.id)
+                      ?? <span class="no-data">not pinned (live API)</span>}</td>
+                    <td>{src.license}</td>
+                    <td>{src.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll" style={{ padding: 0, marginTop: 16 }}>
+            <table class="data">
+              <caption class="sr-only">Per-metric source, method, coverage and limitations</caption>
+              <thead><tr><th>Metric</th><th>Kind</th><th>Source</th><th>Coverage</th><th>Method &amp; limitations</th></tr></thead>
+              <tbody>
+                {([...METRICS, ...COUNTRY_METRICS] as (Metric | CountryMetric)[]).map((m, i) => (
+                  <tr key={`${m.id}-${i}`}>
+                    <td>{m.label}</td>
+                    <td><span class={`kind-badge kind-${m.prov.kind}`}>{KIND_LABEL[m.prov.kind]}</span></td>
+                    <td>{m.prov.sources.map((id) => {
+                      const v = sourceVersion(summary?.manifest, id);
+                      return v ? `${SOURCE_REGISTRY[id].short} ${v}` : SOURCE_REGISTRY[id].short;
+                    }).join(' + ')}</td>
+                    <td>{coverageText(m.prov, summary?.manifest)}</td>
+                    <td>{m.prov.method} {m.prov.limitations}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
         <section class="panel">
           <h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>Cite this dataset</h2>
           <p class="muted" style={{ marginTop: 0 }}>
@@ -178,7 +241,10 @@ export function Method() {
             for {summary ? fmt(summary.totals.cities) : '…'} cities in{' '}
             {summary ? fmt(summary.totals.countries) : '…'} countries; road widths from Microsoft
             ML detections (ODbL); concepts and founding years via Wikidata.
-            Data snapshot {summary?.updated_at ?? '…'}. Source and pipeline:{' '}
+            Data snapshot {summary?.updated_at ?? '…'}
+            {summary?.manifest
+              ? `, dataset ${summary.manifest.dataset_version} (schema v${summary.manifest.schema_version}, metric v${summary.manifest.metric_version}, code ${summary.manifest.code_revision ?? 'unknown'})`
+              : ''}. Source and pipeline:{' '}
             <a href="https://github.com/baobabprince/world-street-rarity">github.com/baobabprince/world-street-rarity</a>.
           </p>
           <p class="muted" style={{ margin: 0 }}>

@@ -46,4 +46,4 @@ export const eraOfYear = (y: number | null | undefined): Era | null =>
   y == null || Number.isNaN(y) ? null : HISTORICAL_ERAS.find((e) => e.test(y)) ?? null;
 
 export const fmtYear = (y: number | null | undefined): string =>
-  y == null || Number.isNaN(y) ? '—' : y < 0 ? `${Math.abs(y)} BCE` : String(y);
+  y == null || Number.isNaN(y) ? 'No data' : y < 0 ? `${Math.abs(y)} BCE` : String(y);

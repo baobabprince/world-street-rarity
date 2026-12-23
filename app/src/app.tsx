@@ -67,7 +67,7 @@ export function App() {
     case 'lab': view = <Lab query={route.query} />; break;
     case 'stories': view = <LazyStories />; break;
     case 'story': view = <LazyStories slug={route.params.slug} />; break;
-    case 'method': view = <Method />; break;
+    case 'method': view = <Method query={route.query} />; break;
     case 'city': view = <CityProfile cc={route.params.cc} slug={route.params.slug} />; break;
     case 'country': view = <CountryProfile cc={route.params.cc} />; break;
     case 'name': view = <NameProfile nameKey={route.params.key} />; break;

@@ -7,6 +7,7 @@ import {
   type CityRow, type SlimSummary, type ConceptsData,
 } from '../data/client';
 import { fmt, PageHead, Skeleton } from '../components/ui';
+import { MetricSource } from '../components/MetricSource';
 import {
   Field, Select, MinStreetsSelect, GradientLegend, ShareButtons, Caveat,
 } from '../components/controls';
@@ -488,6 +489,7 @@ export function Atlas({ query }: { query: string }) {
                   <GradientLegend lo={metric.domain[0]} hi={metric.domain[1]}
                     unit={metric.unit} digits={metric.digits} />
                   <p class="muted small">{metric.explain}</p>
+                  <MetricSource metric={metric} manifest={summary?.manifest} />
                 </div>
               )}
               {state.layer !== 'cities' && (
@@ -496,6 +498,7 @@ export function Atlas({ query }: { query: string }) {
                   <GradientLegend lo={cmetric.domain[0]} hi={cmetric.domain[1]}
                     unit={cmetric.unit} digits={cmetric.digits} />
                   <p class="muted small">{cmetric.explain}</p>
+                  <MetricSource metric={cmetric} manifest={summary?.manifest} />
                 </div>
               )}
               <p class="muted small" style={{ margin: 0 }}>

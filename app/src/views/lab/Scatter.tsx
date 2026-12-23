@@ -3,6 +3,7 @@ import type { CityRow, SlimSummary } from '../../data/client';
 import { fmt } from '../../components/ui';
 import { Field, Select, Toggle, GradientLegend, ShareButtons, Caveat } from '../../components/controls';
 import { METRICS, metricById, gradientColor, normOnDomain } from '../../lib/metrics';
+import { MetricSource, CoverageNote } from '../../components/MetricSource';
 import { regionById } from '../../lib/regions';
 import {
   pearson, spearman, ols, summarize, brushSelect, corrLabel, quantile,
@@ -322,6 +323,8 @@ export function Scatter({ cities, allCities, summary, state, setState }: {
         <p class="muted small" style={{ margin: '6px 0 0' }}>
           Drag to brush a region; click a point to inspect it. {xm.explain} {ym.explain}
         </p>
+        <MetricSource metric={xm} />
+        <MetricSource metric={ym} />
         {state.color === 'region' && (
           <div class="region-legend" aria-label="Region colours">
             {regionLegend.map(({ region, n }) => (
@@ -411,7 +414,7 @@ export function Scatter({ cities, allCities, summary, state, setState }: {
       <Caveat>
         Correlation is not causation, and rarity is within-country: a “relationship” can partly
         reflect which countries dominate the filter. Widths are Microsoft ML detections;
-        founding years cover ~42.5% of cities. {allCities.length > 0 && (
+        founding years: <CoverageNote metric={metricById('founded')} />. {allCities.length > 0 && (
           <>Pool: {fmt(allCities.length)} cities before filters.</>
         )}
       </Caveat>

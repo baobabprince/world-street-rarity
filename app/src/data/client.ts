@@ -21,7 +21,21 @@ export interface Findings {
   numbered: { colombia: number; colombia_top_pct: number; baghdad: number };
   jerusalem: { cities: number; countries: number; brazil: number };
 }
+/** Dataset manifest slice (#37) carried in summary-slim: the canonical
+ *  source of version/coverage metadata for the metric registry (#39). */
+export interface ManifestInfo {
+  dataset_version: string; schema_version: number;
+  metric_version: number; code_revision: string | null;
+  snapshot_date?: string;
+  sources?: { name: string; version: string | null; license?: string; note?: string }[];
+  coverage?: {
+    countries?: number; cities?: number;
+    cities_with_founded_year_pct?: number;
+    cities_with_road_width_pct?: number;
+  };
+}
 export interface SlimSummary {
+  manifest: ManifestInfo | null;
   updated_at: string; overture_release: string;
   totals: { countries: number; cities: number; cities_with_benchmarks: number;
     city_streets: number; distinct_names: number; shared_name_entries: number;

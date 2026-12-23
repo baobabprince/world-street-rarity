@@ -31,6 +31,7 @@ from enrich_road_width import (  # noqa: E402
     WIDTH_FIELDS,
     compute_country_width_summary,
 )
+from build_manifest import write_manifest  # noqa: E402
 from extract_overture import extract_country, lang_pairs_cache_path  # noqa: E402
 from normalize import (  # noqa: E402
     build_multilingual_equiv_map,
@@ -1013,7 +1014,9 @@ def main() -> None:
         summary["total_with_road_width"] = rebuilt_with_width
         summary["ms_road_detections_drop"] = old_ms_drop or MS_ROAD_DETECTIONS_DROP
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest = write_manifest(summary, DATA_DIR)
     print(f"\nWrote {summary_path} ({summary['total_countries']} countries, {summary['total_cities']:,} cities)")
+    print(f"Wrote data/manifest.json ({manifest['dataset_version']})")
 
 
 if __name__ == "__main__":

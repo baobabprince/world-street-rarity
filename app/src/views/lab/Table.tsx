@@ -8,6 +8,8 @@ import { downloadText } from '../../lib/export';
 import { toggleCompare, getCompare, subscribeCompare } from '../../lib/compare';
 import { useEffect } from 'preact/hooks';
 import { num, cityId, type LabState } from './state';
+import { metricById, NO_DATA } from '../../lib/metrics';
+import { CoverageNote } from '../../components/MetricSource';
 
 /* Table explorer: the old Explorer's 37 columns + 5 presets, virtualized.
    Column definitions preserve old labels/meanings (assets/tab-cities.js). */
@@ -17,11 +19,11 @@ export interface ColDef {
   get: (c: CityRow, rank: Map<string, number>) => number | string | null;
   format?: (v: number | string | null, c: CityRow) => string;
 }
-const n1 = (v: number | string | null) => (typeof v === 'number' ? fmt(v, 1) : '—');
-const pct1 = (v: number | string | null) => (typeof v === 'number' ? `${fmt(v, 1)}%` : '—');
-const metres = (v: number | string | null) => (typeof v === 'number' ? `${fmt(v)} m` : '—');
-const plain = (v: number | string | null) => (v == null || v === '' ? '—' : String(v));
-const int = (v: number | string | null) => (typeof v === 'number' ? fmt(v) : '—');
+const n1 = (v: number | string | null) => (typeof v === 'number' ? fmt(v, 1) : NO_DATA);
+const pct1 = (v: number | string | null) => (typeof v === 'number' ? `${fmt(v, 1)}%` : NO_DATA);
+const metres = (v: number | string | null) => (typeof v === 'number' ? `${fmt(v)} m` : NO_DATA);
+const plain = (v: number | string | null) => (v == null || v === '' ? NO_DATA : String(v));
+const int = (v: number | string | null) => (typeof v === 'number' ? fmt(v) : NO_DATA);
 
 export const COLUMNS: ColDef[] = [
   { id: 'rank', label: '#', numeric: true, get: (c, rank) => rank.get(cityId(c)) ?? null, format: int },
@@ -38,17 +40,17 @@ export const COLUMNS: ColDef[] = [
   { id: 'rarity_log', label: 'Log %', numeric: true, get: (c) => num(c.rarity_log), format: n1 },
   { id: 'rarity_len', label: 'Len-wtd %', numeric: true, get: (c) => num(c.rarity_len), format: n1 },
   { id: 'cliche_gap', label: 'Blvd gap', numeric: true, get: (c) => num(c.cliche_gap),
-    format: (v) => (typeof v === 'number' ? `${v >= 0 ? '+' : ''}${fmt(v, 1)}` : '—') },
+    format: (v) => (typeof v === 'number' ? `${v >= 0 ? '+' : ''}${fmt(v, 1)}` : NO_DATA) },
   { id: 'rarity_sum', label: 'Rarity sum', numeric: true, get: (c) => num(c.rarity_sum), format: n1 },
   { id: 'median_street_m', label: 'Median len.', numeric: true, get: (c) => num(c.median_street_m), format: metres },
   { id: 'mean_street_m', label: 'Mean len.', numeric: true, get: (c) => num(c.mean_street_m), format: metres },
   { id: 'total_street_km', label: 'Total km', numeric: true, get: (c) => num(c.total_street_km), format: int },
   { id: 'street_km_per_km2', label: 'km/km²', numeric: true, get: (c) => num(c.street_km_per_km2),
-    format: (v) => (typeof v === 'number' ? fmt(v, 2) : '—') },
+    format: (v) => (typeof v === 'number' ? fmt(v, 2) : NO_DATA) },
   { id: 'mean_width', label: 'Mean width', numeric: true, get: (c) => num(c.mean_width),
-    format: (v) => (typeof v === 'number' ? `${fmt(v, 2)} m` : '—') },
+    format: (v) => (typeof v === 'number' ? `${fmt(v, 2)} m` : NO_DATA) },
   { id: 'median_width', label: 'Median width', numeric: true, get: (c) => num(c.median_width),
-    format: (v) => (typeof v === 'number' ? `${fmt(v, 2)} m` : '—') },
+    format: (v) => (typeof v === 'number' ? `${fmt(v, 2)} m` : NO_DATA) },
   { id: 'w_spread', label: 'Width p25–p90', numeric: true,
     get: (c) => (num(c.p25_width) != null && num(c.p90_width) != null
       ? `${fmt(num(c.p25_width), 1)}–${fmt(num(c.p90_width), 1)} m` : null),
@@ -57,7 +59,7 @@ export const COLUMNS: ColDef[] = [
   { id: 'lw_ratio', label: 'L/W', numeric: true,
     get: (c) => (num(c.median_street_m) && num(c.mean_width)
       ? Math.round((Number(c.median_street_m) / Number(c.mean_width)) * 10) / 10 : null),
-    format: (v) => (typeof v === 'number' ? `${fmt(v, 1)}×` : '—') },
+    format: (v) => (typeof v === 'number' ? `${fmt(v, 1)}×` : NO_DATA) },
   { id: 'footprint', label: 'Footprint m²', numeric: true,
     get: (c) => (num(c.median_street_m) && num(c.mean_width)
       ? Math.round(Number(c.median_street_m) * Number(c.mean_width)) : null),
@@ -71,7 +73,7 @@ export const COLUMNS: ColDef[] = [
   { id: 'pop_per_street', label: 'Pop/street', numeric: true, get: (c) => num(c.pop_per_street), format: int },
   { id: 'pop_per_street_km', label: 'Pop/km', numeric: true, get: (c) => num(c.pop_per_street_km), format: int },
   { id: 'founded', label: 'Founded', numeric: true, get: (c) => num(c.founded),
-    format: (v) => (typeof v === 'number' ? fmtYear(v) : '—') },
+    format: (v) => (typeof v === 'number' ? fmtYear(v) : NO_DATA) },
   { id: 'founded_type', label: 'Year source', numeric: false,
     get: (c) => (c.founded_type === 'earliest_record' ? 'Earliest record'
       : c.founded_type === 'founded' ? 'Founded' : ''),
@@ -256,7 +258,7 @@ export function LabTable({ cities, summary, state, setState }: {
                       const v = col.get(c, rank);
                       const text = (col.format ?? plain)(v, c);
                       return (
-                        <td key={col.id} class={col.numeric ? 'n num' : ''}>
+                        <td key={col.id} class={text === NO_DATA ? 'n no-data' : col.numeric ? 'n num' : ''}>
                           {col.id === 'name' ? (
                             <>
                               <a href={`#/city/${c.cc}/${c.slug}`} dir="auto"><strong>{text}</strong></a>
@@ -296,7 +298,7 @@ export function LabTable({ cities, summary, state, setState }: {
       </div>
       <Caveat>
         Virtualized table over the filtered pool; CSV exports every filtered row, not just the
-        visible window. Widths are Microsoft ML detections; founding years cover ~42.5% of cities.
+        visible window. Widths are Microsoft ML detections; founding years: <CoverageNote metric={metricById('founded')} />.
         {isPs && ' PS contains Palestinian Arab-script localities from Overture XW/XG; Hebrew-script-majority localities from XW (including Jerusalem) are classified under IL.'}
       </Caveat>
     </div>
