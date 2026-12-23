@@ -77,6 +77,10 @@ const regionOf = (cc) => MACRO_REGIONS.find((m) => m.codes.includes(cc))?.id ?? 
 const summary = read(join(dataDir, 'summary.json'));
 const themes = read(join(dataDir, 'themes.json'));
 const anomalies = read(join(dataDir, 'anomalies.json'));
+/* #37: dataset manifest (scripts/build_manifest.py); optional so older
+   data snapshots still build, but CI data always carries one. */
+let manifest = null;
+try { manifest = read(join(dataDir, 'manifest.json')); } catch { /* pre-#37 snapshot */ }
 const countryFiles = readdirSync(join(dataDir, 'countries')).filter((f) => f.endsWith('.json'));
 const benchmarkCodes = new Set(summary.countries.filter((c) => c.is_benchmark).map((c) => c.code));
 
@@ -450,6 +454,12 @@ const findings = {
 
 /* ---------- slim summary (first paint) ---------- */
 const slim = {
+  manifest: manifest && {
+    dataset_version: manifest.dataset_version,
+    schema_version: manifest.schema_version,
+    metric_version: manifest.metric_version,
+    code_revision: manifest.code_revision?.slice(0, 8) ?? null,
+  },
   updated_at: summary.updated_at,
   overture_release: summary.overture_release,
   totals: {
@@ -476,6 +486,7 @@ const slim = {
   cross_country_shared: summary.cross_country_shared.slice(0, 25),
 };
 emit('summary-slim.json', slim);
+if (manifest) emit('manifest.json', manifest);
 
 /* ---------- countries-full (lazy: country profiles) ---------- */
 const roundObj = (obj, fn) => Object.fromEntries(
@@ -847,7 +858,7 @@ emit('stories.json', stories);
 
 /* ---------- meta + report ---------- */
 const meta = {
-  generated_from: { updated_at: summary.updated_at, overture_release: summary.overture_release },
+  generated_from: { updated_at: summary.updated_at, overture_release: summary.overture_release, manifest },
   counts: {
     countries: summary.total_countries,
     cities: mainCities.length,

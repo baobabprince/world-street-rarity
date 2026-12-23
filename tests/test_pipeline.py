@@ -1865,3 +1865,52 @@ def test_microterritory_language_normalization():
 
 
 
+
+
+# --- #37 dataset manifest ---
+from build_manifest import build_manifest, write_manifest  # noqa: E402
+
+_SUMMARY = {
+    "updated_at": "2026-12-22", "overture_release": "2026-11-18.0",
+    "ms_road_detections_drop": "2025.04.28", "default_metric": "sqrt",
+    "min_population": 10000, "min_streets": 20, "min_named_streets": 5,
+    "total_countries": 239, "total_cities": 24694,
+    "total_city_streets": 9348551, "total_with_founded_year": 10724,
+    "total_with_road_width": 23507,
+}
+
+
+def test_manifest_schema_and_versions():
+    m = build_manifest(_SUMMARY, "a" * 40, "2026-12-22T00:00:00Z")
+    assert m["dataset_version"] == "2026-12-22+overture.2026-11-18.0"
+    assert m["schema_version"] >= 1 and m["metric_version"] >= 1
+    assert m["code_revision"] == "a" * 40
+    assert [s["version"] for s in m["sources"]][:2] == ["2026-11-18.0", "2025.04.28"]
+    assert m["coverage"]["cities"] == 24694
+    assert m["coverage"]["cities_with_founded_year_pct"] == 43.4
+    assert m["coverage"]["cities_with_road_width_pct"] == 95.2
+    assert m["inclusion_thresholds"]["min_streets"] == 20
+
+
+def test_manifest_missing_optional_fields():
+    m = build_manifest({"updated_at": "2027-01-01", "overture_release": "x",
+                        "total_cities": 0}, "unknown", "t")
+    assert m["coverage"]["cities_with_founded_year_pct"] is None
+    assert m["sources"][1]["version"] is None
+
+
+def test_write_manifest_history_copy(tmp_path):
+    m = write_manifest(_SUMMARY, tmp_path, sha="b" * 40,
+                       built_at="2026-12-22T00:00:00Z")
+    current = json.loads((tmp_path / "manifest.json").read_text())
+    history = json.loads(
+        (tmp_path / "manifests" / "2026-12-22-bbbbbbbb.json").read_text())
+    assert current == history == m
+
+
+def test_committed_manifest_matches_summary():
+    summary = json.loads((ROOT / "data" / "summary.json").read_text())
+    manifest = json.loads((ROOT / "data" / "manifest.json").read_text())
+    assert manifest["coverage"]["cities"] == summary["total_cities"]
+    assert manifest["coverage"]["countries"] == summary["total_countries"]
+    assert manifest["snapshot_date"] == summary["updated_at"]

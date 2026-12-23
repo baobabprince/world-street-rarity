@@ -22,6 +22,8 @@ export interface Findings {
   jerusalem: { cities: number; countries: number; brazil: number };
 }
 export interface SlimSummary {
+  manifest: { dataset_version: string; schema_version: number;
+    metric_version: number; code_revision: string | null } | null;
   updated_at: string; overture_release: string;
   totals: { countries: number; cities: number; cities_with_benchmarks: number;
     city_streets: number; distinct_names: number; shared_name_entries: number;

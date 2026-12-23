@@ -178,7 +178,10 @@ export function Method() {
             for {summary ? fmt(summary.totals.cities) : '…'} cities in{' '}
             {summary ? fmt(summary.totals.countries) : '…'} countries; road widths from Microsoft
             ML detections (ODbL); concepts and founding years via Wikidata.
-            Data snapshot {summary?.updated_at ?? '…'}. Source and pipeline:{' '}
+            Data snapshot {summary?.updated_at ?? '…'}
+            {summary?.manifest
+              ? `, dataset ${summary.manifest.dataset_version} (schema v${summary.manifest.schema_version}, metric v${summary.manifest.metric_version}, code ${summary.manifest.code_revision ?? 'unknown'})`
+              : ''}. Source and pipeline:{' '}
             <a href="https://github.com/baobabprince/world-street-rarity">github.com/baobabprince/world-street-rarity</a>.
           </p>
           <p class="muted" style={{ margin: 0 }}>
