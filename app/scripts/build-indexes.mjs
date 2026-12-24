@@ -15,6 +15,8 @@
  *   concept-footprints/<id>.json  per-concept city coordinates (Atlas)
  *   compare-presets.json  the old site's 12 compare presets, resolved to ids
  *   names-top.json        top 500 names worldwide (Names page, findings)
+ *   categories/<shard>.json  name categories (#11), same sharding as names
+ *   categories-summary.json  category labels, coverage, provenance (#11)
  *   names-manifest.json   split-prefix list for shard lookup
  *   percentiles.json      metric quantiles (world)
  *   meta.json             counts + sizes, for verification
@@ -297,7 +299,41 @@ for (const [id, rows] of shards) {
   shardRaw += s.raw; shardGzip += s.gzip;
   if (s.gzip > maxShard.gzip) maxShard = { id, gzip: s.gzip, entries: rows.length };
 }
-emit('names-top.json', allNames.slice(0, 500));
+/* Name categories (#11): data/name_categories.json (Gemini Decision 2,
+   keyed by normalized name) -> lazy categories/<shard>.json mirroring
+   the name sharding + categories-summary.json (labels/coverage/meta).
+   Optional input: snapshots without classification emit an empty
+   summary and no shards; keys that vanished in a data rebuild are
+   dropped here, new keys simply have no category yet. */
+let nameCategories = null;
+try { nameCategories = read(join(dataDir, 'name_categories.json')); } catch { /* pre-#11 snapshot */ }
+const categoryOf = (key) => nameCategories?.entries?.[key] ?? null;
+emit('names-top.json', allNames.slice(0, 500).map((row) => [...row, categoryOf(row[0])]));
+if (nameCategories) {
+  mkdirSync(join(outDir, 'categories'), { recursive: true });
+  const catShards = new Map();
+  let catKeys = 0;
+  for (const row of allNames) {
+    const entry = categoryOf(row[0]);
+    if (!entry) continue;
+    catKeys++;
+    const id = shardIdFor(row[0]);
+    if (!catShards.has(id)) catShards.set(id, {});
+    catShards.get(id)[row[0]] = entry;
+  }
+  let catRaw = 0, catGzip = 0;
+  for (const [id, obj] of catShards) {
+    emit(join('categories', `${id}.json`), obj);
+    const s = sizes[join('categories', `${id}.json`)];
+    catRaw += s.raw; catGzip += s.gzip;
+  }
+  sizes['categories/* (all shards)'] = { raw: catRaw, gzip: catGzip };
+  emit('categories-summary.json', {
+    meta: nameCategories.meta, categories: nameCategories.categories,
+  });
+  console.log(`categories: ${catKeys} keys in ${catShards.size} shards, ` +
+    `${(catGzip / 1024).toFixed(0)} KB gzip total (lazy)`);
+}
 
 /* Footprint shards: same shardIdFor as names; key -> flat [lat, lon, ...].
    Cap 6000 points per name via deterministic thinning (even stride). */
@@ -876,7 +912,7 @@ const meta = {
   },
   sizes: {
     ...Object.fromEntries(Object.entries(sizes)
-      .filter(([k]) => !k.startsWith('names/') && !k.startsWith('footprints/') && !k.startsWith('concept-footprints/'))),
+      .filter(([k]) => !k.startsWith('names/') && !k.startsWith('footprints/') && !k.startsWith('concept-footprints/') && !(k.startsWith('categories/') && k.endsWith('.json')))),
     'names/* (all shards)': { raw: shardRaw, gzip: shardGzip },
     'names/largest shard': maxShard,
     'footprints/* (all shards)': { raw: fpRaw, gzip: fpGzip },

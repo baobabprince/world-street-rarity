@@ -1,6 +1,8 @@
 /** Lazy data client: in-memory cache, no cache-busting (files are versioned
  *  by deployment; HTTP cache does its job). First paint needs only
  *  summary-slim.json (~18 KB gzip). Everything else loads on demand. */
+import type { CategoriesSummary, CategoryEntry } from '../lib/categories';
+export type { CategoriesSummary, CategoryEntry };
 
 export interface SlimCountry {
   code: string; name: string; color: string; center: [number, number];
@@ -53,8 +55,11 @@ export interface SlimSummary {
  *  sample_unique: string[] (≤8), sample_common: [name, key, n][] (≤8). */
 export type CityRow = Record<string,
   string | number | string[] | [string, string, number][] | null>;
-/** [key, display, cities, nCountries, topCountries, globalRankByCities] */
-export type NameRow = [string, string, number, number, [string, number][], number];
+/** [key, display, cities, nCountries, topCountries, globalRankByCities,
+ *  category?] — category [index, confidence%] is present only in
+ *  names-top.json; per-name lookup uses loadNameCategory shards. */
+export type NameRow = [string, string, number, number, [string, number][], number,
+  ([number, number] | null)?];
 
 export interface CountryFull {
   code: string; name: string; color: string;
@@ -193,6 +198,22 @@ export async function loadNameShard(query: string): Promise<NameRow[]> {
 export async function lookupName(key: string): Promise<NameRow | null> {
   const shard = await loadNameShard(key);
   return shard.find((r) => r[0] === key.toLowerCase()) ?? null;
+}
+/* Name categories (#11): lazy shards mirroring the name index sharding,
+   key -> [categoryIndex, confidence%]. Summary carries labels, colors,
+   coverage and provenance. Both optional: older data snapshots without
+   classification resolve to null and the UI says "not classified yet". */
+export async function loadCategoriesSummary(): Promise<CategoriesSummary | null> {
+  try { return await load<CategoriesSummary>('categories-summary.json'); }
+  catch { return null; }
+}
+export async function loadNameCategory(key: string): Promise<CategoryEntry | null> {
+  const split = await ensureSplitPrefixes();
+  try {
+    const shard = await load<Record<string, CategoryEntry>>(
+      `categories/${shardIdFor(key, split)}.json`);
+    return shard[key.toLowerCase()] ?? null;
+  } catch { return null; }
 }
 /** City coordinates [lat, lon][] for every city containing this name key
  *  (capped at 6000 points at build time). [] if the name is unknown. */

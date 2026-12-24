@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import {
   loadCitiesMid, loadCountryCities, loadSummary, loadCountriesFull, loadConcepts, loadFootprint, lookupName, loadNameShard,
+  loadNameCategory, loadCategoriesSummary,
   type CityRow, type NameRow, type SlimSummary, type CountryFull, type ConceptsData,
+  type CategoriesSummary, type CategoryEntry,
 } from '../data/client';
+import { categoryLabel, isConfident } from '../lib/categories';
 import { fmt, PageHead, Skeleton } from '../components/ui';
 import { MetricSource } from '../components/MetricSource';
 import { metricById, countryMetricById, formatMetricValue, NO_DATA } from '../lib/metrics';
@@ -482,8 +485,13 @@ export function NameProfile({ nameKey }: { nameKey: string }) {
   const [related, setRelated] = useState<NameRow[]>([]);
   const [conceptId, setConceptId] = useState<string | null>(null);
   const [summary, setSummary] = useState<SlimSummary | null>(null);
+  const [category, setCategory] = useState<CategoryEntry | null>(null);
+  const [catSummary, setCatSummary] = useState<CategoriesSummary | null>(null);
   useEffect(() => {
     setRow(undefined); setPoints([]); setRelated([]); setConceptId(null);
+    setCategory(null);
+    loadNameCategory(nameKey).then(setCategory).catch(() => {});
+    loadCategoriesSummary().then(setCatSummary).catch(() => {});
     lookupName(nameKey).then(setRow).catch(() => setRow(null));
     loadFootprint(nameKey).then(setPoints).catch(() => {});
     loadNameShard(nameKey).then((shard) => {
@@ -552,6 +560,38 @@ export function NameProfile({ nameKey }: { nameKey: string }) {
             <MetricCard k="Countries" v={fmt(nCountries)} />
             {rank ? <MetricCard k="Global rank" v={`#${fmt(rank)}`} note="among shared names, by cities" /> : null}
           </div>
+          {catSummary && (() => {
+            const cat = categoryLabel(catSummary.categories, category);
+            const confident = isConfident(category, catSummary.meta.confidence_threshold);
+            return (
+              <div class="panel">
+                <h3>What it refers to</h3>
+                {cat && category ? (
+                  <>
+                    <p style={{ margin: '0 0 6px' }}>
+                      <span class="tag" style={{ color: cat.color, fontWeight: 700 }}>
+                        {cat.label}
+                      </span>{' '}
+                      <span class="muted small num">{category[1]}% confidence</span>
+                      {!confident && <span class="muted small"> · uncertain</span>}
+                    </p>
+                    <p class="muted small" style={{ margin: 0 }}>
+                      Classified by {catSummary.meta.model} from the name alone
+                      ({catSummary.meta.classified_at}); labels under{' '}
+                      {Math.round(catSummary.meta.confidence_threshold * 100)}% are
+                      shown as uncertain. <a href="#/method">Method &amp; limits</a>
+                    </p>
+                  </>
+                ) : (
+                  <p class="muted small" style={{ margin: 0 }}>
+                    Not classified yet — classification covers the most repeated
+                    shared names first ({fmt(catSummary.meta.coverage.keys_classified)}{' '}
+                    of {fmt(catSummary.meta.coverage.shared_name_keys)} name forms).
+                  </p>
+                )}
+              </div>
+            );
+          })()}
           <div class="panel actions">
             <ShareButton />
             <a class="btn" href="#/names">Most repeated names</a>
