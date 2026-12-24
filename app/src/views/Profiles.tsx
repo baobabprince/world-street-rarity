@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import {
   loadCitiesMid, loadCountryCities, loadSummary, loadCountriesFull, loadConcepts, loadFootprint, lookupName, loadNameShard,
-  loadNameCategory, loadCategoriesSummary,
+  loadNameCategory, loadCategoriesSummary, loadUsStates,
   type CityRow, type NameRow, type SlimSummary, type CountryFull, type ConceptsData,
-  type CategoriesSummary, type CategoryEntry,
+  type CategoriesSummary, type CategoryEntry, type UsState,
 } from '../data/client';
+import { splitUsStates, setSplitUsStates } from '../lib/usStates';
 import { categoryLabel, isConfident } from '../lib/categories';
 import { fmt, PageHead, Skeleton } from '../components/ui';
 import { MetricSource } from '../components/MetricSource';
@@ -254,6 +255,8 @@ export function CountryProfile({ cc }: { cc: string }) {
   const [full, setFull] = useState<CountryFull[] | null>(null);
   const [cities, setCities] = useState<CityRow[] | null>(null);
   const [concepts, setConcepts] = useState<ConceptsData | null>(null);
+  const [usStates, setUsStates] = useState<UsState[] | null>(null);
+  const [splitUs, setSplitUs] = useState(() => splitUsStates());
   const [sort, setSort] = useState<'rarity' | 'streets' | 'name'>('rarity');
   const [dir, setDir] = useState<1 | -1>(-1);
   useEffect(() => {
@@ -261,13 +264,14 @@ export function CountryProfile({ cc }: { cc: string }) {
     loadCountriesFull().then(setFull).catch(() => {});
     loadCountryCities(cc).then(setCities).catch(() => setCities([]));
     loadConcepts().then(setConcepts).catch(() => {});
+    if (cc === 'US') loadUsStates().then((d) => setUsStates(d.states)).catch(() => {});
   }, [cc]);
 
   const country = summary?.countries.find((c) => c.code === cc);
   const cf = full?.find((c) => c.code === cc);
   const mine = useMemo(() => cities ?? [], [cities]);
   const big = useMemo(() => mine.filter((c) => Number(c.streets) >= 500), [mine]);
-  const hist = useMemo(() => histogram(mine.map((c) => num(c.rarity)), 20, 0, 100), [mine]);
+  const hist = useMemo(() => histogram(mine.map((c) => num(c.rarity_state)), 20, 0, 100), [mine]);
   const table = useMemo(() => {
     const rows = [...mine];
     rows.sort((a, b) => {
@@ -318,6 +322,37 @@ export function CountryProfile({ cc }: { cc: string }) {
           </div>
           <MetricSource metric={countryMetricById('median_rarity')} manifest={summary.manifest} />
           <MetricSource metric={countryMetricById('median_width')} manifest={summary.manifest} />
+
+          {cc === 'US' && (
+            <div class="panel">
+              <h3>Split the United States into states</h3>
+              <p class="muted small">
+                Optional view: treat the 50 states and DC as separate units, like
+                countries, in rankings, comparisons and search. Each state is
+                scored within itself, exactly like a country.
+              </p>
+              <button type="button" class={splitUs ? 'chip chip-active' : 'chip'}
+                aria-pressed={splitUs}
+                onClick={() => { const on = !splitUs; setSplitUs(on); setSplitUsStates(on); }}>
+                {splitUs ? 'States split: on' : 'States split: off'}
+              </button>
+              {splitUs && (
+                <p class="muted small" style={{ marginTop: 8 }}>
+                  Rankings now list states instead of the US as one unit —{' '}
+                  <a href="#/cities?us=states">see the comparison table</a>, or open a state:
+                </p>
+              )}
+              {splitUs && usStates && (
+                <div>
+                  {usStates.map((st) => (
+                    <a key={st.code} class="chip" href={`#/state/${st.code}`}>
+                      {st.name} · {fmt(st.cities)}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
           <div class="panel">
             <h3>How rarity is distributed</h3>
@@ -427,8 +462,9 @@ export function CountryProfile({ cc }: { cc: string }) {
                     <tr key={String(c.slug)}>
                       <td><a href={`#/city/${cc}/${c.slug}`}>{String(c.name)}</a></td>
                       <td class="n num">{fmt(num(c.streets))}</td>
-                      <td class="n num">{fmt(num(c.rarity), 1)}</td>
-                      <td class="n num">{fmt(num(c.exclusive), 1)}</td>
+                      <td class="n num">{fmt(num(c.rarity_state), 1)}</td>
+                      <td class="n num">{fmt(num(c.rarity_us), 1)}</td>
+                      <td class="n num">{fmt(num(c.exclusive_state), 1)}</td>
                       <td class="n num">{fmt(num(c.numbered), 1)}</td>
                     </tr>
                   ))}
@@ -454,6 +490,189 @@ export function CountryProfile({ cc }: { cc: string }) {
             <ShareButton />
             <a class="btn" href={`#/lab?cc=${cc}&min=500`}>Explore {country.name} in the Lab</a>
             <a class="btn" href="#/atlas">Back to the Atlas</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+  );
+}
+
+
+/* ---------- US state (optional split view) ---------- */
+
+export function StateProfile({ code }: { code: string }) {
+  const [states, setStates] = useState<UsState[] | null>(null);
+  const [cities, setCities] = useState<CityRow[] | null>(null);
+  const [summary, setSummary] = useState<SlimSummary | null>(null);
+  useEffect(() => {
+    loadUsStates().then((d) => setStates(d.states)).catch(() => setStates([]));
+    loadCountryCities('US').then(setCities).catch(() => setCities([]));
+    loadSummary().then(setSummary).catch(() => {});
+  }, [code]);
+
+  const st = states?.find((x) => x.code === code);
+  const mine = useMemo(() => {
+    if (!st) return [];
+    const scores = new Map(st.city_scores.map(([slug, rarity, exclusive, rarityUs]) =>
+      [slug, { rarity, exclusive, rarityUs }]));
+    return (cities ?? []).filter((c) => c.region === st.name).map((c) => {
+      const sc = scores.get(String(c.slug));
+      return sc ? { ...c, rarity_state: sc.rarity, exclusive_state: sc.exclusive,
+        rarity_us: sc.rarityUs } : c;
+    });
+  }, [cities, st]);
+  const hist = useMemo(() => histogram(mine.map((c) => num(c.rarity_state)), 20, 0, 100), [mine]);
+  const table = useMemo(
+    () => [...mine].sort((a, b) => Number(b.rarity_state) - Number(a.rarity_state)).slice(0, 25),
+    [mine],
+  );
+  const rankStates = useMemo(() => {
+    if (!states || !st) return null;
+    const sorted = [...states].sort((a, b) => b.median_rarity - a.median_rarity);
+    return { pos: sorted.findIndex((x) => x.code === code) + 1, of: sorted.length };
+  }, [states, st, code]);
+  const rankCountries = useMemo(() => {
+    if (!summary || !st) return null;
+    const units = summary.countries.filter(
+      (c) => !c.benchmark && c.code !== 'US' && c.cities >= 20);
+    const pos = units.filter((c) => c.median_rarity > st.median_rarity).length + 1;
+    return { pos, of: units.length + 1 };
+  }, [summary, st]);
+
+  if (!states) return <main><div class="wrap page-head"><Skeleton lines={6} /></div></main>;
+  if (!st) return (
+    <main><PageHead eyebrow="US state" title="Not found">
+      No state “{code}” in the dataset. <a href="#/country/US">Back to the United States</a>.
+    </PageHead></main>
+  );
+  const maxHist = Math.max(...hist.map((h) => h.count), 1);
+
+  return (
+    <main>
+      <PageHead eyebrow={`US state · ${st.code}`} title={st.name}>
+        {fmt(st.cities)} cities · median rarity <strong class="num">{fmt(st.median_rarity, 1)}</strong>
+        {rankStates && <> — ranked <strong>#{rankStates.pos} of {rankStates.of}</strong> US states</>}
+        {rankCountries && <>, and would sit <strong>#{rankCountries.pos} of {rankCountries.of}</strong> if
+        listed alongside countries with at least 20 cities (US itself excluded)</>}.
+        {' '}Rarity is recomputed inside {st.name}, exactly as for a country:
+        a name shared by n of its cities weighs 1/√n. The same cities score a
+        median of {fmt(st.median_rarity_us, 1)} when measured within the whole US.
+        {st.cities < 20 && <> With only {fmt(st.cities)} cities this is a small
+        sample — treat the score as a sketch, and note it is filtered out of
+        comparison tables like small countries.</>}
+      </PageHead>
+      <div class="wrap profile-grid">
+        <div class="profile-main">
+          <div class="kv-grid">
+            <MetricCard k="Median rarity" v={fmt(st.median_rarity, 1)} note={`within ${st.name} · ${fmt(st.median_rarity_us, 1)} within the US`} />
+            <MetricCard k="Numbered names" v={`${fmt(st.mean_numbered, 1)}%`} note="mean across cities" />
+            <MetricCard k="Median street" v={`${fmt(st.median_street_m)} m`} note={`mean ${fmt(st.mean_street_m)} m`} />
+            <MetricCard k="Median width" v={formatMetricValue(countryMetricById('median_width'), st.median_width)} note="Microsoft ML detections" />
+            <MetricCard k="Distinct names" v={fmt(st.unique_norm_streets)} note="shared forms present + single-city names" />
+            <MetricCard k="Founding years" v={`${fmt(st.founded_coverage, 0)}%`} note={st.median_founded ? `of cities · median founded ${st.median_founded}` : 'of cities covered'} />
+          </div>
+          {summary && <MetricSource metric={countryMetricById('median_rarity')} manifest={summary.manifest} />}
+
+          <div class="panel">
+            <h3>How rarity is distributed</h3>
+            <p class="muted small">{fmt(mine.length)} cities, within-state rarity 0 (every name repeated) to 100 (every name unique). Median {fmt(st.median_rarity, 1)}.</p>
+            {!cities ? <Skeleton lines={4} /> : (
+              <svg viewBox="0 0 720 190" class="histogram" role="img" aria-label={`Histogram of city rarity in ${st.name}`}>
+                {hist.map((h, i) => (
+                  <rect key={i} x={30 + i * 34} y={160 - (h.count / maxHist) * 140} width="30"
+                        height={(h.count / maxHist) * 140} class="hist-bar">
+                    <title>{h.lo}–{h.hi}: {h.count} cities</title>
+                  </rect>
+                ))}
+                {[0, 25, 50, 75, 100].map((v) => (
+                  <text key={v} x={30 + (v / 5) * 34} y={180} class="axis-label" textAnchor="middle">{v}</text>
+                ))}
+              </svg>
+            )}
+          </div>
+
+          <div class="panel">
+            <h3>The state clichés</h3>
+            <p class="muted small">Most repeated street names in {st.name}, with the share of its cities that have them.</p>
+            <div class="cliche-list">
+              {st.top_shared.slice(0, 10).map((t) => (
+                <a key={t.key} class="cliche-row" href={`#/name/${encodeURIComponent(t.key)}`}>
+                  <span dir="auto" class="cliche-name">{t.name}</span>
+                  <span class="cliche-track"><i style={{ width: `${Math.min(100, t.pct_cities)}%` }} /></span>
+                  <span class="num muted">{fmt(t.n_cities)} cities · {fmt(t.pct_cities, 1)}%</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {st.categories.length > 0 && (
+            <div class="panel">
+              <h3>Name categories</h3>
+              <p class="muted small">
+                What the state’s repeated names refer to (Gemini-classified, confident
+                labels only, weighted by city incidences).
+              </p>
+              <div class="dna">
+                {st.categories.map((c) => (
+                  <div class="dna-row" key={c.id}>
+                    <span class="dna-label">{c.label}</span>
+                    <span class="dna-track"><i style={{ width: `${c.share_pct}%`, background: c.color }} /></span>
+                    <span class="num muted">{fmt(c.share_pct, 1)}%</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div class="panel" style={{ padding: 8, overflowX: 'auto' }}>
+            <h3 style={{ padding: '14px 14px 6px' }}>Most original cities</h3>
+            <p class="muted small" style={{ padding: '0 14px' }}>
+              Top {fmt(table.length)} of {fmt(mine.length)} cities by within-state rarity
+              (the within-US score is shown alongside).
+            </p>
+            {!cities ? <Skeleton lines={6} /> : (
+              <table class="data">
+                <thead><tr><th>City</th><th class="n">Streets</th><th class="n">Rarity in state</th>
+                  <th class="n">Rarity in US</th><th class="n">Exclusive %</th><th class="n">Numbered %</th></tr></thead>
+                <tbody>
+                  {table.map((c) => (
+                    <tr key={String(c.slug)}>
+                      <td><a href={`#/city/US/${c.slug}`}>{String(c.name)}</a></td>
+                      <td class="n num">{fmt(num(c.streets))}</td>
+                      <td class="n num">{fmt(num(c.rarity_state), 1)}</td>
+                      <td class="n num">{fmt(num(c.rarity_us), 1)}</td>
+                      <td class="n num">{fmt(num(c.exclusive_state), 1)}</td>
+                      <td class="n num">{fmt(num(c.numbered), 1)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+
+        <aside class="profile-side">
+          <div class="panel">
+            <h3>Extremes</h3>
+            <ul class="link-list">
+              <li>Most original: <a href={`#/city/US/${st.most_unique_city.slug}`}><strong>{st.most_unique_city.name}</strong></a>{' '}
+                <span class="muted">within-state rarity {fmt(st.most_unique_city.score_sqrt, 1)} ({fmt(st.most_unique_city.score_us, 1)} within the US) · {fmt(st.most_unique_city.streets)} streets</span></li>
+              <li>Most generic: <a href={`#/city/US/${st.most_generic_city.slug}`}><strong>{st.most_generic_city.name}</strong></a>{' '}
+                <span class="muted">within-state rarity {fmt(st.most_generic_city.score_sqrt, 1)} ({fmt(st.most_generic_city.score_us, 1)} within the US) · {fmt(st.most_generic_city.streets)} streets</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Other states</h3>
+            <div>
+              {(states ?? []).filter((x) => x.code !== code).slice(0, 12).map((x) => (
+                <a key={x.code} class="chip" href={`#/state/${x.code}`}>{x.name}</a>
+              ))}
+            </div>
+          </div>
+          <div class="panel actions">
+            <ShareButton />
+            <a class="btn" href="#/cities?us=states">Compare states &amp; countries</a>
+            <a class="btn" href="#/country/US">United States as one unit</a>
           </div>
         </aside>
       </div>

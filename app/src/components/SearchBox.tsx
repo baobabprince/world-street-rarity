@@ -1,19 +1,22 @@
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import {
-  loadCitiesLite, loadConcepts, loadNameShard, loadSummary,
-  type CityRow, type NameRow, type SlimCountry,
+  loadCitiesLite, loadConcepts, loadNameShard, loadSummary, loadUsStates,
+  type CityRow, type NameRow, type SlimCountry, type UsState,
 } from '../data/client';
+import { splitUsStates } from '../lib/usStates';
 import { navigate } from '../router';
 import { fold, matchScoreFolded } from '../lib/logic';
 
-type HitKind = 'city' | 'country' | 'name' | 'concept';
+type HitKind = 'city' | 'country' | 'state' | 'name' | 'concept';
 interface Hit { kind: HitKind; label: string; meta: string; path: string }
 
 const GROUP_LABEL: Record<HitKind, string> = {
-  city: 'Cities', country: 'Countries', name: 'Street names', concept: 'Concepts',
+  city: 'Cities', country: 'Countries', state: 'US states',
+  name: 'Street names', concept: 'Concepts',
 };
 const KIND_LABEL: Record<HitKind, string> = {
-  city: 'City', country: 'Country', name: 'Street name', concept: 'Concept',
+  city: 'City', country: 'Country', state: 'US state',
+  name: 'Street name', concept: 'Concept',
 };
 const SUGGESTIONS = ['Freedom', 'Libertad', 'Bangkok', 'Italy', 'Herzl'];
 
@@ -54,6 +57,7 @@ interface PreparedConcept { concept: ConceptLike; texts: string[] }
 interface Indexes {
   cities: PreparedCity[];
   countries: { country: SlimCountry; texts: string[] }[];
+  states: { state: UsState; texts: string[] }[];
   concepts: PreparedConcept[];
 }
 
@@ -62,10 +66,12 @@ let indexesPromise: Promise<Indexes> | null = null;
 function ensureIndexes(): Promise<Indexes> {
   if (!indexesPromise) {
     indexesPromise = (async () => {
-      const [cities, summary, conceptsPayload] = await Promise.all([
+      const [cities, summary, conceptsPayload, usStates] = await Promise.all([
         loadCitiesLite().catch(() => [] as CityRow[]),
         loadSummary().catch(() => null),
         loadConcepts().catch(() => null),
+        // Lazy state index; only surfaced when the split toggle is on.
+        loadUsStates().catch(() => null),
       ]);
       const concepts = ((conceptsPayload as { concepts?: ConceptLike[] } | null)?.concepts ?? [])
         .map((concept) => ({
@@ -84,6 +90,11 @@ function ensureIndexes(): Promise<Indexes> {
         countries: (summary?.countries ?? []).map((country) => ({
           country,
           texts: [fold(country.name), country.code.toLowerCase()],
+        })),
+        states: (usStates?.states ?? []).map((state) => ({
+          state,
+          texts: [fold(state.name), state.code.toLowerCase(),
+            fold(`${state.name} united states`)],
         })),
         concepts,
       };
@@ -165,6 +176,17 @@ export function SearchBox({ large = false, autoFocus = false }: { large?: boolea
         path: `/country/${c.country.code}`,
       }));
 
+    const stateHits: Hit[] = splitUsStates() ? idx.states
+      .map((x) => ({ x, score: bestScore(fq, x.texts) }))
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score || b.x.state.cities - a.x.state.cities)
+      .slice(0, 3)
+      .map(({ x }): Hit => ({
+        kind: 'state', label: x.state.name,
+        meta: `${x.state.code} · United States · ${x.state.cities.toLocaleString()} cities`,
+        path: `/state/${x.state.code}`,
+      })) : [];
+
     const conceptHits = idx.concepts
       .map((c) => ({ c, score: bestScore(fq, c.texts) }))
       .filter((x) => x.score > 0)
@@ -197,7 +219,7 @@ export function SearchBox({ large = false, autoFocus = false }: { large?: boolea
     } catch { /* name search is best-effort */ }
 
     if (seq.current !== mySeq) return; // a newer keystroke superseded us
-    setHits([...cityHits, ...countryHits, ...nameHits, ...conceptHits]);
+    setHits([...cityHits, ...countryHits, ...stateHits, ...nameHits, ...conceptHits]);
     setSel(0);
     setLoading(false);
     setOpen(true);

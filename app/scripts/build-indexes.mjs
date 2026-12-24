@@ -17,6 +17,7 @@
  *   names-top.json        top 500 names worldwide (Names page, findings)
  *   categories/<shard>.json  name categories (#11), same sharding as names
  *   categories-summary.json  category labels, coverage, provenance (#11)
+ *   us-states.json        lazy: US split into 50 states + DC (optional view)
  *   names-manifest.json   split-prefix list for shard lookup
  *   percentiles.json      metric quantiles (world)
  *   meta.json             counts + sizes, for verification
@@ -268,6 +269,14 @@ const footprintAgg = new Map(); // key -> flat [lat, lon, lat, lon, ...] (2dp)
 let sharedEntries = 0;
 let footprintPoints = 0;
 const jerusalem = { cities: 0, countries: 0, brazil: 0 };
+/* US-states split: per-state shared-name city counts, from the same
+   cityIndexes (region = state name on every US city record), plus each
+   US city's shared keys so rarity can be recomputed within its state.
+   Names absent from the search index occur in exactly one US city
+   (pure_exclusive), hence in exactly one city of their state too. */
+const usCityRegions = (byCountry.get('US') ?? []).map((c) => c.region);
+const usStateNames = new Map(); // state -> Map key -> [display, nCities]
+const usCityKeys = usCityRegions.map(() => []); // city index -> shared keys
 for (const file of listJson(join(dataDir, 'search'))) {
   const cc = file.replace('.json', '');
   const idx = read(join(dataDir, 'search', file));
@@ -289,6 +298,18 @@ for (const file of listJson(join(dataDir, 'search'))) {
       footprintPoints++;
     }
 
+    if (cc === 'US') {
+      const perState = new Map();
+      for (const ci of cityIndexes) {
+        const st = usCityRegions[ci];
+        if (st) perState.set(st, (perState.get(st) ?? 0) + 1);
+      }
+      for (const [st, n] of perState) {
+        if (!usStateNames.has(st)) usStateNames.set(st, new Map());
+        usStateNames.get(st).set(key, [display, n]);
+      }
+      for (const ci of cityIndexes) usCityKeys[ci]?.push(key);
+    }
     if (key === 'jerusalem') {
       jerusalem.cities += n;
       jerusalem.countries++;
@@ -343,8 +364,7 @@ for (const [id, rows] of shards) {
    summary and no shards; keys that vanished in a data rebuild are
    dropped here, new keys simply have no category yet. */
 let nameCategories = null;
-try { nameCategories = read(join(dataDir, 'name_categories.json')); }
-catch (e) { if (e.code !== 'ENOENT') throw e; /* else pre-#11 snapshot */ }
+try { nameCategories = read(join(dataDir, 'name_categories.json')); } catch { /* pre-#11 snapshot */ }
 const categoryOf = (key) => nameCategories?.entries?.[key] ?? null;
 emit('names-top.json', allNames.slice(0, 500).map((row) => [...row, categoryOf(row[0])]));
 if (nameCategories) {
@@ -371,6 +391,163 @@ if (nameCategories) {
   });
   console.log(`categories: ${catKeys} keys in ${catShards.size} shards, ` +
     `${(catGzip / 1024).toFixed(0)} KB gzip total (lazy)`);
+}
+
+/* ---------- US states (optional split view) ----------
+   Each state is an independent comparison unit like a country: rarity
+   is recomputed within the state with the pipeline's exact formula
+   (scripts/build_data.py) — a name in n cities of the state weighs
+   1/sqrt(n) (sqrt), 1/log2(1+n) (log), 1-ln(n)/ln(N) (idf, N = cities
+   in the state); city score = 100 * mean weight over its named
+   streets. Single-city names (pure_exclusive) weigh 1. The within-US
+   scores are kept as secondary *_us fields. Length-weighted rarity
+   cannot be recomputed here (no per-street lengths in the search
+   index), so it stays a within-US aggregate, labelled as such.
+   Lazy file: only the toggle/profile routes load it. Category shares
+   use confident labels only (#11). */
+const US_STATE_CODES = {
+  Alabama: 'AL', Alaska: 'AK', Arizona: 'AZ', Arkansas: 'AR',
+  California: 'CA', Colorado: 'CO', Connecticut: 'CT', Delaware: 'DE',
+  'District of Columbia': 'DC', Florida: 'FL', Georgia: 'GA',
+  Hawaii: 'HI', Idaho: 'ID', Illinois: 'IL', Indiana: 'IN', Iowa: 'IA',
+  Kansas: 'KS', Kentucky: 'KY', Louisiana: 'LA', Maine: 'ME',
+  Maryland: 'MD', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
+  Mississippi: 'MS', Missouri: 'MO', Montana: 'MT', Nebraska: 'NE',
+  Nevada: 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ',
+  'New Mexico': 'NM', 'New York': 'NY', 'North Carolina': 'NC',
+  'North Dakota': 'ND', Ohio: 'OH', Oklahoma: 'OK', Oregon: 'OR',
+  Pennsylvania: 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC',
+  'South Dakota': 'SD', Tennessee: 'TN', Texas: 'TX', Utah: 'UT',
+  Vermont: 'VT', Virginia: 'VA', Washington: 'WA',
+  'West Virginia': 'WV', Wisconsin: 'WI', Wyoming: 'WY',
+};
+{
+  const mean = (vals) => {
+    const v = vals.filter((x) => x != null);
+    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  };
+  const med = (vals) => {
+    const v = vals.filter((x) => x != null).sort((a, b) => a - b);
+    if (!v.length) return null;
+    const m = v.length >> 1;
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  };
+  const usCities = byCountry.get('US') ?? [];
+  const usIndex = new Map(usCities.map((c, i) => [c, i]));
+  const byState = new Map();
+  for (const c of usCities) {
+    if (!byState.has(c.region)) byState.set(c.region, []);
+    byState.get(c.region).push(c);
+  }
+  const states = [...byState.entries()].map(([name, list]) => {
+    const code = must(US_STATE_CODES[name], `US state code for ${name}`);
+    const names = usStateNames.get(name) ?? new Map();
+    const topSharedState = [...names.entries()]
+      .map(([key, [display, n]]) => ({ key, name: display, n_cities: n,
+        pct_cities: r1((n / list.length) * 100) }))
+      .sort((a, b) => b.n_cities - a.n_cities || (a.key < b.key ? -1 : 1))
+      .slice(0, 15);
+    // Category distribution over confident labels, incidence-weighted.
+    const catCounts = new Map();
+    let catTotal = 0;
+    if (nameCategories) {
+      for (const [key, [, n]] of names) {
+        const entry = categoryOf(key);
+        if (!entry || entry[1] < 85) continue;
+        catCounts.set(entry[0], (catCounts.get(entry[0]) ?? 0) + n);
+        catTotal += n;
+      }
+    }
+    const categories = nameCategories && catTotal
+      ? [...catCounts.entries()]
+        .map(([i, n]) => ({ id: nameCategories.categories[i].id,
+          label: nameCategories.categories[i].label,
+          color: nameCategories.categories[i].color,
+          incidences: n, share_pct: r1((n / catTotal) * 100) }))
+        .sort((a, b) => b.incidences - a.incidences)
+      : [];
+    // Within-state rarity per city, pipeline formula (see header).
+    const logC = Math.log(Math.max(2, list.length));
+    const scored = list.map((c) => {
+      const keys = usCityKeys[usIndex.get(c)] ?? [];
+      let wSqrt = c.pure_exclusive ?? 0;      // weight 1 each
+      let wLog = c.pure_exclusive ?? 0;
+      let wIdf = c.pure_exclusive ?? 0;
+      let exclusiveState = c.pure_exclusive ?? 0;
+      for (const key of keys) {
+        const n = names.get(key)?.[1] ?? 1;    // cities in this state
+        wSqrt += 1 / Math.sqrt(n);
+        wLog += 1 / Math.log2(1 + n);
+        wIdf += 1 - Math.log(n) / logC;
+        if (n === 1) exclusiveState++;
+      }
+      if ((c.pure_exclusive ?? 0) + keys.length !== c.streets) {
+        throw new Error(`us-states street accounting broken for ${c.name}`);
+      }
+      return { c, rarity: (100 * wSqrt) / c.streets,
+        rarity_idf: (100 * wIdf) / c.streets,
+        rarity_log: (100 * wLog) / c.streets,
+        exclusive: (100 * exclusiveState) / c.streets };
+    });
+    const byRarity = [...scored].sort((a, b) => b.rarity - a.rarity);
+    const withWidth = list.filter((c) => c.mean_width != null);
+    const lats = list.map((c) => c.lat); const lons = list.map((c) => c.lon);
+    return {
+      code, name, cities: list.length,
+      total_city_streets: list.reduce((a, c) => a + c.streets, 0),
+      // distinct shared keys present + names exclusive to one US city
+      unique_norm_streets: names.size
+        + list.reduce((a, c) => a + (c.pure_exclusive ?? 0), 0),
+      median_rarity: r1(med(scored.map((x) => x.rarity))),
+      mean_rarity: r1(mean(scored.map((x) => x.rarity))),
+      median_rarity_idf: r1(med(scored.map((x) => x.rarity_idf))),
+      median_rarity_log: r1(med(scored.map((x) => x.rarity_log))),
+      median_rarity_us: r1(med(list.map((c) => c.rarity))),
+      mean_rarity_us: r1(mean(list.map((c) => c.rarity))),
+      median_rarity_len_us: r1(med(list.map((c) => c.rarity_len))),
+      median_cliche_gap_us: r1(med(list.map((c) => c.cliche_gap))),
+      mean_exclusive: r1(mean(scored.map((x) => x.exclusive))),
+      mean_exclusive_us: r1(mean(list.map((c) => c.exclusive))),
+      mean_numbered: r2(mean(list.map((c) => c.numbered))),
+      median_street_m: r1(med(list.map((c) => c.median_street_m))),
+      mean_street_m: r1(mean(list.map((c) => c.mean_street_m))),
+      median_width: r2(med(list.map((c) => c.mean_width))),
+      median_wide_pct: r2(med(list.map((c) => c.wide_pct))),
+      founded_coverage: r1((list.filter((c) => c.founded != null).length
+        / list.length) * 100),
+      width_coverage: r1((withWidth.length / list.length) * 100),
+      median_founded: med(list.map((c) => c.founded)),
+      center: [r2(med(lats)), r2(med(lons))],
+      bbox: [Math.min(...lons), Math.min(...lats),
+        Math.max(...lons), Math.max(...lats)],
+      most_unique_city: { name: byRarity[0].c.name, slug: byRarity[0].c.slug,
+        score_sqrt: r1(byRarity[0].rarity), score_us: r1(byRarity[0].c.rarity),
+        streets: byRarity[0].c.streets },
+      most_generic_city: { name: byRarity.at(-1).c.name,
+        slug: byRarity.at(-1).c.slug,
+        score_sqrt: r1(byRarity.at(-1).rarity),
+        score_us: r1(byRarity.at(-1).c.rarity),
+        streets: byRarity.at(-1).c.streets },
+      // [slug, within-state rarity, within-state exclusive %, within-US rarity]
+      city_scores: scored.map((x) => [x.c.slug, r1(x.rarity),
+        r1(x.exclusive), r1(x.c.rarity)]),
+      top_shared: topSharedState,
+      categories,
+      category_incidences_confident: catTotal,
+    };
+  }).sort((a, b) => b.cities - a.cities);
+  const usTotal = states.reduce((a, s) => a + s.cities, 0);
+  if (usTotal !== (byCountry.get('US') ?? []).length) {
+    throw new Error(`us-states city total ${usTotal} != US cities`);
+  }
+  emit('us-states.json', {
+    note: 'US cities grouped by state (region field, Overture divisions). '
+      + 'Rarity is recomputed within each state with the country formula; '
+      + '*_us fields keep the within-US scores as secondary information.',
+    total_cities: usTotal,
+    states,
+  });
+  console.log(`us-states: ${states.length} states, ${usTotal} cities`);
 }
 
 /* Footprint shards: same shardIdFor as names; key -> flat [lat, lon, ...].
