@@ -5,3 +5,8 @@ __pycache__/
 .cache/
 *.duckdb
 *.parquet
+# classification raw results/logs are large and reproducible from the API;
+# the shipped artifact is data/name_categories.json
+data/classify_pilot/results_*.jsonl
+classify_*_run.log
+classify_expand_topup.log

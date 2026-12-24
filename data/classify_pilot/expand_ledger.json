@@ -1,0 +1,11 @@
+{
+  "pilot_paid_usd": 1.28,
+  "expand_pass1_usd": 3.2803,
+  "expand_pass1_names": 191789,
+  "expand_topup_usd": 0.3968,
+  "expand_topup_names": 23142,
+  "expand_names_total": 214931,
+  "total_pilot_usd": 4.9571,
+  "budget_usd": 5.0,
+  "note": "Hard cap $5 total; estimated cost reserved before each batch, actual token cost charged after."
+}

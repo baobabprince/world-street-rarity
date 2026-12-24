@@ -9,7 +9,7 @@
  *  documented scales (not per-filter), so colours stay comparable
  *  across views and shared links. */
 
-export type SourceId = 'overture' | 'microsoft' | 'wikidata';
+export type SourceId = 'overture' | 'microsoft' | 'wikidata' | 'gemini';
 /** observed = recorded in the source; modeled = ML estimate;
  *  derived = computed by this project's pipeline from source data. */
 export type MetricKind = 'observed' | 'modeled' | 'derived';
@@ -55,6 +55,11 @@ export const SOURCE_REGISTRY: Record<SourceId, SourceInfo> = {
     id: 'wikidata', name: 'Wikidata', short: 'Wikidata',
     license: 'CC0', manifestMatch: 'Wikidata',
     description: 'Founding years, cross-language concepts and commemorated-person data, via live API enrichment.',
+  },
+  gemini: {
+    id: 'gemini', name: 'Gemini Decision 2 (Google)', short: 'Gemini Decision 2',
+    license: 'Model output; see Google terms', manifestMatch: 'Gemini',
+    description: 'Street-name category classification (#11): what a shared name form refers to (person, flora, abstract ideal…), judged from the name alone with a confidence score.',
   },
 };
 

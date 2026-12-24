@@ -1,0 +1,212 @@
+{
+  "n": 6176,
+  "accuracy": 0.8922,
+  "per_category": {
+    "person": {
+      "support": 1845,
+      "precision": 0.962,
+      "recall": 0.984,
+      "f1": 0.973
+    },
+    "place_geography": {
+      "support": 580,
+      "precision": 0.863,
+      "recall": 0.66,
+      "f1": 0.748
+    },
+    "nature_cosmos": {
+      "support": 4,
+      "precision": 0.05,
+      "recall": 1.0,
+      "f1": 0.095
+    },
+    "flora": {
+      "support": 1564,
+      "precision": 0.997,
+      "recall": 0.907,
+      "f1": 0.95
+    },
+    "fauna": {
+      "support": 6,
+      "precision": 0.667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "religion_tradition": {
+      "support": 688,
+      "precision": 0.984,
+      "recall": 0.888,
+      "f1": 0.934
+    },
+    "abstract_ideal": {
+      "support": 644,
+      "precision": 0.991,
+      "recall": 0.837,
+      "f1": 0.907
+    },
+    "civic_institution": {
+      "support": 833,
+      "precision": 0.88,
+      "recall": 0.866,
+      "f1": 0.873
+    },
+    "arts_culture": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "event_date": {
+      "support": 6,
+      "precision": 0.128,
+      "recall": 1.0,
+      "f1": 0.226
+    },
+    "number_direction": {
+      "support": 6,
+      "precision": 0.029,
+      "recall": 1.0,
+      "f1": 0.056
+    },
+    "other": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "unknown": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "top_confusions": [
+    {
+      "gold": "place_geography",
+      "pred": "number_direction",
+      "n": 175
+    },
+    {
+      "gold": "civic_institution",
+      "pred": "arts_culture",
+      "n": 54
+    },
+    {
+      "gold": "flora",
+      "pred": "civic_institution",
+      "n": 49
+    },
+    {
+      "gold": "abstract_ideal",
+      "pred": "nature_cosmos",
+      "n": 40
+    },
+    {
+      "gold": "abstract_ideal",
+      "pred": "event_date",
+      "n": 37
+    },
+    {
+      "gold": "religion_tradition",
+      "pred": "civic_institution",
+      "n": 35
+    },
+    {
+      "gold": "religion_tradition",
+      "pred": "person",
+      "n": 34
+    },
+    {
+      "gold": "flora",
+      "pred": "nature_cosmos",
+      "n": 32
+    },
+    {
+      "gold": "civic_institution",
+      "pred": "number_direction",
+      "n": 26
+    },
+    {
+      "gold": "flora",
+      "pred": "place_geography",
+      "n": 25
+    },
+    {
+      "gold": "civic_institution",
+      "pred": "place_geography",
+      "n": 18
+    },
+    {
+      "gold": "flora",
+      "pred": "unknown",
+      "n": 18
+    },
+    {
+      "gold": "abstract_ideal",
+      "pred": "person",
+      "n": 14
+    },
+    {
+      "gold": "flora",
+      "pred": "person",
+      "n": 14
+    },
+    {
+      "gold": "person",
+      "pred": "place_geography",
+      "n": 14
+    }
+  ],
+  "calibration": [
+    {
+      "range": "0.0-0.5",
+      "n": 128,
+      "accuracy": 0.359,
+      "mean_confidence": 0.412
+    },
+    {
+      "range": "0.5-0.7",
+      "n": 314,
+      "accuracy": 0.43,
+      "mean_confidence": 0.612
+    },
+    {
+      "range": "0.7-0.85",
+      "n": 418,
+      "accuracy": 0.675,
+      "mean_confidence": 0.786
+    },
+    {
+      "range": "0.85-0.95",
+      "n": 1438,
+      "accuracy": 0.91,
+      "mean_confidence": 0.913
+    },
+    {
+      "range": "0.95-1.01",
+      "n": 3878,
+      "accuracy": 0.964,
+      "mean_confidence": 0.98
+    }
+  ],
+  "ece": 0.0288,
+  "thresholds": {
+    "0.5": {
+      "coverage": 0.979,
+      "accuracy": 0.903
+    },
+    "0.7": {
+      "coverage": 0.928,
+      "accuracy": 0.929
+    },
+    "0.85": {
+      "coverage": 0.861,
+      "accuracy": 0.949
+    },
+    "0.95": {
+      "coverage": 0.628,
+      "accuracy": 0.964
+    }
+  }
+}

@@ -54,8 +54,64 @@ def _pct(part, whole):
     return round(100.0 * part / whole, 1)
 
 
+def _name_categories_meta() -> dict | None:
+    """#11 classification provenance, when data/name_categories.json exists.
+    Keyed by normalized name, so it survives geometry/data rebuilds."""
+    path = DATA_DIR / "name_categories.json"
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("meta")
+    except Exception:
+        return None
+
+
 def build_manifest(summary: dict, sha: str, built_at: str) -> dict:
     cities = summary.get("total_cities")
+    cat_meta = _name_categories_meta()
+    sources = [
+        {
+            "name": "Overture Maps (places/divisions/transportation, incl. OpenStreetMap)",
+            "version": summary.get("overture_release"),
+            "license": "ODbL / CDLA-Permissive-2.0 (per theme)",
+        },
+        {
+            "name": "Microsoft ML road detections (road widths)",
+            "version": summary.get("ms_road_detections_drop"),
+            "license": "ODbL",
+        },
+        {
+            "name": "Wikidata (concepts, founding years, gender)",
+            "version": None,
+            "license": "CC0",
+            "note": "Live API enrichment; no pinned dump version yet.",
+        },
+    ]
+    coverage_extra = {}
+    if cat_meta:
+        cov = cat_meta.get("coverage", {})
+        sources.append({
+            "name": "Gemini Decision 2 (Google) — street-name categories (#11)",
+            "version": cat_meta.get("classified_at"),
+            "license": "Model output; see Google terms",
+            "note": (
+                f"Model {cat_meta.get('model')}, confidence threshold "
+                f"{cat_meta.get('confidence_threshold')}; benchmark "
+                f"accuracy {cat_meta.get('benchmark', {}).get('accuracy_corrected')} "
+                f"on {cat_meta.get('benchmark', {}).get('gold_names')} gold names. "
+                f"{cat_meta.get('limitations', '')}"
+            ),
+        })
+        coverage_extra = {
+            "shared_name_keys": cov.get("shared_name_keys"),
+            "name_keys_classified": cov.get("keys_classified"),
+            "name_keys_classified_pct": _pct(
+                cov.get("keys_classified"), cov.get("shared_name_keys")),
+            "shared_incidences_classified_pct": _pct(
+                cov.get("incidences_classified"), cov.get("shared_incidences")),
+            "shared_incidences_confident_pct": _pct(
+                cov.get("incidences_confident"), cov.get("shared_incidences")),
+        }
     return {
         "dataset": "world-street-rarity",
         "dataset_version": (
@@ -66,24 +122,7 @@ def build_manifest(summary: dict, sha: str, built_at: str) -> dict:
         "built_at": built_at,
         "snapshot_date": summary.get("updated_at"),
         "code_revision": sha,
-        "sources": [
-            {
-                "name": "Overture Maps (places/divisions/transportation, incl. OpenStreetMap)",
-                "version": summary.get("overture_release"),
-                "license": "ODbL / CDLA-Permissive-2.0 (per theme)",
-            },
-            {
-                "name": "Microsoft ML road detections (road widths)",
-                "version": summary.get("ms_road_detections_drop"),
-                "license": "ODbL",
-            },
-            {
-                "name": "Wikidata (concepts, founding years, gender)",
-                "version": None,
-                "license": "CC0",
-                "note": "Live API enrichment; no pinned dump version yet.",
-            },
-        ],
+        "sources": sources,
         "inclusion_thresholds": {
             "min_population": summary.get("min_population"),
             "min_streets": summary.get("min_streets"),
@@ -100,6 +139,7 @@ def build_manifest(summary: dict, sha: str, built_at: str) -> dict:
             "cities_with_road_width": summary.get("total_with_road_width"),
             "cities_with_road_width_pct": _pct(
                 summary.get("total_with_road_width"), cities),
+            **coverage_extra,
         },
     }
 

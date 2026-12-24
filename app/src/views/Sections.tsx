@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import {
   loadCitiesMid, loadSummary, loadTopNames, loadConcepts, loadCountriesFull,
+  loadCategoriesSummary,
   type ConceptsData, type CountryFull,
-  type CityRow, type NameRow, type SlimSummary,
+  type CityRow, type NameRow, type SlimSummary, type CategoriesSummary,
 } from '../data/client';
+import { categoryLabel, categoryShares, isConfident } from '../lib/categories';
 import { fmt, PageHead, Skeleton } from '../components/ui';
 import {
   METRICS, COUNTRY_METRICS, SOURCE_REGISTRY, KIND_LABEL,
@@ -18,11 +20,17 @@ export function Names() {
   const [top, setTop] = useState<NameRow[] | null>(null);
   const [concepts, setConcepts] = useState<ConceptsData | null>(null);
   const [summary, setSummary] = useState<SlimSummary | null>(null);
+  const [catSummary, setCatSummary] = useState<CategoriesSummary | null>(null);
+  const [catFilter, setCatFilter] = useState<number | null>(null);
   useEffect(() => {
     loadTopNames().then(setTop).catch(() => {});
     loadConcepts().then(setConcepts).catch(() => {});
     loadSummary().then(setSummary).catch(() => {});
+    loadCategoriesSummary().then(setCatSummary).catch(() => {});
   }, []);
+  const filteredTop = (top ?? []).filter((r) =>
+    catFilter == null || (r[6] != null && r[6][0] === catFilter
+      && isConfident(r[6], catSummary?.meta.confidence_threshold)));
   const topConcepts = [...(concepts?.concepts ?? [])].sort((a, b) => b.n_countries - a.n_countries).slice(0, 24);
   return (
     <main>
@@ -49,24 +57,81 @@ export function Names() {
             </div>
           )}
         </section>
+        {catSummary && (
+          <section>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: 6 }}>What the repeated names refer to</h2>
+            <p class="muted" style={{ marginTop: 0 }}>
+              {fmt(catSummary.meta.coverage.keys_classified)} of{' '}
+              {fmt(catSummary.meta.coverage.shared_name_keys)} shared name forms classified
+              by {catSummary.meta.model} ({catSummary.meta.classified_at}), most repeated
+              first — that is{' '}
+              {Math.round(100 * catSummary.meta.coverage.incidences_confident
+                / catSummary.meta.coverage.shared_incidences)}% of all shared-name
+              city incidences at ≥{Math.round(catSummary.meta.confidence_threshold * 100)}%
+              confidence. Bars: share of confident incidences. <a href="#/method">Method &amp; limits</a>
+            </p>
+            <div class="panel">
+              <div class="cliche-list">
+                {categoryShares(catSummary).map(({ cat, names, share }) => (
+                  <div class="cliche-row" key={cat.id}>
+                    <span class="cliche-name" style={{ color: cat.color }}>{cat.label}</span>
+                    <span class="cliche-track">
+                      <i style={{ width: `${Math.max(1, share * 100)}%`, background: cat.color }} />
+                    </span>
+                    <span class="num muted">{(share * 100).toFixed(1)}% · {fmt(names)} names</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
         <section>
           <h2 style={{ fontSize: '1.5rem', marginBottom: 12 }}>Most repeated name forms</h2>
+          {catSummary && (
+            <p style={{ marginTop: 0 }}>
+              <button type="button" class={catFilter == null ? 'chip chip-active' : 'chip'}
+                aria-pressed={catFilter == null} onClick={() => setCatFilter(null)}>All</button>
+              {catSummary.categories.map((cat, i) => (
+                <button type="button" key={cat.id}
+                  class={catFilter === i ? 'chip chip-active' : 'chip'}
+                  aria-pressed={catFilter === i}
+                  onClick={() => setCatFilter(catFilter === i ? null : i)}>
+                  <span style={{ color: cat.color }}>●</span> {cat.label}
+                </button>
+              ))}
+            </p>
+          )}
         {!top ? <Skeleton lines={8} /> : (
           <div class="panel" style={{ padding: 8 }}>
             <table class="data">
-              <thead><tr><th>#</th><th>Street name</th><th class="n">Cities</th><th class="n">Countries</th><th>Strongest in</th></tr></thead>
+              <thead><tr><th>#</th><th>Street name</th>{catSummary && <th>Refers to</th>}<th class="n">Cities</th><th class="n">Countries</th><th>Strongest in</th></tr></thead>
               <tbody>
-                {top.slice(0, 50).map((r, i) => (
+                {filteredTop.slice(0, 50).map((r) => {
+                  const cat = catSummary ? categoryLabel(catSummary.categories, r[6]) : null;
+                  const confident = isConfident(r[6], catSummary?.meta.confidence_threshold);
+                  return (
                   <tr key={r[0]}>
-                    <td class="num muted">{i + 1}</td>
+                    <td class="num muted">{r[5]}</td>
                     <td><a dir="auto" href={`#/name/${encodeURIComponent(r[0])}`}>{r[1]}</a></td>
+                    {catSummary && (
+                      <td>{cat
+                        ? <span style={{ color: cat.color }}>{cat.label}{confident ? '' : ' (?)'}</span>
+                        : <span class="no-data">Not classified</span>}</td>
+                    )}
                     <td class="n num">{fmt(r[2])}</td>
                     <td class="n num">{fmt(r[3])}</td>
                     <td>{r[4].map(([cc, n]) => `${cc} (${fmt(n)})`).join(' · ')}</td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
+            {catFilter != null && (
+              <p class="muted small" style={{ padding: '8px 14px' }}>
+                {fmt(filteredTop.length)} of the top 500 name forms are confidently{' '}
+                {catSummary?.categories[catFilter]?.label}; showing the first 50.
+              </p>
+            )}
           </div>
         )}
         </section>
@@ -150,10 +215,12 @@ const methodSections = (widthPct: string, foundedPct: string): [string, string][
 export function Method({ query = '' }: { query?: string }) {
   const [summary, setSummary] = useState<SlimSummary | null>(null);
   const [countries, setCountries] = useState<CountryFull[] | null>(null);
+  const [catSummary, setCatSummary] = useState<CategoriesSummary | null>(null);
   const [sortKey, setSortKey] = useState<'cities' | 'streets' | 'founded' | 'width'>('cities');
   useEffect(() => {
     loadSummary().then(setSummary).catch(() => {});
     loadCountriesFull().then(setCountries).catch(() => {});
+    loadCategoriesSummary().then(setCatSummary).catch(() => {});
   }, []);
   useEffect(() => {
     if (parseQuery(query, { section: { default: '', parse: (r) => r } }).section === 'sources') {
@@ -186,6 +253,29 @@ export function Method({ query = '' }: { query?: string }) {
           <section class="panel" key={h}><h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>{h}</h2>
             <p class="muted" style={{ margin: 0 }}>{b}</p></section>
         ))}
+        {catSummary && (
+          <section class="panel" id="name-categories">
+            <h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>Name categories — modeled, partial</h2>
+            <p class="muted" style={{ margin: 0 }}>
+              Each classified shared name form carries one of 13 categories for what it
+              refers to (person, place, flora, abstract ideal…), assigned by{' '}
+              {catSummary.meta.model} from the name alone on {catSummary.meta.classified_at},
+              most repeated names first. Coverage:{' '}
+              {fmt(catSummary.meta.coverage.keys_classified)} of{' '}
+              {fmt(catSummary.meta.coverage.shared_name_keys)} shared name forms, covering{' '}
+              {Math.round(100 * catSummary.meta.coverage.incidences_classified
+                / catSummary.meta.coverage.shared_incidences)}% of shared-name city
+              incidences ({Math.round(100 * catSummary.meta.coverage.incidences_confident
+                / catSummary.meta.coverage.shared_incidences)}% at ≥
+              {Math.round(catSummary.meta.confidence_threshold * 100)}% confidence).
+              Quality was measured against {fmt(catSummary.meta.benchmark.gold_names)}{' '}
+              independently labeled names: {(catSummary.meta.benchmark.accuracy_corrected * 100).toFixed(0)}%
+              accuracy, {(catSummary.meta.benchmark.run_agreement * 100).toFixed(1)}% agreement
+              between two runs; at the confidence threshold, {catSummary.meta.benchmark.at_threshold}.
+              {' '}{catSummary.meta.limitations} Unclassified names show as such, never guessed.
+            </p>
+          </section>
+        )}
         <section class="panel" id="sources">
           <h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>Source registry — every metric, traced</h2>
           <p class="muted" style={{ marginTop: 0 }}>
