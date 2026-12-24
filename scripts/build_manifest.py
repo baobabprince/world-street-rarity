@@ -28,8 +28,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 
-SCHEMA_VERSION = 1
-METRIC_VERSION = 1
+# v2 (#8 geometry fix): street aggregation scoped to the active urban
+# core; cities gain a vast_territory flag. Values move, hence both bump.
+SCHEMA_VERSION = 2
+METRIC_VERSION = 2
 
 
 def git_sha(root: Path = ROOT) -> str:

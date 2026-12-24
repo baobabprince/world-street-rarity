@@ -3,6 +3,7 @@
 dual-carriageway-corrected street lengths from Overture Maps via DuckDB."""
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -11,13 +12,20 @@ from pathlib import Path
 from typing import Any
 
 import duckdb
+import pandas as pd
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from normalize import resolve_country_lang_tags  # noqa: E402
-from overture_fast import fetch_segments_for_cities, local_division_cache_paths  # noqa: E402
+from overture_fast import (  # noqa: E402
+    fetch_building_centroids,
+    fetch_segments_for_cities,
+    local_division_cache_paths,
+)
+from urban_core import (FALLBACK_MIN_NAMES, building_core_mask,
+                        building_core_points, fallback_union_mask)  # noqa: E402
 
 ROOT = SCRIPT_DIR.parent
 CACHE_DIR = ROOT / ".cache"
@@ -26,7 +34,279 @@ _LANG_TAG_RE = re.compile(r"^[a-z]{2,3}$")
 
 def lang_pairs_cache_path(code: str, release: str) -> Path:
     """Return the Parquet cache path for per-language name pairs."""
-    return CACHE_DIR / f"{code}_{release}_lang_pairs_v4.parquet"
+    return CACHE_DIR / f"{code}_{release}_lang_pairs_v6.parquet"
+
+
+def cities_cache_path(code: str, release: str) -> Path:
+    """Cities Parquet cache (v4: adds vast_territory flag, #8)."""
+    return CACHE_DIR / f"{code}_{release}_cities_v4.parquet"
+
+
+def streets_cache_path(code: str, release: str) -> Path:
+    """Streets Parquet cache (v6: soft-grid core + building fallback, #8)."""
+    return CACHE_DIR / f"{code}_{release}_streets_v6.parquet"
+
+
+def core_stats_path(code: str, release: str) -> Path:
+    """Per-country urban-core extraction stats (JSON sidecar, #8 report)."""
+    return CACHE_DIR / f"{code}_{release}_core_stats_v6.json"
+
+
+# --- Urban-core scoping (#8) -------------------------------------------------
+# Huge rural administrative polygons (county_spatial / region_spatial) pull
+# long inter-city highways into per-city street lengths. Street aggregation
+# is therefore restricted to segments whose midpoint cell lies within the
+# active urban core: 250m cells with >=2 segments (the pilot's soft grid
+# rule), expanded by a 500m (2-cell) buffer. The older built-area cell
+# rule (>=2 names OR >=300m) is NOT reused here: a single long rural
+# segment contributes its whole length to its midpoint cell, so it would
+# self-activate and survive the filter. Built-area computation itself is
+# unchanged, so built_share_pct stays comparable with the baseline.
+#
+# Cities the soft grid would push below the inclusion street count fall
+# back to a DBSCAN core of Overture building centroids (fallback_union,
+# scripts/urban_core.py): strong filtering for cities that survive it,
+# buildings only rescue cities the grid would have excluded entirely.
+# A city/country with no building data simply keeps the grid result.
+CORE_BUFFER_CELLS = 2  # 2 x 250m = 500m buffer around active cells
+CORE_MIN_CELL_SEGMENTS = 2
+
+# Vast non-urban territories are flagged (not dropped: the town is real,
+# only its polygon is not municipal). Criterion from issue #8.
+VAST_MUNI_AREA_KM2 = 25_000.0
+VAST_BUILT_SHARE_PCT = 0.2
+
+
+def _core_roads_sql(source_table: str, partition_cols: str = "") -> str:
+    """SQL creating temp table `core_roads` from a joined-roads table.
+
+    The source table must have city_id, street_name, gx, gy columns (plus
+    any payload columns, carried through). `partition_cols` is an optional
+    comma-separated prefix (e.g. "country,") for tables spanning several
+    countries, so cells never leak across partitions.
+    """
+    part = f"{partition_cols} " if partition_cols else ""
+    join_part = "".join(
+        f"AND r.{c.strip()} = e.{c.strip()} "
+        for c in partition_cols.split(",") if c.strip()
+    )
+    return f"""
+        CREATE TEMP TABLE core_roads AS
+        WITH cells AS (
+            SELECT {part}city_id, gx, gy,
+                   COUNT(DISTINCT street_name) AS cell_streets,
+                   COUNT(*) AS cell_segments
+            FROM {source_table}
+            GROUP BY {part}city_id, gx, gy
+        ),
+        active AS (
+            SELECT {part}city_id, gx, gy
+            FROM cells
+            WHERE cell_segments >= {CORE_MIN_CELL_SEGMENTS}
+        ),
+        expanded AS (
+            SELECT DISTINCT {part}city_id, gx + dx AS gx, gy + dy AS gy
+            FROM active
+            CROSS JOIN (SELECT unnest(range(-{CORE_BUFFER_CELLS}, {CORE_BUFFER_CELLS + 1})) AS dx) AS xs
+            CROSS JOIN (SELECT unnest(range(-{CORE_BUFFER_CELLS}, {CORE_BUFFER_CELLS + 1})) AS dy) AS ys
+        )
+        SELECT r.*
+        FROM {source_table} r
+        JOIN expanded e
+          ON {join_part}r.city_id = e.city_id AND r.gx = e.gx AND r.gy = e.gy
+        """
+
+
+def _apply_building_fallback(con, code: str, release: str,
+                             force: bool = False) -> dict[str, Any]:
+    """Rescue cities the soft grid pushes below the inclusion street count.
+
+    ``joined_roads`` (all segments, with seg_id/mid_lon/mid_lat/city_lat)
+    and ``core_roads`` (soft-grid survivors) must exist, as must
+    ``cities_geom`` for building assignment. Extra segments kept by the
+    building core are inserted into ``core_roads``. Returns stats for the
+    per-country sidecar; on any building-fetch failure the grid result
+    stands and the error is recorded instead of raised.
+    """
+    grid_names = dict(con.execute(
+        "SELECT city_id, COUNT(DISTINCT street_name) FROM core_roads "
+        "GROUP BY city_id").fetchall())
+    city_rows = con.execute(
+        "SELECT city_id, MIN(mid_lon), MAX(mid_lon), MIN(mid_lat), "
+        "MAX(mid_lat), ANY_VALUE(city_lat) FROM joined_roads "
+        "GROUP BY city_id").fetchall()
+    fallback = sorted(
+        (r for r in city_rows
+         if grid_names.get(r[0], 0) < FALLBACK_MIN_NAMES),
+        key=lambda r: r[0])
+    stats: dict[str, Any] = {
+        "fallback_cities": len(fallback),
+        "fallback_city_ids": [r[0] for r in fallback],
+        "grid_names_fallback": {r[0]: int(grid_names.get(r[0], 0))
+                                for r in fallback},
+        "buildings_status": "not_needed" if not fallback else "pending",
+        "no_building_cities": [],
+        "no_building_core_cities": [],
+        "rescued_candidates": 0,
+        "fallback_segments_added": 0,
+        "buildings_downloaded_mb": 0.0,
+    }
+    if not fallback:
+        return stats
+    fallback_ids = [r[0] for r in fallback]
+    try:
+        bldg_cache = CACHE_DIR / f"{code}_{release}_fallback_buildings_v1.parquet"
+        parts_dir = CACHE_DIR / f"{code}_{release}_bldg_parts"
+        if bldg_cache.exists() and not force:
+            bldg_source = f"read_parquet('{bldg_cache}')"
+            stats["buildings_status"] = "cached"
+        else:
+            # Process fallback cities in small groups: dense countries
+            # (IN/JP) have >100M building centroids in total and holding
+            # them all OOMs the worker. Per group, fetch centroids for
+            # just those cities' boxes (row-group cache is shared),
+            # assign to polygons aggregated to ~50m weighted cells
+            # (the building core clusters 50m cells anyway), then free.
+            parts_dir.mkdir(parents=True, exist_ok=True)
+            downloaded = 0
+            group = 10
+            for g in range(0, len(fallback), group):
+                if (parts_dir / f"group_{g}.done").exists() and not force:
+                    continue
+                rows_g = fallback[g:g + group]
+                boxes = [(float(r[1]) - 0.01, float(r[3]) - 0.01,
+                          float(r[2]) + 0.01, float(r[4]) + 0.01)
+                         for r in rows_g]
+                lon, lat, dl = fetch_building_centroids(
+                    release, boxes, label=code)
+                downloaded += dl
+                con.register("fallback_ids", pd.DataFrame(
+                    {"city_id": [r[0] for r in rows_g]}))
+                step = 2_000_000
+                for i in range(0, len(lon), step):
+                    pts = pd.DataFrame(
+                        {"lon": lon[i:i + step],
+                         "lat": lat[i:i + step]}).drop_duplicates()
+                    con.register("bldg_pts", pts)
+                    part = con.execute(
+                        """
+                        SELECT c.city_id,
+                               (FLOOR(p.lon / 0.000449) + 0.5) * 0.000449
+                                   AS lon,
+                               (FLOOR(p.lat / 0.000449) + 0.5) * 0.000449
+                                   AS lat,
+                               COUNT(*) AS weight
+                        FROM cities_geom c
+                        JOIN fallback_ids f ON f.city_id = c.city_id
+                        JOIN bldg_pts p
+                          ON p.lon >= c.bbox.xmin AND p.lon <= c.bbox.xmax
+                         AND p.lat >= c.bbox.ymin AND p.lat <= c.bbox.ymax
+                         AND ST_Within(ST_Point(p.lon, p.lat), c.geom)
+                        GROUP BY 1, 2, 3
+                        """).fetchdf()
+                    if len(part):
+                        part.to_parquet(
+                            parts_dir / f"part_{g}_{i}.parquet")
+                    del part
+                    con.unregister("bldg_pts")
+                    del pts
+                con.unregister("fallback_ids")
+                del lon, lat
+                (parts_dir / f"group_{g}.done").write_text("ok")
+            stats["buildings_downloaded_mb"] = round(downloaded / 1e6, 1)
+            part_files = sorted(parts_dir.glob("part_*.parquet"))
+            if part_files:
+                files_sql = ", ".join(
+                    "'" + str(f).replace("'", "''") + "'"
+                    for f in part_files)
+                bldg_source = f"read_parquet([{files_sql}])"
+            else:
+                bldg_source = None
+            stats["buildings_status"] = "fetched"
+    except Exception as exc:  # no building data: grid result stands
+        stats["buildings_status"] = "error"
+        stats["buildings_error"] = f"{type(exc).__name__}: {exc}"
+        stats["no_building_cities"] = fallback_ids
+        print(f"[{code}] Building fallback unavailable ({exc}); "
+              f"keeping soft-grid result for {len(fallback)} cities",
+              flush=True)
+        return stats
+
+    have_bldg = set()
+    if bldg_source:
+        have_bldg = {r[0] for r in con.execute(
+            f"SELECT DISTINCT city_id FROM {bldg_source}").fetchall()}
+    stats["no_building_cities"] = [c for c in fallback_ids
+                                   if c not in have_bldg]
+    con.register("fallback_ids", pd.DataFrame({"city_id": fallback_ids}))
+    segs = con.execute(
+        "SELECT j.seg_id, j.city_id, j.street_name, j.city_lat, "
+        "j.mid_lon, j.mid_lat, "
+        "(c.seg_id IS NOT NULL) AS in_grid "
+        "FROM joined_roads j "
+        "JOIN fallback_ids f ON f.city_id = j.city_id "
+        "LEFT JOIN core_roads c ON c.seg_id = j.seg_id").fetchdf()
+    con.unregister("fallback_ids")
+    if segs.empty:
+        return stats
+    grid_keep = segs["in_grid"].to_numpy(dtype=bool)
+    # Stream building cells city by city: dense countries have tens of
+    # millions of cells and loading them all OOMs the worker.
+    cores: dict = {}
+    if bldg_source:
+        segs_by_city = dict(tuple(segs.groupby("city_id")))
+        for cid in fallback_ids:
+            if cid not in have_bldg or cid not in segs_by_city:
+                continue
+            cells = con.execute(
+                f"SELECT city_id, lon, lat, SUM(weight) AS weight "
+                f"FROM {bldg_source} WHERE city_id = ? "
+                f"GROUP BY 1, 2, 3", [cid]).fetchdf()
+            cores.update(building_core_points(segs_by_city[cid], cells))
+            del cells
+    bldg_keep = building_core_mask(
+        segs, pd.DataFrame(columns=["city_id", "lon", "lat"]), cores=cores)
+    # Persist the assigned-cells cache and clean parts (fetched path).
+    if stats["buildings_status"] == "fetched":
+        if bldg_source:
+            con.execute(
+                f"COPY (SELECT city_id, lon, lat, SUM(weight) AS weight "
+                f"FROM {bldg_source} GROUP BY 1, 2, 3) "
+                f"TO '{bldg_cache}' (FORMAT PARQUET)")
+        else:
+            pd.DataFrame(columns=["city_id", "lon", "lat", "weight"]
+                         ).to_parquet(bldg_cache)
+        for f in parts_dir.glob("*"):
+            f.unlink()
+    final_keep = fallback_union_mask(segs, grid_keep, bldg_keep)
+    extra_ids = segs.loc[final_keep & ~grid_keep, "seg_id"].tolist()
+    if extra_ids:
+        con.register("extra_ids", pd.DataFrame({"seg_id": extra_ids}))
+        con.execute(
+            "INSERT INTO core_roads SELECT j.* FROM joined_roads j "
+            "JOIN extra_ids e ON e.seg_id = j.seg_id")
+        con.unregister("extra_ids")
+    stats["fallback_segments_added"] = len(extra_ids)
+    final_names = (segs[final_keep].groupby("city_id")["street_name"]
+                   .nunique().to_dict())
+    stats["final_names_fallback"] = {c: int(final_names.get(c, 0))
+                                     for c in fallback_ids}
+    stats["rescued_candidates"] = sum(
+        1 for c in fallback_ids
+        if final_names.get(c, 0) >= FALLBACK_MIN_NAMES)
+    # Cities with buildings but no dense cluster kept nothing extra.
+    bldg_kept_cities = set(segs.loc[bldg_keep, "city_id"].unique())
+    stats["no_building_core_cities"] = [
+        c for c in fallback_ids
+        if c in have_bldg and c not in bldg_kept_cities]
+    print(f"[{code}] Building fallback: {len(fallback)} cities below "
+          f"{FALLBACK_MIN_NAMES} grid names, "
+          f"{stats['rescued_candidates']} rescued to >={FALLBACK_MIN_NAMES}, "
+          f"+{len(extra_ids):,} segments, "
+          f"{len(stats['no_building_cities'])} without buildings",
+          flush=True)
+    return stats
+
 
 # Real urban street classes only (exclude motorway, trunk, service, footway, cycleway, path, track, steps)
 URBAN_ROAD_CLASSES = (
@@ -43,13 +323,15 @@ ONEWAY_EXPR = (
 
 def _connect() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
-    threads = min(16, max(4, os.cpu_count() or 4))
+    threads = min(4, max(2, os.cpu_count() or 4))
     con.execute(
         "INSTALL spatial; LOAD spatial; "
         "INSTALL httpfs; LOAD httpfs; "
         "SET s3_region='us-west-2'; "
         "SET geometry_always_xy = true; "
-        f"SET threads = {threads};"
+        f"SET threads = {threads}; "
+        "SET memory_limit = '2GB'; "
+        "SET temp_directory = '.cache/duckdb_tmp';"
     )
     return con
 
@@ -208,9 +490,13 @@ def _build_cities_sql(
 
     region_filter_d = f"AND d.region = '{overture_region}'" if overture_region else ""
     region_filter_a = f"AND a.region = '{overture_region}'" if overture_region else ""
+    # Overlap, not containment: multipolygon divisions with distant
+    # islands/exclaves (City of Cape Town incl. Prince Edward Islands,
+    # Valparaiso incl. Juan Fernandez) have bboxes far outside the
+    # country box and containment silently dropped those cities (#8).
     div_bbox_filter = (
-        f"AND d.bbox.xmin >= {px1} AND d.bbox.xmax <= {px2}\n"
-        f"                  AND d.bbox.ymin >= {py1} AND d.bbox.ymax <= {py2}"
+        f"AND d.bbox.xmax >= {px1} AND d.bbox.xmin <= {px2}\n"
+        f"                  AND d.bbox.ymax >= {py1} AND d.bbox.ymin <= {py2}"
     )
     exclude_filter_d = ""
     if exclude_names:
@@ -264,8 +550,8 @@ def _build_cities_sql(
     )
 
     area_bbox_filter = (
-        f"AND a.bbox.xmin >= {px1} AND a.bbox.xmax <= {px2}\n"
-        f"             AND a.bbox.ymin >= {py1} AND a.bbox.ymax <= {py2}"
+        f"AND a.bbox.xmax >= {px1} AND a.bbox.xmin <= {px2}\n"
+        f"             AND a.bbox.ymax >= {py1} AND a.bbox.ymin <= {py2}"
     )
 
     unify_parts: list[str] = []
@@ -342,8 +628,8 @@ def _build_cities_sql(
                           AND l2.region = '{rc_esc}'
                           AND l2.subtype = 'locality'
                           AND l2.population >= {min_population}
-                          AND l2.bbox.xmin >= {px1} AND l2.bbox.xmax <= {px2}
-                          AND l2.bbox.ymin >= {py1} AND l2.bbox.ymax <= {py2}
+                          AND l2.bbox.xmax >= {px1} AND l2.bbox.xmin <= {px2}
+                          AND l2.bbox.ymax >= {py1} AND l2.bbox.ymin <= {py2}
                     )
                 )"""
                 )
@@ -781,11 +1067,11 @@ def extract_country(
         if not _LANG_TAG_RE.match(lg):
             raise ValueError(f"Invalid language tag {lg!r} for {code}")
 
-    cities_pq = CACHE_DIR / f"{code}_{release}_cities_v3.parquet"
-    streets_pq = CACHE_DIR / f"{code}_{release}_streets_v4.parquet"
+    cities_pq = cities_cache_path(code, release)
+    streets_pq = streets_cache_path(code, release)
     pairs_pq: Path | None = lang_pairs_cache_path(code, release) if len(lang_tags) >= 2 else None
     if not force and cities_pq.exists() and streets_pq.exists() and (pairs_pq is None or pairs_pq.exists()):
-        print(f"[{code}] Using cached v4 Overture Parquet files", flush=True)
+        print(f"[{code}] Using cached v6 Overture Parquet files", flush=True)
         return cities_pq, streets_pq
 
     area_mode = country_cfg.get("area_mode", "locality")
@@ -831,14 +1117,19 @@ def extract_country(
     )
     seg_source: str | list[str] = [p.as_posix() for p in local_seg_paths] if local_seg_paths else []
 
+    con.execute("CREATE SEQUENCE seg_seq")
     con.execute(
         f"""
         CREATE TEMP TABLE joined_roads (
+            seg_id BIGINT,
             city_id VARCHAR,
             street_name VARCHAR{lang_schema_cols},
             adj_len_m DOUBLE,
             gx BIGINT,
-            gy BIGINT
+            gy BIGINT,
+            mid_lon DOUBLE,
+            mid_lat DOUBLE,
+            city_lat DOUBLE
         )
         """
     )
@@ -875,7 +1166,8 @@ def extract_country(
                 roads AS (
 {band_sql}
                 )
-                SELECT c.city_id,
+                SELECT nextval('seg_seq') AS seg_id,
+                       c.city_id,
                        r.street_name,{joined_lang_cols}
                        CASE
                          WHEN r.road_class IN ('primary', 'secondary', 'tertiary')
@@ -884,7 +1176,8 @@ def extract_country(
                          ELSE ST_Length_Spheroid(r.geometry)
                        END AS adj_len_m,
                        CAST(FLOOR(r.mid_lon * 111320.0 * COS(RADIANS(c.lat)) / 250.0) AS BIGINT) AS gx,
-                       CAST(FLOOR(r.mid_lat * 111320.0 / 250.0) AS BIGINT) AS gy
+                       CAST(FLOOR(r.mid_lat * 111320.0 / 250.0) AS BIGINT) AS gy,
+                       r.mid_lon, r.mid_lat, c.lat AS city_lat
                 FROM band_cities c
                 JOIN roads r
                   ON ST_Within(r.pt, c.geom)
@@ -893,7 +1186,36 @@ def extract_country(
             if len(road_bboxes) > 1:
                 print(f"[{code}]   Band {bi + 1}/{len(road_bboxes)} ({bx1}..{bx2}, {by1}..{by2}) done in {time.time() - tb:.1f}s", flush=True)
 
-    # Save cities with BOTH muni_area_km2 and built_area_km2 (active 250m x 250m urban cells: >=2 streets OR >=300m road)
+    # Urban-core scoping (#8): soft-grid core (active 250m cells + 500m
+    # buffer), then building-core fallback for cities it would exclude.
+    con.execute(_core_roads_sql("joined_roads"))
+    n_seg_all, n_seg_grid = con.execute(
+        "SELECT (SELECT COUNT(*) FROM joined_roads), "
+        "(SELECT COUNT(*) FROM core_roads)").fetchone()
+    core_stats = _apply_building_fallback(con, code, release, force=force)
+    n_seg_core, n_cities_core = con.execute(
+        "SELECT COUNT(*), COUNT(DISTINCT city_id) FROM core_roads").fetchone()
+    core_stats.update({
+        "code": code,
+        "release": release,
+        "cities_with_polygons": int(n_cities),
+        "segments_all": int(n_seg_all),
+        "segments_grid": int(n_seg_grid),
+        "segments_final": int(n_seg_core),
+        "cities_in_core": int(n_cities_core),
+    })
+    core_stats_path(code, release).write_text(
+        json.dumps(core_stats), encoding="utf-8")
+    print(
+        f"[{code}] Urban-core filter: kept {n_seg_core:,}/{n_seg_all:,} segments "
+        f"({(100.0 * n_seg_core / n_seg_all if n_seg_all else 0):.1f}%) "
+        f"across {n_cities_core}/{n_cities} cities",
+        flush=True,
+    )
+
+    # Save cities with BOTH muni_area_km2 and built_area_km2 (active 250m x 250m urban cells: >=2 streets OR >=300m road).
+    # Built area is computed from ALL joined roads (unchanged from baseline);
+    # vast_territory flags extreme non-municipal polygons (#8).
     con.execute(
         f"""
         COPY (
@@ -909,18 +1231,25 @@ def extract_country(
                        ROUND(COUNT(*) FILTER (WHERE cell_streets >= 2 OR cell_m >= 300.0) * 0.0625, 2) AS raw_built_km2
                 FROM cells
                 GROUP BY city_id
+            ),
+            city_areas AS (
+                SELECT c.city_id, c.name, c.local_name, c.region, c.population,
+                       c.muni_area_km2,
+                       ROUND(LEAST(c.muni_area_km2, GREATEST(0.06, COALESCE(b.raw_built_km2, 0.06))), 2) AS built_area_km2,
+                       c.lat, c.lon
+                FROM cities_geom c
+                LEFT JOIN built b ON b.city_id = c.city_id
             )
-            SELECT c.city_id, c.name, c.local_name, c.region, c.population,
-                   c.muni_area_km2,
-                   ROUND(LEAST(c.muni_area_km2, GREATEST(0.06, COALESCE(b.raw_built_km2, 0.06))), 2) AS built_area_km2,
-                   c.lat, c.lon
-            FROM cities_geom c
-            LEFT JOIN built b ON b.city_id = c.city_id
+            SELECT *,
+                   (muni_area_km2 > {VAST_MUNI_AREA_KM2}
+                    AND built_area_km2 / NULLIF(muni_area_km2, 0) * 100.0 < {VAST_BUILT_SHARE_PCT}) AS vast_territory
+            FROM city_areas
         ) TO '{cities_pq.as_posix()}' (FORMAT PARQUET)
         """
     )
 
-    # Save deduplicated (city_id, raw street_name, [lang_names...,] adj_len_m)
+    # Save deduplicated (city_id, raw street_name, [lang_names...,] adj_len_m),
+    # aggregated over the urban core only (#8).
     agg_lang_cols = "".join(
         f", ANY_VALUE(name_{lg}) FILTER (WHERE name_{lg} IS NOT NULL) AS name_{lg}"
         for lg in lang_tags
@@ -929,7 +1258,7 @@ def extract_country(
         f"""
         COPY (
             SELECT city_id, street_name{agg_lang_cols}, ROUND(SUM(adj_len_m), 1) AS len_m
-            FROM joined_roads
+            FROM core_roads
             GROUP BY city_id, street_name
         ) TO '{streets_pq.as_posix()}' (FORMAT PARQUET)
         """
@@ -939,23 +1268,51 @@ def extract_country(
     print(f"[{code}] Extracted {n_pairs:,} adjusted (city, street, len_m) rows + built_area_km2 in {time.time() - t1:.1f}s", flush=True)
 
     if pairs_pq is not None:
+        # Pairs are unification evidence, not streets: derive them from
+        # every segment in the country bbox, not just core/city segments.
+        # Bridging tuples often sit in municipalities excluded from the
+        # city set (e.g. Molenstraat/Rue du Moulin in Brussels communes
+        # with no recorded population); restricting to joined_roads
+        # silently breaks those equivalences.
         t2 = time.time()
         lang_select = ", ".join(f"name_{lg}" for lg in lang_tags)
         tag_count_expr = " + ".join(
             f"(CASE WHEN name_{lg} IS NOT NULL THEN 1 ELSE 0 END)" for lg in lang_tags
         )
+        band_selects = []
+        if seg_source:
+            band_starts = {b[0] for b in road_bboxes}
+            for bx1, by1, bx2, by2 in road_bboxes:
+                lon_op = ("<" if (len(road_bboxes) > 1 and bx2 in band_starts
+                                  and bx2 != bx1) else "<=")
+                mid_filter = (
+                    f"(s.bbox.xmin + s.bbox.xmax) / 2.0 >= {bx1} "
+                    f"AND (s.bbox.xmin + s.bbox.xmax) / 2.0 {lon_op} {bx2} "
+                    f"AND (s.bbox.ymin + s.bbox.ymax) / 2.0 >= {by1} "
+                    f"AND (s.bbox.ymin + s.bbox.ymax) / 2.0 <= {by2}")
+                band_selects.append(_road_band_select(
+                    seg_source, bx1, by1, bx2, by2,
+                    mid_lon_filter=mid_filter,
+                    pad=0.1 if len(road_bboxes) > 1 else 0.0,
+                    lang_tags=lang_tags))
+        inner = " UNION ALL ".join(
+            f"SELECT street_name, {lang_select} FROM ({b})"
+            for b in band_selects) or (
+            f"SELECT NULL AS street_name, "
+            + ", ".join(f"NULL AS name_{lg}" for lg in lang_tags)
+            + " WHERE false")
         con.execute(
             f"""
             COPY (
                 SELECT street_name, {lang_select}
-                FROM joined_roads
+                FROM ({inner})
                 WHERE ({tag_count_expr}) >= 2
                 GROUP BY street_name, {lang_select}
             ) TO '{pairs_pq.as_posix()}' (FORMAT PARQUET)
             """
         )
         n_multi = con.execute(f"SELECT COUNT(*) FROM read_parquet('{pairs_pq.as_posix()}')").fetchone()[0]
-        print(f"[{code}] Derived {n_multi:,} distinct multilingual tuples ({','.join(lang_tags)}) from joined_roads in {time.time() - t2:.1f}s", flush=True)
+        print(f"[{code}] Derived {n_multi:,} distinct multilingual tuples ({','.join(lang_tags)}) from country segments in {time.time() - t2:.1f}s", flush=True)
 
     con.close()
     return cities_pq, streets_pq

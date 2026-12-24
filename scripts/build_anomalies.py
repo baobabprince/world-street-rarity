@@ -725,8 +725,8 @@ def compute_streets_v4_rel(
     rules: dict[str, dict[str, list[str]]],
     target_keys: list[str],
 ) -> tuple[int, dict[str, tuple[int, float, int]]]:
-    """Compute exact (n_cities, med_rel_len, med_len_m) for selected keys from cached v4 parquet."""
-    pq = CACHE_DIR / f"{cc}_{cfg_map['_release']}_streets_v4.parquet"
+    """Compute exact (n_cities, med_rel_len, med_len_m) for selected keys from cached v5 parquet."""
+    pq = CACHE_DIR / f"{cc}_{cfg_map['_release']}_streets_v5.parquet"
     cities = json.loads((DATA_DIR / "countries" / f"{cc}.json").read_text(encoding="utf-8"))
     valid_ids = {c["id"] for c in cities}
     df = pd.read_parquet(pq)
@@ -822,7 +822,7 @@ def build_international_divide(
          "kirke", lambda m: f"Church St / Kirkegata ({m['kirke'][2]:,}m)"),
     ]
     for cc, cname, keys, lk, llbl_fn, hk, hlbl_fn in v4_specs:
-        pq = CACHE_DIR / f"{cc}_{cfg_map['_release']}_streets_v4.parquet"
+        pq = CACHE_DIR / f"{cc}_{cfg_map['_release']}_streets_v5.parquet"
         if pq.exists():
             nc, rmap = compute_streets_v4_rel(cc, cfg_map, rules, keys)
             lo_rel, lo_len = rmap[lk][1], rmap[lk][2]

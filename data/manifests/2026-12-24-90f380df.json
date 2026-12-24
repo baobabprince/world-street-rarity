@@ -1,0 +1,42 @@
+{
+  "dataset": "world-street-rarity",
+  "dataset_version": "2026-12-24+overture.2026-11-18.0",
+  "schema_version": 2,
+  "metric_version": 2,
+  "built_at": "2026-12-24T05:35:30Z",
+  "snapshot_date": "2026-12-24",
+  "code_revision": "90f380df8627b30a06443bcc0cce1b64a6ff6e18",
+  "sources": [
+    {
+      "name": "Overture Maps (places/divisions/transportation, incl. OpenStreetMap)",
+      "version": "2026-11-18.0",
+      "license": "ODbL / CDLA-Permissive-2.0 (per theme)"
+    },
+    {
+      "name": "Microsoft ML road detections (road widths)",
+      "version": "2025.04.28",
+      "license": "ODbL"
+    },
+    {
+      "name": "Wikidata (concepts, founding years, gender)",
+      "version": null,
+      "license": "CC0",
+      "note": "Live API enrichment; no pinned dump version yet."
+    }
+  ],
+  "inclusion_thresholds": {
+    "min_population": 10000,
+    "min_streets": 20,
+    "min_named_streets": 5,
+    "default_metric": "sqrt"
+  },
+  "coverage": {
+    "countries": 239,
+    "cities": 24402,
+    "city_street_incidences": 9181268,
+    "cities_with_founded_year": 10589,
+    "cities_with_founded_year_pct": 43.4,
+    "cities_with_road_width": 23254,
+    "cities_with_road_width_pct": 95.3
+  }
+}

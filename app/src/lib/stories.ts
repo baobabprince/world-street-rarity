@@ -11,7 +11,7 @@ export const CHAPTERS: ChapterMeta[] = [
   { slug: 'cliches', title: 'The clichés', tag: 'National canons', cls: 'tag-gold',
     dek: 'Church Road, Via Roma a thousand times, and the Scandinavian birch belt.' },
   { slug: 'exported-names', title: 'Exported names', tag: 'Names that travel', cls: 'tag-teal',
-    dek: 'Freedom in 98 countries, Pasteur ahead of Columbus, Jerusalem in Brazil.' },
+    dek: 'Freedom in 99 countries, Pasteur ahead of Columbus, Jerusalem in Brazil.' },
   { slug: 'prestige-gender', title: 'Prestige & gender', tag: 'Who gets the boulevard', cls: 'tag-violet',
     dek: 'Founders get boulevards, women get lanes — measured in metres.' },
   { slug: 'urban-geometry', title: 'Urban geometry', tag: 'The shape of cities', cls: 'tag-sky',
