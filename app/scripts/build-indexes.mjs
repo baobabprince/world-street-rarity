@@ -25,7 +25,7 @@
  * aggregates existing fields, plus percentile ranks / name ranks / findings
  * derived from them.
  */
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
@@ -37,7 +37,44 @@ rmSync(outDir, { recursive: true, force: true });
 mkdirSync(join(outDir, 'names'), { recursive: true });
 mkdirSync(join(outDir, 'footprints'), { recursive: true });
 
-const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
+/* Chunked data files: a few data/*.json exceed the ~4MB request limit of
+   the tooling used to push this repo, so they may be stored in git as
+   text parts (<name>.json.part01, .part02, ...; see
+   scripts/split-large-data.mjs) instead of one plain file.
+   Precedence: a plain .json, when present, always wins and parts are
+   ignored. That keeps the Jan 1 data bot (which regenerates plain files
+   and pushes them with plain git) authoritative -- stale parts can never
+   shadow fresh bot data. Tradeoff: after a bot run the parts linger
+   stale in the repo until someone deletes them, and a locally
+   regenerated set of parts is ignored while an old plain file sits next
+   to it (hence the warning below). Parts are only read when the plain
+   file is absent. */
+const partPath = (p, i) => `${p}.part${String(i).padStart(2, '0')}`;
+const read = (p) => {
+  if (existsSync(p)) {
+    if (existsSync(partPath(p, 1))) {
+      console.warn(`warning: ${p} exists alongside .partNN files; plain file wins, parts ignored`);
+    }
+    return JSON.parse(readFileSync(p, 'utf8'));
+  }
+  if (!existsSync(partPath(p, 1))) {
+    const err = new Error(`ENOENT: no such file, open '${p}' (and no .part01)`);
+    err.code = 'ENOENT';
+    throw err;
+  }
+  let text = '';
+  for (let i = 1; existsSync(partPath(p, i)); i++) {
+    text += readFileSync(partPath(p, i), 'utf8');
+  }
+  return JSON.parse(text);
+};
+/* Logical .json file names in a data dir, counting chunked files
+   (US.json.part01 -> US.json) once, plain or chunked. Sorted so city
+   order is deterministic across filesystems. */
+const listJson = (dir) => [...new Set(readdirSync(dir)
+  .map((f) => (f.endsWith('.json') ? f
+    : /\.json\.part\d+$/.test(f) ? f.replace(/\.part\d+$/, '') : null))
+  .filter(Boolean))].sort();
 const sizes = {};
 function emit(rel, obj) {
   const text = JSON.stringify(obj);
@@ -83,7 +120,7 @@ const anomalies = read(join(dataDir, 'anomalies.json'));
    data snapshots still build, but CI data always carries one. */
 let manifest = null;
 try { manifest = read(join(dataDir, 'manifest.json')); } catch { /* pre-#37 snapshot */ }
-const countryFiles = readdirSync(join(dataDir, 'countries')).filter((f) => f.endsWith('.json'));
+const countryFiles = listJson(join(dataDir, 'countries'));
 const benchmarkCodes = new Set(summary.countries.filter((c) => c.is_benchmark).map((c) => c.code));
 
 /* ---------- slugify (stable, ASCII, deduped within country) ---------- */
@@ -231,7 +268,7 @@ const footprintAgg = new Map(); // key -> flat [lat, lon, lat, lon, ...] (2dp)
 let sharedEntries = 0;
 let footprintPoints = 0;
 const jerusalem = { cities: 0, countries: 0, brazil: 0 };
-for (const file of readdirSync(join(dataDir, 'search')).filter((f) => f.endsWith('.json'))) {
+for (const file of listJson(join(dataDir, 'search'))) {
   const cc = file.replace('.json', '');
   const idx = read(join(dataDir, 'search', file));
   const coords = must(cityCoords.get(cc), `city coords for ${cc}`);
@@ -306,7 +343,8 @@ for (const [id, rows] of shards) {
    summary and no shards; keys that vanished in a data rebuild are
    dropped here, new keys simply have no category yet. */
 let nameCategories = null;
-try { nameCategories = read(join(dataDir, 'name_categories.json')); } catch { /* pre-#11 snapshot */ }
+try { nameCategories = read(join(dataDir, 'name_categories.json')); }
+catch (e) { if (e.code !== 'ENOENT') throw e; /* else pre-#11 snapshot */ }
 const categoryOf = (key) => nameCategories?.entries?.[key] ?? null;
 emit('names-top.json', allNames.slice(0, 500).map((row) => [...row, categoryOf(row[0])]));
 if (nameCategories) {
