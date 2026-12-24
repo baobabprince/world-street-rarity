@@ -19,6 +19,7 @@ const PATTERNS: { name: string; re: RegExp; keys: string[] }[] = [
   { name: 'method', re: /^\/method$/, keys: [] },
   { name: 'city', re: /^\/city\/([A-Za-z]{2})\/([^/]+)$/, keys: ['cc', 'slug'] },
   { name: 'country', re: /^\/country\/([A-Za-z]{2})$/, keys: ['cc'] },
+  { name: 'state', re: /^\/state\/([A-Za-z]{2})$/, keys: ['cc'] },
   { name: 'name', re: /^\/name\/(.+)$/, keys: ['key'] },
   { name: 'concept', re: /^\/concept\/([^/]+)$/, keys: ['id'] },
   { name: 'compare', re: /^\/compare$/, keys: [] },

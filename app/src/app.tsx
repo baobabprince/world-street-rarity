@@ -6,7 +6,7 @@ import { loadSummary } from './data/client';
 import { Footer, Header, PageHead } from './components/ui';
 import { Home } from './views/Home';
 import { Cities, Method, Names } from './views/Sections';
-import { CityProfile, CountryProfile, NameProfile, ConceptProfile } from './views/Profiles';
+import { CityProfile, CountryProfile, StateProfile, NameProfile, ConceptProfile } from './views/Profiles';
 
 /* Atlas (MapLibre), Lab and Compare are code-split: first paint stays lean. */
 function lazyView(load: () => Promise<{ default: ComponentType<{ query: string }> }>) {
@@ -70,6 +70,7 @@ export function App() {
     case 'method': view = <Method query={route.query} />; break;
     case 'city': view = <CityProfile cc={route.params.cc} slug={route.params.slug} />; break;
     case 'country': view = <CountryProfile cc={route.params.cc} />; break;
+    case 'state': view = <StateProfile code={route.params.cc} />; break;
     case 'name': view = <NameProfile nameKey={route.params.key} />; break;
     case 'concept': view = <ConceptProfile id={route.params.id} />; break;
     case 'compare': view = <Compare query={route.query} />; break;

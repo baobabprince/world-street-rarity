@@ -139,6 +139,35 @@ function load<T>(rel: string): Promise<T> {
 export const loadSummary = () => load<SlimSummary>('summary-slim.json');
 export const loadTopNames = () => load<NameRow[]>('names-top.json');
 export const loadCountriesFull = () => load<CountryFull[]>('countries-full.json');
+
+/** One US state as a comparison unit (optional split view). Aggregated
+ *  at index-build time from the region field on US city records; rarity
+ *  is recomputed within the state with the country formula, and *_us
+ *  fields keep the within-US scores as secondary information. */
+export interface UsState {
+  code: string; name: string; cities: number;
+  total_city_streets: number; unique_norm_streets: number;
+  median_rarity: number; mean_rarity: number;
+  median_rarity_idf: number; median_rarity_log: number;
+  median_rarity_us: number; mean_rarity_us: number;
+  median_rarity_len_us: number; median_cliche_gap_us: number;
+  mean_exclusive: number; mean_exclusive_us: number; mean_numbered: number;
+  median_street_m: number; mean_street_m: number;
+  median_width: number | null; median_wide_pct: number | null;
+  founded_coverage: number; width_coverage: number;
+  median_founded: number | null;
+  center: [number, number]; bbox: [number, number, number, number];
+  most_unique_city: { name: string; slug: string; score_sqrt: number; score_us: number; streets: number };
+  most_generic_city: { name: string; slug: string; score_sqrt: number; score_us: number; streets: number };
+  /** [slug, within-state rarity, within-state exclusive %, within-US rarity] */
+  city_scores: [string, number, number, number][];
+  top_shared: { key: string; name: string; n_cities: number; pct_cities: number }[];
+  categories: { id: string; label: string; color: string;
+    incidences: number; share_pct: number }[];
+  category_incidences_confident: number;
+}
+export interface UsStatesData { note: string; total_cities: number; states: UsState[] }
+export const loadUsStates = () => load<UsStatesData>('us-states.json');
 export const loadConcepts = () => load<ConceptsData>('concepts.json');
 export const loadPercentiles = () => load<{ world: Record<string, { n: number; p5: number; p25: number; p50: number; p75: number; p95: number }> }>('percentiles.json');
 

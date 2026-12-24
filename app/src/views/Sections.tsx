@@ -1,10 +1,14 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import {
   loadCitiesMid, loadSummary, loadTopNames, loadConcepts, loadCountriesFull,
-  loadCategoriesSummary,
+  loadCategoriesSummary, loadUsStates,
   type ConceptsData, type CountryFull,
   type CityRow, type NameRow, type SlimSummary, type CategoriesSummary,
+  type UsState,
 } from '../data/client';
+import {
+  comparisonUnits, splitUsStates, setSplitUsStates,
+} from '../lib/usStates';
 import { categoryLabel, categoryShares, isConfident } from '../lib/categories';
 import { fmt, PageHead, Skeleton } from '../components/ui';
 import {
@@ -163,14 +167,39 @@ function CityTable({ cities, title }: { cities: CityRow[]; title: string }) {
 
 export function Cities({ query }: { query: string }) {
   const [cities, setCities] = useState<CityRow[] | null>(null);
-  useEffect(() => { loadCitiesMid().then(setCities).catch(() => {}); }, []);
+  const [summary, setSummary] = useState<SlimSummary | null>(null);
+  const [states, setStates] = useState<UsState[] | null>(null);
   const filters = parseQuery(query, globalFilterSchema);
+  const usParam: string = parseQuery(query, { us: { default: '' as string } }).us;
+  const [splitUs, setSplitUs] = useState(
+    () => usParam === 'states' || splitUsStates());
+  const [unitSort, setUnitSort] = useState<'median_rarity' | 'cities' | 'median_width'>('median_rarity');
+  useEffect(() => {
+    loadCitiesMid().then(setCities).catch(() => {});
+    loadSummary().then(setSummary).catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (splitUs && !states) {
+      loadUsStates().then((d) => setStates(d.states)).catch(() => setStates([]));
+    }
+  }, [splitUs, states]);
+  const toggleSplit = (on: boolean) => { setSplitUs(on); setSplitUsStates(on); };
   const big = useMemo(
     () => (cities ?? []).filter((c) => Number(c.streets) >= Math.max(500, filters.min)),
     [cities, filters.min],
   );
   const original = useMemo(() => [...big].sort((a, b) => Number(b.rarity) - Number(a.rarity)).slice(0, 15), [big]);
   const generic = useMemo(() => [...big].sort((a, b) => Number(a.rarity) - Number(b.rarity)).slice(0, 15), [big]);
+  const units = useMemo(() => {
+    if (!summary) return [];
+    const all = comparisonUnits(summary.countries, states ?? [], splitUs)
+      .filter((u) => u.cities >= 20);
+    return all.sort((a, b) => (b[unitSort] ?? -1) - (a[unitSort] ?? -1));
+  }, [summary, states, splitUs, unitSort]);
+  const unitSortBtn = (key: typeof unitSort, label: string) => (
+    <button type="button" class={unitSort === key ? 'chip chip-active' : 'chip'}
+      aria-pressed={unitSort === key} onClick={() => setUnitSort(key)}>{label}</button>
+  );
   return (
     <main>
       <PageHead eyebrow="Cities & countries" title="Most original, most copy-pasted">
@@ -184,6 +213,58 @@ export function Cities({ query }: { query: string }) {
             <CityTable cities={generic} title="Least original" />
           </>
         )}
+      </div>
+      <div class="wrap" style={{ paddingTop: 28, display: 'grid', gap: 14 }}>
+        <section>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: 6 }}>
+            {splitUs ? 'Countries & US states, compared' : 'Countries, compared'}
+          </h2>
+          <p class="muted" style={{ marginTop: 0 }}>
+            Median city rarity per unit (units with at least 20 cities).
+            Rarity is computed within each unit; with the split on, the United
+            States is replaced by its 50 states and DC, each scored within
+            itself exactly like a country.
+          </p>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+            <button type="button" class={splitUs ? 'chip chip-active' : 'chip'}
+              aria-pressed={splitUs} onClick={() => toggleSplit(!splitUs)}>
+              Split United States into states: {splitUs ? 'on' : 'off'}
+            </button>
+            <span role="group" aria-label="Sort comparison table">
+              {unitSortBtn('median_rarity', 'Median rarity')}
+              {unitSortBtn('cities', 'Cities')}
+              {unitSortBtn('median_width', 'Road width')}
+            </span>
+          </div>
+          {!summary || (splitUs && !states) ? <Skeleton lines={10} /> : (
+            <div class="panel table-scroll" style={{ padding: 8 }}>
+              <table class="data">
+                <caption class="sr-only">
+                  {splitUs ? 'Countries and US states' : 'Countries'} by median rarity
+                </caption>
+                <thead><tr><th>#</th><th>Unit</th><th class="n">Cities</th>
+                  <th class="n">Median rarity</th><th class="n">Exclusive %</th>
+                  <th class="n">Numbered %</th><th class="n">Median street</th>
+                  <th class="n">Median width</th></tr></thead>
+                <tbody>
+                  {units.map((u, i) => (
+                    <tr key={u.id}>
+                      <td class="num muted">{i + 1}</td>
+                      <td><a href={u.href}>{u.name}</a>{' '}
+                        <span class="muted">{u.kind === 'state' ? u.id : u.id}</span></td>
+                      <td class="n num">{fmt(u.cities)}</td>
+                      <td class="n num">{fmt(u.median_rarity, 1)}</td>
+                      <td class="n num">{fmt(u.mean_exclusive, 1)}</td>
+                      <td class="n num">{fmt(u.mean_numbered, 1)}</td>
+                      <td class="n num">{fmt(u.median_street_m)} m</td>
+                      <td class="n num">{u.median_width == null ? 'No data' : `${fmt(u.median_width, 1)} m`}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       </div>
     </main>
   );
@@ -208,6 +289,8 @@ const methodSections = (widthPct: string, foundedPct: string): [string, string][
    `${foundedPct} of cities have a founding year (from Wikidata/OSM) in this snapshot, unevenly by country; missing years show as no data, never zero. Age analyses state their coverage and filter. Theme classification and gender balance cover only each country’s top-250 street names (median ~46% of name incidences classified), unified across languages through Wikidata concepts; a person counts toward gender statistics only when Wikidata records it. Prestige lengths/widths per honoree are curated for Israel, Italy and Belarus only.`],
   ['Israel / Palestine',
    'Israeli and Palestinian localities come from the same Overture pipeline with the same thresholds. Because Overture separates West Bank (XW) and Gaza Strip (XG) from IL, street-name script majority determines routing: Palestinian Arab cities are classified under PS, while Hebrew-script-majority localities from XW (>50% Hebrew script, more Hebrew than Arabic — including Jerusalem) are classified under IL. Arab and Druze cities inside Israel remain under IL. Country rarity scores are computed inside each resulting file. See the Israel/Palestine story chapter for the full table and caveats.'],
+  ['Splitting the United States into states',
+   'An optional view (toggle on the Cities page and the US profile) replaces the United States with its 50 states and DC as separate comparison units, using the state (region) already recorded for every US city from Overture divisions. Each state is scored exactly like a country: rarity is recomputed within the state, so a name shared by n cities of the state weighs 1/√n regardless of how common it is elsewhere in the US. The within-US score is kept on state profiles as secondary information. Small states are noisy — units under 20 cities are filtered from comparison tables, as with small countries, and their profiles say so. Puerto Rico and other territories are already separate country units in the dataset and are not part of the split.'],
   ['What is not in the index yet',
    'Names that occur in exactly one city of a country (the majority of distinct names) are not yet searchable — city profiles show samples of them, unlinked. There are no street geometries or city polygons in the shipped data, so maps show city points, not street lines. There is no time series: this is a snapshot of the Overture release below, not a history of renaming.'],
 ];
