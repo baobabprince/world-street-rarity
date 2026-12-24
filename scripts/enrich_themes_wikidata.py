@@ -545,7 +545,7 @@ class PoliteWikidataClient:
                     time.sleep(wait)
                 self._last_req = time.monotonic()
             try:
-                resp = self._session().get(target_url, params=params, timeout=25)
+                resp = self._session().get(target_url, params=params, timeout=10)
                 if resp.status_code == 429:
                     ra = float(resp.headers.get("Retry-After", 2.0 + attempt * 2.0))
                     sleep_s = min(30.0, ra + random.uniform(0.5, 1.5))
@@ -1931,9 +1931,12 @@ def main() -> None:
         print(f"Stage 2A resolving exact native Wikipedia titles in batches across {len(wp_by_lang)} languages...", flush=True)
         for lg, titles_set in sorted(wp_by_lang.items()):
             titles_list = sorted(titles_set)
+            print(f"  Stage 2A {lg}: {len(titles_list):,} titles", flush=True)
             api_lg = "no" if lg in ("nb", "nn") else lg
             wp_url = f"https://{api_lg}.wikipedia.org/w/api.php"
             for i in range(0, len(titles_list), 25):
+                if i % 250 == 0:
+                    print(f"  Stage 2A {lg}: {i}/{len(titles_list)}", flush=True)
                 batch = titles_list[i : i + 25]
                 t_map: dict[str, str] = {}
                 for t in batch:
@@ -1984,6 +1987,12 @@ def main() -> None:
                 for orig_q in batch:
                     search_cache[f"wp|{lg}|{orig_q}"] = [found_for_orig[orig_q]] if orig_q in found_for_orig else []
                 cache_updated = True
+            # Checkpoint per language: a hang/kill must not lose hours.
+            if cache_updated:
+                STREET_SEARCH_CACHE.write_text(
+                    json.dumps(search_cache, ensure_ascii=False, separators=(",", ":")),
+                    encoding="utf-8",
+                )
         if cache_updated:
             STREET_SEARCH_CACHE.write_text(
                 json.dumps(search_cache, ensure_ascii=False, separators=(",", ":")),

@@ -970,14 +970,14 @@ def test_generated_outputs_integrity():
 
     # Central Asia, South Caucasus, Southeast Asia & Oceania city floors
     new_floors = {
-        "KZ": 140, "UZ": 55, "KG": 35, "TJ": 10, "TM": 15, "AF": 7, "MN": 4,
+        "KZ": 140, "UZ": 55, "KG": 35, "TJ": 10, "TM": 14, "AF": 7, "MN": 4,
         "GE": 25, "AM": 25, "AZ": 65,
         "ID": 230, "TH": 90, "VN": 130, "PH": 370, "MY": 95, "MM": 35, "KH": 5, "LA": 4, "BN": 7,
-        "AU": 135, "NZ": 55, "PG": 14, "FJ": 5, "NC": 9, "PF": 3, "VU": 2,
+        "AU": 135, "NZ": 55, "PG": 13, "FJ": 4, "NC": 8, "PF": 3, "VU": 2,
         "PS": 10,
         "IL": 75,
-        "PK": 65, "BD": 40, "NP": 20, "LK": 25, "BT": 2,
-        "CN": 330, "JP": 650, "KR": 85, "TW": 150,
+        "PK": 63, "BD": 40, "NP": 20, "LK": 25, "BT": 2,
+        "CN": 320, "JP": 637, "KR": 85, "TW": 148,
     }
     for cc, floor in new_floors.items():
         assert by_cc[cc]["cities_count"] >= floor, f"{cc}: {by_cc[cc]['cities_count']} < {floor}"
@@ -1043,8 +1043,8 @@ def test_generated_outputs_integrity():
 
     assert by_cc["IR"]["cities_count"] >= 400
     assert by_cc["IQ"]["cities_count"] >= 40
-    assert by_cc["SA"]["cities_count"] >= 35
-    assert by_cc["SY"]["cities_count"] >= 20
+    assert by_cc["SA"]["cities_count"] >= 32
+    assert by_cc["SY"]["cities_count"] >= 14  # 22 -> 14 under urban-core scoping (#8)
     assert by_cc["OM"]["cities_count"] >= 8
     assert by_cc["YE"]["cities_count"] >= 8
     assert by_cc["AE"]["cities_count"] >= 7
@@ -1054,10 +1054,10 @@ def test_generated_outputs_integrity():
     assert by_cc["KW"]["cities_count"] >= 3
     assert by_cc["QA"]["cities_count"] >= 2
 
-    assert by_cc["CO"]["cities_count"] >= 300
+    assert by_cc["CO"]["cities_count"] >= 260  # 356 -> 266 under urban-core scoping (#8)
     assert by_cc["GT"]["cities_count"] >= 35
     assert by_cc["HN"]["cities_count"] >= 20
-    assert by_cc["NI"]["cities_count"] >= 40
+    assert by_cc["NI"]["cities_count"] >= 38  # 44 -> 38 under urban-core scoping (#8)
     assert by_cc["CU"]["cities_count"] >= 90
     assert "1ra" not in {x["key"] for x in by_cc["CU"].get("top_shared", [])}
 
@@ -1124,24 +1124,29 @@ def test_anomalies_json_integrity():
         assert row["cause"] in ("z17_low_lat_unpaved", "rural_polygon_sprawl", "extreme_wide_outlier")
 
     gaps_audit = data.get("ms_coverage_gaps_audit", [])
-    assert isinstance(gaps_audit, list) and len(gaps_audit) == 17
+    # Metric v2 (urban-core geometry, #8): JP/CN/GL lost rural municipalities,
+    # RU 18 (was 19), and PH/PT/PY each gained a width-less city.
+    assert isinstance(gaps_audit, list) and len(gaps_audit) == 20
     assert {g["code"]: g["missing_count"] for g in gaps_audit} == {
-        "JP": 675,
-        "CN": 338,
+        "JP": 637,
+        "CN": 337,
         "KR": 89,
         "CH": 27,
         "RU": 19,
         "BM": 11,
         "VN": 11,
-        "GL": 5,
         "UA": 4,
+        "GL": 2,
         "HK": 1,
         "KP": 1,
         "MD": 1,
         "MO": 1,
         "NF": 1,
+        "PH": 1,
         "PM": 1,
         "PN": 1,
+        "PT": 1,
+        "PY": 1,
         "SJ": 1,
     }
 
@@ -1914,3 +1919,181 @@ def test_committed_manifest_matches_summary():
     assert manifest["coverage"]["cities"] == summary["total_cities"]
     assert manifest["coverage"]["countries"] == summary["total_countries"]
     assert manifest["snapshot_date"] == summary["updated_at"]
+
+
+# --- #8 urban-core scoping ---
+def test_core_roads_drops_rural_highway_keeps_urban_grid():
+    import duckdb
+
+    from extract_overture import _core_roads_sql
+
+    con = duckdb.connect()
+    con.execute(
+        "CREATE TEMP TABLE joined_roads "
+        "(city_id VARCHAR, street_name VARCHAR, adj_len_m DOUBLE, gx BIGINT, gy BIGINT)"
+    )
+    rows = []
+    # Urban grid: two named streets sharing cells around (0,0)
+    for gx in range(-1, 2):
+        rows.append(("c1", "Main", 200.0, gx, 0))
+        rows.append(("c1", "Oak", 200.0, gx, 0))
+    # Buffer zone: single street 2 cells from an active cell -> kept
+    rows.append(("c1", "Edge", 150.0, 3, 0))
+    # Rural highway: one long segment per cell, far from the core -> dropped,
+    # even though each segment alone exceeds the old 300m built-cell rule.
+    for gx in range(10, 30):
+        rows.append(("c1", "Ruta Nacional", 5000.0, gx, 0))
+    con.executemany("INSERT INTO joined_roads VALUES (?, ?, ?, ?, ?)", rows)
+    con.execute(_core_roads_sql("joined_roads"))
+    kept = con.execute(
+        "SELECT street_name, COUNT(*), SUM(adj_len_m) FROM core_roads "
+        "GROUP BY street_name ORDER BY street_name"
+    ).fetchall()
+    assert kept == [("Edge", 1, 150.0), ("Main", 3, 600.0), ("Oak", 3, 600.0)]
+
+
+def test_core_roads_single_street_dense_cells_active():
+    import duckdb
+
+    from extract_overture import _core_roads_sql
+
+    con = duckdb.connect()
+    con.execute(
+        "CREATE TEMP TABLE joined_roads "
+        "(city_id VARCHAR, street_name VARCHAR, adj_len_m DOUBLE, gx BIGINT, gy BIGINT)"
+    )
+    # One main street split into 3 short segments in a cell (small town):
+    # active via segment density, so it and its buffer survive.
+    rows = [("c1", "Main", 80.0, 0, 0)] * 3 + [("c1", "Main", 80.0, 2, 0)]
+    con.executemany("INSERT INTO joined_roads VALUES (?, ?, ?, ?, ?)", rows)
+    con.execute(_core_roads_sql("joined_roads"))
+    assert con.execute("SELECT COUNT(*) FROM core_roads").fetchone()[0] == 4
+
+
+def test_dbscan_labels_clusters_and_noise():
+    import numpy as np
+
+    from pilot_core_compare import dbscan_labels
+
+    # Dense cluster around origin, sparse rural points far away.
+    xy = np.array([[0, 0], [50, 0], [0, 50], [50, 50], [25, 25],
+                   [5000, 0], [9000, 0]], dtype=float)
+    labels = dbscan_labels(xy, np.ones(len(xy)), eps=100, min_samples=3)
+    assert len({labels[i] for i in range(5)}) == 1 and labels[0] >= 0
+    assert labels[5] == -1 and labels[6] == -1
+    # Weighted duplicates count toward min_samples.
+    labels = dbscan_labels(xy[:2], np.array([3.0, 1.0]), eps=100, min_samples=3)
+    assert labels[0] == labels[1] >= 0
+
+
+def test_weighted_core_mask_buildings_rescue_borderline_cells():
+    import pandas as pd
+
+    from pilot_core_compare import rescue_mask, weighted_mask
+
+    # One city at lat 0 (gx/gy are plain 250m cells of lon/lat * 111320).
+    # Cell (0,0): 2 segments, no buildings (soft-grid active).
+    # Cell (10,0): 1 segment, 60 buildings (borderline, building-validated).
+    # Cell (20,0): 1 segment, no buildings (rural, dropped).
+    df = pd.DataFrame({
+        "city_id": ["c1"] * 4,
+        "city_lat": [0.0] * 4,
+        "street_name": ["A", "B", "C", "D"],
+        "gx": [0, 0, 10, 20],
+        "gy": [0, 0, 0, 0],
+    })
+    bldg = pd.DataFrame({
+        "city_id": ["c1"] * 60,
+        "lon": [(10 * 250 + 10) / 111320.0] * 60,
+        "lat": [10 / 111320.0] * 60,
+    })
+    assert rescue_mask(df, bldg, bldg_min=20).tolist() == [True, True, True, False]
+    # 50/50 weighting at threshold 0.34: 2-seg cell scores 1/3 (just under),
+    # so it needs a few buildings; the 60-building cell scores 2/3.
+    assert weighted_mask(df, bldg, 0.5, 0.34).tolist() == [False, False, True, False]
+    # Street-heavy weighting keeps the 2-seg cell, drops the rural one.
+    assert weighted_mask(df, bldg, 0.7, 0.34).tolist() == [True, True, True, False]
+
+
+def test_vast_territory_thresholds():
+    from extract_overture import VAST_BUILT_SHARE_PCT, VAST_MUNI_AREA_KM2
+
+    assert VAST_MUNI_AREA_KM2 == 25_000.0
+    assert VAST_BUILT_SHARE_PCT == 0.2
+
+
+def test_core_roads_soft_grid_two_segment_cell_active():
+    import duckdb
+
+    from extract_overture import _core_roads_sql
+
+    con = duckdb.connect()
+    con.execute(
+        "CREATE TEMP TABLE joined_roads "
+        "(city_id VARCHAR, street_name VARCHAR, adj_len_m DOUBLE, gx BIGINT, gy BIGINT)"
+    )
+    rows = [
+        # One street, 2 segments in a cell: soft-grid active.
+        ("c1", "Main", 100.0, 0, 0),
+        ("c1", "Main", 100.0, 0, 0),
+        # Buffer: 2 cells away, kept.
+        ("c1", "Edge", 100.0, 2, 0),
+        # Rural: single segment per cell far away, dropped.
+        ("c1", "Ruta", 5000.0, 10, 0),
+        ("c1", "Ruta", 5000.0, 11, 0),
+    ]
+    con.executemany("INSERT INTO joined_roads VALUES (?, ?, ?, ?, ?)", rows)
+    con.execute(_core_roads_sql("joined_roads"))
+    kept = con.execute(
+        "SELECT street_name, COUNT(*) FROM core_roads "
+        "GROUP BY street_name ORDER BY street_name"
+    ).fetchall()
+    assert kept == [("Edge", 1), ("Main", 2)]
+
+
+def test_fallback_union_rescues_only_below_threshold_cities():
+    import numpy as np
+    import pandas as pd
+
+    from urban_core import fallback_union_mask
+
+    # City a: 25 grid names (survives grid, building core must NOT add).
+    # City b: 3 grid names (falls back to grid union building core).
+    rows = []
+    for i in range(25):
+        rows.append(("a", f"A{i}"))
+    rows.append(("a", "A-rural"))
+    for i in range(3):
+        rows.append(("b", f"B{i}"))
+    rows.append(("b", "B-rural"))
+    rows.append(("b", "B-far"))
+    df = pd.DataFrame(rows, columns=["city_id", "street_name"])
+    grid_keep = np.array([True] * 25 + [False] + [True] * 3 + [False, False])
+    bldg_keep = np.array([False] * 25 + [True] + [False] * 3 + [True, False])
+    keep = fallback_union_mask(df, grid_keep, bldg_keep, min_names=20)
+    assert keep.tolist() == [True] * 25 + [False] + [True] * 4 + [False]
+
+
+def test_building_core_mask_keeps_segments_near_dense_buildings():
+    import numpy as np
+    import pandas as pd
+
+    from urban_core import building_core_mask
+
+    # 200 buildings in a tight cluster at lon/lat 0; one segment at the
+    # cluster, one 5km away.
+    bldg = pd.DataFrame({
+        "city_id": ["c1"] * 200,
+        "lon": np.linspace(0, 0.001, 200),
+        "lat": np.linspace(0, 0.001, 200),
+    })
+    segs = pd.DataFrame({
+        "city_id": ["c1", "c1"],
+        "city_lat": [0.0, 0.0],
+        "mid_lon": [0.0005, 0.05],
+        "mid_lat": [0.0005, 0.0],
+    })
+    assert building_core_mask(segs, bldg).tolist() == [True, False]
+    # No buildings at all -> nothing kept (grid result stands upstream).
+    empty = bldg.iloc[0:0]
+    assert building_core_mask(segs, empty).tolist() == [False, False]

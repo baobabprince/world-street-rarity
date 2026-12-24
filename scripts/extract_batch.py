@@ -3,8 +3,10 @@
 
 Scans Overture `division` and `division_area` ONCE across all requested countries,
 then scans `transportation/segment` once per compact geographic tile (~4 tiles for
-all of Europe instead of 29 separate full S3 scans), writing standard v3 Parquet cache
-files compatible with `scripts/build_data.py`.
+all of Europe instead of 29 separate full S3 scans), writing v5 Parquet cache
+files (soft-grid core only, NO building fallback). The production v6 cache
+(soft grid + building fallback, #8) is written by extract_overture.py;
+this batch path deliberately keeps the v5 filenames so it cannot poison it.
 """
 from __future__ import annotations
 
@@ -20,6 +22,17 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from extract_overture import (  # noqa: E402
+    VAST_BUILT_SHARE_PCT,
+    VAST_MUNI_AREA_KM2,
+    _core_roads_sql,
+    cities_cache_path,
+)
+
+
+def streets_cache_path(code: str, release: str) -> Path:
+    """v5 streets cache (soft grid only; production fallback cache is v6)."""
+    return CACHE_DIR / f"{code}_{release}_streets_v5.parquet"
 from normalize import resolve_country_lang_tags  # noqa: E402
 
 ROOT = SCRIPT_DIR.parent
@@ -102,8 +115,8 @@ def main() -> None:
             if cfg_by_code[code].get("unify_lang_tags") or len(resolve_country_lang_tags(cfg_by_code[code])) >= 2:
                 print(f"[{code}] Multi-tag country; deferring to extract_overture.py", flush=True)
                 continue
-            cpq = CACHE_DIR / f"{code}_{release}_cities_v3.parquet"
-            spq = CACHE_DIR / f"{code}_{release}_streets_v4.parquet"
+            cpq = cities_cache_path(code, release)
+            spq = streets_cache_path(code, release)
             if cpq.exists() and spq.exists():
                 print(f"[{code}] Already cached, skipping", flush=True)
                 continue
@@ -312,10 +325,13 @@ def main() -> None:
             """
         )
         print(f"    Tile {tname} spatial join finished in {time.time() - t1:.1f}s — writing per-country caches...", flush=True)
+        # Urban-core scoping (#8): soft grid only here (no building fallback)
+        con.execute("DROP TABLE IF EXISTS core_roads")
+        con.execute(_core_roads_sql("tile_joined", partition_cols="country,"))
 
         for code in codes:
-            cities_pq = CACHE_DIR / f"{code}_{release}_cities_v3.parquet"
-            streets_pq = CACHE_DIR / f"{code}_{release}_streets_v4.parquet"
+            cities_pq = cities_cache_path(code, release)
+            streets_pq = streets_cache_path(code, release)
             lang_tags = [tag for tag, _ in resolve_country_lang_tags(cfg_by_code[code])]
             agg_lang_cols = "".join(
                 f", ANY_VALUE(common_names['{lg}']) FILTER (WHERE common_names['{lg}'] IS NOT NULL) AS name_{lg}"
@@ -338,13 +354,17 @@ def main() -> None:
                         FROM cells
                         GROUP BY city_id
                     )
-                    SELECT c.city_id, c.name, c.local_name, c.region, c.population,
-                           c.muni_area_km2,
-                           ROUND(LEAST(c.muni_area_km2, GREATEST(0.06, COALESCE(b.raw_built_km2, 0.06))), 2) AS built_area_km2,
-                           c.lat, c.lon
-                    FROM all_cities_geom c
-                    LEFT JOIN built b ON b.city_id = c.city_id
-                    WHERE c.country = '{code}'
+                    SELECT *, (muni_area_km2 > {VAST_MUNI_AREA_KM2}
+                               AND built_area_km2 / NULLIF(muni_area_km2, 0) * 100.0 < {VAST_BUILT_SHARE_PCT}) AS vast_territory
+                    FROM (
+                        SELECT c.city_id, c.name, c.local_name, c.region, c.population,
+                               c.muni_area_km2,
+                               ROUND(LEAST(c.muni_area_km2, GREATEST(0.06, COALESCE(b.raw_built_km2, 0.06))), 2) AS built_area_km2,
+                               c.lat, c.lon
+                        FROM all_cities_geom c
+                        LEFT JOIN built b ON b.city_id = c.city_id
+                        WHERE c.country = '{code}'
+                    )
                 ) TO '{cities_pq.as_posix()}' (FORMAT PARQUET)
                 """
             )
@@ -352,7 +372,7 @@ def main() -> None:
                 f"""
                 COPY (
                     SELECT city_id, street_name{agg_lang_cols}, ROUND(SUM(adj_len_m), 1) AS len_m
-                    FROM tile_joined
+                    FROM core_roads
                     WHERE country = '{code}'
                     GROUP BY city_id, street_name
                 ) TO '{streets_pq.as_posix()}' (FORMAT PARQUET)
@@ -363,6 +383,7 @@ def main() -> None:
             print(f"    [{code}] Saved {n_c:,} cities, {n_s:,} street rows", flush=True)
 
         con.execute("DROP TABLE tile_joined")
+        con.execute("DROP TABLE IF EXISTS core_roads")
 
     con.close()
     print(f"\nAll batched extractions complete in {(time.time() - t0)/60:.1f} min!", flush=True)

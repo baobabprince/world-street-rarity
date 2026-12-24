@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import io
 import json
 import math
+import os
 from pathlib import Path
 import struct
 import threading
@@ -84,45 +85,61 @@ def _fetch_json(url: str, timeout: int = 30) -> dict[str, Any]:
     return {}
 
 
+def _fetch_stac_collection(release: str, theme: str, type_: str) -> list[dict[str, Any]]:
+    col_url = f"https://stac.overturemaps.org/{release}/{theme}/{type_}/collection.json"
+    col = _fetch_json(col_url)
+    item_hrefs = [lnk["href"] for lnk in col.get("links", []) if lnk.get("rel") == "item"]
+
+    def _get_item(href: str) -> dict[str, Any]:
+        it = _fetch_json(href)
+        assets = it.get("assets") or {}
+        return {
+            "id": str(it["id"]),
+            "bbox": [float(x) for x in it["bbox"]],
+            "aws_url": _asset_href(assets["aws"]),
+            "azure_url": _asset_href(assets["azure"]) if "azure" in assets else _asset_href(assets["aws"]),
+        }
+
+    items: list[dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=min(16, max(1, len(item_hrefs)))) as pool:
+        futs = [pool.submit(_get_item, h) for h in item_hrefs]
+        for fut in as_completed(futs):
+            items.append(fut.result())
+    items.sort(key=lambda x: x["id"])
+    return items
+
+
 def load_stac_index(release: str, force: bool = False) -> dict[str, list[dict[str, Any]]]:
-    """Load or fetch the Overture STAC file index (bboxes + AWS/Azure URLs) for divisions & segments."""
+    """Load or fetch the Overture STAC file index (bboxes + AWS/Azure URLs)
+    for divisions, segments and buildings."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_path = CACHE_DIR / f"overture_stac_{release}.json"
-    if cache_path.exists() and not force:
-        return json.loads(cache_path.read_text(encoding="utf-8"))
-
-    t0 = time.time()
-    result: dict[str, list[dict[str, Any]]] = {}
     targets = [
         ("divisions/division", "divisions", "division"),
         ("divisions/division_area", "divisions", "division_area"),
         ("transportation/segment", "transportation", "segment"),
+        ("buildings/building", "buildings", "building"),
     ]
-    for key, theme, type_ in targets:
-        col_url = f"https://stac.overturemaps.org/{release}/{theme}/{type_}/collection.json"
-        col = _fetch_json(col_url)
-        item_hrefs = [lnk["href"] for lnk in col.get("links", []) if lnk.get("rel") == "item"]
+    result: dict[str, list[dict[str, Any]]] = {}
+    if cache_path.exists() and not force:
+        result = json.loads(cache_path.read_text(encoding="utf-8"))
+        # Older caches predate the buildings collection (geometry-fix
+        # fallback); merge in the pilot's buildings STAC cache if present.
+        if "buildings/building" not in result:
+            pilot_stac = CACHE_DIR / "pilot_buildings_stac.json"
+            if pilot_stac.exists():
+                result["buildings/building"] = json.loads(
+                    pilot_stac.read_text(encoding="utf-8"))
+    missing = [(k, t, ty) for k, t, ty in targets if k not in result]
+    if not missing:
+        return result
 
-        def _get_item(href: str) -> dict[str, Any]:
-            it = _fetch_json(href)
-            assets = it.get("assets") or {}
-            return {
-                "id": str(it["id"]),
-                "bbox": [float(x) for x in it["bbox"]],
-                "aws_url": _asset_href(assets["aws"]),
-                "azure_url": _asset_href(assets["azure"]) if "azure" in assets else _asset_href(assets["aws"]),
-            }
+    t0 = time.time()
+    for key, theme, type_ in missing:
+        result[key] = _fetch_stac_collection(release, theme, type_)
+        print(f"[stac] {key}: indexed {len(result[key])} files", flush=True)
 
-        items: list[dict[str, Any]] = []
-        with ThreadPoolExecutor(max_workers=min(16, max(1, len(item_hrefs)))) as pool:
-            futs = [pool.submit(_get_item, h) for h in item_hrefs]
-            for fut in as_completed(futs):
-                items.append(fut.result())
-        items.sort(key=lambda x: x["id"])
-        result[key] = items
-        print(f"[stac] {key}: indexed {len(items)} files", flush=True)
-
-    tmp = cache_path.with_suffix(".tmp.json")
+    tmp = cache_path.with_suffix(f".tmp{os.getpid()}.json")
     tmp.write_text(json.dumps(result, separators=(",", ":")), encoding="utf-8")
     tmp.replace(cache_path)
     print(f"[stac] Cached index to {cache_path.name} in {time.time() - t0:.1f}s", flush=True)
@@ -413,7 +430,7 @@ def _write_table_atomic(tbl: pa.Table, out_path: Path, geo_meta: dict[bytes, byt
         merged = dict(tbl.schema.metadata or {})
         merged.update(geo_meta)
         tbl = tbl.replace_schema_metadata(merged)
-    tmp = out_path.with_suffix(".tmp.parquet")
+    tmp = out_path.with_suffix(f".tmp{os.getpid()}-{threading.get_ident()}.parquet")
     pq.write_table(tbl, tmp, compression="zstd")
     tmp.replace(out_path)
 
@@ -486,7 +503,14 @@ def ensure_region_division_cache(
     ]:
         if not force and out_path.exists():
             continue
-        pdir = CACHE_DIR / f"{cache_prefix}_{type_}_rgs" / release
+        # Key RG parts by the exact filter: reusing parts downloaded for a
+        # narrower overall_bbox silently dropped divisions in the widened
+        # area (RU west, TN/DZ north coast, CN west) in the #8 expansion.
+        import hashlib as _hashlib
+        _key = _hashlib.sha1(json.dumps(
+            [list(overall_bbox), wanted_ccs, wanted_subtypes_list],
+            sort_keys=True).encode()).hexdigest()[:12]
+        pdir = CACHE_DIR / f"{cache_prefix}_{type_}_rgs" / release / _key
         pdir.mkdir(parents=True, exist_ok=True)
         items = stac_files_for_bboxes(release, theme, type_, [overall_bbox])
         p1_cols = (
@@ -879,3 +903,91 @@ def fetch_segments_for_cities(
                 cached_paths.append(res_p)
 
     return cached_paths
+
+
+def fetch_building_centroids(
+    release: str,
+    boxes: list[tuple[float, float, float, float]],
+    label: str = "",
+) -> tuple[np.ndarray, np.ndarray, int]:
+    """Fetch Overture building bbox centroids near ``boxes`` (#8 fallback).
+
+    Only bbox columns are read; row groups are pruned by overlap with the
+    boxes and cached as centroid Parquet under
+    ``.cache/overture_bldg_rgs/{release}/`` so neighbouring countries
+    share downloads. Returns (lon, lat, bytes_downloaded); points are
+    unfiltered within fetched row groups — the caller assigns them to
+    city polygons.
+    """
+    if not boxes:
+        return np.empty(0), np.empty(0), 0
+    rg_dir = CACHE_DIR / "overture_bldg_rgs" / release
+    rg_dir.mkdir(parents=True, exist_ok=True)
+    items = stac_files_for_bboxes(release, "buildings", "building", boxes)
+
+    todo: list[tuple[dict[str, Any], int, pq.FileMetaData, bytes, int, Path]] = []
+    cached: list[Path] = []
+    for it in items:
+        size, meta, footer = get_parquet_meta(release, "building", it)
+        cols = [meta.row_group(0).column(i).path_in_schema
+                for i in range(meta.num_columns)]
+        idx = {n: i for i, n in enumerate(cols)}
+        for rg in range(meta.num_row_groups):
+            b = _rg_bbox_stats(meta.row_group(rg), idx)
+            if b and not any(_bbox_intersects(b, x) for x in boxes):
+                continue
+            rg_out = rg_dir / f"{it['id']}_rg{rg}.parquet"
+            if rg_out.exists():
+                cached.append(rg_out)
+            else:
+                todo.append((it, size, meta, footer, rg, rg_out))
+    print(f"[{label}] buildings: {len(cached)} cached RGs, "
+          f"{len(todo)} to fetch", flush=True)
+
+    downloaded = 0
+    lock = threading.Lock()
+
+    def _fetch(cand) -> Path:
+        nonlocal downloaded
+        it, size, meta, footer, rg, rg_out = cand
+        if rg_out.exists():  # another worker/country fetched it meanwhile
+            return rg_out
+        tbl, nbytes = read_rg_columns_parallel(
+            it, size, meta, footer, rg,
+            ["bbox.xmin", "bbox.xmax", "bbox.ymin", "bbox.ymax"])
+        b = tbl.column("bbox").combine_chunks()
+        lon = ((b.field("xmin").to_numpy(zero_copy_only=False)
+                + b.field("xmax").to_numpy(zero_copy_only=False)) / 2.0)
+        lat = ((b.field("ymin").to_numpy(zero_copy_only=False)
+                + b.field("ymax").to_numpy(zero_copy_only=False)) / 2.0)
+        _write_table_atomic(
+            pa.table({"lon": lon.astype(np.float32),
+                      "lat": lat.astype(np.float32)}), rg_out)
+        with lock:
+            downloaded += nbytes
+        return rg_out
+
+    paths = list(cached)
+    if todo:
+        with ThreadPoolExecutor(max_workers=min(DEFAULT_RG_CONCURRENCY,
+                                                len(todo))) as pool:
+            for fut in as_completed([pool.submit(_fetch, c) for c in todo]):
+                paths.append(fut.result())
+
+    # Preallocate float32: dense countries return >100M centroids and
+    # float64 copies OOM the extraction worker.
+    total = sum(pq.ParquetFile(p).metadata.num_rows for p in paths)
+    if not total:
+        return np.empty(0), np.empty(0), downloaded
+    lon = np.empty(total, dtype=np.float32)
+    lat = np.empty(total, dtype=np.float32)
+    pos = 0
+    for p in paths:
+        t = pq.read_table(p, columns=["lon", "lat"])
+        n = t.num_rows
+        lon[pos:pos + n] = t.column("lon").to_numpy(zero_copy_only=False)
+        lat[pos:pos + n] = t.column("lat").to_numpy(zero_copy_only=False)
+        pos += n
+    print(f"[{label}] buildings fetched: {len(lon):,} centroids, "
+          f"{downloaded/1e6:.0f} MB downloaded", flush=True)
+    return lon, lat, downloaded

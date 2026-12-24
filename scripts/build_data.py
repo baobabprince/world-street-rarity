@@ -144,7 +144,8 @@ def _spearman(x: pd.Series, y: pd.Series) -> float | None:
     mask = (x > 0) & x.notna() & y.notna()
     if int(mask.sum()) < 5:
         return None
-    return round(float(x[mask].rank().corr(y[mask].rank())), 3)
+    rho = float(x[mask].rank().corr(y[mask].rank()))
+    return round(rho, 3) if rho == rho else None  # constant series -> NaN; JSON has no NaN
 
 
 def _drop_nested_overlapping_cities(
@@ -587,6 +588,15 @@ def process_country(
         muni_area_km2 = round(float(r["muni_area_km2"]), 2) if pd.notna(r["muni_area_km2"]) and float(r["muni_area_km2"]) > 0 else None
         built_area_km2 = round(float(r["built_area_km2"]), 2) if pd.notna(r["built_area_km2"]) and float(r["built_area_km2"]) > 0 else muni_area_km2
         built_share_pct = round(min(100.0, built_area_km2 / muni_area_km2 * 100.0), 1) if (built_area_km2 and muni_area_km2) else None
+        # Vast non-urban territory flag (#8): extreme polygon, tiny built share.
+        # Prefer the extractor's flag; recompute for older city caches.
+        if "vast_territory" in merged.columns and pd.notna(r.get("vast_territory")):
+            vast_territory = bool(r["vast_territory"])
+        else:
+            vast_territory = bool(
+                muni_area_km2 and muni_area_km2 > 25_000
+                and built_share_pct is not None and built_share_pct < 0.2
+            )
 
         total_len_m = float(r["total_len_m"])
         total_street_km = round(total_len_m / 1000.0, 2)
@@ -629,6 +639,7 @@ def process_country(
             "built_area_km2": built_area_km2,
             "muni_area_km2": muni_area_km2,
             "built_share_pct": built_share_pct,
+            "vast_territory": vast_territory,
             "pop_density": pop_density,
             "muni_pop_density": muni_pop_density,
             "lat": round(float(r["lat"]), 5),
@@ -776,6 +787,7 @@ def process_country(
         "bbox": country_cfg["bbox"],
         "languages": langs,
         "cities_count": n_cities,
+        "vast_territory_cities": int(sum(1 for c in cities_out if c.get("vast_territory"))),
         "total_city_streets": int(len(dedup)),
         "unique_norm_streets": int(len(n_by_key)),
         "pure_exclusive_streets": int((n_by_key == 1).sum()),
