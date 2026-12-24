@@ -7,7 +7,7 @@ Built on **Overture Maps** (OpenStreetMap + open administrative divisions) queri
 ## Live Site (GitHub Pages)
 https://baobabprince.github.io/world-street-rarity/
 
-## Coverage (239 Countries & Territories · 24,694 Cities · Zero Benchmarks: 54 Europe + Turkey + 3 South Caucasus + 7 Central Asia + 14 Middle East + 57 Africa + 7 South Asia + 13 Southeast Asia + 7 East Asia + 22 Oceania + 14 South America + 40 North/Central America & Caribbean)
+## Coverage (239 Countries & Territories · 24,402 Cities · Zero Benchmarks: 54 Europe + Turkey + 3 South Caucasus + 7 Central Asia + 14 Middle East + 57 Africa + 7 South Asia + 13 Southeast Asia + 7 East Asia + 22 Oceania + 14 South America + 40 North/Central America & Caribbean)
 - **Western Europe:** United Kingdom (`GB`), Ireland (`IE`), France (`FR`), Netherlands (`NL`), Belgium (`BE`), Luxembourg (`LU`), Germany (`DE`), Switzerland (`CH`), Austria (`AT`), Liechtenstein (`LI`, 10), Monaco (`MC`, 1), Jersey (`JE`, 12), Guernsey (`GG`, 10), & Isle of Man (`IM`, 21)
 - **Southern Europe:** Spain (`ES`), Portugal (`PT`), Italy (`IT`), Greece (`GR`), Malta (`MT`), Cyprus (`CY`), Andorra (`AD`, 7), San Marino (`SM`, 9), Vatican City (`VA`, 1), & Gibraltar (`GI`, 1)
 - **Northern Europe (Nordics & Baltics):** Denmark (`DK`), Sweden (`SE`), Norway (`NO`), Finland (`FI`), Iceland (`IS`), Estonia (`EE`), Latvia (`LV`), Lithuania (`LT`), Faroe Islands (`FO`, 6), Greenland (`GL`, 5), Åland Islands (`AX`, 14), & Svalbard and Jan Mayen (`SJ`, 1)

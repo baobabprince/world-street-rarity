@@ -4671,7 +4671,7 @@
       "languages": [
         "ko"
       ],
-      "area_mode": "locality",
+      "area_mode": "region_direct",
       "bbox": [
         124.15,
         37.62,

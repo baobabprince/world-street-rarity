@@ -20,7 +20,7 @@ const manifest: ManifestLike = {
     { name: 'Wikidata (concepts, founding years, gender)', version: null },
   ],
   coverage: {
-    cities: 24694,
+    cities: 24402,
     cities_with_founded_year_pct: 43.4,
     cities_with_road_width_pct: 95.2,
   },
