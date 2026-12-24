@@ -1,1 +1,1 @@
-{"country":"SS","cities_count":5,"cities":["Yambio","Juba","Yei","Wau","Malakal"],"streets":{"airport":["Airport Road",4,[1,2,3,4]],"juba bor malakal":["Juba-Bor-Malakal Highway",2,[1,4]],"nile":["Nile Avenue",2,[1,4]],"university":["University Road",2,[1,4]],"freedom":["Freedom Bridge",2,[1,3]],"juba yei dr congo border":["Juba - Yei - DR Congo Border Road",2,[1,2]]}}
+{"country":"SS","cities_count":3,"cities":["Yambio","Juba","Yei"],"streets":{"airport":["Airport Road",2,[1,2]],"juba yei dr congo border":["Juba - Yei - DR Congo Border Road",2,[1,2]]}}
