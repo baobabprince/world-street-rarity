@@ -3,11 +3,12 @@ import type * as ML from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   loadCitiesLab, loadSummary, loadConcepts, loadFootprint, loadConceptFootprint,
-  loadNameShard, lookupName,
-  type CityRow, type SlimSummary, type ConceptsData,
+  loadNameShard, lookupName, loadCityQualitySummary,
+  type CityRow, type SlimSummary, type ConceptsData, type CityQualitySummary,
 } from '../data/client';
 import { fmt, PageHead, Skeleton } from '../components/ui';
 import { MetricSource } from '../components/MetricSource';
+import { CityQualityInline } from '../components/CityQualityPanel';
 import {
   Field, Select, MinStreetsSelect, GradientLegend, ShareButtons, Caveat,
 } from '../components/controls';
@@ -95,6 +96,7 @@ export function Atlas({ query }: { query: string }) {
   const [summary, setSummary] = useState<SlimSummary | null>(null);
   const [cities, setCities] = useState<CityRow[] | null>(null);
   const [concepts, setConcepts] = useState<ConceptsData | null>(null);
+  const [qualitySummary, setQualitySummary] = useState<CityQualitySummary | null>(null);
   const [error, setError] = useState('');
   const [mapReady, setMapReady] = useState(false);
   const [tilesFailed, setTilesFailed] = useState(false);
@@ -115,6 +117,7 @@ export function Atlas({ query }: { query: string }) {
     loadSummary().then(setSummary).catch(() => setError('Could not load the dataset summary.'));
     loadCitiesLab().then(setCities).catch(() => setError('Could not load city data.'));
     loadConcepts().then(setConcepts).catch(() => {});
+    loadCityQualitySummary().then(setQualitySummary).catch(() => {});
     return subscribeCompare(setCompareIds);
   }, []);
 
@@ -573,6 +576,11 @@ export function Atlas({ query }: { query: string }) {
                       <tr><td>Mean width (ML)</td><td class="n num">{fmt(num(selected.mean_width), 1)} m</td></tr>
                     </tbody>
                   </table>
+                  <CityQualityInline
+                    city={selected}
+                    countryCtx={qualitySummary?.countries?.[String(selected.cc)] ?? null}
+                    fallbackCountryCities={summary?.countries.find((x) => x.code === String(selected.cc))?.cities ?? null}
+                  />
                   <p style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     <a class="btn small primary" href={`#/city/${selected.cc}/${selected.slug}`}>Open profile</a>
                     <button class="btn small" onClick={() => addToCompare(`${selected.cc}/${selected.slug}`)}>

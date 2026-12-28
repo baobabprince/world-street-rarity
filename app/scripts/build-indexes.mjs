@@ -139,6 +139,8 @@ const CITY_FIELDS = [
   'rarity', 'rarity_idf', 'rarity_len', 'exclusive', 'numbered', 'median_street_m',
   'mean_width', 'median_width', 'wide_pct', 'built_area', 'built_share',
   'total_street_km', 'density', 'founded', 'cliche_gap',
+  'ms_segs', 'muni_area', 'pop_per_street', 'street_km_per_km2',
+  'founded_type', 'vast_territory',
   ...PCT_FIELDS.flatMap((f) => [`${f}_pct_world`, `${f}_pct_country`]),
   'sample_unique', 'sample_common',
 ];
@@ -156,7 +158,8 @@ for (const file of countryFiles) {
     if (n > 1) slug = `${slug}-${n}`;
     cities.push({
       slug, cc, name: c.name, local: c.local_name ?? null, region: c.region ?? null,
-      lat: r2(c.lat), lon: r2(c.lon), pop: c.population ?? null, streets: c.streets,
+      lat: r2(c.lat), lon: r2(c.lon), pop: c.population > 0 ? c.population : null, streets: c.streets,
+      vast_territory: c.vast_territory ? 1 : 0,
       rarity: r1(c.rarity_mean_sqrt), rarity_idf: r1(c.rarity_mean_idf),
       rarity_log: r1(c.rarity_mean_log), rarity_len: r1(c.rarity_len_sqrt),
       rarity_sum: r1(c.rarity_sum_sqrt), pure_exclusive: c.pure_exclusive ?? null,
@@ -248,7 +251,7 @@ const LAB_FIELDS = ['slug', 'cc', 'name', 'local', 'region', 'macro', 'benchmark
   'median_street_m', 'mean_street_m', 'total_street_km', 'street_km_per_km2',
   'mean_width', 'median_width', 'p25_width', 'p90_width', 'wide_pct', 'ms_segs',
   'built_area', 'muni_area', 'built_share', 'density', 'muni_density',
-  'pop_per_street', 'pop_per_street_km', 'founded', 'founded_type',
+  'pop_per_street', 'pop_per_street_km', 'founded', 'founded_type', 'vast_territory',
   'settlement_group', 'he_script_pct', 'ar_script_pct', 'il_overlap_pct',
   'within_group_rarity', 'il_pool_rarity'];
 for (const f of LAB_FIELDS) {
@@ -1110,6 +1113,55 @@ const stories = {
   },
 };
 emit('stories.json', stories);
+
+/* ---------- city quality summary (#34, lazy) ---------- */
+let cityQuality = null;
+try { cityQuality = read(join(dataDir, 'city_quality.json')); } catch { /* pre-#34 snapshot */ }
+if (cityQuality) {
+  if (cityQuality.global?.total_cities !== cities.length) {
+    throw new Error(
+      `city_quality.json is stale: has ${cityQuality.global?.total_cities} cities, ` +
+      `expected ${cities.length}. Re-run scripts/build_city_quality.py.`,
+    );
+  }
+  emit('city-quality-summary.json', {
+    profile_version: cityQuality.profile_version,
+    dataset_version: cityQuality.dataset_version,
+    global: cityQuality.global,
+    countries: cityQuality.countries,
+  });
+} else {
+  const cfgDir = join(appDir, '..', 'config');
+  const countriesCfg = read(join(cfgDir, 'countries.json')).countries ?? [];
+  const langsCfg = read(join(cfgDir, 'languages.json'));
+  const fallbackCountries = {};
+  for (const c of countriesCfg) {
+    const languages = Array.isArray(c.languages) ? c.languages : [];
+    const missingLanguages = [];
+    let affixRules = 0;
+    for (const lg of languages) {
+      const rule = langsCfg[lg];
+      if (!rule || typeof rule !== 'object') { missingLanguages.push(lg); continue; }
+      for (const f of ['prefixes', 'suffixes', 'fused_prefixes', 'fused_suffixes']) {
+        if (Array.isArray(rule[f])) affixRules += rule[f].length;
+      }
+    }
+    fallbackCountries[c.code] = {
+      area_mode: typeof c.area_mode === 'string' && c.area_mode.trim() ? c.area_mode.trim() : 'locality',
+      languages,
+      missing_languages: missingLanguages,
+      affix_rules: affixRules,
+      multilingual_tags: Boolean(c.lang_tags),
+      cities: (byCountry.get(c.code) ?? []).length,
+    };
+  }
+  emit('city-quality-summary.json', {
+    profile_version: 1,
+    dataset_version: manifest?.dataset_version ?? `${summary.updated_at}+overture.${summary.overture_release}`,
+    global: null,
+    countries: fallbackCountries,
+  });
+}
 
 /* ---------- meta + report ---------- */
 const meta = {

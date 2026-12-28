@@ -845,6 +845,11 @@ def test_road_width_country_mapping():
 
 
 def test_generated_outputs_integrity():
+    from build_city_quality import read_json_or_parts
+
+    def _has_json_or_parts(path: Path) -> bool:
+        return path.exists() or (path.parent / f"{path.name}.part01").exists()
+
     summary_path = ROOT / "data" / "summary.json"
     if not summary_path.exists():
         return
@@ -862,10 +867,10 @@ def test_generated_outputs_integrity():
         c_min = cfg_by_cc[code].get("min_streets", 20)
         cpath = ROOT / "data" / "countries" / f"{code}.json"
         spath = ROOT / "data" / "search" / f"{code}.json"
-        assert cpath.exists(), f"Missing {cpath}"
-        assert spath.exists(), f"Missing {spath}"
+        assert _has_json_or_parts(cpath), f"Missing {cpath}"
+        assert _has_json_or_parts(spath), f"Missing {spath}"
 
-        cities = json.loads(cpath.read_text(encoding="utf-8"))
+        cities = read_json_or_parts(cpath)
         assert len(cities) == c["cities_count"]
         assert c.get("length_by_tier"), f"Missing length_by_tier in {code}"
         if c["cities_count"] >= 5:
@@ -946,7 +951,7 @@ def test_generated_outputs_integrity():
     for cross in summary.get("cross_country_shared", []):
         assert "NY" not in cross.get("by_country", {}), cross["key"]
 
-    us_cities = json.loads((ROOT / "data" / "countries" / "US.json").read_text(encoding="utf-8"))
+    us_cities = read_json_or_parts(ROOT / "data" / "countries" / "US.json")
     nyc = [c for c in us_cities if c["name"] == "New York"]
     assert len(nyc) == 1
     assert nyc[0]["population"] > 8_000_000
