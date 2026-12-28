@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import {
   loadCitiesMid, loadCountryCities, loadSummary, loadCountriesFull, loadConcepts, loadFootprint, lookupName, loadNameShard,
-  loadNameCategory, loadCategoriesSummary, loadUsStates,
+  loadNameCategory, loadCategoriesSummary, loadUsStates, loadCityQualitySummary,
   type CityRow, type NameRow, type SlimSummary, type CountryFull, type ConceptsData,
-  type CategoriesSummary, type CategoryEntry, type UsState,
+  type CategoriesSummary, type CategoryEntry, type UsState, type CityQualitySummary,
 } from '../data/client';
 import { splitUsStates, setSplitUsStates } from '../lib/usStates';
 import { categoryLabel, isConfident } from '../lib/categories';
 import { fmt, PageHead, Skeleton } from '../components/ui';
 import { MetricSource } from '../components/MetricSource';
+import { CityQualityPanel } from '../components/CityQualityPanel';
 import { metricById, countryMetricById, formatMetricValue, NO_DATA } from '../lib/metrics';
 import { percentileLabel, similarCities, neighbors, histogram, toCsv } from '../lib/logic';
 import { addToCompare, isInCompare, removeFromCompare } from '../lib/compare';
@@ -69,6 +70,7 @@ export function CityProfile({ cc, slug }: { cc: string; slug: string }) {
   const [mid, setMid] = useState<CityRow[] | null>(null);
   const [summary, setSummary] = useState<SlimSummary | null>(null);
   const [full, setFull] = useState<CountryFull[] | null>(null);
+  const [qualitySummary, setQualitySummary] = useState<CityQualitySummary | null>(null);
   const [inCompare, setInCompare] = useState(() => isInCompare(`${cc}/${slug}`));
   const [compareMsg, setCompareMsg] = useState('');
   useEffect(() => {
@@ -76,6 +78,7 @@ export function CityProfile({ cc, slug }: { cc: string; slug: string }) {
     loadCitiesMid().then(setMid).catch(() => setMid([]));
     loadSummary().then(setSummary).catch(() => {});
     loadCountriesFull().then(setFull).catch(() => {});
+    loadCityQualitySummary().then(setQualitySummary).catch(() => {});
     setInCompare(isInCompare(`${cc}/${slug}`));
   }, [cc, slug]);
 
@@ -152,6 +155,13 @@ export function CityProfile({ cc, slug }: { cc: string; slug: string }) {
           <MetricSource metric={metricById('rarity')} manifest={summary?.manifest} />
           <MetricSource metric={metricById('mean_width')} manifest={summary?.manifest} />
           <MetricSource metric={metricById('founded')} manifest={summary?.manifest} />
+
+          <CityQualityPanel
+            city={city}
+            countryCtx={qualitySummary?.countries?.[cc] ?? null}
+            countryName={country?.name}
+            fallbackCountryCities={country?.cities ?? sameCountry.length}
+          />
 
           <div class="two-col">
             <div class="panel">

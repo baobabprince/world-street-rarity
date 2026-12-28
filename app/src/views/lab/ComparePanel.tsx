@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
-  loadComparePresets, type CityRow, type CountryFull, type SlimSummary,
-  type ComparePreset,
+  loadComparePresets, loadCityQualitySummary,
+  type CityRow, type CountryFull, type SlimSummary,
+  type ComparePreset, type CityQualitySummary,
 } from '../../data/client';
 import { fmt, Skeleton } from '../../components/ui';
 import { ShareButtons, Caveat } from '../../components/controls';
@@ -16,6 +17,7 @@ import {
 import { num, cityId, type LabState } from './state';
 import { metricById, formatMetricValue, NO_DATA } from '../../lib/metrics';
 import { MetricSource } from '../../components/MetricSource';
+import { CityQualityCompare } from '../../components/CityQualityPanel';
 
 /* Compare upgraded: up to 4 cities AND up to 4 countries, six-axis
    percentile radar + matrix, the old site's 12 presets preserved.
@@ -137,10 +139,12 @@ export function ComparePanel({ allCities, countriesFull, summary, state, setStat
 }) {
   const [tray, setTray] = useState<string[]>(() => getCompare());
   const [presets, setPresets] = useState<ComparePreset[]>([]);
+  const [qualitySummary, setQualitySummary] = useState<CityQualitySummary | null>(null);
   const [search, setSearch] = useState('');
   const [notice, setNotice] = useState('');
   useEffect(() => subscribeCompare(setTray), []);
   useEffect(() => { loadComparePresets().then(setPresets).catch(() => {}); }, []);
+  useEffect(() => { loadCityQualitySummary().then(setQualitySummary).catch(() => {}); }, []);
 
   const ids = (cityIds ?? tray).slice(0, MAX_COMPARE);
   const byId = useMemo(() => new Map(allCities.map((c) => [cityId(c), c])), [allCities]);
@@ -253,6 +257,7 @@ export function ComparePanel({ allCities, countriesFull, summary, state, setStat
       </div>
 
       {picked.filter(Boolean).length >= 1 && (
+        <>
         <div class="compare-grid">
           <div class="panel">
             <h3>Percentile radar</h3>
@@ -306,6 +311,14 @@ export function ComparePanel({ allCities, countriesFull, summary, state, setStat
             </p>
           </div>
         </div>
+        <CityQualityCompare
+          cities={picked}
+          ids={ids}
+          colors={COMPARE_COLORS}
+          qualitySummary={qualitySummary}
+          countriesFull={countriesFull}
+        />
+        </>
       )}
 
       <div class="panel">

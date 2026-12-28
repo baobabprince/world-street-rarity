@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import {
   loadCitiesMid, loadSummary, loadTopNames, loadConcepts, loadCountriesFull,
-  loadCategoriesSummary, loadUsStates,
+  loadCategoriesSummary, loadUsStates, loadCityQualitySummary,
   type ConceptsData, type CountryFull,
   type CityRow, type NameRow, type SlimSummary, type CategoriesSummary,
-  type UsState,
+  type UsState, type CityQualitySummary,
 } from '../data/client';
+import {
+  DIMENSION_LABELS, DIMENSION_ORDER, STATUS_META,
+} from '../lib/cityQuality';
 import {
   comparisonUnits, splitUsStates, setSplitUsStates,
 } from '../lib/usStates';
@@ -299,17 +302,20 @@ export function Method({ query = '' }: { query?: string }) {
   const [summary, setSummary] = useState<SlimSummary | null>(null);
   const [countries, setCountries] = useState<CountryFull[] | null>(null);
   const [catSummary, setCatSummary] = useState<CategoriesSummary | null>(null);
+  const [qualitySummary, setQualitySummary] = useState<CityQualitySummary | null>(null);
   const [sortKey, setSortKey] = useState<'cities' | 'streets' | 'founded' | 'width'>('cities');
   useEffect(() => {
     loadSummary().then(setSummary).catch(() => {});
     loadCountriesFull().then(setCountries).catch(() => {});
     loadCategoriesSummary().then(setCatSummary).catch(() => {});
+    loadCityQualitySummary().then(setQualitySummary).catch(() => {});
   }, []);
   useEffect(() => {
-    if (parseQuery(query, { section: { default: '', parse: (r) => r } }).section === 'sources') {
-      document.getElementById('sources')?.scrollIntoView({ behavior: 'smooth' });
+    const section = parseQuery(query, { section: { default: '', parse: (r) => r } }).section;
+    if (section === 'sources' || section === 'quality') {
+      document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [query, summary]);
+  }, [query, summary, qualitySummary]);
   const rows = useMemo(() => {
     const val = (c: CountryFull) => sortKey === 'cities' ? c.cities
       : sortKey === 'streets' ? c.total_city_streets
@@ -359,6 +365,63 @@ export function Method({ query = '' }: { query?: string }) {
             </p>
           </section>
         )}
+        <section class="panel" id="quality">
+          <h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>City data quality &amp; coverage profile (#34)</h2>
+          <p class="muted" style={{ marginTop: 0 }}>
+            Every city carries seven independent coverage dimensions plus structured caveats —
+            with <strong>no opaque 0–100 composite score</strong> and{' '}
+            <strong>never mixed into rarity rankings</strong>. Missing data is always kept
+            distinct from a low or sparse value (for example, <code>population = 0</code> on
+            fallback localities is recorded as <span class="no-data">No data</span>, not zero,
+            and missing ML road widths are never zero metres).
+            {qualitySummary?.global && (
+              <> Snapshot <code>{qualitySummary.dataset_version}</code>:{' '}
+                <strong>{fmt(qualitySummary.global.cities_without_caveats)}</strong> cities with
+                no caveats, <strong>{fmt(qualitySummary.global.cities_with_warn_caveats)}</strong>{' '}
+                with ≥1 warning caveat (out of {fmt(qualitySummary.global.total_cities)}).</>
+            )}
+          </p>
+          {qualitySummary?.global ? (
+            <div class="table-scroll" style={{ padding: 0 }}>
+              <table class="data">
+                <caption class="sr-only">Global distribution across city quality dimensions</caption>
+                <thead><tr><th>Dimension</th><th>Breakdown (cities)</th></tr></thead>
+                <tbody>
+                  {DIMENSION_ORDER.map((dimId) => {
+                    const counts = qualitySummary.global?.dimensions[dimId] ?? {};
+                    const metaMap = STATUS_META[dimId];
+                    return (
+                      <tr key={dimId}>
+                        <td>{DIMENSION_LABELS[dimId]}</td>
+                        <td>
+                          <div class="quality-breakdown">
+                            {Object.entries(counts).map(([status, n]) => {
+                              const meta = metaMap[status] ?? { label: status, tone: 'missing' };
+                              return (
+                                <span key={status} class="quality-breakdown-item">
+                                  <span class={`q-badge q-${meta.tone}`}>{meta.label}</span>{' '}
+                                  <span class="num muted">{fmt(n)}</span>
+                                </span>
+                              );
+                            })}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p class="muted small" style={{ margin: 0 }}>
+              Global breakdown unavailable for this snapshot.
+            </p>
+          )}
+          <p class="muted small" style={{ marginTop: 10, marginBottom: 0 }}>
+            Country-level normalization rules indicate rule configuration only; per-street
+            match provenance is tracked separately in issue #35.
+          </p>
+        </section>
         <section class="panel" id="sources">
           <h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>Source registry — every metric, traced</h2>
           <p class="muted" style={{ marginTop: 0 }}>

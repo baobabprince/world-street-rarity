@@ -168,6 +168,35 @@ export interface UsState {
 }
 export interface UsStatesData { note: string; total_cities: number; states: UsState[] }
 export const loadUsStates = () => load<UsStatesData>('us-states.json');
+export interface CityQualityCounts {
+  dimensions: Record<string, Record<string, number>>;
+  caveats: Record<string, number>;
+}
+export interface CityQualityCountrySummary {
+  area_mode: string | null;
+  languages: string[];
+  missing_languages: string[];
+  affix_rules: number;
+  multilingual_tags: boolean;
+  cities: number | null;
+  dimensions?: Record<string, Record<string, number>>;
+  caveats?: Record<string, number>;
+}
+export interface CityQualityGlobalSummary extends CityQualityCounts {
+  total_cities: number;
+  total_countries: number;
+  cities_with_warn_caveats: number;
+  cities_without_caveats: number;
+}
+export interface CityQualitySummary {
+  profile_version: number;
+  dataset_version: string;
+  global: CityQualityGlobalSummary | null;
+  countries: Record<string, CityQualityCountrySummary>;
+}
+export const loadCityQualitySummary = () =>
+  load<CityQualitySummary>('city-quality-summary.json');
+
 export const loadConcepts = () => load<ConceptsData>('concepts.json');
 export const loadPercentiles = () => load<{ world: Record<string, { n: number; p5: number; p25: number; p50: number; p75: number; p95: number }> }>('percentiles.json');
 

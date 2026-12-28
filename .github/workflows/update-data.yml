@@ -47,6 +47,9 @@ jobs:
       - name: Enrich cities with Microsoft ML Road Detections widths
         run: python scripts/enrich_road_width.py --workers 4
 
+      - name: Build deterministic city quality profiles (#34)
+        run: python scripts/build_city_quality.py
+
       - name: Refresh global anomalies dataset
         run: python scripts/build_anomalies.py
 
