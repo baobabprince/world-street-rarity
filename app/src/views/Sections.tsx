@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import {
   loadCitiesMid, loadSummary, loadTopNames, loadConcepts, loadCountriesFull,
-  loadCategoriesSummary, loadUsStates, loadCityQualitySummary,
+  loadCategoriesSummary, loadUsStates, loadCityQualitySummary, loadQaSummary,
   type ConceptsData, type CountryFull,
   type CityRow, type NameRow, type SlimSummary, type CategoriesSummary,
-  type UsState, type CityQualitySummary,
+  type UsState, type CityQualitySummary, type QaSummary,
 } from '../data/client';
 import {
   DIMENSION_LABELS, DIMENSION_ORDER, STATUS_META,
@@ -303,19 +303,21 @@ export function Method({ query = '' }: { query?: string }) {
   const [countries, setCountries] = useState<CountryFull[] | null>(null);
   const [catSummary, setCatSummary] = useState<CategoriesSummary | null>(null);
   const [qualitySummary, setQualitySummary] = useState<CityQualitySummary | null>(null);
+  const [qaSummary, setQaSummary] = useState<QaSummary | null>(null);
   const [sortKey, setSortKey] = useState<'cities' | 'streets' | 'founded' | 'width'>('cities');
   useEffect(() => {
     loadSummary().then(setSummary).catch(() => {});
     loadCountriesFull().then(setCountries).catch(() => {});
     loadCategoriesSummary().then(setCatSummary).catch(() => {});
     loadCityQualitySummary().then(setQualitySummary).catch(() => {});
+    loadQaSummary().then(setQaSummary).catch(() => {});
   }, []);
   useEffect(() => {
     const section = parseQuery(query, { section: { default: '', parse: (r) => r } }).section;
-    if (section === 'sources' || section === 'quality') {
+    if (section === 'sources' || section === 'quality' || section === 'qa') {
       document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [query, summary, qualitySummary]);
+  }, [query, summary, qualitySummary, qaSummary]);
   const rows = useMemo(() => {
     const val = (c: CountryFull) => sortKey === 'cities' ? c.cities
       : sortKey === 'streets' ? c.total_city_streets
@@ -421,6 +423,59 @@ export function Method({ query = '' }: { query?: string }) {
             Country-level normalization rules indicate rule configuration only; per-street
             match provenance is tracked separately in issue #35.
           </p>
+        </section>
+        <section class="panel" id="qa">
+          <h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>Automated build QA &amp; known exceptions (#38)</h2>
+          <p class="muted" style={{ marginTop: 0 }}>
+            Six deterministic check families (<code>schema</code>, <code>duplicates</code>,{' '}
+            <code>count_changes</code>, <code>rarity</code>, <code>geometry</code>, and{' '}
+            <code>coverage</code>) run before publication. Severe <code>error</code> findings
+            fail CI; <code>warn</code> findings are reported without blocking releases by
+            default. Accepted upstream gaps live in <code>config/qa_exceptions.json</code>{' '}
+            and can never waive an <code>error</code> with a <code>warn</code> entry.
+            {qaSummary && (
+              <> Snapshot <code>{qaSummary.dataset_version}</code>:{' '}
+                <span class={`q-badge q-${qaSummary.status === 'pass' ? 'strong' : qaSummary.status === 'fail' ? 'sparse' : 'moderate'}`}>
+                  {qaSummary.status === 'pass' ? 'Pass' : qaSummary.status === 'fail' ? 'Fail' : 'Pass with warnings'}
+                </span>{' '}
+                · {fmt(qaSummary.summary.checks_run)} checks ·{' '}
+                <strong>{fmt(qaSummary.summary.active.error)}</strong> errors ·{' '}
+                <strong>{fmt(qaSummary.summary.active.warn)}</strong> warnings ·{' '}
+                <strong>{fmt(qaSummary.summary.total_waived)}</strong> waived.
+              </>
+            )}
+          </p>
+          {qaSummary && qaSummary.exceptions.length > 0 ? (
+            <div class="table-scroll" style={{ padding: 0 }}>
+              <table class="data">
+                <caption class="sr-only">Documented QA known exceptions</caption>
+                <thead><tr><th>Exception</th><th>Scope</th><th>Check</th><th class="n">Findings</th><th>Reason &amp; reference</th></tr></thead>
+                <tbody>
+                  {qaSummary.exceptions.map((exc) => {
+                    const scopeParts = Object.entries(exc.scope)
+                      .filter(([, v]) => v != null)
+                      .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`);
+                    return (
+                      <tr key={exc.id}>
+                        <td><code>{exc.id}</code></td>
+                        <td class="small muted">{scopeParts.length ? scopeParts.join('; ') : 'all'}</td>
+                        <td><code>{exc.check}</code></td>
+                        <td class="n num">{fmt(exc.matched_count)}</td>
+                        <td class="small muted">
+                          {exc.reason}
+                          {exc.issue ? <> ({exc.issue})</> : null}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p class="muted small" style={{ margin: 0 }}>
+              QA report summary unavailable for this snapshot.
+            </p>
+          )}
         </section>
         <section class="panel" id="sources">
           <h2 style={{ fontSize: '1.3rem', marginBottom: 8 }}>Source registry — every metric, traced</h2>
