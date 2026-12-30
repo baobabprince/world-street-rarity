@@ -1163,6 +1163,44 @@ if (cityQuality) {
   });
 }
 
+/* ---------- automated QA summary (#38, lazy) ---------- */
+let qaReport = null;
+try { qaReport = read(join(dataDir, 'qa_report.json')); } catch { /* pre-#38 snapshot */ }
+let qaExceptions = null;
+try { qaExceptions = read(join(appDir, '..', 'config', 'qa_exceptions.json')); } catch { /* optional */ }
+if (qaReport) {
+  if (manifest?.dataset_version && qaReport.dataset_version !== manifest.dataset_version) {
+    throw new Error(
+      `qa_report.json is stale: dataset_version ${qaReport.dataset_version} != ` +
+      `${manifest.dataset_version}. Re-run scripts/check_data_quality.py.`,
+    );
+  }
+  const matchCounts = {};
+  for (const item of qaReport.waived_findings ?? []) {
+    if (item?.exception_id) {
+      matchCounts[item.exception_id] = (matchCounts[item.exception_id] ?? 0) + 1;
+    }
+  }
+  const exceptionsList = (qaExceptions?.exceptions ?? []).map((exc) => ({
+    id: exc.id,
+    check: exc.check,
+    max_severity: exc.max_severity,
+    scope: exc.scope ?? {},
+    reason: exc.reason,
+    issue: exc.issue ?? null,
+    reviewed_at: exc.reviewed_at,
+    matched_count: matchCounts[exc.id] ?? 0,
+  }));
+  emit('qa-summary.json', {
+    report_version: qaReport.report_version ?? 1,
+    dataset_version: qaReport.dataset_version,
+    status: qaReport.status,
+    baseline: qaReport.baseline ?? null,
+    summary: qaReport.summary,
+    exceptions: exceptionsList,
+  });
+}
+
 /* ---------- meta + report ---------- */
 const meta = {
   generated_from: { updated_at: summary.updated_at, overture_release: summary.overture_release, manifest },

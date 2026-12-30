@@ -61,7 +61,11 @@ pip install -r requirements.txt
 python scripts/build_data.py --countries IT
 python scripts/build_data.py
 python scripts/enrich_road_width.py --workers 4
+python scripts/build_city_quality.py
 python scripts/build_anomalies.py
 python scripts/enrich_themes_wikidata.py
+python scripts/check_data_quality.py --report data/qa_report.json
 pytest
 ```
+
+See [docs/city-quality-profile.md](docs/city-quality-profile.md) for the city-level quality profile (#34) and [docs/data-quality-checks.md](docs/data-quality-checks.md) for the automated anomaly checks and known exceptions (#38).

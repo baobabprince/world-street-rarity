@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "policy": "Exceptions may only waive known, documented findings at or below max_severity (warn exceptions can never waive error findings). Review every entry whenever the Overture release or upstream source drops advance.",
+  "exceptions": [
+    {
+      "id": "ms-width-missing-upstream-partitions",
+      "check": "coverage.zero_width_country",
+      "scope": {
+        "country": [
+          "BM",
+          "CN",
+          "GL",
+          "HK",
+          "JP",
+          "KP",
+          "KR",
+          "MO",
+          "NF",
+          "PM",
+          "PN",
+          "SJ"
+        ]
+      },
+      "max_severity": "warn",
+      "reason": "Upstream Microsoft ML Road Detections 2025.04.28 omits 11 partitions (HTTP 404: BMU, CHN, GRL, HKG, JPN, PRK, KOR, MAC, NFK, SPM, SJM) and PCN.parquet has 0 segments intersecting Pitcairn Islands (PN).",
+      "issue": "README.md",
+      "reviewed_at": "2026-12-28",
+      "expires_after_release": null
+    },
+    {
+      "id": "null-pop-fallback-countries",
+      "check": "schema.missing_optional_metadata_spike",
+      "scope": {
+        "country": [
+          "NP",
+          "PK"
+        ],
+        "metric": "missing_population_pct"
+      },
+      "max_severity": "warn",
+      "reason": "Overture locality polygons lack population metadata for most Pakistani (85.7%) and Nepali (61.9%) cities; config/countries.json explicitly enables include_null_pop: true with >=50-street fallback.",
+      "issue": "#34",
+      "reviewed_at": "2026-12-28",
+      "expires_after_release": null
+    },
+    {
+      "id": "az-missing-region-overture",
+      "check": "schema.missing_optional_metadata_spike",
+      "scope": {
+        "country": [
+          "AZ"
+        ],
+        "metric": "missing_region_pct"
+      },
+      "max_severity": "warn",
+      "reason": "Overture 2026-11-18.0 omits region metadata on 21/70 Azerbaijani localities (30.0%).",
+      "issue": "#34",
+      "reviewed_at": "2026-12-28",
+      "expires_after_release": "2026-11-18.0"
+    },
+    {
+      "id": "us-city-town-border-centroid-overlap",
+      "check": "duplicates.exact_coordinate",
+      "scope": {
+        "country": [
+          "US"
+        ],
+        "city_name": [
+          "Canandaigua",
+          "Hanover",
+          "Ithaca",
+          "Mamaroneck",
+          "Texarkana",
+          "Village of Mamaroneck"
+        ]
+      },
+      "max_severity": "warn",
+      "reason": "Distinct US administrative units sharing Overture centroids: adjacent City vs Town/Borough/Village polygons in NY/PA (Canandaigua, Hanover, Ithaca, Mamaroneck) and bi-state twin cities Texarkana (AR/TX).",
+      "issue": "#38",
+      "reviewed_at": "2026-12-28",
+      "expires_after_release": null
+    },
+    {
+      "id": "de-ar-adjacent-split-localities",
+      "check": "duplicates.close_city_name",
+      "scope": {
+        "country": [
+          "AR",
+          "DE"
+        ],
+        "city_name": [
+          "Bad Kreuznach",
+          "Gerli",
+          "San Francisco Solano",
+          "San José"
+        ]
+      },
+      "max_severity": "warn",
+      "reason": "Distinct Overture locality polygons with identical cleaned names within 2 km: Bad Kreuznach Stadt vs Verbandsgemeinde (DE) and Greater Buenos Aires localities straddling neighboring partidos (AR).",
+      "issue": "#38",
+      "reviewed_at": "2026-12-28",
+      "expires_after_release": null
+    },
+    {
+      "id": "post-geometry-fix-country-street-length-outliers",
+      "check": "geometry.country_median_street_length_high",
+      "scope": {
+        "country": [
+          "KP",
+          "OM",
+          "WS"
+        ]
+      },
+      "max_severity": "warn",
+      "reason": "Residual >1,200 m country median street lengths after #8 urban-core filtering (Omani Wilayat corridors 1,721 m, Samoan trunk roads 1,298 m, Pyongyang region polygon 1,222 m).",
+      "issue": "#8",
+      "reviewed_at": "2026-12-28",
+      "expires_after_release": null
+    },
+    {
+      "id": "post-geometry-fix-small-sample-city-length-outliers",
+      "check": "geometry.city_median_street_length_high",
+      "scope": {
+        "country": [
+          "HN",
+          "IN",
+          "JP"
+        ],
+        "city_name": [
+          "Akbarpur",
+          "Himi",
+          "Ozu",
+          "Sammu",
+          "Sonaguera"
+        ]
+      },
+      "max_severity": "warn",
+      "reason": "Five small-sample (5-28 named streets) rural/prefectural municipalities whose named roads remain dominated by long arterial corridors after #8 urban-core filtering.",
+      "issue": "#8",
+      "reviewed_at": "2026-12-28",
+      "expires_after_release": null
+    }
+  ]
+}

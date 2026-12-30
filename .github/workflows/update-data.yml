@@ -56,6 +56,12 @@ jobs:
       - name: Enrich universal themes & gender via Wikidata
         run: python scripts/enrich_themes_wikidata.py
 
+      - name: Run automated data-quality anomaly checks (#38)
+        run: |
+          python scripts/check_data_quality.py \
+            --report data/qa_report.json \
+            --summary-md "${GITHUB_STEP_SUMMARY:-/tmp/qa_summary.md}"
+
       - name: Run tests
         run: pytest -q
 
@@ -64,6 +70,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain -- data/ ':!data/qa_report.json')" ]; then
+            python scripts/check_data_quality.py --write-baseline --report data/qa_report.json
+          fi
           git add data/
           if git diff --staged --quiet; then
             echo "No data changes"

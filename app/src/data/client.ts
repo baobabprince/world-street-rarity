@@ -197,6 +197,42 @@ export interface CityQualitySummary {
 export const loadCityQualitySummary = () =>
   load<CityQualitySummary>('city-quality-summary.json');
 
+export interface QaExceptionSummary {
+  id: string;
+  check: string;
+  max_severity: string;
+  scope: Record<string, string | string[] | null>;
+  reason: string;
+  issue: string | null;
+  reviewed_at: string;
+  matched_count: number;
+}
+export interface QaSummary {
+  report_version: number;
+  dataset_version: string;
+  status: 'pass' | 'pass_with_warnings' | 'fail';
+  baseline: {
+    source_format: string;
+    dataset_version: string | null;
+    snapshot_date: string | null;
+    overture_release: string | null;
+  } | null;
+  summary: {
+    checks_run: number;
+    total_active: number;
+    total_waived: number;
+    active: { error: number; warn: number; info: number };
+    waived: { error: number; warn: number; info: number };
+    by_category: Record<string, { error: number; warn: number; info: number; waived: number }>;
+    unused_exception_ids: string[];
+  };
+  exceptions: QaExceptionSummary[];
+}
+export async function loadQaSummary(): Promise<QaSummary | null> {
+  try { return await load<QaSummary>('qa-summary.json'); }
+  catch { return null; }
+}
+
 export const loadConcepts = () => load<ConceptsData>('concepts.json');
 export const loadPercentiles = () => load<{ world: Record<string, { n: number; p5: number; p25: number; p50: number; p75: number; p95: number }> }>('percentiles.json');
 
