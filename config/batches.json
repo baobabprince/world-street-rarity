@@ -1,0 +1,343 @@
+{
+  "generated_from_summary_updated_at": "2026-12-24",
+  "overture_release": "2026-11-18.0",
+  "total_countries": 239,
+  "total_streets": 9181268,
+  "batches": [
+    {
+      "batch": 1,
+      "countries": [
+        "US"
+      ],
+      "streets": 1809014
+    },
+    {
+      "batch": 2,
+      "countries": [
+        "BR"
+      ],
+      "streets": 1140692
+    },
+    {
+      "batch": 3,
+      "countries": [
+        "GB"
+      ],
+      "streets": 536737
+    },
+    {
+      "batch": 4,
+      "countries": [
+        "MX"
+      ],
+      "streets": 481717
+    },
+    {
+      "batch": 5,
+      "countries": [
+        "DE"
+      ],
+      "streets": 445959
+    },
+    {
+      "batch": 6,
+      "countries": [
+        "BW",
+        "CU",
+        "CV",
+        "IE",
+        "IM",
+        "IT",
+        "KY",
+        "LR",
+        "NC",
+        "NF",
+        "OM",
+        "RW",
+        "SH",
+        "SK",
+        "TT",
+        "TZ",
+        "WS"
+      ],
+      "streets": 433378
+    },
+    {
+      "batch": 7,
+      "countries": [
+        "AW",
+        "AZ",
+        "BJ",
+        "BS",
+        "BT",
+        "FM",
+        "FO",
+        "FR",
+        "GD",
+        "GI",
+        "HN",
+        "HT",
+        "IS",
+        "JP",
+        "LC",
+        "LK",
+        "MQ",
+        "MZ",
+        "PR"
+      ],
+      "streets": 433375
+    },
+    {
+      "batch": 8,
+      "countries": [
+        "AM",
+        "BF",
+        "BN",
+        "CF",
+        "CH",
+        "EC",
+        "EE",
+        "ES",
+        "FJ",
+        "GE",
+        "HU",
+        "KN",
+        "LA",
+        "LT",
+        "PG",
+        "PN",
+        "SM",
+        "TJ",
+        "TL",
+        "ZM",
+        "ZW"
+      ],
+      "streets": 433378
+    },
+    {
+      "batch": 9,
+      "countries": [
+        "AI",
+        "AO",
+        "AT",
+        "BG",
+        "BQ",
+        "FI",
+        "GF",
+        "GQ",
+        "JM",
+        "MM",
+        "MR",
+        "MU",
+        "MV",
+        "NI",
+        "PM",
+        "RS",
+        "RU",
+        "SS",
+        "ST",
+        "SZ",
+        "TN",
+        "TW"
+      ],
+      "streets": 433374
+    },
+    {
+      "batch": 10,
+      "countries": [
+        "AD",
+        "AX",
+        "BH",
+        "BY",
+        "CA",
+        "CL",
+        "CM",
+        "CY",
+        "ER",
+        "IN",
+        "KM",
+        "KP",
+        "MA",
+        "MK",
+        "MP",
+        "NA",
+        "NG",
+        "NZ",
+        "PS",
+        "SI",
+        "SL"
+      ],
+      "streets": 433377
+    },
+    {
+      "batch": 11,
+      "countries": [
+        "AF",
+        "BB",
+        "BE",
+        "BL",
+        "BM",
+        "CD",
+        "CN",
+        "FK",
+        "GA",
+        "KE",
+        "KR",
+        "MF",
+        "NP",
+        "UA",
+        "UY",
+        "UZ",
+        "VC",
+        "VE",
+        "VI",
+        "VU",
+        "XK"
+      ],
+      "streets": 433374
+    },
+    {
+      "batch": 12,
+      "countries": [
+        "AR",
+        "BZ",
+        "CK",
+        "CW",
+        "CX",
+        "ET",
+        "IR",
+        "JO",
+        "KG",
+        "KZ",
+        "LV",
+        "MG",
+        "ML",
+        "MO",
+        "NO",
+        "PF",
+        "PK",
+        "PT",
+        "SB",
+        "SC",
+        "SR",
+        "YT"
+      ],
+      "streets": 433372
+    },
+    {
+      "batch": 13,
+      "countries": [
+        "AG",
+        "AL",
+        "DK",
+        "DM",
+        "DZ",
+        "GG",
+        "GH",
+        "GL",
+        "GP",
+        "GW",
+        "IQ",
+        "KW",
+        "LU",
+        "MC",
+        "NU",
+        "PL",
+        "SA",
+        "SE",
+        "SV",
+        "TC",
+        "TG",
+        "VA",
+        "VN"
+      ],
+      "streets": 433376
+    },
+    {
+      "batch": 14,
+      "countries": [
+        "AE",
+        "BA",
+        "CZ",
+        "GM",
+        "GY",
+        "ID",
+        "IL",
+        "KH",
+        "LY",
+        "MH",
+        "MS",
+        "PE",
+        "PW",
+        "PY",
+        "QA",
+        "SD",
+        "SG",
+        "SN",
+        "SO",
+        "SY",
+        "VG",
+        "YE",
+        "ZA"
+      ],
+      "streets": 433385
+    },
+    {
+      "batch": 15,
+      "countries": [
+        "AU",
+        "CG",
+        "CI",
+        "DJ",
+        "DO",
+        "EG",
+        "GN",
+        "GR",
+        "GT",
+        "HR",
+        "JE",
+        "KI",
+        "MD",
+        "MT",
+        "MW",
+        "NE",
+        "RE",
+        "SX",
+        "TO",
+        "TR",
+        "TV",
+        "UG"
+      ],
+      "streets": 433376
+    },
+    {
+      "batch": 16,
+      "countries": [
+        "AS",
+        "BD",
+        "BI",
+        "BO",
+        "CC",
+        "CO",
+        "CR",
+        "GU",
+        "HK",
+        "LB",
+        "LI",
+        "LS",
+        "ME",
+        "MN",
+        "MY",
+        "NL",
+        "PA",
+        "PH",
+        "RO",
+        "SJ",
+        "TD",
+        "TH",
+        "TM"
+      ],
+      "streets": 433384
+    }
+  ]
+}
